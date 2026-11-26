@@ -2,8 +2,8 @@
 """/panel/konu-denemesi/index.html'i panel/sinav-1'deki sınav motorundan üretir.
 
 ?k=<kategori> ile dört sınavın o konudaki soruları tek denemede toplanır (süre soru
-başına 54 sn, geçme %70). Giriş gerektirir (panel-kabuk.js); sonuç panele
-kaydedilmez, panel istatistikleri 50 soruluk tam denemelere göre hesaplanıyor.
+başına 54 sn, geçme %70). Giriş gerektirir (panel-kabuk.js); sonuç "<Konu> Denemesi"
+adıyla panele kaydedilir, yanlış soruları "Yanlışlarım"a düşer (puan yüzdedir).
 
 Kullanım (depo kökünden):  python3 tools/konu-deneme-uret.py
 panel/sinav-1/index.html değiştiğinde tekrar çalıştırılır.
@@ -25,7 +25,7 @@ html = degistir(html, ": '/panel/'\">‹ Çıkış</button>", ": '/panel/?g=sina
 # Dört soru dosyası sırayla yüklenir; her biri window.QUESTIONS'ı ezdiği için arada toplanır.
 yukle = ''.join(
     f'<script src="/assets/js/questions-{n}.js"></script>\n'
-    f'<script>{"window.TUM_SORULAR = window.QUESTIONS.slice();" if n == 1 else "window.TUM_SORULAR.push(...window.QUESTIONS);"}</script>\n'
+    f'<script>{"window.TUM_SORULAR = [];" if n == 1 else ""}window.TUM_SORULAR.push(...window.QUESTIONS.map(q => ({{...q, sn: {n}}})));</script>\n'
     for n in (1, 2, 3, 4))
 html = degistir(html, '<script src="/assets/js/questions-1.js"></script>\n', yukle)
 
@@ -47,11 +47,6 @@ i = html.index('      <p style="color:#444;max-width:660px')
 j = html.index('</p>\n', i) + len('</p>\n')
 html = html[:i] + html[j:]
 
-# Sonuç kaydedilmez, analytics gider.
-i = html.index("      await denemeKaydet(user.uid, {")
-j = html.index("      });\n", i) + len("      });\n")
-html = html[:i] + html[j:]
-html = degistir(html, "      const { denemeKaydet } = await import('/assets/js/firebase.js');\n", "")
 
 html = degistir(html, "kaynak:'panel', konu:''});\n", "kaynak:'panel', konu:KONU});\n")
 html = degistir(html, "          kaynak: 'panel',\n          konu: ''\n", "          kaynak: 'panel',\n          konu: KONU\n")

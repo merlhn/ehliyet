@@ -228,13 +228,13 @@
 </div>
 
 <script src="/assets/js/questions-1.js"></script>
-<script>window.TUM_SORULAR = window.QUESTIONS.slice();</script>
+<script>window.TUM_SORULAR = [];window.TUM_SORULAR.push(...window.QUESTIONS.map(q => ({...q, sn: 1})));</script>
 <script src="/assets/js/questions-2.js"></script>
-<script>window.TUM_SORULAR.push(...window.QUESTIONS);</script>
+<script>window.TUM_SORULAR.push(...window.QUESTIONS.map(q => ({...q, sn: 2})));</script>
 <script src="/assets/js/questions-3.js"></script>
-<script>window.TUM_SORULAR.push(...window.QUESTIONS);</script>
+<script>window.TUM_SORULAR.push(...window.QUESTIONS.map(q => ({...q, sn: 3})));</script>
 <script src="/assets/js/questions-4.js"></script>
-<script>window.TUM_SORULAR.push(...window.QUESTIONS);</script>
+<script>window.TUM_SORULAR.push(...window.QUESTIONS.map(q => ({...q, sn: 4})));</script>
 <script>
 const KONULAR = {'ilk-yardim':'İlk Yardım','trafik-ve-cevre':'Trafik ve Çevre','arac-teknigi':'Araç Tekniği','trafik-adabi':'Trafik Adabı'};
 const KONU = KONULAR[new URLSearchParams(location.search).get('k')] ? new URLSearchParams(location.search).get('k') : null;
@@ -452,6 +452,7 @@ function doFinish(timeUp){
       const { auth, denemeleriGetir } = await import('/assets/js/firebase.js');
       const user = auth.currentUser;
       if (!user) return;
+      const { denemeKaydet } = await import('/assets/js/firebase.js');
       const s = scoreObj();
       const order = ["İlk Yardım","Trafik ve Çevre","Araç Tekniği","Trafik Adabı"];
       const bolumler = {};
@@ -460,6 +461,17 @@ function doFinish(timeUp){
         bolumler[q.section].toplam++;
         if (answers[i] === q.correct) bolumler[q.section].dogru++;
       });
+      await denemeKaydet(user.uid, {
+        sinav: SINAV_ADI,
+        dogru: s.correct,
+        yanlis: s.wrong,
+        bos: s.empty,
+        puan: s.points,
+        gecti: s.correct >= PASS_CORRECT,
+        bolumler,
+        yanlislar: Q.map((q,i) => answers[i] === q.correct ? null : (q.sn || SINAV_ADI.replace(/\D/g,'')) + '-' + q.n).filter(Boolean)
+      });
+      denemeleriGetir(user.uid).then(d => window.dispatchEvent(new CustomEvent('deneme-kaydedildi', { detail: { sayi: d.length } }))).catch(() => {});
       // exam_complete event
       if (typeof gtag === 'function') {
         let examCount = 0;
@@ -528,5 +540,6 @@ window.addEventListener('beforeunload', () => {
 if (KONU) { startTimer(); render(); }
 </script>
   <script type="module" src="/assets/js/panel-kabuk.js"></script>
+  <script src="/assets/js/feedback.js" defer></script>
 </body>
 </html>

@@ -67,6 +67,16 @@
   .hero-actions{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
 
   /* Sections */
+  .testler{max-width:1100px;margin:0 auto;padding:8px 28px 40px}
+  .testler h2{margin:0 0 8px;font-size:24px;font-weight:600;letter-spacing:-.02em}
+  .testler h3{margin:28px 0 8px;font-size:18px;font-weight:600;letter-spacing:-.015em}
+  .test-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:14px 0}
+  .test-kart{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--fg);transition:.15s}
+  .test-kart:hover{border-color:#c8c8c8;background:#fafafa}
+  .test-kart b{font-size:16px;font-weight:600}
+  .test-kart span{font-size:13.5px;color:var(--muted)}
+  .test-kart .test-etiket{align-self:flex-start;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:#f1f2f4;color:#3a3d42;margin-bottom:4px}
+  .test-kart .test-etiket.test-acik{background:#dcfce7;color:#166534}
   .icerik{max-width:1100px;margin:0 auto;padding:0 28px 48px}
   .soru-grup{padding:32px 0;border-top:1px solid var(--line)}
   .soru-grup h2{margin:0 0 8px;font-size:24px;font-weight:600;letter-spacing:-.025em}
@@ -105,6 +115,7 @@
     .nav a{font-size:11px}
     .hero{padding:52px 20px 40px}
     .icerik{padding:0 20px 36px}
+    .testler{padding:4px 20px 32px}
     .cta-inner{padding:44px 22px}
     .marka img{width:22px;height:22px}
     .foot-wrap{gap:26px}
@@ -330,77 +341,6 @@
   .sinav-overlay.acik{display:flex}
   .modal{z-index:200}
 </style>
-<!-- schema.org — tools/schema-uret.py tarafından üretilir, elle düzenlenmez -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebPage",
-      "name": "Ehliyet Deneme Sınavı",
-      "description": "Ücretsiz ehliyet deneme sınavı: MEB e-sınav formatında 50 soru, 45 dakika. Girişsiz başla; puanın ve çözümlü cevaplar ücretsiz üyelikle açılır.",
-      "url": "https://ehliyet.digital/deneme-sinavi/",
-      "inLanguage": "tr-TR",
-      "isPartOf": {
-        "@type": "WebSite",
-        "name": "ehliyet.digital",
-        "url": "https://ehliyet.digital/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "@id": "https://ehliyet.digital/#organization",
-        "name": "ehliyet.digital",
-        "alternateName": [
-          "Ehliyet Digital",
-          "ehliyet digital"
-        ],
-        "url": "https://ehliyet.digital/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://ehliyet.digital/icon-512.png",
-          "width": 512,
-          "height": 512
-        },
-        "description": "Ehliyet (sürücü belgesi) sınavına hazırlık için ücretsiz, reklamsız ve bağımsız çalışma platformu.",
-        "foundingDate": "2026",
-        "areaServed": "TR",
-        "knowsAbout": [
-          "ehliyet sınavı",
-          "MTSK e-sınav",
-          "sürücü belgesi",
-          "trafik ve çevre bilgisi",
-          "ilk yardım",
-          "araç tekniği",
-          "trafik adabı"
-        ],
-        "sameAs": [
-          "https://github.com/merlhn/ehliyet",
-          "https://mcpmarket.com/server/ehliyet-digital",
-          "https://smithery.ai/servers/omerlhn/ehliyet-digital"
-        ]
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Ana Sayfa",
-          "item": "https://ehliyet.digital/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Ehliyet Deneme Sınavı",
-          "item": "https://ehliyet.digital/deneme-sinavi/"
-        }
-      ]
-    }
-  ]
-}
-</script>
-<!-- /schema.org -->
 </head>
 <body>
 
@@ -896,13 +836,16 @@ async function sonucuKaydet(user){
     bos: s.empty,
     puan: s.points,
     gecti: s.correct >= PASS_CORRECT,
-    bolumler
+    bolumler,
+    yanlislar: Q.map((q,i) => answers[i] === q.correct ? null : '1-' + q.n).filter(Boolean)
   });
   try { return (await denemeleriGetir(user.uid)).length; } catch(_) { return 0; }
 }
 // Web'de Sınav 1 bitişi panelin exam_complete'inden ayrı sayılır; sonuç ekranı açıldığında gider
 // (girişliyse bitişte, değilse kilitten girişte).
 function tamamlandiGonder(examCount){
+  // Hesaptaki ilk deneme ise feedback.js geri bildirim penceresini açar.
+  window.dispatchEvent(new CustomEvent('deneme-kaydedildi', { detail: { sayi: examCount } }));
   if (typeof gtag !== 'function') return;
   const s = scoreObj();
   gtag('event', 'exam_1_complete', {

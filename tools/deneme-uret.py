@@ -166,8 +166,10 @@ sinav_js = degistir(sinav_js,
         bos: s.empty,
         puan: s.points,
         gecti: s.correct >= PASS_CORRECT,
-        bolumler
+        bolumler,
+        yanlislar: Q.map((q,i) => answers[i] === q.correct ? null : (q.sn || SINAV_ADI.replace(/\\D/g,'')) + '-' + q.n).filter(Boolean)
       });
+      denemeleriGetir(user.uid).then(d => window.dispatchEvent(new CustomEvent('deneme-kaydedildi', { detail: { sayi: d.length } }))).catch(() => {});
       // exam_complete event
       if (typeof gtag === 'function') {
         let examCount = 0;
@@ -259,13 +261,16 @@ async function sonucuKaydet(user){
     bos: s.empty,
     puan: s.points,
     gecti: s.correct >= PASS_CORRECT,
-    bolumler
+    bolumler,
+    yanlislar: Q.map((q,i) => answers[i] === q.correct ? null : '1-' + q.n).filter(Boolean)
   });
   try { return (await denemeleriGetir(user.uid)).length; } catch(_) { return 0; }
 }
 // Web'de Sınav 1 bitişi panelin exam_complete'inden ayrı sayılır; sonuç ekranı açıldığında gider
 // (girişliyse bitişte, değilse kilitten girişte).
 function tamamlandiGonder(examCount){
+  // Hesaptaki ilk deneme ise feedback.js geri bildirim penceresini açar.
+  window.dispatchEvent(new CustomEvent('deneme-kaydedildi', { detail: { sayi: examCount } }));
   if (typeof gtag !== 'function') return;
   const s = scoreObj();
   gtag('event', 'exam_1_complete', {

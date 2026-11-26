@@ -460,8 +460,10 @@ function doFinish(timeUp){
         bos: s.empty,
         puan: s.points,
         gecti: s.correct >= PASS_CORRECT,
-        bolumler
+        bolumler,
+        yanlislar: Q.map((q,i) => answers[i] === q.correct ? null : (q.sn || SINAV_ADI.replace(/\D/g,'')) + '-' + q.n).filter(Boolean)
       });
+      denemeleriGetir(user.uid).then(d => window.dispatchEvent(new CustomEvent('deneme-kaydedildi', { detail: { sayi: d.length } }))).catch(() => {});
       if (typeof gtag === 'function') {
         let examCount = 0;
         try { const prev = await denemeleriGetir(user.uid); examCount = prev.length; } catch(_){}
@@ -514,5 +516,6 @@ startTimer();
 render();
 </script>
   <script type="module" src="/assets/js/panel-kabuk.js"></script>
+  <script src="/assets/js/feedback.js" defer></script>
 </body>
 </html>

@@ -239,6 +239,20 @@
 
   .oneri-baslik{margin:32px 0 14px;font-size:17px;font-weight:600;letter-spacing:-.02em}
   .oneri-liste{display:flex;flex-direction:column;gap:10px}
+  /* Yanlışlarım */
+  .yanlis-not{margin:-6px 0 14px;font-size:13.5px;color:var(--muted)}
+  .yanlis-liste{display:flex;flex-direction:column;gap:10px}
+  .yanlis-kart{border:1px solid var(--line);border-radius:12px;padding:0;background:#fff}
+  .yanlis-kart summary{cursor:pointer;list-style:none;padding:14px 16px;font-size:14.5px;line-height:1.5;display:flex;gap:10px}
+  .yanlis-kart summary::-webkit-details-marker{display:none}
+  .yanlis-kart summary .yk-konu{flex-shrink:0;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:#f1f2f4;color:#3a3d42;height:fit-content}
+  .yanlis-kart[open] summary{border-bottom:1px solid var(--line)}
+  .yk-govde{padding:14px 16px}
+  .yk-govde p{margin:0 0 10px;font-size:14.5px;line-height:1.55;white-space:pre-line}
+  .yk-govde img{max-width:220px;height:auto;margin:0 0 10px;border-radius:8px}
+  .yk-sec{font-size:14px;padding:7px 10px;border-radius:8px;margin:0 0 6px;border:1px solid var(--line)}
+  .yk-sec.dogru{border-color:#16a34a;background:#f0fdf4;font-weight:600}
+  .yanlis-daha{margin-top:10px;font:inherit;font-size:13.5px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer}
   .oneri-kart{display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;cursor:pointer;transition:.12s}
   .oneri-kart:hover{border-color:#d4d4d4;background:#fafafa}
   .oneri-ikon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
@@ -796,6 +810,7 @@ function kabuguKur() {
         setTimeout(() => derslerKonu(katId, slug), 50);
       });
     });
+    yanlislariDoldur();
   }
 
   window._anasayfaGoster = anasayfaGoster;
@@ -967,7 +982,37 @@ function kabuguKur() {
             html += `</div>`;
           }
         }
+
+    // Yanlışlarım: son denemelerde yanlış ya da boş bırakılan sorular (en yeniden eskiye, tekrarsız).
+    const yanlislar = [...new Set(denemeler.flatMap(d => Array.isArray(d.yanlislar) ? d.yanlislar : []))];
+    if (yanlislar.length) {
+      html += `<h2 class="oneri-baslik">Yanlışların (${yanlislar.length})</h2>
+        <p class="yanlis-not">Son denemelerinde yanlış yaptığın ya da boş bıraktığın sorular. Soruya dokun, doğru cevabı gör.</p>
+        <div class="yanlis-liste" data-yanlislar="${yanlislar.join(',')}"><p class="yanlis-not">Sorular yükleniyor…</p></div>`;
+    }
     return html;
+  }
+
+  const KONU_AD = { 'ilk-yardim':'İlk Yardım', 'trafik-ve-cevre':'Trafik ve Çevre', 'arac-teknigi':'Araç Tekniği', 'trafik-adabi':'Trafik Adabı' };
+  let _soruVerisi = null;
+  async function yanlislariDoldur() {
+    const kutu = anasayfaRoot.querySelector('[data-yanlislar]');
+    if (!kutu) return;
+    try {
+      _soruVerisi ??= await fetch('/assets/data/sorular.json').then(r => r.json());
+    } catch (e) { kutu.innerHTML = '<p class="yanlis-not">Sorular yüklenemedi.</p>'; return; }
+    const kac = s => { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
+    const anahtarlar = kutu.dataset.yanlislar.split(',').filter(a => _soruVerisi[a]);
+    const kart = a => {
+      const q = _soruVerisi[a];
+      return `<details class="yanlis-kart"><summary><span class="yk-konu">${KONU_AD[q.k] || ''}</span><span>${kac(q.s.split('\n').pop().slice(0, 140))}</span></summary>
+        <div class="yk-govde">${q.g ? `<img src="${q.g}" alt="" loading="lazy">` : ''}<p>${kac(q.s)}</p>
+        ${q.o.map((o, i) => `<div class="yk-sec${i === q.c ? ' dogru' : ''}">${'ABCD'[i]}) ${kac(o)}</div>`).join('')}</div></details>`;
+    };
+    const ILK = 10;
+    kutu.innerHTML = anahtarlar.slice(0, ILK).map(kart).join('') +
+      (anahtarlar.length > ILK ? `<button type="button" class="yanlis-daha">Tümünü göster (${anahtarlar.length})</button>` : '');
+    kutu.querySelector('.yanlis-daha')?.addEventListener('click', () => { kutu.innerHTML = anahtarlar.map(kart).join(''); });
   }
 
   const dersOnbellek = {};
