@@ -73,8 +73,8 @@
       : oran >= 0.6 ? 'Fena değil, ama sınavda geçmek için %70 gerekir. Konu testiyle eksiklerini kapat.'
       : 'Bu konuya biraz daha çalışmalısın. Ders notunu tekrar et, ardından konu testini çöz.';
     kok.innerHTML = '<p class="mt-sonuc">' + sorular.length + ' sorudan ' + dogru + ' doğru</p><p class="mt-not">' + not + '</p>' +
-      '<div class="mt-alt"><a class="mt-btn" href="/deneme-sinavi/?basla=1">50 soruluk Test 1\'i çöz</a>' +
-      '<a class="mt-btn mt-ikincil" href="/panel/konu-denemesi/?k=' + KONU + '">' + AD[KONU] + ' konu testi</a>' +
+      '<div class="mt-alt"><a class="mt-btn" href="/deneme-sinavi/#basla">50 soruluk Test 1\'i çöz</a>' +
+      '<a class="mt-btn mt-ikincil" href="/panel/konu-denemesi/?k=' + KONU + '" rel="nofollow">' + AD[KONU] + ' konu testi</a>' +
       '<button type="button" class="mt-btn mt-ikincil" data-tekrar>Yeni 5 soru</button></div>';
     kok.querySelector('[data-tekrar]').addEventListener('click', function () { basla(havuz); });
   }

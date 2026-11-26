@@ -514,7 +514,7 @@ def generate_page(d, hap, onceki, sonraki, ders, satirlar):
       <p>Bu bilgi <b>{esc(kategori_ad)}</b> konusuna aittir.
         <a href="{ders_url}">{esc(ders_ad)} &rarr;</a></p>
       <p><a href="{kat_url}">Tüm {esc(kategori_ad)} hap bilgileri &rarr;</a></p>
-      <p><a href="/ehliyet-sinav-sorulari/{kat_slug}/">{esc(kategori_ad)} çıkmış sınav soruları &rarr;</a> · <a href="/deneme-sinavi/?basla=1">Deneme sınavını çöz &rarr;</a></p>
+      <p><a href="/ehliyet-sinav-sorulari/{kat_slug}/">{esc(kategori_ad)} çıkmış sınav soruları &rarr;</a> · <a href="/deneme-sinavi/#basla">Deneme sınavını çöz &rarr;</a></p>
     </div>
 
     <nav class="hap-nav" aria-label="Önceki / sonraki hap bilgi">
@@ -559,6 +559,11 @@ def generate_page(d, hap, onceki, sonraki, ders, satirlar):
         <a href="/ehliyet-sinav-konulari/">Sınav Konuları</a>
         <a href="/direksiyon-sinavi/">Direksiyon Sınavı</a>
         <a href="/ehliyet-fiyatlari/">Ehliyet Fiyatları</a>
+        <a href="/ehliyet-siniflari/">Ehliyet Sınıfları</a>
+        <a href="/ehliyet-yas-hesaplama/">Ehliyet Yaş Hesaplama</a>
+        <a href="/ehliyet-sinavi-puan-hesaplama/">Sınav Puanı Hesaplama</a>
+        <a href="/ehliyet-icin-gerekli-belgeler/">Gerekli Belgeler</a>
+        <a href="/trafik-isaretleri/">Trafik İşaretleri</a>
       </nav>
       <nav class="foot-col" aria-label="Sayfalar">
         <span class="foot-label">Sayfalar</span>

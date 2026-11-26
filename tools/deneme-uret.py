@@ -4,7 +4,8 @@
 Sınav CSS'i ve JS'i panel sayfasından alınır, panel kabuğuna bağımlı kısımlar
 (yan menü boşluğu, oturum zorunluluğu, /panel/ yönlendirmeleri) çıkarılır,
 üstüne indekslenebilir bir açılış sayfası eklenir. Sitede herkese açık tek deneme
-Sınav 1'dir (?basla=1 doğrudan başlatır). Sınava girişsiz başlanır; bitince sonuç
+Sınav 1'dir (#basla ya da eski ?basla=1 doğrudan başlatır; site içi linkler #basla kullanır,
+böylece parametreli kopya adres oluşmaz). Sınava girişsiz başlanır; bitince sonuç
 ve çözümler Google ile girişe kadar kilitli kalır (açılır pencere, sayfa değişmez),
 giriş sonrası sonuç gösterilir ve panele kaydedilir. Analytics: başlangıçta start_exam_1, girişsiz bitişte
 result_gate_view; kilitten girişte sign_up_end_of_exam_no_1 (yeni_uye) ve ardından
@@ -392,11 +393,11 @@ function oturumuIzle(){
 }
 if ('requestIdleCallback' in window) requestIdleCallback(oturumuIzle, { timeout: 2000 }); else setTimeout(oturumuIzle, 300);
 
-// ?basla=1 Sınav 1'i doğrudan başlatır (soru, hap, ders ve konu sayfalarından gelen bağlantılar).
+// #basla (ya da eski ?basla=1) Sınav 1'i doğrudan başlatır (soru, hap, ders ve konu sayfalarından gelen bağlantılar).
 // Bekleyen kilitli sonuç varsa yeni sınav yerine o açılır.
 // Sınav 2–4 ve konu denemeleri panele taşındı; eski bağlantılar giriş penceresiyle panele gider.
 const _prm = new URLSearchParams(location.search);
-const _konu = _prm.get('konu'), _no = _prm.get('basla');
+const _konu = _prm.get('konu'), _no = _prm.get('basla') || (location.hash === '#basla' ? '1' : null);
 if (['ilk-yardim','trafik-ve-cevre','arac-teknigi','trafik-adabi'].includes(_konu)) {
   history.replaceState(null, '', location.pathname); girisYap('/panel/konu-denemesi/?k=' + _konu);
 } else if (['2','3','4'].includes(_no)) {
@@ -405,7 +406,9 @@ if (['ilk-yardim','trafik-ve-cevre','arac-teknigi','trafik-adabi'].includes(_kon
   const _bekleyen = bekleyenOku();
   if (_bekleyen) bekleyeniAc(_bekleyen);
   else if (_no) sinaviBaslat();
-}""")
+}
+// Aynı sayfadaki #basla bağlantısı sayfayı yenilemez; sınavı burada başlat.
+window.addEventListener('hashchange', () => { if (location.hash === '#basla' && !window.SINAV_DEVAM_EDIYOR) sinaviBaslat(); });""")
 
 # ---------- Sınav kabuğu (overlay + onay modalı) ----------
 sinav_govde = kes(kaynak, '<body>\n', '\n<script src="/assets/js/questions-1.js"></script>')
@@ -416,7 +419,7 @@ sinav_govde = degistir(sinav_govde,
 # Sonuç ekranında (giriş yapılmış) sağ üstte siteye ve panele dönüş; "Tekrar Başla" alttaki satırda kalır.
 sinav_govde = degistir(sinav_govde, '    <button class="finish-btn" id="finishBtn">Sınavı Bitir</button>\n',
     '    <button class="finish-btn" id="finishBtn">Sınavı Bitir</button>\n'
-    '    <span class="h-yon" id="hYon" hidden><a class="exit-btn" href="/">Web sitesi</a><a class="finish-btn" href="/panel/">Panel</a></span>\n')
+    '    <span class="h-yon" id="hYon" hidden><a class="exit-btn" href="/">Web sitesi</a><a class="finish-btn" href="/panel/" rel="nofollow">Panel</a></span>\n')
 
 # ---------- Site kabuğu ----------
 site_header = kes(pillar, '<body>\n', '  <main>')

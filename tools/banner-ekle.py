@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tüm public sayfalara header'ın üstünde "ücretsiz deneme sınavı" banner'ı ekler.
 
-Banner doğrudan Sınav 1'i başlatır (/deneme-sinavi/?basla=1); tıklama GA4'e
+Banner doğrudan Sınav 1'i başlatır (/deneme-sinavi/#basla); tıklama GA4'e
 banner_click olarak gider. /deneme-sinavi/ (banner kendi sayfasına çıkar) ve
 /panel/ (girişli alan) hariç tutulur.
 
@@ -27,7 +27,7 @@ CSS = ('<style id="ust-banner-css">'
        '</style>')
 
 BANNER = ('<!-- ust-banner -->\n'
-          '<a class="ust-banner" href="/deneme-sinavi/?basla=1" '
+          '<a class="ust-banner" href="/deneme-sinavi/#basla" '
           'onclick="typeof gtag===\'function\'&&gtag(\'event\',\'banner_click\',{sayfa:location.pathname})">'
           '<span class="ust-banner-rozet">Ücretsiz</span>'
           '<span class="ust-banner-uzun">Ehliyet deneme sınavı: 50 soru, 45 dakika, gerçek sınav formatı.</span>'

@@ -444,7 +444,7 @@ def generate_page(q, slug, exam_num, prev_slug=None, next_slug=None):
       <p>Bu soru <b>{esc(section)}</b> konusuna aittir.
         <a href="{section_url}">{esc(section)} ders notlarına git &rarr;</a></p>
       <p><a href="{topic_url}">Tüm {esc(section)} soruları &rarr;</a></p>
-      <p class="deneme-cta"><a href="/deneme-sinavi/?basla=1">Gerçek sınav formatında kendini dene: 50 soruluk ücretsiz deneme sınavına başla &rarr;</a></p>
+      <p class="deneme-cta"><a href="/deneme-sinavi/#basla">Gerçek sınav formatında kendini dene: 50 soruluk ücretsiz deneme sınavına başla &rarr;</a></p>
     </div>
 
     <nav class="soru-nav" aria-label="Önceki / sonraki soru">
@@ -489,6 +489,11 @@ def generate_page(q, slug, exam_num, prev_slug=None, next_slug=None):
         <a href="/ehliyet-sinav-konulari/">Sınav Konuları</a>
         <a href="/direksiyon-sinavi/">Direksiyon Sınavı</a>
         <a href="/ehliyet-fiyatlari/">Ehliyet Fiyatları</a>
+        <a href="/ehliyet-siniflari/">Ehliyet Sınıfları</a>
+        <a href="/ehliyet-yas-hesaplama/">Ehliyet Yaş Hesaplama</a>
+        <a href="/ehliyet-sinavi-puan-hesaplama/">Sınav Puanı Hesaplama</a>
+        <a href="/ehliyet-icin-gerekli-belgeler/">Gerekli Belgeler</a>
+        <a href="/trafik-isaretleri/">Trafik İşaretleri</a>
       </nav>
       <nav class="foot-col" aria-label="Sayfalar">
         <span class="foot-label">Sayfalar</span>

@@ -204,6 +204,11 @@
       "source": "/soru/surucunun-trafik-ortaminda-yaptigi-davranislardan-hangisi-2/",
       "destination": "/soru/surucunun-trafik-ortaminda-yaptigi-davranislardan-hangisi/",
       "permanent": true
+    },
+    {
+      "source": "/:path((?!api/|api$|__/)[^.]*[^/.])",
+      "destination": "/:path/",
+      "permanent": true
     }
   ]
 }

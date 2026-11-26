@@ -151,7 +151,7 @@ SAYFALAR = [
       <p>Belgelerin tam listesi <a class="inline" href="/ehliyet-icin-gerekli-belgeler/">ehliyet için gerekli belgeler</a> sayfasında, sınıfların ayrıntısı <a class="inline" href="/ehliyet-siniflari/">ehliyet sınıfları</a> sayfasında.</p>
       <div class="cta-box">
         <p>Yaşın tutuyorsa sınava şimdiden hazırlan</p>
-        <a class="btn btn-primary" href="/deneme-sinavi/?basla=1">Ücretsiz Deneme Sınavı</a>
+        <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
         <a class="btn btn-outline" href="/ehliyet-nasil-alinir/">Ehliyet Nasıl Alınır?</a>
       </div>
 {sss(
@@ -184,7 +184,7 @@ SAYFALAR = [
       {tablo(["Doğru sayısı", "Puan", "Sonuç"], [(str(d), str(d * 2), "Geçti" if d >= 35 else "Kaldı") for d in (30, 33, 34, 35, 36, 40, 45, 50)])}
       <div class="cta-box">
         <p>Gerçek puanını öğrenmenin en iyi yolu bir deneme çözmek</p>
-        <a class="btn btn-primary" href="/deneme-sinavi/?basla=1">50 Soruluk Testi Çöz</a>
+        <a class="btn btn-primary" href="/deneme-sinavi/#basla">50 Soruluk Testi Çöz</a>
         <a class="btn btn-outline" href="/ehliyet-sinav-sorulari/">Tüm Testler</a>
       </div>
 {sss(
@@ -215,7 +215,7 @@ SAYFALAR = [
       <p>Değerli kağıt ve vakıf bedeliyle birlikte tüm kalemler <a class="inline" href="/ehliyet-fiyatlari/">ehliyet fiyatları</a> sayfasında.</p>
       <div class="cta-box">
         <p>Hangi sınıfı alırsan al, teorik sınav aynı: 50 soru</p>
-        <a class="btn btn-primary" href="/deneme-sinavi/?basla=1">Ücretsiz Deneme Sınavı</a>
+        <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
         <a class="btn btn-outline" href="/ehliyet-sinav-sorulari/">Soru Çöz</a>
       </div>
 {sss(
@@ -250,7 +250,7 @@ SAYFALAR = [
       <p>2016 sonrası verilen yeni tip B sınıfı belge 10 yıl geçerlidir. Süre dolunca yenilemede harç alınmaz; yalnızca değerli kağıt ve vakıf bedeli ödenir.</p>
       <div class="cta-box">
         <p>B sınıfı e-sınavını ilk seferde geç</p>
-        <a class="btn btn-primary" href="/deneme-sinavi/?basla=1">Ücretsiz Deneme Sınavı</a>
+        <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
         <a class="btn btn-outline" href="/dersler/">Ders Notları</a>
       </div>
 {sss(
@@ -277,7 +277,7 @@ SAYFALAR = [
       <p>Motosiklet adayları da otomobil adaylarıyla aynı e-sınava girer: 50 soru, 45 dakika, geçme notu 70. Ardından motosikletle uygulamalı direksiyon sınavı yapılır. Motor ve araç tekniği soruları için <a class="inline" href="/ehliyet-sinav-sorulari/arac-teknigi/">araç tekniği soruları</a> sayfasına bak.</p>
       <div class="cta-box">
         <p>Motor ehliyeti e-sınavına hazırlan</p>
-        <a class="btn btn-primary" href="/deneme-sinavi/?basla=1">Ücretsiz Deneme Sınavı</a>
+        <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
         <a class="btn btn-outline" href="/ehliyet-yas-hesaplama/">Yaş Hesaplama</a>
       </div>
 {sss(
@@ -357,7 +357,7 @@ SAYFALAR = [
       <p>Yeni tip ehliyetin süresi dolduğunda, kaybolduğunda ya da yıprandığında yine Nüfus Müdürlüğünden randevu alınır. Kimlik kartı, değerli kağıt ve vakıf bedeli ödemesi gerekir; harç alınmaz. Süresi dolan belgede güncel sağlık raporu da istenir.</p>
       <div class="cta-box">
         <p>Belgeler hazırsa sıra sınavda</p>
-        <a class="btn btn-primary" href="/deneme-sinavi/?basla=1">Ücretsiz Deneme Sınavı</a>
+        <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
         <a class="btn btn-outline" href="/ehliyet-nasil-alinir/">Ehliyet Nasıl Alınır?</a>
       </div>
 {sss(
