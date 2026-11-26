@@ -196,6 +196,7 @@ python3 -m http.server 8000
 │   ├── konu-deneme-uret.py     Panel konu denemesi sayfası
 │   ├── konu-listesi-uret.py    Konu listeleri ve ders özetleri (sınav konuları, ders hub'ları; lessons-nav.js'ten)
 │   ├── yil-guncelle.py         1 Ocak'ta başlıklardaki yılı yeniler (ücret sayfaları --veri ile)
+│   ├── mini-test-ekle.py       Ders, hap, soru ve konu sayfalarına 5 soruluk mini test (sayfa üreticilerinden sonra, banner-ekle'den önce)
 │   ├── banner-ekle.py          Header üstü deneme sınavı banner'ı (zincirin en sonunda çalışır)
 │   ├── atomik-ekle.py          Ders atomik özetleri
 │   ├── cevap-ac.py             Soru cevaplarını HTML'e taşı
