@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """/panel/konu-denemesi/index.html'i panel/sinav-1'deki sınav motorundan üretir.
 
-?k=<kategori> ile dört sınavın o konudaki soruları tek denemede toplanır (süre soru
+?k=<kategori> ile tüm sınavların o konudaki soruları tek denemede toplanır (süre soru
 başına 54 sn, geçme %70). Giriş gerektirir (panel-kabuk.js); sonuç "<Konu> Denemesi"
 adıyla panele kaydedilir, yanlış soruları "Yanlışlarım"a düşer (puan yüzdedir).
 
@@ -26,7 +26,7 @@ html = degistir(html, ": '/panel/'\">‹ Çıkış</button>", ": '/panel/?g=sina
 yukle = ''.join(
     f'<script src="/assets/js/questions-{n}.js"></script>\n'
     f'<script>{"window.TUM_SORULAR = [];" if n == 1 else ""}window.TUM_SORULAR.push(...window.QUESTIONS.map(q => ({{...q, sn: {n}}})));</script>\n'
-    for n in (1, 2, 3, 4))
+    for n in range(1, 1 + len(list(ROOT.glob("assets/js/questions-*.js")))))
 html = degistir(html, '<script src="/assets/js/questions-1.js"></script>\n', yukle)
 
 html = degistir(html, "const Q = window.QUESTIONS;", """const KONULAR = {'ilk-yardim':'İlk Yardım','trafik-ve-cevre':'Trafik ve Çevre','arac-teknigi':'Araç Tekniği','trafik-adabi':'Trafik Adabı'};

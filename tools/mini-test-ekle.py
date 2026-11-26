@@ -2,7 +2,7 @@
 """
 Ders, hap, soru ve konu soru sayfalarına o konudan 5 soruluk mini test ekler.
 
-1. assets/js/questions-1..4.js içindeki görselsiz/videosuz soruları konuya göre
+1. assets/js/questions-*.js içindeki görselsiz/videosuz soruları konuya göre
    assets/data/mini-test.json'a, tüm soruları "<sınav>-<no>" anahtarıyla
    assets/data/sorular.json'a yazar (panel "Yanlışlarım" bu dosyayı okur).
 2. Hedef sayfalara </main> öncesine işaretli bir blok koyar; blok varsa yeniler
@@ -30,8 +30,9 @@ BLOK_DESEN = re.compile(r"[ \t]*" + re.escape(BAS) + r".*?" + re.escape(SON) + r
 def sorulari_topla():
     veri = {k: [] for k in KONULAR.values()}
     tum = {}
-    for n in range(1, 5):
-        metin = (ROOT / f"assets/js/questions-{n}.js").read_text(encoding="utf-8")
+    for yol in sorted(ROOT.glob("assets/js/questions-*.js"), key=lambda p: int(re.search(r"(\d+)", p.name).group(1))):
+        n = int(re.search(r"(\d+)", yol.name).group(1))
+        metin = yol.read_text(encoding="utf-8")
         for blok in re.split(r"\n\s*\{\s*n:", metin)[1:]:
             no = int(re.match(r"\s*(\d+)", blok).group(1))
             bolum = re.search(r'section:"([^"]+)"', blok).group(1)

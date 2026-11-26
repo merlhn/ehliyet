@@ -185,7 +185,7 @@ python3 -m http.server 8000
 ├── panel/                      Giriş gerektiren alan (sınavlar)
 ├── api/                        REST API (Vercel serverless)
 ├── mcp/                        MCP sunucusu + veri dosyaları
-├── assets/js/questions-*.js    Soru bankaları (4 sınav)
+├── assets/js/questions-*.js    Soru bankaları (1-4 MEB çıkmış, 5-6 kendi hazırladığımız)
 ├── tools/                      Üretici scriptler
 │   ├── schema-uret.py          JSON-LD yapısal veri
 │   ├── sitemap-uret.py         sitemap.xml
@@ -196,6 +196,9 @@ python3 -m http.server 8000
 │   ├── konu-deneme-uret.py     Panel konu denemesi sayfası
 │   ├── konu-listesi-uret.py    Konu listeleri ve ders özetleri (sınav konuları, ders hub'ları; lessons-nav.js'ten)
 │   ├── yil-guncelle.py         1 Ocak'ta başlıklardaki yılı yeniler (ücret sayfaları --veri ile)
+│   ├── soru-kontrol.py         Soru bankalarını yayından önce denetler (dağılım, seçenek, açıklama, benzerlik)
+│   ├── soru-banka/             Kendi hazırladığımız sınavların kaynağı (sinav-5-6.py → questions-5/6.js)
+│   ├── bilgi-sayfa-uret.py     Yaş/puan hesaplama, ehliyet sınıfları ve gerekli belgeler sayfaları
 │   ├── mini-test-ekle.py       Ders, hap, soru ve konu sayfalarına 5 soruluk mini test (sayfa üreticilerinden sonra, banner-ekle'den önce)
 │   ├── banner-ekle.py          Header üstü deneme sınavı banner'ı (zincirin en sonunda çalışır)
 │   ├── atomik-ekle.py          Ders atomik özetleri
