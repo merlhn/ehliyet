@@ -1006,7 +1006,7 @@ function kabuguKur() {
     const kart = a => {
       const q = _soruVerisi[a];
       return `<details class="yanlis-kart"><summary><span class="yk-konu">${KONU_AD[q.k] || ''}</span><span>${kac(q.s.split('\n').pop().slice(0, 140))}</span></summary>
-        <div class="yk-govde">${q.g ? `<img src="${q.g}" alt="" loading="lazy">` : ''}<p>${kac(q.s)}</p>
+        <div class="yk-govde">${q.g ? `<img src="${q.g}" alt="Soru görseli" loading="lazy">` : ''}<p>${kac(q.s)}</p>
         ${q.o.map((o, i) => `<div class="yk-sec${i === q.c ? ' dogru' : ''}">${'ABCD'[i]}) ${kac(o)}</div>`).join('')}</div></details>`;
     };
     const ILK = 10;
