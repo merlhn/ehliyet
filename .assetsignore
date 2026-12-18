@@ -1,0 +1,19 @@
+# Cloudflare'e yüklenmeyecekler (site dosyası değil)
+.*
+!.well-known
+node_modules
+worker
+wrangler.jsonc
+vercel.json
+api
+docs
+mcp
+tools
+*.md
+*.py
+*.csv
+*.yaml
+*.log
+LICENSE
+firebase.json
+firestore.rules

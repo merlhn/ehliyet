@@ -42,7 +42,7 @@ MEB MTSK müfredatına uygun 50 ders notu, 80 hap bilgi, 200 çıkmış sınav s
 
 Tüm verilere programatik erişim — CORS açık, kimlik doğrulama yok.
 
-### REST API (Vercel)
+### REST API (Cloudflare Worker)
 
 ```bash
 # 5 rastgele İlk Yardım sorusu
@@ -156,7 +156,7 @@ Makine-okunur JSON formatında:
 ## Teknoloji
 
 - **Frontend:** Statik HTML/CSS/JS — build adımı yok, SSR
-- **Hosting:** Vercel (site) + Railway (MCP)
+- **Hosting:** Cloudflare Workers (site) + Railway (MCP)
 - **Auth:** Firebase (Google OAuth)
 - **Veritabanı:** Firestore (yalnızca kullanıcı profili ve sınav sonuçları)
 - **Analytics:** GA4 (custom event'ler: log_in (her başarılı Google girişi; yeni_uye, sayfa), standart_sign_up (girişte, yeni üye ve Sınav 1 akışı dışında), sign_up_end_of_exam_no_1, exam_start / exam_complete (panel), start_exam_1 / exam_1_complete (web Sınav 1), exam_abandon, result_gate_view, banner_click, feedback_submit; sınav event'leri `kaynak` = web / panel taşır)
@@ -183,7 +183,7 @@ python3 -m http.server 8000
 ├── ehliyet-fiyatlari/                   2026 ehliyet fiyatları (harç, sınav, kurs)
 ├── soru/                       186 bireysel soru sayfası
 ├── panel/                      Giriş gerektiren alan (sınavlar)
-├── api/                        REST API (Vercel serverless)
+├── api/                        REST API (worker/index.js çalıştırır)
 ├── mcp/                        MCP sunucusu + veri dosyaları
 ├── assets/js/questions-*.js    Soru bankaları (1-4 MEB çıkmış, 5-6 kendi hazırladığımız)
 ├── tools/                      Üretici scriptler

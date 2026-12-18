@@ -1,0 +1,21 @@
+{
+  "tam": {
+    "/deneme-sinavlari": "/ehliyet-sinav-sorulari/",
+    "/cikmis-sorular": "/ehliyet-sinav-sorulari/",
+    "/ehliyet-sorulari": "/ehliyet-sinav-sorulari/",
+    "/hap-bilgiler/arac-teknigi/arac-muayene-suresi-dolmasa-blie-aracin-ozel-teknik-muayenesi": "/hap-bilgiler/arac-teknigi/muayene-suresi-dolmasa-bile-aracin-ozel-teknik-muayenesi/",
+    "/hap-bilgiler/ilk-yardim/koprucuk-kemigi-kirigina-tespit-her-iki-omuz-uzerinden": "/hap-bilgiler/ilk-yardim/koprucuk-kemigi-kiriginda-tespit-her-iki-omuz-uzerinden/",
+    "/hap-bilgiler/trafik-ve-cevre/arac-muayeness-agir-kusur-sayilir-rot-baslarinin-bosluk": "/hap-bilgiler/trafik-ve-cevre/arac-muayenesinde-agir-kusur-sayilir-rot-baslarinin-bosluk/",
+    "/hap-bilgiler/trafik-ve-cevre/aralikli-yanip-sonen-isik-dur-levhasiyla-ayni": "/hap-bilgiler/trafik-ve-cevre/aralikli-yanip-sonen-kirmizi-isik-dur-levhasiyla-ayni/",
+    "/hap-bilgiler/trafik-ve-cevre/aralikli-yanip-sone-kirmizi-isik-dur-levhasiyla-ayni": "/hap-bilgiler/trafik-ve-cevre/aralikli-yanip-sonen-kirmizi-isik-dur-levhasiyla-ayni/",
+    "/soru/araclarda-emniyet-kemeri-kullaniminin-zorunlu-olmasi-ile-2": "/soru/araclarda-emniyet-kemeri-kullaniminin-zorunlu-olmasi-ile/",
+    "/soru/i-orta-refujlere-ve-yol-kenarlarina-dikilen-agaclarin-zarar-2": "/soru/i-orta-refujlere-ve-yol-kenarlarina-dikilen-agaclarin-zarar/",
+    "/soru/seyir-halindeyken-aractan-surekli-yakit-kokusu-alinmasi-2": "/soru/seyir-halindeyken-aractan-surekli-yakit-kokusu-alinmasi/",
+    "/soru/surucunun-trafik-ortaminda-yaptigi-davranislardan-hangisi-2": "/soru/surucunun-trafik-ortaminda-yaptigi-davranislardan-hangisi/"
+  },
+  "onek": {
+    "/deneme-sinavlari/": "/ehliyet-sinav-sorulari/",
+    "/cikmis-sorular/": "/ehliyet-sinav-sorulari/",
+    "/ehliyet-sorulari/": "/ehliyet-sinav-sorulari/"
+  }
+}

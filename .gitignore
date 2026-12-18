@@ -8,3 +8,6 @@ __pycache__/
 
 # Claude Code ajan calisma kopyalari
 .claude/worktrees/
+
+# Wrangler yerel dosyalari
+.wrangler/

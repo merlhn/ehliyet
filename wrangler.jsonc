@@ -1,0 +1,25 @@
+{
+  "name": "ehliyet-digital",
+  // Rapio hesabı
+  "account_id": "bf2c5e0a6cb00d2d97e4b7326f8de7fc",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    // Depo kökü olduğu gibi yayınlanır; yayına çıkmayacaklar .assetsignore'da.
+    "directory": ".",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // Sayfalar, /api, /__/auth ve videolar (/assets/img) Worker'dan geçer; kalan varlıklar
+    // doğrudan sunulur (başlıkları _headers'ta).
+    "run_worker_first": ["/*", "!/assets/css/*", "!/assets/js/*", "!/assets/fonts/*", "!/assets/data/*"]
+  },
+  // Rotalar, DNS'te proxy'si açık (turuncu bulut) kayıtlar üzerinden çalışır.
+  "routes": [
+    { "pattern": "ehliyet.digital/*", "zone_name": "ehliyet.digital" },
+    { "pattern": "www.ehliyet.digital/*", "zone_name": "ehliyet.digital" }
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true }
+}
