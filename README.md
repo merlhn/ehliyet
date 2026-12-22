@@ -2,11 +2,11 @@
 
 **Türkiye ehliyet (sürücü belgesi) sınavına ücretsiz hazırlık platformu.**
 
-MEB MTSK müfredatına uygun 50 ders notu, 80 hap bilgi, 200 çıkmış sınav sorusu ve gerçek formatta deneme sınavları. Reklamsız, açık kaynak.
+MEB MTSK müfredatına uygun 50 ders notu, 80 hap bilgi, 300 soru (200 çıkmış + 100 özgün) ve gerçek formatta 6 deneme sınavı. Reklamsız, açık kaynak.
 
 🌐 **Site:** [ehliyet.digital](https://ehliyet.digital)
 📄 **LLM dizini:** [llms.txt](https://ehliyet.digital/llms.txt) · [llms-full.txt](https://ehliyet.digital/llms-full.txt)
-🔌 **MCP:** [ehliyet-production.up.railway.app/mcp](https://ehliyet-production.up.railway.app/mcp) · [MCP Market](https://mcpmarket.com/server/ehliyet-digital) · [Smithery](https://smithery.ai/servers/omerlhn/ehliyet-digital) · MCP Registry: `io.github.merlhn/ehliyet-digital`
+🔌 **MCP:** [`mcp/`](mcp/) klasöründen yerelde çalışır · [MCP Market](https://mcpmarket.com/server/ehliyet-digital)
 
 ---
 
@@ -14,12 +14,16 @@ MEB MTSK müfredatına uygun 50 ders notu, 80 hap bilgi, 200 çıkmış sınav s
 
 | İçerik | Adet | Açıklama |
 |--------|------|----------|
-| Ders notları | 43 | 4 kategoride sınav odaklı konu anlatımı |
+| Ders notları | 50 | 4 kategoride sınav odaklı konu anlatımı |
 | Hap bilgiler | 80 | Tek cümlelik ezberlenecek kurallar |
-| Atomik özetler | ~560 | Her ders sayfasında makine-okunur bilgi satırları |
-| Sınav soruları | 200 | 4 deneme sınavından çıkmış sorular + cevaplar |
-| Bireysel soru sayfaları | 186 | Her soru kendi URL'inde, cevap + açıklama ile |
+| Atomik özetler | ~630 | Her ders sayfasında makine-okunur bilgi satırları |
+| Çıkmış sorular | 200 | Sınav 1-4: çıkmış MTSK soruları + cevaplar |
+| Özgün sorular | 100 | Sınav 5-6: kendi hazırladığımız, hepsi açıklamalı sorular |
+| Bireysel soru sayfaları | 182 | Her soru kendi URL'inde, cevap + açıklama ile |
 | Bireysel hap bilgi sayfaları | 80 | Her hap bilgi kendi URL'inde, bağlam + ilgili ders ile |
+| Rehber sayfalar | — | Trafik işaretleri, ehliyet sınıfları, ücretler, gerekli belgeler, direksiyon sınavı, yaş ve puan hesaplama |
+
+Sınav 1 [girişsiz denenebilir](https://ehliyet.digital/deneme-sinavi/); diğer sınavlar ve konu denemesi ücretsiz üyelik ister.
 
 ### Ders kategorileri
 
@@ -40,7 +44,7 @@ MEB MTSK müfredatına uygun 50 ders notu, 80 hap bilgi, 200 çıkmış sınav s
 
 ## API
 
-Tüm verilere programatik erişim — CORS açık, kimlik doğrulama yok.
+Ders özetlerine, hap bilgilere ve 200 çıkmış soruya programatik erişim — CORS açık, kimlik doğrulama yok.
 
 ### REST API (Cloudflare Worker)
 
@@ -62,7 +66,7 @@ curl "https://ehliyet.digital/api/lesson-summary?section=arac_teknigi&topic=fren
 
 | Endpoint | Parametreler | Açıklama |
 |----------|-------------|----------|
-| `/api/questions` | `section`, `count` | Rastgele soru döner |
+| `/api/questions` | `section`, `count` | Rastgele soru döner (varsayılan 10, en fazla 50) |
 | `/api/quick-facts` | `section` | Hap bilgiler |
 | `/api/mock-exam` | — | 50 soruluk tam deneme |
 | `/api/lesson-summary` | `section`, `topic` | Ders atomik özeti |
@@ -101,12 +105,14 @@ curl "https://ehliyet.digital/api/lesson-summary?section=arac_teknigi&topic=fren
 
 ## MCP Sunucusu
 
-AI agent'lar Model Context Protocol ile doğrudan bağlanabilir.
+AI agent'lar Model Context Protocol ile bağlanabilir. Sunucu kendi bilgisayarında çalışır.
 
-**Remote (canlı):**
-```
-Streamable HTTP: https://ehliyet-production.up.railway.app/mcp   (önerilen)
-SSE (eski):      https://ehliyet-production.up.railway.app/sse
+**Kurulum:**
+```bash
+cd mcp
+pip install -r requirements.txt
+python server.py          # stdio (Claude Desktop/Code)
+python server.py --http   # HTTP: http://localhost:8080/mcp (SSE: /sse)
 ```
 
 **Claude Desktop yapılandırması:**
@@ -114,19 +120,11 @@ SSE (eski):      https://ehliyet-production.up.railway.app/sse
 {
   "mcpServers": {
     "ehliyet-digital": {
-      "type": "http",
-      "url": "https://ehliyet-production.up.railway.app/mcp"
+      "command": "python",
+      "args": ["/tam/yol/ehliyet/mcp/server.py"]
     }
   }
 }
-```
-
-**Lokal çalıştırma:**
-```bash
-cd mcp
-pip install -r requirements.txt
-python server.py          # stdio (Claude Desktop/Code)
-python server.py --http   # HTTP/SSE (remote agent'lar)
 ```
 
 **Araçlar:**
@@ -149,14 +147,14 @@ Makine-okunur JSON formatında:
 |-------|--------|
 | [`mcp/data/questions.json`](mcp/data/questions.json) | 200 soru (4 sınav) |
 | [`mcp/data/quick-facts.json`](mcp/data/quick-facts.json) | 80 hap bilgi |
-| [`mcp/data/lesson-summaries.json`](mcp/data/lesson-summaries.json) | 50 ders, ~560 atomik bilgi |
+| [`mcp/data/lesson-summaries.json`](mcp/data/lesson-summaries.json) | 50 ders, ~630 atomik bilgi |
 
 ---
 
 ## Teknoloji
 
-- **Frontend:** Statik HTML/CSS/JS — build adımı yok, SSR
-- **Hosting:** Cloudflare Workers (site) + Railway (MCP)
+- **Frontend:** Statik HTML/CSS/JS — build adımı yok; sayfalar `tools/` altındaki Python scriptleriyle üretilir
+- **Hosting:** Cloudflare Workers (site ve REST API)
 - **Yayın:** `main`'e gönderilen her değişiklik Cloudflare Workers Builds ile otomatik yayınlanır (`npx wrangler@4.142.0 deploy`)
 - **Auth:** Firebase (Google OAuth)
 - **Veritabanı:** Firestore (yalnızca kullanıcı profili ve sınav sonuçları)
@@ -179,12 +177,22 @@ python3 -m http.server 8000
 ├── index.html                  Ana sayfa
 ├── dersler/                    50 ders notu (4 kategori)
 ├── hap-bilgiler/               80 hap bilgi (4 kategori)
-├── ehliyet-sinav-sorulari/     20 örnek soru + 186 sorunun dizini; alt dizinler: konu bazlı soru sayfaları
+├── ehliyet-sinav-sorulari/     20 örnek soru + 182 soru sayfasının dizini; alt dizinler: konu bazlı soru sayfaları
 ├── deneme-sinavi/              Herkese açık deneme sınavı (yalnız Sınav 1, giriş gerekmez)
-├── ehliyet-fiyatlari/                   2026 ehliyet fiyatları (harç, sınav, kurs)
-├── soru/                       186 bireysel soru sayfası
-├── panel/                      Giriş gerektiren alan (sınavlar)
+├── trafik-isaretleri/          Trafik işaretleri ve anlamları (4 grup)
+├── ehliyet-sinav-konulari/     Sınav konuları ve ders dağılımı
+├── ehliyet-nasil-alinir/       Adım adım ehliyet alma rehberi
+├── ehliyet-siniflari/          Ehliyet sınıfları (A1, A2, B, C, motor)
+├── ehliyet-icin-gerekli-belgeler/   Kurs kaydı ve başvuru belgeleri
+├── ehliyet-yas-hesaplama/      Yaş hesaplama
+├── ehliyet-sinavi-puan-hesaplama/   Puan hesaplama
+├── ehliyet-fiyatlari/          2026 ehliyet fiyatları (harç, sınav, kurs)
+├── direksiyon-sinavi/          Direksiyon sınavı rehberi
+├── soru/                       182 bireysel soru sayfası
+├── panel/                      Giriş gerektiren alan (Sınav 1-6, konu denemesi)
 ├── api/                        REST API (worker/index.js çalıştırır)
+├── worker/                     Cloudflare Worker: yönlendirmeler, API, giriş proxy'si
+├── wrangler.jsonc              Cloudflare yayın ayarları
 ├── mcp/                        MCP sunucusu + veri dosyaları
 ├── assets/js/questions-*.js    Soru bankaları (1-4 MEB çıkmış, 5-6 kendi hazırladığımız)
 ├── tools/                      Üretici scriptler
@@ -194,6 +202,8 @@ python3 -m http.server 8000
 │   ├── feed-uret.py            RSS feed + discovery link
 │   ├── soru-sayfa-uret.py      Bireysel soru sayfaları
 │   ├── hap-sayfa-uret.py       Bireysel hap bilgi sayfaları
+│   ├── konu-sayfa-uret.py      Konu bazlı soru dizini sayfaları
+│   ├── deneme-uret.py          Herkese açık deneme sınavı sayfası
 │   ├── konu-deneme-uret.py     Panel konu denemesi sayfası
 │   ├── konu-listesi-uret.py    Konu listeleri ve ders özetleri (sınav konuları, ders hub'ları; lessons-nav.js'ten)
 │   ├── yil-guncelle.py         1 Ocak'ta başlıklardaki yılı yeniler (ücret sayfaları --veri ile)
@@ -204,12 +214,14 @@ python3 -m http.server 8000
 │   ├── banner-ekle.py          Header üstü deneme sınavı banner'ı (zincirin en sonunda çalışır)
 │   ├── atomik-ekle.py          Ders atomik özetleri
 │   ├── cevap-ac.py             Soru cevaplarını HTML'e taşı
+│   ├── html-kontrol.py         HTML hatalarını yayından önce yakalar
+│   ├── index-kontrol.py        Giriş gerektiren sayfaların indekslenmediğini doğrular
 │   ├── indexnow.py             Değişen sayfaları Bing/IndexNow'a bildir
 │   └── mcp-veri-uret.py        MCP JSON veri dosyaları
 ├── llms.txt                    AI/LLM site dizini
 ├── llms-full.txt               Detaylı içerik dizini
 ├── feed.xml                    RSS feed
-├── sitemap.xml                 251 URL
+├── sitemap.xml                 354 URL
 ├── robots.txt                  AI tarayıcıları açık
 └── 404.html                    Özel hata sayfası
 ```
@@ -221,13 +233,14 @@ python3 -m http.server 8000
 - MEB Motorlu Taşıt Sürücüleri Kursu (MTSK) müfredatı
 - 2918 sayılı Karayolları Trafik Kanunu ve ilgili yönetmelikler
 - Türkiye Kızılay Derneği ilk yardım eğitim materyalleri
-- Gerçek MTSK e-sınavlarında çıkmış sorular
+- MTSK sınavlarında çıkmış sorular (Sınav 1-4)
+- ehliyet.digital'in hazırladığı özgün sorular (Sınav 5-6)
 
 ---
 
 ## Lisans
 
-Bu proje açık kaynak olarak yayınlanmıştır. İçerikler MEB MTSK müfredatından derlenmiştir.
+Bu proje [MIT lisansı](LICENSE) ile yayınlanmıştır. İçerikler MEB MTSK müfredatından derlenmiştir.
 
 ---
 
@@ -237,5 +250,4 @@ Bu proje açık kaynak olarak yayınlanmıştır. İçerikler MEB MTSK müfredat
 - **Hakkında:** [ehliyet.digital/hakkinda](https://ehliyet.digital/hakkinda/)
 - **GitHub:** [github.com/merlhn/ehliyet](https://github.com/merlhn/ehliyet)
 - **MCP Market:** [mcpmarket.com/server/ehliyet-digital](https://mcpmarket.com/server/ehliyet-digital)
-- **Smithery:** [smithery.ai/servers/omerlhn/ehliyet-digital](https://smithery.ai/servers/omerlhn/ehliyet-digital)
 - **MCP Registry:** `io.github.merlhn/ehliyet-digital`
