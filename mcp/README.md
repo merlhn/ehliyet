@@ -112,33 +112,14 @@ GET https://ehliyet.digital/api/lesson-summary?section=arac_teknigi&topic=fren
 
 Tum endpoint'ler JSON doner ve CORS aciktir — herhangi bir agent veya uygulama dogrudan kullanabilir.
 
-## Remote MCP sunucusu (canlı)
-
-Sunucu Railway'de host edilmektedir:
-
-```
-SSE endpoint: https://ehliyet-production.up.railway.app/sse
-```
-
-Claude Desktop yapilandirmasi (remote):
-
-```json
-{
-  "mcpServers": {
-    "ehliyet-digital": {
-      "transport": "sse",
-      "url": "https://ehliyet-production.up.railway.app/sse"
-    }
-  }
-}
-```
-
-### Kendi sunucunuzda calistirmak icin
+## HTTP uzerinden calistirma
 
 ```bash
 pip install -r requirements.txt
 python server.py --http --port 8080
 ```
+
+Adresler: `http://localhost:8080/mcp` (Streamable HTTP), `http://localhost:8080/sse` (SSE, eski).
 
 ## Ornek kullanim
 
