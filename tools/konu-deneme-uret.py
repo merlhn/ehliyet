@@ -68,9 +68,6 @@ j = html.index('</p>\n', i) + len('</p>\n')
 html = html[:i] + html[j:]
 
 
-html = degistir(html, "kaynak:'panel', konu:''});\n", "kaynak:'panel', konu:KONU});\n")
-html = degistir(html, "          kaynak: 'panel',\n          konu: ''\n", "          kaynak: 'panel',\n          konu: KONU\n")
-html = degistir(html, "      kaynak: 'panel',\n      konu: ''\n", "      kaynak: 'panel',\n      konu: KONU\n")
 html = degistir(html, "  location.href='index.html';\n", "  location.href='/panel/?g=sinavlar';\n")
 html = degistir(html, "\nwindow.surenYukle?.();\nstartTimer();\nrender();\n", "\nif (KONU) { window.surenYukle?.(); startTimer(); render(); }\n")
 

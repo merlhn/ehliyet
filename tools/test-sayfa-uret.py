@@ -85,7 +85,6 @@ JS = """<script>
     if(iyi)dogru++;else{yanlis++;o.classList.add('yanlis')}
     s.querySelector('.soru-cevap').open=true;
     skor.hidden=false;skor.textContent=(dogru+yanlis)+' / 50 soru · '+dogru+' doğru, '+yanlis+' yanlış';
-    if(dogru+yanlis===1&&typeof gtag==='function')gtag('event','acik_test_basla',{test:document.body.dataset.test});
   });
 })();
 </script>

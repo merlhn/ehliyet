@@ -626,10 +626,8 @@ function tick(){
   if(remaining<=60) timerEl.classList.add('low');
   if(remaining<=0){ clearInterval(timerId); doFinish(true); }
 }
-let _examStarted=false;
 function startTimer(){
   window.SINAV_DEVAM_EDIYOR=true; timerEl.textContent=fmt(remaining); timerId=setInterval(tick,1000);
-  if(!_examStarted && typeof gtag==='function'){ _examStarted=true; gtag('event','start_exam_1',{exam_name:SINAV_ADI, logged_in:!!window.__girisVar, kaynak:'web', konu:''}); }
 }
 
 function mediaHTML(q){
@@ -816,19 +814,15 @@ function doFinish(timeUp){
   timerEl.style.display='none';
   if(timeUp) alert('Süre doldu! Sınav otomatik olarak bitirildi.');
   render();
-  // Sonucu Firestore'a kaydet + analytics
+  // Sonucu Firestore'a kaydet
   (async () => {
     try {
-      const s = scoreObj();
       const { auth } = await import('/assets/js/firebase.js');
       const user = auth.currentUser;
       if (user) {
         if (sonucKilitli) { sonucKilitli = false; render(); }
         bekleyenSil();
         tamamlandiGonder(await sonucuKaydet(user));
-      } else if (sonucKilitli && typeof gtag === 'function') {
-        // Sonuç kilitli: exam_1_complete sonuç açılınca (girişten sonra) gider.
-        gtag('event', 'result_gate_view', { exam_name: SINAV_ADI, questions_answered: s.correct + s.wrong });
       }
     } catch(e) { console.error('Sonuç kaydedilemedi:', e); }
   })();
@@ -840,8 +834,7 @@ function exitExam(){
 }
 function restart(){
   window.surenSil?.();
-  _examStarted=false; kaydedildi=false; bekleyenSil();
-  answers=new Array(Q.length).fill(null);
+  kaydedildi=false; bekleyenSil();  answers=new Array(Q.length).fill(null);
   cur=0; finished=false; remaining=DURATION;
   timerEl.classList.remove('low');
   document.querySelector('.timer-label').style.display='';
@@ -860,20 +853,6 @@ document.addEventListener('keydown',e=>{
     const k=e.key.toUpperCase();
     const idx=LETTERS.indexOf(k);
     if(idx>=0) pick(idx);
-  }
-});
-
-// exam_abandon: kullanıcı sınavı bitirmeden sayfadan ayrılırsa
-window.addEventListener('beforeunload', () => {
-  if (window.SINAV_DEVAM_EDIYOR && !finished && typeof gtag === 'function') {
-    gtag('event', 'exam_abandon', {
-      exam_name: SINAV_ADI,
-      questions_answered: answers.filter(a => a !== null).length,
-      soru_no: cur + 1,
-      questions_total: Q.length,
-      kaynak: 'web',
-      konu: ''
-    });
   }
 });
 
@@ -929,36 +908,16 @@ async function sonucuKaydet(user){
   });
   try { return (await denemeleriGetir(user.uid)).length; } catch(_) { return 0; }
 }
-// Web'de Sınav 1 bitişi panelin exam_complete'inden ayrı sayılır; sonuç ekranı açıldığında gider
-// (girişliyse bitişte, değilse kilitten girişte).
+// Sonuç kaydedildi: ekranı dinleyen parçalara haber verir.
 function tamamlandiGonder(examCount){
   // Hesaptaki ilk deneme ise feedback.js geri bildirim penceresini açar.
   window.dispatchEvent(new CustomEvent('deneme-kaydedildi', { detail: { sayi: examCount } }));
-  if (typeof gtag !== 'function') return;
-  const s = scoreObj();
-  gtag('event', 'exam_1_complete', {
-    exam_name: SINAV_ADI,
-    score: s.points,
-    correct: s.correct,
-    wrong: s.wrong,
-    empty: s.empty,
-    questions_answered: s.correct + s.wrong,
-    passed: s.correct >= PASS_CORRECT,
-    exam_count: examCount,
-    time_up: sureDoldu,
-    logged_in: true,
-    kaynak: 'web',
-    konu: ''
-  });
 }
 function sonucuAc(user){
   if (!sonucKilitli || !user) return;
   sonucKilitli = false;
   bekleyenSil();
   render();
-  // Hesap az önce açıldıysa oluşturma ve son giriş zamanı aynıdır.
-  const yeni = !!user.metadata && user.metadata.creationTime === user.metadata.lastSignInTime;
-  if (typeof gtag === 'function') gtag('event', 'sign_up_end_of_exam_no_1', { exam_name: SINAV_ADI, yeni_uye: yeni });
   sonucuKaydet(user).catch(e => { console.error('Sonuç kaydedilemedi:', e); return 0; }).then(tamamlandiGonder);
 }
 // Kilitli sonuç yenilemede ve sonraki ziyarette kaybolmasın diye tarayıcıda tutulur.
@@ -987,13 +946,9 @@ async function bekleyeniAc(b){
   render();
   if (fb && fb.auth.currentUser) sonucuAc(fb.auth.currentUser);
 }
-function kilitOlay(ad){ if (typeof gtag === 'function') gtag('event', ad, { exam_name: SINAV_ADI }); }
 async function sonucIcinGiris(btn){
   const hata = btn.parentNode.querySelector('.kilit-hata');
   hata.hidden = true; btn.disabled = true;
-  kilitOlay('kilit_giris_tikla');
-  // auth-ui.js bu akıştan gelen yeni üyeyi standart_sign_up olarak saymaz.
-  window.__girisAkisi = 'sinav1';
   try {
     const m = fb || await import('/assets/js/firebase.js');
     try { await m.girisYap(); }
@@ -1002,16 +957,14 @@ async function sonucIcinGiris(btn){
       // dönüşte bekleyeniAc kilidi, oturum gelince de sonucuAc sonucu açar.
       const engellendi = ['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment'].includes(e?.code);
       if (!engellendi || !m.girisYonlendir || !bekleyenOku()) throw e;
-      kilitOlay('kilit_giris_yonlendirme');
       await m.girisYonlendir('sinav1');
       return;
     }
     sonucuAc(m.auth.currentUser);
   } catch (e) {
-    window.__girisAkisi = null;
     btn.disabled = false;
-    if (e?.code === 'auth/popup-closed-by-user' || e?.code === 'auth/cancelled-popup-request') { kilitOlay('kilit_giris_iptal'); return; }
-    console.error('Giriş başarısız:', e); hata.hidden = false; kilitOlay('kilit_giris_hata');
+    if (e?.code === 'auth/popup-closed-by-user' || e?.code === 'auth/cancelled-popup-request') return;
+    console.error('Giriş başarısız:', e); hata.hidden = false;
   }
 }
 async function sinaviBaslat(){
@@ -1020,7 +973,7 @@ async function sinaviBaslat(){
   try { Q = await sinavYukle(); }
   catch (e) { btn.disabled = false; btn.textContent = 'Deneme Sınavına Başla'; alert('Sınav yüklenemedi, lütfen tekrar dene.'); return; }
   btn.disabled = false; btn.textContent = 'Deneme Sınavına Başla';
-  _examStarted = false; kaydedildi = false; bekleyenSil();
+  kaydedildi = false; bekleyenSil();
   answers = new Array(Q.length).fill(null);
   cur = 0; finished = false; remaining = DURATION;
   timerEl.classList.remove('low');
@@ -1093,7 +1046,7 @@ window.addEventListener('hashchange', () => { if (location.hash === '#basla' && 
   <script src="/assets/js/mobile-nav.js" defer></script>
 <!-- Google tag (gtag.js) — sayfa yüklendikten sonra yüklenir -->
 <script>
-window.dataLayer=window.dataLayer||[];function g(){dataLayer.push(arguments)}window.gtag=g;g('js',new Date());g('config','G-34HL041XN0');var r=document.referrer,h=r?r.split('/')[2]:'';if(h&&/(chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|anthropic\.com|gemini\.google\.com|copilot\.microsoft\.com|bing\.com\/chat|you\.com|mistral\.ai|deepseek\.com)$/.test(h)){g('event','ai_referral',{ai_source:h})}
+window.dataLayer=window.dataLayer||[];function g(){dataLayer.push(arguments)}window.gtag=g;g('js',new Date());g('config','G-34HL041XN0');
 function loadGA(){var s=document.createElement('script');s.src='https://www.googletagmanager.com/gtag/js?id=G-34HL041XN0';s.async=true;document.head.appendChild(s)}
 if(typeof requestIdleCallback==='function'){requestIdleCallback(loadGA)}else{setTimeout(loadGA,2500)}
 </script>

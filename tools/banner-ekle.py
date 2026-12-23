@@ -27,8 +27,7 @@ CSS = ('<style id="ust-banner-css">'
        '</style>')
 
 BANNER = ('<!-- ust-banner -->\n'
-          '<a class="ust-banner" href="/deneme-sinavi/#basla" '
-          'onclick="typeof gtag===\'function\'&&gtag(\'event\',\'banner_click\',{sayfa:location.pathname})">'
+          '<a class="ust-banner" href="/deneme-sinavi/#basla">'
           '<span class="ust-banner-rozet">Ücretsiz</span>'
           '<span class="ust-banner-uzun">Ehliyet deneme sınavı: 50 soru, 45 dakika, gerçek sınav formatı.</span>'
           '<span class="ust-banner-kisa">50 soruluk deneme sınavı.</span>'

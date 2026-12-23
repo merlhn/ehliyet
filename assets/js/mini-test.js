@@ -1,13 +1,13 @@
 // Sayfa içi mini test: <section class="mini-test" data-konu="..."> içine o konudan 5 soru koyar.
 // Sorular /assets/data/mini-test.json'dan, bölüm görünür olmaya yaklaşınca yüklenir
-// (tools/mini-test-ekle.py üretir). Analytics: ilk cevapta mini_test_start, bitişte mini_test_complete.
+// (tools/mini-test-ekle.py üretir).
 // Panel, dersi sayfaya sonradan koyduğu için window.miniTestKur(section) ile kurar.
 window.miniTestKur = function (kok) {
   if (!kok) return;
   var PANEL = kok.hasAttribute('data-panel');
   var KONU = kok.getAttribute('data-konu');
   var AD = { 'ilk-yardim': 'İlk Yardım', 'trafik-ve-cevre': 'Trafik ve Çevre', 'arac-teknigi': 'Araç Tekniği', 'trafik-adabi': 'Trafik Adabı' };
-  var ADET = 5, sorular = [], sira = 0, dogru = 0, basladi = false;
+  var ADET = 5, sorular = [], sira = 0, dogru = 0;
 
   var css = document.createElement('style');
   css.textContent =
@@ -34,7 +34,6 @@ window.miniTestKur = function (kok) {
   // Kategori sayfalarında <main> kenar boşluğu bırakmaz; kutu içerikle hizalanır.
   if (kok.getBoundingClientRect().left < 8) kok.classList.add('mt-dar');
 
-  function olay(ad, p) { try { typeof gtag === 'function' && gtag('event', ad, p); } catch (e) {} }
   function kacis(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
 
   function karistir(a) {
@@ -55,7 +54,6 @@ window.miniTestKur = function (kok) {
 
   function cevapla(e) {
     var q = sorular[sira], secilen = +e.currentTarget.getAttribute('data-i');
-    if (!basladi) { basladi = true; olay('mini_test_start', { konu: KONU, sayfa: location.pathname }); }
     if (secilen === q.c) dogru++;
     kok.querySelectorAll('.mt-secenek').forEach(function (b) {
       var i = +b.getAttribute('data-i');
@@ -71,7 +69,6 @@ window.miniTestKur = function (kok) {
   }
 
   function sonucCiz() {
-    olay('mini_test_complete', { konu: KONU, dogru: dogru, sayfa: location.pathname });
     var oran = dogru / sorular.length;
     var not = oran >= 0.8 ? 'Bu konuda iyisin. Şimdi gerçek sınav formatında 50 soruluk teste geç.'
       : oran >= 0.6 ? 'Fena değil, ama sınavda geçmek için %70 gerekir. Konu testiyle eksiklerini kapat.'
@@ -85,7 +82,7 @@ window.miniTestKur = function (kok) {
 
   var havuz = null;
   function basla(tum) {
-    havuz = tum; sira = 0; dogru = 0; basladi = false;
+    havuz = tum; sira = 0; dogru = 0;
     sorular = karistir(tum.slice()).slice(0, ADET);
     soruCiz();
   }

@@ -254,15 +254,8 @@ function tick(){
   if(remaining<=60) timerEl.classList.add('low');
   if(remaining<=0){ clearInterval(timerId); doFinish(true); }
 }
-let _examStarted=false;
 function startTimer(){
   window.SINAV_DEVAM_EDIYOR=true; timerEl.textContent=fmt(remaining); timerId=setInterval(tick,1000);
-  if(!_examStarted && typeof gtag==='function'){
-    _examStarted=true;
-    // Oturum panel-kabuk.js'te gecikmeli doğrulanır; girişsiz ziyaretçi yönlendirilirken exam_start gitmesin.
-    const gonder = () => gtag('event','exam_start',{exam_name:SINAV_ADI, logged_in:true, kaynak:'panel', konu:''});
-    window.__oturumDogrulandi ? gonder() : document.addEventListener('pk-oturum', gonder, { once:true });
-  }
 }
 
 function mediaHTML(q){
@@ -444,7 +437,7 @@ function doFinish(timeUp){
   timerEl.style.display='none';
   if(timeUp) alert('Süre doldu! Sınav otomatik olarak bitirildi.');
   render();
-  // Sonucu Firestore'a kaydet + analytics
+  // Sonucu Firestore'a kaydet
   (async () => {
     try {
       const { auth, denemeleriGetir } = await import('/assets/js/firebase.js');
@@ -470,25 +463,6 @@ function doFinish(timeUp){
         yanlislar: Q.map((q,i) => answers[i] === q.correct ? null : (q.sn || SINAV_ADI.replace(/\D/g,'')) + '-' + q.n).filter(Boolean)
       });
       denemeleriGetir(user.uid).then(d => window.dispatchEvent(new CustomEvent('deneme-kaydedildi', { detail: { sayi: d.length } }))).catch(() => {});
-      // exam_complete event
-      if (typeof gtag === 'function') {
-        let examCount = 0;
-        try { const prev = await denemeleriGetir(user.uid); examCount = prev.length; } catch(_){}
-        gtag('event', 'exam_complete', {
-          exam_name: SINAV_ADI,
-          score: s.points,
-          correct: s.correct,
-          wrong: s.wrong,
-          empty: s.empty,
-          questions_answered: s.correct + s.wrong,
-          passed: s.correct >= PASS_CORRECT,
-          exam_count: examCount,
-          time_up: !!timeUp,
-          logged_in: true,
-          kaynak: 'panel',
-          konu: ''
-        });
-      }
     } catch(e) { console.error('Sonuç kaydedilemedi:', e); }
   })();
   window.scrollTo({top:0,behavior:'smooth'});
@@ -499,7 +473,6 @@ function exitExam(){
 }
 function restart(){
   window.surenSil?.();
-  _examStarted=false;
   answers=new Array(Q.length).fill(null);
   cur=0; finished=false; remaining=DURATION;
   timerEl.classList.remove('low');
@@ -518,21 +491,6 @@ document.addEventListener('keydown',e=>{
     const k=e.key.toUpperCase();
     const idx=LETTERS.indexOf(k);
     if(idx>=0) pick(idx);
-  }
-});
-
-// exam_abandon: kullanıcı sınavı bitirmeden sayfadan ayrılırsa
-window.addEventListener('beforeunload', () => {
-  // Girişsiz ziyaretçi yönlendirilirken de sayfa kapanır; yalnızca doğrulanmış oturumda sayılır.
-  if (window.__oturumDogrulandi && window.SINAV_DEVAM_EDIYOR && !finished && typeof gtag === 'function') {
-    gtag('event', 'exam_abandon', {
-      exam_name: SINAV_ADI,
-      questions_answered: answers.filter(a => a !== null).length,
-      soru_no: cur + 1,
-      questions_total: Q.length,
-      kaynak: 'panel',
-      konu: ''
-    });
   }
 });
 

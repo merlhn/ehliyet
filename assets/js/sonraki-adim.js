@@ -6,7 +6,6 @@
  *   Bütün sınavlar bitti → konu denemeleri
  *
  * Aynı kartta gerçek sınav tarihi sorulur (users/{uid}.sinavTarihi: 'YYYY-AA-GG' ya da 'belirsiz').
- * Analytics: sonraki_adim_tikla {adim, hedef}, sinav_tarihi_kaydet {cevap}. Tarihin kendisi GA'ya gitmez.
  */
 (function () {
   const SINAV_SAYISI = 10, ESIK = 0.8, YENIDEN_SOR = 14 * 24 * 60 * 60 * 1000;
@@ -39,14 +38,14 @@
     if (z && z.oran < ESIK) {
       // Bu sınavın ve sıradakinin soruları tura girmez: ilki az önce görüldü, ikincisi bozulmasın.
       const haric = [no, n].filter(Boolean).join('-');
-      return { tur: 'konu', hedef: SLUG[z.ad], baslik: `En zayıf konun ${z.ad}`,
+      return { baslik: `En zayıf konun ${z.ad}`,
         metin: `${z.toplam} soruda ${z.dogru} doğru yaptın. 10 soruyla tamamla${n ? `, sonra Sınav ${n}'${EK[n]} geç` : ''}.`,
         dugme: '10 soruya başla', href: `/panel/konu-denemesi/?k=${SLUG[z.ad]}&n=10&x=${haric}` };
     }
-    if (n) return { tur: 'sinav', hedef: 'sinav-' + n, baslik: `Sırada Sınav ${n} var`,
+    if (n) return { baslik: `Sırada Sınav ${n} var`,
       metin: (no ? 'Bütün konularda iyisin. ' : `${son.toplam} soruda ${son.dogru} doğru yaptın. `) + '50 soru, 45 dakika.',
       dugme: `Sınav ${n}'${EK[n]} geç`, href: `/panel/sinav-${n}/kilavuz/` };
-    return { tur: 'konu-listesi', hedef: 'sinavlar', baslik: 'Bütün sınavları çözdün',
+    return { baslik: 'Bütün sınavları çözdün',
       metin: 'Konu denemeleriyle eksiklerini kapat.', dugme: 'Konu denemelerine git', href: '/panel/?g=sinavlar' };
   }
 
@@ -67,7 +66,7 @@
   function kart() {
     const a = adim();
     return `<div class="sonraki-adim" id="sonrakiAdim"><p class="sa-baslik">${a.baslik}</p><p class="sa-metin">${a.metin}</p>
-      <a class="sa-git" href="${a.href}" rel="nofollow" data-adim="${a.tur}" data-hedef="${a.hedef}">${a.dugme}</a>${tarihHTML()}</div>`;
+      <a class="sa-git" href="${a.href}" rel="nofollow">${a.dugme}</a>${tarihHTML()}</div>`;
   }
   function yenile() {
     const el = document.getElementById('sonrakiAdim');
@@ -97,7 +96,6 @@
       const m = await import('/assets/js/firebase.js');
       await m.sinavTarihiKaydet(m.auth.currentUser.uid, deger);
       tarih = deger; duzenle = false; durum = '';
-      if (typeof gtag === 'function') gtag('event', 'sinav_tarihi_kaydet', { cevap: deger === 'belirsiz' ? 'belirsiz' : 'tarih' });
     } catch (e) {
       console.error('Sınav tarihi kaydedilemedi:', e);
       durum = 'Kaydedilemedi, tekrar dene.';
@@ -135,8 +133,6 @@
     tarihiOku();
   });
   document.addEventListener('click', e => {
-    const git = e.target.closest('#sonrakiAdim .sa-git');
-    if (git && typeof gtag === 'function') gtag('event', 'sonraki_adim_tikla', { adim: git.dataset.adim, hedef: git.dataset.hedef, exam_name: son.sinav });
     const b = e.target.closest('#sonrakiAdim [data-sa]');
     if (!b) return;
     if (b.dataset.sa === 'degistir') { duzenle = true; yenile(); }

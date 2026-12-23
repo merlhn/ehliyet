@@ -7,10 +7,7 @@ Sınav CSS'i ve JS'i panel sayfasından alınır, panel kabuğuna bağımlı kı
 Sınav 1'dir (#basla ya da eski ?basla=1 doğrudan başlatır; site içi linkler #basla kullanır,
 böylece parametreli kopya adres oluşmaz). Sınava girişsiz başlanır; bitince sonuç
 ve çözümler Google ile girişe kadar kilitli kalır (açılır pencere, sayfa değişmez),
-giriş sonrası sonuç gösterilir ve panele kaydedilir. Analytics: başlangıçta start_exam_1, girişsiz bitişte
-result_gate_view; kilitten girişte sign_up_end_of_exam_no_1 (yeni_uye) ve ardından
-exam_1_complete. Bu akışta standart_sign_up gitmez (window.__girisAkisi, bkz. auth-ui.js). Web'de Sınav 1 bitişi
-exam_1_complete olarak sonuç açıldığında gider; panel sınavları exam_complete gönderir. Kilitli sonuç 24 saat
+giriş sonrası sonuç gösterilir ve panele kaydedilir. Kilitli sonuç 24 saat
 localStorage'da tutulur; sayfa yenilenir ya da sonra geri gelinirse kilit ekranı
 aynı cevaplarla yeniden açılır. Sınav 2–4 ve konu denemeleri panelde (giriş ister, ücretsiz). Eski
 ?basla=2..4 ve ?konu=<kategori> bağlantıları giriş penceresiyle panele gönderilir.
@@ -132,22 +129,9 @@ sinav_js = degistir(sinav_js, "function render(){\n  window.surenSakla?.();\n  c
                               "function render(){\n  window.surenSakla?.();\n  basligiGuncelle();\n  if (finished && sonucKilitli) { app.innerHTML = kilitHTML(); return; }\n  const q = Q[cur];")
 sinav_js = degistir(sinav_js, "  finished=true; window.SINAV_DEVAM_EDIYOR=false;\n",
                               "  finished=true; window.SINAV_DEVAM_EDIYOR=false;\n  sonucKilitli = !window.__girisVar; sureDoldu = !!timeUp;\n  if (sonucKilitli) bekleyenSakla();\n")
-sinav_js = degistir(sinav_js, "function restart(){\n  window.surenSil?.();\n  _examStarted=false;",
-                              "function restart(){\n  window.surenSil?.();\n  _examStarted=false; kaydedildi=false; bekleyenSil();")
-sinav_js = degistir(sinav_js, """  if(!_examStarted && typeof gtag==='function'){
-    _examStarted=true;
-    // Oturum panel-kabuk.js'te gecikmeli doğrulanır; girişsiz ziyaretçi yönlendirilirken exam_start gitmesin.
-    const gonder = () => gtag('event','exam_start',{exam_name:SINAV_ADI, logged_in:true, kaynak:'panel', konu:''});
-    window.__oturumDogrulandi ? gonder() : document.addEventListener('pk-oturum', gonder, { once:true });
-  }""",
-                              "  if(!_examStarted && typeof gtag==='function'){ _examStarted=true; gtag('event','start_exam_1',{exam_name:SINAV_ADI, logged_in:!!window.__girisVar, kaynak:'web', konu:''}); }")
-# Web'de panel-kabuk yok; terk koşulu oturum doğrulamasını beklemez.
-sinav_js = degistir(sinav_js, "  // Girişsiz ziyaretçi yönlendirilirken de sayfa kapanır; yalnızca doğrulanmış oturumda sayılır.\n"
-                              "  if (window.__oturumDogrulandi && window.SINAV_DEVAM_EDIYOR",
-                              "  if (window.SINAV_DEVAM_EDIYOR")
-sinav_js = degistir(sinav_js, "      questions_total: Q.length,\n      kaynak: 'panel',\n      konu: ''\n",
-                              "      questions_total: Q.length,\n      kaynak: 'web',\n      konu: ''\n")
-# Sonuç kaydı: giriş yoksa da analytics gitsin, kayıt yalnızca giriş varsa.
+sinav_js = degistir(sinav_js, "function restart(){\n  window.surenSil?.();\n",
+                              "function restart(){\n  window.surenSil?.();\n  kaydedildi=false; bekleyenSil();")
+# Sonuç kaydı: kayıt yalnızca giriş varsa.
 sinav_js = degistir(sinav_js,
 """      const { auth, denemeleriGetir } = await import('/assets/js/firebase.js');
       const user = auth.currentUser;
@@ -171,36 +155,13 @@ sinav_js = degistir(sinav_js,
         bolumler,
         yanlislar: Q.map((q,i) => answers[i] === q.correct ? null : (q.sn || SINAV_ADI.replace(/\\D/g,'')) + '-' + q.n).filter(Boolean)
       });
-      denemeleriGetir(user.uid).then(d => window.dispatchEvent(new CustomEvent('deneme-kaydedildi', { detail: { sayi: d.length } }))).catch(() => {});
-      // exam_complete event
-      if (typeof gtag === 'function') {
-        let examCount = 0;
-        try { const prev = await denemeleriGetir(user.uid); examCount = prev.length; } catch(_){}
-        gtag('event', 'exam_complete', {
-          exam_name: SINAV_ADI,
-          score: s.points,
-          correct: s.correct,
-          wrong: s.wrong,
-          empty: s.empty,
-          questions_answered: s.correct + s.wrong,
-          passed: s.correct >= PASS_CORRECT,
-          exam_count: examCount,
-          time_up: !!timeUp,
-          logged_in: true,
-          kaynak: 'panel',
-          konu: ''
-        });
-      }""",
-"""      const s = scoreObj();
-      const { auth } = await import('/assets/js/firebase.js');
+      denemeleriGetir(user.uid).then(d => window.dispatchEvent(new CustomEvent('deneme-kaydedildi', { detail: { sayi: d.length } }))).catch(() => {});""",
+"""      const { auth } = await import('/assets/js/firebase.js');
       const user = auth.currentUser;
       if (user) {
         if (sonucKilitli) { sonucKilitli = false; render(); }
         bekleyenSil();
         tamamlandiGonder(await sonucuKaydet(user));
-      } else if (sonucKilitli && typeof gtag === 'function') {
-        // Sonuç kilitli: exam_1_complete sonuç açılınca (girişten sonra) gider.
-        gtag('event', 'result_gate_view', { exam_name: SINAV_ADI, questions_answered: s.correct + s.wrong });
       }""")
 # Sonuç ekranına giriş yapmamış kullanıcı için kayıt daveti
 sinav_js = degistir(sinav_js,
@@ -267,36 +228,16 @@ async function sonucuKaydet(user){
   });
   try { return (await denemeleriGetir(user.uid)).length; } catch(_) { return 0; }
 }
-// Web'de Sınav 1 bitişi panelin exam_complete'inden ayrı sayılır; sonuç ekranı açıldığında gider
-// (girişliyse bitişte, değilse kilitten girişte).
+// Sonuç kaydedildi: ekranı dinleyen parçalara haber verir.
 function tamamlandiGonder(examCount){
   // Hesaptaki ilk deneme ise feedback.js geri bildirim penceresini açar.
   window.dispatchEvent(new CustomEvent('deneme-kaydedildi', { detail: { sayi: examCount } }));
-  if (typeof gtag !== 'function') return;
-  const s = scoreObj();
-  gtag('event', 'exam_1_complete', {
-    exam_name: SINAV_ADI,
-    score: s.points,
-    correct: s.correct,
-    wrong: s.wrong,
-    empty: s.empty,
-    questions_answered: s.correct + s.wrong,
-    passed: s.correct >= PASS_CORRECT,
-    exam_count: examCount,
-    time_up: sureDoldu,
-    logged_in: true,
-    kaynak: 'web',
-    konu: ''
-  });
 }
 function sonucuAc(user){
   if (!sonucKilitli || !user) return;
   sonucKilitli = false;
   bekleyenSil();
   render();
-  // Hesap az önce açıldıysa oluşturma ve son giriş zamanı aynıdır.
-  const yeni = !!user.metadata && user.metadata.creationTime === user.metadata.lastSignInTime;
-  if (typeof gtag === 'function') gtag('event', 'sign_up_end_of_exam_no_1', { exam_name: SINAV_ADI, yeni_uye: yeni });
   sonucuKaydet(user).catch(e => { console.error('Sonuç kaydedilemedi:', e); return 0; }).then(tamamlandiGonder);
 }
 // Kilitli sonuç yenilemede ve sonraki ziyarette kaybolmasın diye tarayıcıda tutulur.
@@ -325,13 +266,9 @@ async function bekleyeniAc(b){
   render();
   if (fb && fb.auth.currentUser) sonucuAc(fb.auth.currentUser);
 }
-function kilitOlay(ad){ if (typeof gtag === 'function') gtag('event', ad, { exam_name: SINAV_ADI }); }
 async function sonucIcinGiris(btn){
   const hata = btn.parentNode.querySelector('.kilit-hata');
   hata.hidden = true; btn.disabled = true;
-  kilitOlay('kilit_giris_tikla');
-  // auth-ui.js bu akıştan gelen yeni üyeyi standart_sign_up olarak saymaz.
-  window.__girisAkisi = 'sinav1';
   try {
     const m = fb || await import('/assets/js/firebase.js');
     try { await m.girisYap(); }
@@ -340,16 +277,14 @@ async function sonucIcinGiris(btn){
       // dönüşte bekleyeniAc kilidi, oturum gelince de sonucuAc sonucu açar.
       const engellendi = ['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment'].includes(e?.code);
       if (!engellendi || !m.girisYonlendir || !bekleyenOku()) throw e;
-      kilitOlay('kilit_giris_yonlendirme');
       await m.girisYonlendir('sinav1');
       return;
     }
     sonucuAc(m.auth.currentUser);
   } catch (e) {
-    window.__girisAkisi = null;
     btn.disabled = false;
-    if (e?.code === 'auth/popup-closed-by-user' || e?.code === 'auth/cancelled-popup-request') { kilitOlay('kilit_giris_iptal'); return; }
-    console.error('Giriş başarısız:', e); hata.hidden = false; kilitOlay('kilit_giris_hata');
+    if (e?.code === 'auth/popup-closed-by-user' || e?.code === 'auth/cancelled-popup-request') return;
+    console.error('Giriş başarısız:', e); hata.hidden = false;
   }
 }
 async function sinaviBaslat(){
@@ -358,7 +293,7 @@ async function sinaviBaslat(){
   try { Q = await sinavYukle(); }
   catch (e) { btn.disabled = false; btn.textContent = 'Deneme Sınavına Başla'; alert('Sınav yüklenemedi, lütfen tekrar dene.'); return; }
   btn.disabled = false; btn.textContent = 'Deneme Sınavına Başla';
-  _examStarted = false; kaydedildi = false; bekleyenSil();
+  kaydedildi = false; bekleyenSil();
   answers = new Array(Q.length).fill(null);
   cur = 0; finished = false; remaining = DURATION;
   timerEl.classList.remove('low');

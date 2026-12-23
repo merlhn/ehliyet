@@ -30,7 +30,7 @@ function surenYukle() {
     && b.answers.every((a, i) => a === null || (Number.isInteger(a) && a >= 0 && a < Q[i].options.length))
     && b.remaining > 0 && b.remaining <= DURATION && Date.now() - b.t < SUREN_OMUR;
   if (!gecerli) { surenSil(); return false; }
-  answers = b.answers; remaining = b.remaining; _examStarted = true;
+  answers = b.answers; remaining = b.remaining;
   cur = Number.isInteger(b.cur) && b.cur >= 0 && b.cur < Q.length ? b.cur : 0;
   document.getElementById('surenNot')?.remove();
   const not = document.createElement('div');
