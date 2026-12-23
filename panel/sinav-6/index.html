@@ -200,7 +200,7 @@
 <div class="sinav-overlay">
 <div class="sinav-modal">
 <header>
-  <button class="exit-btn" onclick="location.href=(window.SINAV_DEVAM_EDIYOR && !confirm('Sınav devam ediyor. Çıkarsan cevapların kaybolur. Çıkmak istiyor musun?')) ? location.href : '/panel/'">‹ Çıkış</button>
+  <button class="exit-btn" onclick="location.href=(window.SINAV_DEVAM_EDIYOR && !confirm('Sınavdan çıkmak istiyor musun? Cevapların 24 saat saklanır, kaldığın yerden devam edebilirsin.')) ? location.href : '/panel/'">‹ Çıkış</button>
   <div class="h-title">Sınav 6</div>
   <div class="h-meta">
     <div class="timer-group">
@@ -228,6 +228,7 @@
 </div>
 
 <script src="/assets/js/questions-6.js"></script>
+<script src="/assets/js/sinav-kayit.js"></script>
 <script>
 const Q = window.QUESTIONS;
 const LETTERS = ["A","B","C","D"];
@@ -248,6 +249,7 @@ function fmt(s){const m=Math.floor(s/60),x=s%60;return `${String(m).padStart(2,'
 function tick(){
   remaining--;
   timerEl.textContent = fmt(Math.max(0,remaining));
+  if(remaining%5===0) window.surenSakla?.();
   if(remaining<=60) timerEl.classList.add('low');
   if(remaining<=0){ clearInterval(timerId); doFinish(true); }
 }
@@ -286,6 +288,7 @@ function mediaHTML(q){
 }
 
 function render(){
+  window.surenSakla?.();
   const q = Q[cur];
   const sel = answers[cur];
   const answeredCount = answers.filter(a=>a!==null).length;
@@ -403,6 +406,7 @@ function resultHTML(){
         <div class="stat p"><b>${s.points}</b>Puan</div>
       </div>
       ${sectionBreakdownHTML()}
+      ${window.siradakiHTML?.() ?? ''}
       <p style="color:var(--muted);margin:8px 0 2px">Geçme koşulu: en az ${PASS_CORRECT} doğru (100 üzerinden 70 puan).</p>
       <p style="color:#444;max-width:660px;margin:12px auto 4px;font-size:13px;line-height:1.6;background:#f6f7f9;border:1px solid var(--line);border-radius:10px;padding:14px 18px;text-align:left">
         <b>Puanlama:</b> Ehliyet sınavında yanlış cevaplar doğru yanıtları silmez veya puanınızı düşürmez. Sınavda 50 soru sorulur ve her sorunun puan değeri 2'dir. Başarılı olmak için en az 35 doğru yaparak 70 puan almanız yeterlidir. Yanlış cevaplarınız net sayınızı etkilemediği için, emin olmadığınız sorularda boş bırakmak yerine şansınızı denemeniz önerilir.
@@ -432,6 +436,7 @@ function closeConfirm(){ confirmModal.classList.remove('show'); }
 function doFinish(timeUp){
   closeConfirm();
   finished=true; window.SINAV_DEVAM_EDIYOR=false;
+  window.surenSil?.();
   clearInterval(timerId);
   document.getElementById('finishBtn').textContent='Tekrar Başla';
   document.querySelector('.timer-label').style.display='none';
@@ -479,10 +484,11 @@ function doFinish(timeUp){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function exitExam(){
-  if(!finished && !confirm('Sınavdan çıkıp ana sayfaya dönmek istediğinize emin misiniz? İşaretledikleriniz kaybolacak.')) return;
+  if(!finished && !confirm('Sınavdan çıkıp ana sayfaya dönmek istediğinize emin misiniz? İşaretledikleriniz 24 saat saklanır.')) return;
   location.href='index.html';
 }
 function restart(){
+  window.surenSil?.();
   _examStarted=false;
   answers=new Array(Q.length).fill(null);
   cur=0; finished=false; remaining=DURATION;
@@ -512,6 +518,7 @@ window.addEventListener('beforeunload', () => {
   }
 });
 
+window.surenYukle?.();
 startTimer();
 render();
 </script>

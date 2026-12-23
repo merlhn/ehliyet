@@ -96,10 +96,6 @@ acilis_css = """
   .sss details[open] summary::after{content:'–'}
   .sss p{margin:10px 0 0;font-size:15px;line-height:1.6;color:#444;max-width:760px}
   .baglantilar{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
-  .sonuc-kayit{max-width:660px;margin:18px auto 4px;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#fafafa;text-align:left;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-  .sonuc-kayit p{margin:0;font-size:14px;line-height:1.55;color:#333;flex:1;min-width:220px}
-  .sonuc-kayit button{background:#08090a;color:#fff;border:1px solid #08090a;border-radius:999px;padding:10px 18px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
-  .sonuc-kayit button:hover{background:#26282c}
   .h-yon{display:flex;gap:8px;order:3}
   .h-yon[hidden]{display:none}
   .h-yon a{text-decoration:none;display:inline-block}
@@ -121,7 +117,7 @@ acilis_css = """
 """
 
 # ---------- JS ----------
-sinav_js = kes(kaynak, '<script src="/assets/js/questions-1.js"></script>\n<script>\n',
+sinav_js = kes(kaynak, '<script src="/assets/js/questions-1.js"></script>\n<script src="/assets/js/sinav-kayit.js"></script>\n<script>\n',
                         '\n</script>\n  <script type="module" src="/assets/js/panel-kabuk.js"></script>')
 sinav_js = degistir(sinav_js, "const Q = window.QUESTIONS;", "let Q = [];")
 # Sayfanın tek <h1>'i açılıştaki "Ehliyet Deneme Sınavı"; sonuç ekranı başlığı <h2> olur.
@@ -132,12 +128,12 @@ sinav_js = degistir(sinav_js, "  location.href='index.html';\n", "  kapat();\n")
 # Girişsiz bitirilen sınavın sonucu (puan + inceleme modu) giriş yapılana kadar gizli.
 sinav_js = degistir(sinav_js, "let finished = false;",
                               "let finished = false;\nlet sonucKilitli = false; // girişsiz bitirildiyse sonuç girişe kadar gizli\nlet kaydedildi = false;\nlet sureDoldu = false;")
-sinav_js = degistir(sinav_js, "function render(){\n  const q = Q[cur];",
-                              "function render(){\n  basligiGuncelle();\n  if (finished && sonucKilitli) { app.innerHTML = kilitHTML(); return; }\n  const q = Q[cur];")
+sinav_js = degistir(sinav_js, "function render(){\n  window.surenSakla?.();\n  const q = Q[cur];",
+                              "function render(){\n  window.surenSakla?.();\n  basligiGuncelle();\n  if (finished && sonucKilitli) { app.innerHTML = kilitHTML(); return; }\n  const q = Q[cur];")
 sinav_js = degistir(sinav_js, "  finished=true; window.SINAV_DEVAM_EDIYOR=false;\n",
                               "  finished=true; window.SINAV_DEVAM_EDIYOR=false;\n  sonucKilitli = !window.__girisVar; sureDoldu = !!timeUp;\n  if (sonucKilitli) bekleyenSakla();\n")
-sinav_js = degistir(sinav_js, "function restart(){\n  _examStarted=false;",
-                              "function restart(){\n  _examStarted=false; kaydedildi=false; bekleyenSil();")
+sinav_js = degistir(sinav_js, "function restart(){\n  window.surenSil?.();\n  _examStarted=false;",
+                              "function restart(){\n  window.surenSil?.();\n  _examStarted=false; kaydedildi=false; bekleyenSil();")
 sinav_js = degistir(sinav_js, """  if(!_examStarted && typeof gtag==='function'){
     _examStarted=true;
     // Oturum panel-kabuk.js'te gecikmeli doğrulanır; girişsiz ziyaretçi yönlendirilirken exam_start gitmesin.
@@ -211,18 +207,14 @@ sinav_js = degistir(sinav_js,
 """      <div class="row">
         <button class="nav-btn next" onclick="restart()">Tekrar Başla</button>
       </div>""",
-"""      <div class="sonuc-kayit">
-        <p><b>Sıradaki deneme hazır.</b> Bu sonuç paneline kaydedildi. Sınav 2, 3, 4 ve konu denemeleri de panelinde.</p>
-        <button type="button" onclick="location.href='/panel/?g=sinavlar'">Diğer sınavları keşfet</button>
-      </div>
-      <div class="row">
+"""      <div class="row">
         <button class="nav-btn next" onclick="restart()">Tekrar Başla</button>
         <button class="nav-btn" onclick="location.href='/panel/'">Panele Git</button>
       </div>""")
 # Klavye kısayolları yalnızca sınav açıkken
 sinav_js = degistir(sinav_js, "document.addEventListener('keydown',e=>{\n  if(e.key==='ArrowLeft') go(-1);",
                               "document.addEventListener('keydown',e=>{\n  if(!Q.length || !overlay.classList.contains('acik')) return;\n  if(e.key==='ArrowLeft') go(-1);")
-sinav_js = degistir(sinav_js, "\nstartTimer();\nrender();", """
+sinav_js = degistir(sinav_js, "\nwindow.surenYukle?.();\nstartTimer();\nrender();", """
 /* ---- Açık deneme: Sınav 1 ---- */
 const overlay = document.getElementById('sinavOverlay');
 let yuklenen = null;
@@ -377,10 +369,12 @@ async function sinaviBaslat(){
   document.body.style.overflow = 'hidden';
   // ?s= kullanılmaz: GA4 onu site içi arama sayıp view_search_results gönderir.
   history.replaceState(null, '', '?basla=1');
+  window.surenYukle?.();
   clearInterval(timerId); startTimer(); render();
   overlay.querySelector('.wrap').scrollTop = 0;
 }
 function kapat(){
+  window.surenSakla?.();
   clearInterval(timerId);
   window.SINAV_DEVAM_EDIYOR = false;
   overlay.classList.remove('acik');
@@ -388,7 +382,7 @@ function kapat(){
   history.replaceState(null, '', location.pathname);
 }
 function cikisIste(){
-  if (window.SINAV_DEVAM_EDIYOR && !finished && !confirm('Sınav devam ediyor. Çıkarsan cevapların kaybolur. Çıkmak istiyor musun?')) return;
+  if (window.SINAV_DEVAM_EDIYOR && !finished && !confirm('Sınavdan çıkmak istiyor musun? Cevapların 24 saat saklanır, kaldığın yerden devam edebilirsin.')) return;
   if (window.__girisVar) { location.href = '/panel/'; return; } // giriş yapmış kullanıcı ürünün içine
   kapat();
 }
@@ -436,7 +430,7 @@ window.addEventListener('hashchange', () => { if (location.hash === '#basla' && 
 sinav_govde = kes(kaynak, '<body>\n', '\n<script src="/assets/js/questions-1.js"></script>')
 sinav_govde = degistir(sinav_govde, '<div class="sinav-overlay">', '<div class="sinav-overlay" id="sinavOverlay" role="dialog" aria-modal="true" aria-label="Deneme sınavı">')
 sinav_govde = degistir(sinav_govde,
-    """  <button class="exit-btn" onclick="location.href=(window.SINAV_DEVAM_EDIYOR && !confirm('Sınav devam ediyor. Çıkarsan cevapların kaybolur. Çıkmak istiyor musun?')) ? location.href : '/panel/'">‹ Çıkış</button>""",
+    """  <button class="exit-btn" onclick="location.href=(window.SINAV_DEVAM_EDIYOR && !confirm('Sınavdan çıkmak istiyor musun? Cevapların 24 saat saklanır, kaldığın yerden devam edebilirsin.')) ? location.href : '/panel/'">‹ Çıkış</button>""",
     """  <button class="exit-btn" type="button" onclick="cikisIste()">‹ Çıkış</button>""")
 # Sonuç ekranında (giriş yapılmış) sağ üstte siteye ve panele dönüş; "Tekrar Başla" alttaki satırda kalır.
 sinav_govde = degistir(sinav_govde, '    <button class="finish-btn" id="finishBtn">Sınavı Bitir</button>\n',
@@ -583,6 +577,7 @@ html = f"""<!DOCTYPE html>
 {site_footer}
 
 {sinav_govde}
+<script src="/assets/js/sinav-kayit.js"></script>
 <script>
 {sinav_js}
 </script>

@@ -154,10 +154,6 @@
   .sss details[open] summary::after{content:'–'}
   .sss p{margin:10px 0 0;font-size:15px;line-height:1.6;color:#444;max-width:760px}
   .baglantilar{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
-  .sonuc-kayit{max-width:660px;margin:18px auto 4px;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#fafafa;text-align:left;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-  .sonuc-kayit p{margin:0;font-size:14px;line-height:1.55;color:#333;flex:1;min-width:220px}
-  .sonuc-kayit button{background:#08090a;color:#fff;border:1px solid #08090a;border-radius:999px;padding:10px 18px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
-  .sonuc-kayit button:hover{background:#26282c}
   .h-yon{display:flex;gap:8px;order:3}
   .h-yon[hidden]{display:none}
   .h-yon a{text-decoration:none;display:inline-block}
@@ -597,6 +593,7 @@
   </div>
 </div>
 
+<script src="/assets/js/sinav-kayit.js"></script>
 <script>
 let Q = [];
 const LETTERS = ["A","B","C","D"];
@@ -620,6 +617,7 @@ function fmt(s){const m=Math.floor(s/60),x=s%60;return `${String(m).padStart(2,'
 function tick(){
   remaining--;
   timerEl.textContent = fmt(Math.max(0,remaining));
+  if(remaining%5===0) window.surenSakla?.();
   if(remaining<=60) timerEl.classList.add('low');
   if(remaining<=0){ clearInterval(timerId); doFinish(true); }
 }
@@ -653,6 +651,7 @@ function mediaHTML(q){
 }
 
 function render(){
+  window.surenSakla?.();
   basligiGuncelle();
   if (finished && sonucKilitli) { app.innerHTML = kilitHTML(); return; }
   const q = Q[cur];
@@ -772,14 +771,11 @@ function resultHTML(){
         <div class="stat p"><b>${s.points}</b>Puan</div>
       </div>
       ${sectionBreakdownHTML()}
+      ${window.siradakiHTML?.() ?? ''}
       <p style="color:var(--muted);margin:8px 0 2px">Geçme koşulu: en az ${PASS_CORRECT} doğru (100 üzerinden 70 puan).</p>
       <p style="color:#444;max-width:660px;margin:12px auto 4px;font-size:13px;line-height:1.6;background:#f6f7f9;border:1px solid var(--line);border-radius:10px;padding:14px 18px;text-align:left">
         <b>Puanlama:</b> Ehliyet sınavında yanlış cevaplar doğru yanıtları silmez veya puanınızı düşürmez. Sınavda 50 soru sorulur ve her sorunun puan değeri 2'dir. Başarılı olmak için en az 35 doğru yaparak 70 puan almanız yeterlidir. Yanlış cevaplarınız net sayınızı etkilemediği için, emin olmadığınız sorularda boş bırakmak yerine şansınızı denemeniz önerilir.
       </p>
-      <div class="sonuc-kayit">
-        <p><b>Sıradaki deneme hazır.</b> Bu sonuç paneline kaydedildi. Sınav 2, 3, 4 ve konu denemeleri de panelinde.</p>
-        <button type="button" onclick="location.href='/panel/?g=sinavlar'">Diğer sınavları keşfet</button>
-      </div>
       <div class="row">
         <button class="nav-btn next" onclick="restart()">Tekrar Başla</button>
         <button class="nav-btn" onclick="location.href='/panel/'">Panele Git</button>
@@ -808,6 +804,7 @@ function doFinish(timeUp){
   finished=true; window.SINAV_DEVAM_EDIYOR=false;
   sonucKilitli = !window.__girisVar; sureDoldu = !!timeUp;
   if (sonucKilitli) bekleyenSakla();
+  window.surenSil?.();
   clearInterval(timerId);
   document.getElementById('finishBtn').textContent='Tekrar Başla';
   document.querySelector('.timer-label').style.display='none';
@@ -833,10 +830,11 @@ function doFinish(timeUp){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function exitExam(){
-  if(!finished && !confirm('Sınavdan çıkıp ana sayfaya dönmek istediğinize emin misiniz? İşaretledikleriniz kaybolacak.')) return;
+  if(!finished && !confirm('Sınavdan çıkıp ana sayfaya dönmek istediğinize emin misiniz? İşaretledikleriniz 24 saat saklanır.')) return;
   kapat();
 }
 function restart(){
+  window.surenSil?.();
   _examStarted=false; kaydedildi=false; bekleyenSil();
   answers=new Array(Q.length).fill(null);
   cur=0; finished=false; remaining=DURATION;
@@ -1028,10 +1026,12 @@ async function sinaviBaslat(){
   document.body.style.overflow = 'hidden';
   // ?s= kullanılmaz: GA4 onu site içi arama sayıp view_search_results gönderir.
   history.replaceState(null, '', '?basla=1');
+  window.surenYukle?.();
   clearInterval(timerId); startTimer(); render();
   overlay.querySelector('.wrap').scrollTop = 0;
 }
 function kapat(){
+  window.surenSakla?.();
   clearInterval(timerId);
   window.SINAV_DEVAM_EDIYOR = false;
   overlay.classList.remove('acik');
@@ -1039,7 +1039,7 @@ function kapat(){
   history.replaceState(null, '', location.pathname);
 }
 function cikisIste(){
-  if (window.SINAV_DEVAM_EDIYOR && !finished && !confirm('Sınav devam ediyor. Çıkarsan cevapların kaybolur. Çıkmak istiyor musun?')) return;
+  if (window.SINAV_DEVAM_EDIYOR && !finished && !confirm('Sınavdan çıkmak istiyor musun? Cevapların 24 saat saklanır, kaldığın yerden devam edebilirsin.')) return;
   if (window.__girisVar) { location.href = '/panel/'; return; } // giriş yapmış kullanıcı ürünün içine
   kapat();
 }

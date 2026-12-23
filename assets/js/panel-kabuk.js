@@ -15,12 +15,12 @@ body{margin-left:var(--pk-yan)}
 `;
 
 /**
- * Sınav sürerken menüden ayrılmak cevapları kaybettirir; sayfa
+ * Sınav sürerken menüden ayrılmak sınavı böler; sayfa
  * `window.SINAV_DEVAM_EDIYOR` true iken tıklamalar onay ister.
  */
 function cikisOnayi(e) {
   if (!window.SINAV_DEVAM_EDIYOR) return;
-  if (!confirm('Sınav devam ediyor. Sayfadan ayrılırsan cevapların kaybolur. Yine de çıkmak istiyor musun?')) {
+  if (!confirm('Sınavdan çıkmak istiyor musun? Cevapların 24 saat saklanır, kaldığın yerden devam edebilirsin.')) {
     e.preventDefault();
   }
 }

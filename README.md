@@ -158,7 +158,7 @@ Makine-okunur JSON formatında:
 - **Yayın:** `main`'e gönderilen her değişiklik Cloudflare Workers Builds ile otomatik yayınlanır (`npx wrangler@4.142.0 deploy`)
 - **Auth:** Firebase (Google OAuth)
 - **Veritabanı:** Firestore (yalnızca kullanıcı profili ve sınav sonuçları)
-- **Analytics:** GA4 (custom event'ler: log_in (her başarılı Google girişi; yeni_uye, sayfa), standart_sign_up (girişte, yeni üye ve Sınav 1 akışı dışında), sign_up_end_of_exam_no_1, exam_start / exam_complete (panel), start_exam_1 / exam_1_complete (web Sınav 1), exam_abandon, result_gate_view, kilit_giris_tikla / kilit_giris_iptal / kilit_giris_yonlendirme / kilit_giris_hata (sonuç kilidindeki giriş düğmesi), banner_click, feedback_submit; sınav event'leri `kaynak` = web / panel taşır)
+- **Analytics:** GA4 (custom event'ler: log_in (her başarılı Google girişi; yeni_uye, sayfa), standart_sign_up (girişte, yeni üye ve Sınav 1 akışı dışında), sign_up_end_of_exam_no_1, exam_start / exam_complete (panel), start_exam_1 / exam_1_complete (web Sınav 1), exam_abandon, result_gate_view, kilit_giris_tikla / kilit_giris_iptal / kilit_giris_yonlendirme / kilit_giris_hata (sonuç kilidindeki giriş düğmesi), sonraki_sinav_tikla (sonuç ekranındaki sıradaki sınav düğmesi), banner_click, feedback_submit; sınav event'leri `kaynak` = web / panel taşır)
 
 ---
 
@@ -194,6 +194,7 @@ python3 -m http.server 8000
 ├── worker/                     Cloudflare Worker: yönlendirmeler, API, giriş proxy'si
 ├── wrangler.jsonc              Cloudflare yayın ayarları
 ├── mcp/                        MCP sunucusu + veri dosyaları
+├── assets/js/sinav-kayit.js   Süren sınavı saklar, sonuç ekranında sıradaki sınavı önerir
 ├── assets/js/questions-*.js    Soru bankaları (1-4 MEB çıkmış, 5-6 kendi hazırladığımız)
 ├── tools/                      Üretici scriptler
 │   ├── schema-uret.py          JSON-LD yapısal veri

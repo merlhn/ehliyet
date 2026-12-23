@@ -200,7 +200,7 @@
 <div class="sinav-overlay">
 <div class="sinav-modal">
 <header>
-  <button class="exit-btn" onclick="location.href=(window.SINAV_DEVAM_EDIYOR && !confirm('Sınav devam ediyor. Çıkarsan cevapların kaybolur. Çıkmak istiyor musun?')) ? location.href : '/panel/?g=sinavlar'">‹ Çıkış</button>
+  <button class="exit-btn" onclick="location.href=(window.SINAV_DEVAM_EDIYOR && !confirm('Sınavdan çıkmak istiyor musun? Cevapların 24 saat saklanır, kaldığın yerden devam edebilirsin.')) ? location.href : '/panel/?g=sinavlar'">‹ Çıkış</button>
   <div class="h-title"></div>
   <div class="h-meta">
     <div class="timer-group">
@@ -239,6 +239,7 @@
 <script>window.TUM_SORULAR.push(...window.QUESTIONS.map(q => ({...q, sn: 5})));</script>
 <script src="/assets/js/questions-6.js"></script>
 <script>window.TUM_SORULAR.push(...window.QUESTIONS.map(q => ({...q, sn: 6})));</script>
+<script src="/assets/js/sinav-kayit.js"></script>
 <script>
 const KONULAR = {'ilk-yardim':'İlk Yardım','trafik-ve-cevre':'Trafik ve Çevre','arac-teknigi':'Araç Tekniği','trafik-adabi':'Trafik Adabı'};
 const KONU = KONULAR[new URLSearchParams(location.search).get('k')] ? new URLSearchParams(location.search).get('k') : null;
@@ -263,6 +264,7 @@ function fmt(s){const m=Math.floor(s/60),x=s%60;return `${String(m).padStart(2,'
 function tick(){
   remaining--;
   timerEl.textContent = fmt(Math.max(0,remaining));
+  if(remaining%5===0) window.surenSakla?.();
   if(remaining<=60) timerEl.classList.add('low');
   if(remaining<=0){ clearInterval(timerId); doFinish(true); }
 }
@@ -301,6 +303,7 @@ function mediaHTML(q){
 }
 
 function render(){
+  window.surenSakla?.();
   const q = Q[cur];
   const sel = answers[cur];
   const answeredCount = answers.filter(a=>a!==null).length;
@@ -418,6 +421,7 @@ function resultHTML(){
         <div class="stat p"><b>${s.points}</b>Puan</div>
       </div>
       ${sectionBreakdownHTML()}
+      ${window.siradakiHTML?.() ?? ''}
       <p style="color:var(--muted);margin:8px 0 2px">Geçme koşulu: en az ${PASS_CORRECT} doğru (100 üzerinden 70 puan).</p>
       <div class="row">
         <button class="nav-btn next" onclick="restart()">Tekrar Başla</button>
@@ -444,6 +448,7 @@ function closeConfirm(){ confirmModal.classList.remove('show'); }
 function doFinish(timeUp){
   closeConfirm();
   finished=true; window.SINAV_DEVAM_EDIYOR=false;
+  window.surenSil?.();
   clearInterval(timerId);
   document.getElementById('finishBtn').textContent='Tekrar Başla';
   document.querySelector('.timer-label').style.display='none';
@@ -500,10 +505,11 @@ function doFinish(timeUp){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function exitExam(){
-  if(!finished && !confirm('Sınavdan çıkıp ana sayfaya dönmek istediğinize emin misiniz? İşaretledikleriniz kaybolacak.')) return;
+  if(!finished && !confirm('Sınavdan çıkıp ana sayfaya dönmek istediğinize emin misiniz? İşaretledikleriniz 24 saat saklanır.')) return;
   location.href='/panel/?g=sinavlar';
 }
 function restart(){
+  window.surenSil?.();
   _examStarted=false;
   answers=new Array(Q.length).fill(null);
   cur=0; finished=false; remaining=DURATION;
@@ -541,7 +547,7 @@ window.addEventListener('beforeunload', () => {
   }
 });
 
-if (KONU) { startTimer(); render(); }
+if (KONU) { window.surenYukle?.(); startTimer(); render(); }
 </script>
   <script type="module" src="/assets/js/panel-kabuk.js"></script>
   <script src="/assets/js/feedback.js" defer></script>
