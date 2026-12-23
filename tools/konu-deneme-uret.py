@@ -22,7 +22,7 @@ html = degistir(html, '<title>MTSK E-Sınav Denemesi — Sınav 1</title>', '<ti
 html = degistir(html, '<div class="h-title">Sınav 1</div>', '<div class="h-title"></div>')
 html = degistir(html, ": '/panel/'\">‹ Çıkış</button>", ": '/panel/?g=sinavlar'\">‹ Çıkış</button>")
 
-# Dört soru dosyası sırayla yüklenir; her biri window.QUESTIONS'ı ezdiği için arada toplanır.
+# Soru dosyaları sırayla yüklenir; her biri window.QUESTIONS'ı ezdiği için arada toplanır.
 yukle = ''.join(
     f'<script src="/assets/js/questions-{n}.js"></script>\n'
     f'<script>{"window.TUM_SORULAR = [];" if n == 1 else ""}window.TUM_SORULAR.push(...window.QUESTIONS.map(q => ({{...q, sn: {n}}})));</script>\n'
@@ -32,27 +32,27 @@ html = degistir(html, '<script src="/assets/js/questions-1.js"></script>\n', yuk
 html = degistir(html, "const Q = window.QUESTIONS;", """const KONULAR = {'ilk-yardim':'İlk Yardım','trafik-ve-cevre':'Trafik ve Çevre','arac-teknigi':'Araç Tekniği','trafik-adabi':'Trafik Adabı'};
 const KONU = KONULAR[new URLSearchParams(location.search).get('k')] ? new URLSearchParams(location.search).get('k') : null;
 if (!KONU) location.replace('/panel/?g=sinavlar');
-// ?n=10: sonraki adım kartının kısa turu. x=1-2: soruları alınmayacak sınavlar.
+// Konudan rastgele 50 soru gelir. ?n=10: sonraki adım kartının kısa turu. x=1-2: soruları alınmayacak sınavlar.
 const TUR = new URLSearchParams(location.search).get('n') === '10';
 const SINAV_ADI = KONU ? KONULAR[KONU] + (TUR ? ' 10 Soru' : ' Denemesi') : '';
 const Q = KONU ? sorulariSec(window.TUM_SORULAR.filter(q => q.section === KONULAR[KONU])) : [];
 function sorulariSec(havuz){
-  if (!TUR) return havuz;
-  const kimlik = q => q.sn + '-' + q.n, anahtar = 'ehliyet-tur-sorular:' + KONU;
-  // Yarım kalan tur aynı sorularla açılır (cevapları sinav-kayit.js saklar).
+  const adet = TUR ? 10 : 50;
+  const kimlik = q => q.sn + '-' + q.n, anahtar = 'ehliyet-tur-sorular:' + KONU + (TUR ? '' : ':50');
+  // Yarım kalan deneme aynı sorularla açılır (cevapları sinav-kayit.js saklar).
   try {
     if (localStorage.getItem('ehliyet-suren-sinav:' + SINAV_ADI)) {
       const eski = JSON.parse(localStorage.getItem(anahtar) || '[]').map(k => havuz.find(q => kimlik(q) === k)).filter(Boolean);
-      if (eski.length === 10) return eski;
+      if (eski.length === adet) return eski;
       localStorage.removeItem('ehliyet-suren-sinav:' + SINAV_ADI);
     }
   } catch(_){}
   const haric = (new URLSearchParams(location.search).get('x') || '').split('-').map(Number);
   const secim = havuz.filter(q => !haric.includes(q.sn));
   for (let i = secim.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [secim[i], secim[j]] = [secim[j], secim[i]]; }
-  const on = secim.slice(0, 10);
-  try { localStorage.setItem(anahtar, JSON.stringify(on.map(kimlik))); } catch(_){}
-  return on;
+  const sorular = secim.slice(0, adet);
+  try { localStorage.setItem(anahtar, JSON.stringify(sorular.map(kimlik))); } catch(_){}
+  return sorular;
 }""")
 html = degistir(html, "const PASS_CORRECT = 35;         // 50 soruda geçme (≈70 puan)",
                       "const PASS_CORRECT = Math.ceil(Q.length * 0.7); // yüzde 70")
@@ -74,9 +74,10 @@ html = degistir(html, "      kaynak: 'panel',\n      konu: ''\n", "      kaynak:
 html = degistir(html, "  location.href='index.html';\n", "  location.href='/panel/?g=sinavlar';\n")
 html = degistir(html, "\nwindow.surenYukle?.();\nstartTimer();\nrender();\n", "\nif (KONU) { window.surenYukle?.(); startTimer(); render(); }\n")
 
-# Kısa turda "Tekrar Başla" yeni 10 soru getirir.
-html = degistir(html, "function restart(){\n  window.surenSil?.();\n",
-                      "function restart(){\n  window.surenSil?.();\n  if (TUR) { window.SINAV_DEVAM_EDIYOR = false; location.reload(); return; }\n")
+# "Tekrar Başla" yeni sorular getirir: sayfa yeniden yüklenir.
+i = html.index("function restart(){\n")
+j = html.index("\n}\n", i)
+html = html[:i] + "function restart(){\n  window.surenSil?.();\n  window.SINAV_DEVAM_EDIYOR = false;\n  location.reload();" + html[j:]
 
 hedef = ROOT / 'panel/konu-denemesi/index.html'
 hedef.parent.mkdir(exist_ok=True)

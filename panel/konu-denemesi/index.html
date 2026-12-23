@@ -239,33 +239,41 @@
 <script>window.TUM_SORULAR.push(...window.QUESTIONS.map(q => ({...q, sn: 5})));</script>
 <script src="/assets/js/questions-6.js"></script>
 <script>window.TUM_SORULAR.push(...window.QUESTIONS.map(q => ({...q, sn: 6})));</script>
+<script src="/assets/js/questions-7.js"></script>
+<script>window.TUM_SORULAR.push(...window.QUESTIONS.map(q => ({...q, sn: 7})));</script>
+<script src="/assets/js/questions-8.js"></script>
+<script>window.TUM_SORULAR.push(...window.QUESTIONS.map(q => ({...q, sn: 8})));</script>
+<script src="/assets/js/questions-9.js"></script>
+<script>window.TUM_SORULAR.push(...window.QUESTIONS.map(q => ({...q, sn: 9})));</script>
+<script src="/assets/js/questions-10.js"></script>
+<script>window.TUM_SORULAR.push(...window.QUESTIONS.map(q => ({...q, sn: 10})));</script>
 <script src="/assets/js/sinav-kayit.js"></script>
 <script src="/assets/js/sonraki-adim.js"></script>
 <script>
 const KONULAR = {'ilk-yardim':'İlk Yardım','trafik-ve-cevre':'Trafik ve Çevre','arac-teknigi':'Araç Tekniği','trafik-adabi':'Trafik Adabı'};
 const KONU = KONULAR[new URLSearchParams(location.search).get('k')] ? new URLSearchParams(location.search).get('k') : null;
 if (!KONU) location.replace('/panel/?g=sinavlar');
-// ?n=10: sonraki adım kartının kısa turu. x=1-2: soruları alınmayacak sınavlar.
+// Konudan rastgele 50 soru gelir. ?n=10: sonraki adım kartının kısa turu. x=1-2: soruları alınmayacak sınavlar.
 const TUR = new URLSearchParams(location.search).get('n') === '10';
 const SINAV_ADI = KONU ? KONULAR[KONU] + (TUR ? ' 10 Soru' : ' Denemesi') : '';
 const Q = KONU ? sorulariSec(window.TUM_SORULAR.filter(q => q.section === KONULAR[KONU])) : [];
 function sorulariSec(havuz){
-  if (!TUR) return havuz;
-  const kimlik = q => q.sn + '-' + q.n, anahtar = 'ehliyet-tur-sorular:' + KONU;
-  // Yarım kalan tur aynı sorularla açılır (cevapları sinav-kayit.js saklar).
+  const adet = TUR ? 10 : 50;
+  const kimlik = q => q.sn + '-' + q.n, anahtar = 'ehliyet-tur-sorular:' + KONU + (TUR ? '' : ':50');
+  // Yarım kalan deneme aynı sorularla açılır (cevapları sinav-kayit.js saklar).
   try {
     if (localStorage.getItem('ehliyet-suren-sinav:' + SINAV_ADI)) {
       const eski = JSON.parse(localStorage.getItem(anahtar) || '[]').map(k => havuz.find(q => kimlik(q) === k)).filter(Boolean);
-      if (eski.length === 10) return eski;
+      if (eski.length === adet) return eski;
       localStorage.removeItem('ehliyet-suren-sinav:' + SINAV_ADI);
     }
   } catch(_){}
   const haric = (new URLSearchParams(location.search).get('x') || '').split('-').map(Number);
   const secim = havuz.filter(q => !haric.includes(q.sn));
   for (let i = secim.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [secim[i], secim[j]] = [secim[j], secim[i]]; }
-  const on = secim.slice(0, 10);
-  try { localStorage.setItem(anahtar, JSON.stringify(on.map(kimlik))); } catch(_){}
-  return on;
+  const sorular = secim.slice(0, adet);
+  try { localStorage.setItem(anahtar, JSON.stringify(sorular.map(kimlik))); } catch(_){}
+  return sorular;
 }
 const LETTERS = ["A","B","C","D"];
 const PASS_CORRECT = Math.ceil(Q.length * 0.7); // yüzde 70
@@ -531,16 +539,8 @@ function exitExam(){
 }
 function restart(){
   window.surenSil?.();
-  if (TUR) { window.SINAV_DEVAM_EDIYOR = false; location.reload(); return; }
-  _examStarted=false;
-  answers=new Array(Q.length).fill(null);
-  cur=0; finished=false; remaining=DURATION;
-  timerEl.classList.remove('low');
-  document.querySelector('.timer-label').style.display='';
-  timerEl.style.display='';
-  document.getElementById('finishBtn').textContent='Sınavı Bitir';
-  clearInterval(timerId); startTimer(); render();
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.SINAV_DEVAM_EDIYOR = false;
+  location.reload();
 }
 
 // keyboard: ← → nav, A-D select

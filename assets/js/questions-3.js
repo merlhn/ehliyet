@@ -103,7 +103,8 @@ Buna göre aşağıdakilerden hangisi bu durumun sonuçlarındandır?`,
 
   { n:21, section:"Trafik ve Çevre",
     stem:`Trafik kuruluşunca, uyuşturucu veya uyarıcı madde kullandığı tespit edilen sürücüye aşağıdaki işlemlerden hangisi uygulanır?`,
-    options:[`Sürücü belgesi 5 yıl süreyle geçici olarak geri alınır.`,`Sadece şehir içinde araç sürmesine izin verilir.`,`Sürücü belgesi 6 ay süreyle geri alınır.`,`Sadece para cezası verilir.`], correct:0 },
+    options:[`Sürücü belgesi 5 yıl süreyle geçici olarak geri alınır.`,`Sadece şehir içinde araç sürmesine izin verilir.`,`Sürücü belgesi 6 ay süreyle geri alınır.`,`Sadece para cezası verilir.`], correct:0,
+    note:`Güncel kural: Şubat 2026'dan beri belge geri alınmıyor, iptal ediliyor; yeniden almak için en az 5 yıl geçmesi gerekiyor. Şıklar sorunun çıktığı dönemin kuralına göredir.` },
 
   { n:22, section:"Trafik ve Çevre",
     stem:`Aksine bir işaret bulunmadıkça otoyolda minibüs ve otobüsler için azami hız saatte kaç kilometredir?`,

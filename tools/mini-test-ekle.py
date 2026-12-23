@@ -42,7 +42,8 @@ def sorulari_topla():
             assert len(secenek) == 4 and 0 <= dogru < 4, (n, kok[:40])
             gorsel = re.search(r'media:\{type:"image", file:"([^"]+)"', blok)
             tum[f"{n}-{no}"] = {"k": KONULAR[bolum], "s": kok, "o": secenek, "c": dogru, **({"g": gorsel.group(1)} if gorsel else {})}
-            if "media:" not in blok and "optionImages:" not in blok:  # şıkları görsel olan soru metinle çözülemez
+            # Mevzuatı değişen soru ("Güncel kural:" notu) mini testte açıklamasız görüneceği için alınmaz
+            if "media:" not in blok and "optionImages:" not in blok and "Güncel kural:" not in blok:  # şıkları görsel olan soru metinle çözülemez
                 veri[KONULAR[bolum]].append({"s": kok, "o": secenek, "c": dogru})
     return veri, tum
 

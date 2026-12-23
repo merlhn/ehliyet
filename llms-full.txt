@@ -363,7 +363,7 @@ Alt başlıklar:
 
 ### Hız Sınırları
 URL: https://ehliyet.digital/dersler/trafik-ve-cevre/hiz-sinirlari/
-Otoyolda, şehir içinde ve şehirlerarası yolda araç türüne göre azami hız kaç km? Asgari hız, römorklu araç kuralı, ceza toleransı ve çıkmış sorular.
+Otoyolda, şehir içinde ve şehirlerarası yolda araç türüne göre azami hız kaç km? Asgari hız, römorklu araç kuralı, cezanın başladığı hız ve çıkmış sorular.
 
 Hız sınırları büyük ölçüde ezber gerektiren bir konudur; çok sayıda rakam vardır ve hepsini birebir ezberlemek zordur. Bu bölümde en çok sorulan hız değerlerini, asgari-azami ayrımını, römorklu araçların kuralını ve hızın azaltılması gereken yerleri öğreneceksiniz.
 
@@ -371,7 +371,7 @@ Alt başlıklar:
 - Kısaca
 - Otomobil hız sınırları
 - Otoyola giremeyen araçlar
-- Yasal tolerans (%10)
+- Ceza hangi aşımda başlar?
 - Azami ve asgari hız
 - Römorklu araçlarda hız
 - Hız ihlali ve ceza
@@ -462,7 +462,7 @@ Alt başlıklar:
 
 ### Sürücü Belgesi ve Ceza Puanı
 URL: https://ehliyet.digital/dersler/trafik-ve-cevre/surucu-belgesi-ve-ceza-puani/
-Sürücü belgesi şartları ve sınıfları, 100 ceza puanında belgenin 2 ay geri alınması, ölümlü kazada 1 yıl, uyuşturucuda 5 yıl ve araç kullanmaktan men.
+Sürücü belgesi şartları ve sınıfları, 100 ceza puanında belgenin 2 ay geri alınması, ölümlü kazada 1 yıl, uyuşturucuda iptal ve araç kullanmaktan men.
 
 Sürücü belgesiyle ilgili sorular sınavda doğrudan rakam sorar: kaç ceza puanında, kaç ay, kaç yıl? Bu notta sürücü olmanın şartlarını, belge sınıflarının mantığını, ceza puanı sistemini ve sürücü belgesinin geri alındığı ya da sürücünün araç kullanmaktan men edildiği hâlleri öğreneceksiniz.
 
@@ -912,6 +912,12 @@ Alt başlıklar:
 - Trafik ve Çevre çıkmış sorular: https://ehliyet.digital/ehliyet-sinav-sorulari/trafik-ve-cevre/
 - Araç Tekniği çıkmış sorular: https://ehliyet.digital/ehliyet-sinav-sorulari/arac-teknigi/
 - Trafik Adabı çıkmış sorular: https://ehliyet.digital/ehliyet-sinav-sorulari/trafik-adabi/
+- Test 5 (50 özgün soru, cevap ve açıklama): https://ehliyet.digital/ehliyet-sinav-sorulari/test-5/
+- Test 6 (50 özgün soru, cevap ve açıklama): https://ehliyet.digital/ehliyet-sinav-sorulari/test-6/
+- Test 7 (50 özgün soru, cevap ve açıklama): https://ehliyet.digital/ehliyet-sinav-sorulari/test-7/
+- Test 8 (50 özgün soru, cevap ve açıklama): https://ehliyet.digital/ehliyet-sinav-sorulari/test-8/
+- Test 9 (50 özgün soru, cevap ve açıklama): https://ehliyet.digital/ehliyet-sinav-sorulari/test-9/
+- Test 10 (50 özgün soru, cevap ve açıklama): https://ehliyet.digital/ehliyet-sinav-sorulari/test-10/
 - Ehliyet Nasıl Alınır: https://ehliyet.digital/ehliyet-nasil-alinir/
 - Sınav Konuları: https://ehliyet.digital/ehliyet-sinav-konulari/
 - Direksiyon Sınavı: https://ehliyet.digital/direksiyon-sinavi/

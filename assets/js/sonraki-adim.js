@@ -3,15 +3,15 @@
  *
  *   Sınav bitti        → en zayıf konudan 10 soru (konu %80'in altındaysa), değilse sıradaki sınav
  *   Konu turu bitti    → sıradaki çözülmemiş sınav
- *   Altı sınav da bitti → konu denemeleri
+ *   Bütün sınavlar bitti → konu denemeleri
  *
  * Aynı kartta gerçek sınav tarihi sorulur (users/{uid}.sinavTarihi: 'YYYY-AA-GG' ya da 'belirsiz').
  * Analytics: sonraki_adim_tikla {adim, hedef}, sinav_tarihi_kaydet {cevap}. Tarihin kendisi GA'ya gitmez.
  */
 (function () {
-  const SINAV_SAYISI = 6, ESIK = 0.8, YENIDEN_SOR = 14 * 24 * 60 * 60 * 1000;
+  const SINAV_SAYISI = 10, ESIK = 0.8, YENIDEN_SOR = 14 * 24 * 60 * 60 * 1000;
   const SLUG = { 'İlk Yardım': 'ilk-yardim', 'Trafik ve Çevre': 'trafik-ve-cevre', 'Araç Tekniği': 'arac-teknigi', 'Trafik Adabı': 'trafik-adabi' };
-  const EK = { 1: 'e', 2: 'ye', 3: 'e', 4: 'e', 5: 'e', 6: 'ya' };
+  const EK = { 1: 'e', 2: 'ye', 3: 'e', 4: 'e', 5: 'e', 6: 'ya', 7: 'ye', 8: 'e', 9: 'a', 10: 'a' };
   let son = null;           // { sinav, dogru, toplam, bolumler } — önerinin dayandığı deneme
   let cozulenler = [];      // çözülmüş denemelerin adları
   let tarih;                // undefined: henüz bilinmiyor, null: sorulacak, metin: cevaplandı
@@ -46,7 +46,7 @@
     if (n) return { tur: 'sinav', hedef: 'sinav-' + n, baslik: `Sırada Sınav ${n} var`,
       metin: (no ? 'Bütün konularda iyisin. ' : `${son.toplam} soruda ${son.dogru} doğru yaptın. `) + '50 soru, 45 dakika.',
       dugme: `Sınav ${n}'${EK[n]} geç`, href: `/panel/sinav-${n}/kilavuz/` };
-    return { tur: 'konu-listesi', hedef: 'sinavlar', baslik: 'Altı sınavı da çözdün',
+    return { tur: 'konu-listesi', hedef: 'sinavlar', baslik: 'Bütün sınavları çözdün',
       metin: 'Konu denemeleriyle eksiklerini kapat.', dugme: 'Konu denemelerine git', href: '/panel/?g=sinavlar' };
   }
 

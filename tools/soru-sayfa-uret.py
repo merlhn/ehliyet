@@ -142,6 +142,10 @@ def extract_questions(js_text):
         m = re.search(r"caption\s*:\s*`((?:[^`\\]|\\.)*)`", block)
         q["caption"] = m.group(1).strip() if m else ""
 
+        # Mevzuatı değişen çıkmış soruların altında gösterilen açıklama
+        m = re.search(r"note\s*:\s*`(Güncel kural:[^`]*)`", block)
+        q["guncel"] = m.group(1).strip() if m else ""
+
         questions.append(q)
 
     return questions
@@ -235,6 +239,7 @@ def generate_page(q, slug, exam_num, prev_slug=None, next_slug=None):
         nav_items += f'      <a class="next" href="/soru/{next_slug}/">Sonraki soru &rarr;</a>\n'
     correct_idx = q["correct"]
     correct_letter = LETTER[correct_idx] if correct_idx < len(LETTER) else "A"
+    guncel_html = f"      <p>{esc(q['guncel'])}</p>\n" if q.get("guncel") else ""
     correct_text = q["options"][correct_idx] if correct_idx < len(q["options"]) else ""
 
     # Build options HTML
@@ -438,7 +443,7 @@ def generate_page(q, slug, exam_num, prev_slug=None, next_slug=None):
     <details class="soru-cevap">
       <summary>Cevabı Gör</summary>
       <p><b>Doğru cevap: {correct_letter})</b> {esc(correct_text)}</p>
-    </details>
+{guncel_html}    </details>
 
     <div class="ilgili">
       <p>Bu soru <b>{esc(section)}</b> konusuna aittir.

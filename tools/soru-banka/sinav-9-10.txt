@@ -1,0 +1,610 @@
+#9
+@IY
+? İnsan vücudunun en küçük canlı yapı birimi hangisidir?
++ Hücre
+- Doku
+- Organ
+- Sistem
+! Hücreler dokuları, dokular organları, organlar sistemleri oluşturur.
+? Kalp, kan damarları ve kan hangi sistemi oluşturur?
++ Dolaşım sistemi
+- Sinir sistemi
+- Boşaltım sistemi
+- Hareket sistemi
+! Dolaşım sistemi oksijeni ve besini dokulara taşır, atıkları uzaklaştırır.
+? Oksijensiz kalmaya en az dayanabilen organ hangisidir?
++ Beyin
+- Mide
+- Deri
+- Dalak
+! Beyin hücreleri birkaç dakika oksijensiz kaldığında kalıcı hasar görmeye başlar. Bu yüzden solunum durmasında her saniye önemlidir.
+? Bebeğin bilinci nasıl kontrol edilir?
++ Ayak tabanına hafifçe vurularak
+- Omuzlarından sertçe sarsılarak
+- Yüzüne soğuk su dökülerek
+- Havaya kaldırılıp sallanarak
+! Bebek sözlü soruya cevap veremez. Ayak tabanına yapılan hafif uyarana tepkisi izlenir, bebek asla sarsılmaz.
+? Kazazedenin bilinci kapalıysa hava yolunu en sık tıkayan yapı hangisidir?
++ Geriye kaçan dil
+- Alt çene kemiği
+- Boyun kasları
+- Köprücük kemiği
+! Bilinç kapanınca kaslar gevşer ve dil geriye düşer. Baş geri-çene yukarı pozisyonu dili soluk yolundan uzaklaştırır.
+? İç kanama şüphesi olan, baş yaralanması bulunmayan kazazedeye hangi pozisyon verilir?
++ Sırtüstü yatırılıp ayakları yükseltilir
+- Dik oturtulup başı geriye eğilir
+- Yüzüstü yatırılıp beklenir
+- Ayakta tutulup gezdirilir
+! İç kanama şoka yol açabilir. Şok pozisyonu yaşamsal organlara giden kanı artırır ve kazazedenin üzeri örtülür.
+? Donma belirtisi gösteren bölgeye hangisi yapılmaz?
++ Ovularak ısıtma
+- Kuru ve temiz bezle örtme
+- Islak giysileri çıkarma
+- Ilık ortama alma
+! Ovmak, donmuş dokudaki buz kristallerinin hücrelere zarar vermesine yol açar. Bölge yavaşça ısınmaya bırakılır.
+? Kan şekeri aniden düşen, bilinci açık bir kişiye hangisi verilebilir?
++ Şekerli içecek
+- Tuzlu ayran
+- Demli çay
+- Ağrı kesici
+! İlk yardımda ağızdan bir şey verilmez kuralının istisnası budur. Bilinci açıksa şekerli yiyecek ya da içecek verilir.
+? Burnuna yabancı cisim kaçan kişide önce hangisi denenir?
++ Boş burun deliği kapatılıp sümkürtülür
+- Cisim ince bir çubukla itilir
+- Burna sıvı yağ damlatılır
+- Baş geriye yatırılıp cismin düşmesi beklenir
+! Diğer burun deliği kapatılarak yapılan sümkürme cismi dışarı atabilir. Çıkmazsa sağlık kuruluşuna başvurulur.
+? Arı sokmasında iğnenin deride görülmesi hâlinde ne yapılır?
++ İğne çıkarılıp bölgeye soğuk uygulanır
+- Bölge kesilip kan akıtılır
+- Zehir ağızla emilir
+- Bölgeye sıcak su dökülür
+! İğne çıkarılır, bölge yıkanır ve soğuk uygulama yapılır. Ağız içinden sokma ya da alerji varsa 112 aranır.
+? Atel kırığın tespitinde nasıl kullanılır?
++ Kırığın altındaki ve üstündeki eklemleri içine alacak uzunlukta
+- Yalnızca kırık noktanın üstünü örtecek kadar kısa
+- Doğrudan açık yaranın üzerine bastırarak
+- Kan dolaşımını durduracak kadar sıkı
+! Kırığın iki yanındaki eklemler de hareketsiz kalmalıdır. Atel sert ama yumuşak malzemeyle desteklenmiş olmalıdır.
+? Tek ilk yardımcının, yaralıyı kısa mesafede dar bir alandan çıkarması için hangi yöntem uygundur?
++ Sürükleme
+- Altın beşik
+- Köprü tekniği
+- Sandalyeyle taşıma
+! Sürükleme, dar ve basık yerlerde bir kişinin uygulayabildiği acil taşıma yöntemidir. Diğerleri birden fazla ilk yardımcı ister.
+@TC
+? [t-19] Şekildeki levha sürücüyü hangi konuda uyarır?
++ Karşı yönden de araç geleceği
+- Yolun tek yönlü olduğu
+- İleride kavşak bulunduğu
+- Yolun genişlediği
+! Zıt yönlü iki ok, iki yönlü trafiğin başladığını bildirir. Geçiş yaparken karşı yön kontrol edilir.
+? [t-24] Şekildeki trafik işareti nereye yaklaşıldığını gösterir?
++ Dönel kavşağa
+- Çıkmaz yola
+- Otoyol girişine
+- U dönüşü cebine
+! Daire biçiminde dönen oklar, ortasında ada bulunan dönel kavşağı bildirir. Kavşak içindeki aracın geçiş hakkı vardır.
+? [tt-5] Bu trafik işaretinin konulduğu yol için hangisi doğrudur?
++ Her iki yönden taşıt trafiğine kapalıdır
+- Yalnızca kamyonlara kapalıdır
+- Yalnızca duraklama ve park etmeye kapalıdır
+- Yalnızca gece trafiğe açıktır
+! Kırmızı kenarlı, içi boş beyaz daire yolun taşıt trafiğine kapalı olduğunu gösterir.
+? [tt-21] Yüksek yük taşıyan bir sürücü bu levhayı gördüğünde neyi kontrol etmelidir?
++ Aracının yükle birlikte yüksekliğini
+- Aracının motor gücünü
+- Aracının toplam uzunluğunu
+- Aracının dingil sayısını
+! Levha, yüksekliği yazılı değeri aşan taşıtların giremeyeceğini bildirir. Köprü ve alt geçit öncesinde görülür.
+? [b-17] Şekildeki trafik işareti hangisini bildirir?
++ Çıkmaz yolu
+- Yaya bölgesini
+- Tali yolu
+- Tek yönlü yolu
+! "T" biçimindeki şeklin kırmızı üst çizgisi yolun ilerisinin kapalı olduğunu gösterir.
+? [tt-34a] Bu levhayı geçen sürücü için ne değişir?
++ Geçme yasağı sona erer
+- Hız sınırı başlar
+- Park yasağı başlar
+- Otoyol sona erer
+! Beyaz zemini kesen çapraz siyah şerit bir yasağın bittiğini bildirir. Buradaki iki araç simgesi geçme yasağıyla ilgilidir.
+? Mavi zeminli, daire biçimindeki trafik işaretleri ne bildirir?
++ Uyulması zorunlu bir davranışı
+- Yaklaşan bir tehlikeyi
+- Yasağın sona erdiğini
+- Yakındaki dinlenme tesislerini
+! Mavi daireler mecburiyet bildirir. Örneğin mecburi yön ve asgari hız levhaları böyledir.
+? Işıklı kavşakta sağa yeşil ok yanarken düz gidecek yön için kırmızı yanıyorsa ne yapılır?
++ Yalnızca sağa dönecek araçlar ilerler
+- Bütün araçlar ilerler
+- Yalnızca düz gidecekler ilerler
+- Bütün araçlar geri çekilir
+! Oklu ışık yalnızca gösterdiği yön için geçerlidir. Düz gidecek sürücü kırmızı ışıkta bekler.
+? Hangisi geçme yapmanın yasak olduğu yerlerden biridir?
++ Kavşaklar
+- Görüşü açık düz yollar
+- Kesik çizgili düz yollar
+- Bölünmüş yolun sol şeridi
+! Kavşak, yaya ve okul geçidi, demir yolu geçidi, görüşü kapalı tepe üstü ve virajda öndeki araç geçilmez.
+? Takip mesafesini "88-89" sayarak ölçen sürücü, saymayı ne zaman bitirmiş olmalıdır?
++ Öndeki aracın geçtiği noktaya kendi aracı ulaştığında
+- Öndeki aracın fren lambaları yandığı anda ya da hemen sonrasında
+- Arkadaki araç yaklaşınca
+- Hız göstergesi 88'i gösterince
+! Bu sayma yaklaşık iki saniye sürer. Sayı bitmeden aynı noktaya ulaşılmışsa mesafe kısadır ve artırılmalıdır.
+? Tali yoldan ana yola çıkan sürücü için hangisi doğrudur?
++ Ana yoldaki araçlara yol verir
+- Ana yoldaki araçlardan önce geçer
+- Hızını artırarak ana yola girer
+- Yalnızca sağdan gelene yol verir
+! Aksine bir işaret yoksa geçiş hakkı ana yoldadır. Tali yoldan gelen sürücü yavaşlar, gerekirse durur.
+? Kontrolsüz bir kavşakta dönüş yapan araç ile düz giden araç karşılaşırsa hangisi yol verir?
++ Dönüş yapan araç
+- Düz giden araç
+- Daha büyük olan araç
+- Kavşağa önce yaklaşan araç
+! Doğru geçmekte olan aracın önceliği vardır. Dönen sürücü, geçiş güvenli olana kadar bekler.
+? Raylı sistemin kara yoluyla kesiştiği kontrolsüz kavşakta geçiş hakkı kime aittir?
++ Raylı sistem aracına
+- Kara yolundaki otomobile
+- Kavşağa sonra gelene
+- Yük taşıyan kamyona
+! Raylı araçların durma mesafesi uzundur ve yön değiştiremezler. Diğer sürücüler onlara yol verir.
+? Sürücü hangi durumda aracını kullanmaktan kaçınmalıdır?
++ Uyku yapan bir ilaç aldığında
+- Gözlüğünü taktığında
+- Kısa bir mola verdiğinde
+- Emniyet kemerini bağladığında
+! Bazı ilaçlar uyku getirir ve tepkileri yavaşlatır. Prospektüs okunmalı, hekime danışılmalıdır.
+? Kandaki alkol için ticari araç sürücülerine uygulanan üst sınır kaç promildir?
+= 0,20 *
+= 0,50
+= 0,80
+= 1,00
+! Ticari araç sürücülerinde sınır 0,20 promildir. Hususi otomobil sürücülerinde 0,50 promildir.
+? Takograf bulundurması zorunlu ticari aracın sürücüsü 24 saat içinde toplam en fazla kaç saat araç kullanabilir?
+= 4,5
+= 9 *
+= 12
+= 16
+! Aralıksız kullanım 4,5 saatle, günlük toplam ise 9 saatle sınırlıdır.
+? Takograflı ticari aracı aralıksız 4,5 saat kullanan sürücü en az kaç dakika mola vermelidir?
+= 10
+= 20
+= 30
+= 45 *
+! 4,5 saatlik sürüşten sonra en az 45 dakika mola verilir. Yorgunluk dikkati ve tepki hızını düşürür.
+? Araçta sürüş ve dinlenme sürelerini kaydeden cihaz hangisidir?
++ Takograf
+- Taksimetre
+- Termostat
+- Navigasyon
+! Takograf hız ve kullanım süresini kaydeder. Taksimetre ise taksi ücretini hesaplar.
+? Kamyonet tanımına göre yük taşıtının izin verilen azami yüklü ağırlığı en fazla kaç kilogramdır?
+= 750
+= 1500
+= 3500 *
+= 7500
+! 3500 kilogramı geçmeyen yük taşıtı kamyonet, geçen ise kamyondur.
+? İçme suyu kaynağı yakınında aracını yıkayan sürücü neye yol açar?
++ Su kirliliğine
+- Işık kirliliğine
+- Gürültü kirliliğine
+- Görüntü iyileşmesine
+! Deterjan, yağ ve yakıt kalıntıları suya karışır. Araç, atık suyu arıtılan yıkama yerlerinde yıkanmalıdır.
+? Duraklama süresi en fazla kaç dakikadır?
+= 5 *
+= 10
+= 15
+= 30
+! Beş dakikayı aşan bekleme park etme sayılır. Zorunlu nedenle durmak ise duraklama değildir.
+? İki yönlü yolda duran bir otobüsün önünden yolcu çıkabileceğini düşünen sürücü nasıl davranmalıdır?
++ Yavaşlayıp yanından dikkatle geçmelidir
+- Korna çalıp hızlanmalıdır
+- Otobüse iyice yaklaşıp geçmelidir
+- Uzun farla yolcuları uyarmalıdır
+! Otobüsün önünden çıkan yaya son anda görülür. Hızı düşürmek ve yan mesafe bırakmak durma şansı verir.
+? Trafik sigortası olmadığı belirlenen araca hangi işlem uygulanır?
++ Trafikten men edilir
+- Yalnızca uyarı yazılır
+- Muayene süresi uzatılır
+- Plakası ücretsiz değiştirilir
+! Zorunlu mali sorumluluk sigortası bulunmayan araç, sigorta yaptırılana kadar trafiğe çıkarılmaz.
+@AT
+? Hava filtresinin görevi hangisidir?
++ Motora giren havadaki tozu tutmak
+- Yağdaki parçacıkları süzmek
+- Lastik havasını ayarlamak
+- Egzoz sesini azaltmak
+! Tıkalı hava filtresi motorun yeterli hava almasını engeller, çekişi düşürür ve yakıt tüketimini artırır.
+? Susturucu aracın hangi bölümünde bulunur?
++ Egzoz sisteminde
+- Yağlama sisteminde
+- Şarj sisteminde
+- Süspansiyon sisteminde
+! Susturucu, yanmış gazların çıkarken yaptığı gürültüyü azaltır. Delinmesi hâlinde araç yüksek sesle çalışır.
+? Radyatörün arkasından hava akımı oluşturarak suyun soğumasına yardım eden parça hangisidir?
++ Vantilatör
+- Regülatör
+- Karbüratör
+- Distribütör
+! Araç yavaşken ya da dururken radyatörden geçen hava azalır. Vantilatör bu havayı sağlar.
+? Şarj sisteminde voltajı ayarlayan parça hangisidir?
++ Regülatör
+- Kondansatör
+- Müşür
+- Termostat
+! Regülatör alternatörün ürettiği gerilimi sınırlar. Bozulursa ampuller patlayabilir ve akü zarar görür.
+? Hangisi güç aktarma organlarındandır?
++ Vites kutusu
+- Karter
+- Buji
+- Radyatör
+! Motorun gücü debriyaj, vites kutusu, şaft, diferansiyel ve akslar üzerinden tekerleklere gider.
+? Fazla şişirilen lastikte hangisi görülür?
++ Orta kısmın daha çok aşınması
+- Kenarların daha çok aşınması
+- Yol tutuşunun artması
+- Yakıt deposunun ısınması
+! Fazla hava lastiğin ortasını bombeleştirir. Yolla temas alanı küçülür ve yol tutuşu azalır.
+? Aracın altında yeşil ya da kırmızı renkli, tatlı kokulu bir sıvı birikintisi görülmesi hangi sızıntıyı düşündürür?
++ Antifrizli soğutma suyu sızıntısını
+- Akü sıvısı sızıntısını
+- Dizel yakıt sızıntısını
+- Fren hidroliği sızıntısını
+! Antifriz renklendirilmiştir. Sızıntı sürerse soğutma suyu azalır ve motor hararet yapar.
+? ESP'nin görevi hangisidir?
++ Savrulma anında aracı dengede tutmaya yardım etmek
+- Çarpışmada yolcuyu yastıkla korumak
+- Motoru soğukta çabuk ısıtmak
+- Lastik havasını kendiliğinden tamamlamak
+! ESP, gerekli tekerleğe fren uygulayarak kaymayı düzeltmeye çalışır. Fizik sınırlarını aşan hızda yeterli olmaz.
+? Yola çıkmadan önce yakıt kokusu alan sürücü ne yapmalıdır?
++ Kontağı çevirmeden sızıntının nedenini araştırmalıdır
+- Motoru çalıştırıp ısınmasını beklemelidir
+- Camları kapatıp klimayı açmalıdır
+- Çakmakla motor bölümünü aydınlatmalıdır
+! Kontak kıvılcımı birikmiş yakıt buharını tutuşturabilir. Sızıntı giderilmeden araç çalıştırılmaz.
+@TA
+? Trafik kültürünün toplumda yerleşmesine hangisi katkı sağlar?
++ Yetişkinlerin çocuklara örnek davranış göstermesi
+- Kuralların yalnızca denetim varken uygulanması
+- Hatalı davranışların şakayla övülmesi
+- Cezaların sosyal medyada küçümsenmesi
+! Çocuklar gördüklerini öğrenir. Kemer takan ve yayaya duran yetişkin, doğru davranışı aktarmış olur.
+? Sürücünün denetim olmayan yolda da hız sınırına uyması neyi gösterir?
++ Kuralı içselleştirdiğini
+- Cezadan korktuğunu
+- Yolu bilmediğini
+- Aracına güvenmediğini
+! Trafik adabı, kimse görmese de doğru olanı yapmaktır.
+? Yolun ortasında aracını durdurup tanıdığıyla sohbet eden sürücü hangisine zarar verir?
++ Diğer sürücülerin zamanına ve hakkına
+- Yalnızca kendi yakıtına
+- Yalnızca aracının motoruna
+- Yalnızca tanıdığının işine
+! Yolu keyfi olarak kapatmak, bekleyen herkesin hakkını çiğnemektir.
+? Kaza yapan araçları görmek için yavaşlayıp fotoğraf çeken sürücü hakkında hangisi doğrudur?
++ Yeni kazalara ve ekiplerin gecikmesine yol açabilir
+- İlk yardımı hızlandırmış olur
+- Arkadan gelenleri uyararak trafiğin akışını düzenlemiş olur
+- Kazazedenin hakkını korumuş olur
+! Merak yüzünden yavaşlamak arkadan çarpma riski doğurur ve ambulansın yolunu tıkar. Görüntü paylaşmak kazazedeye de saygısızlıktır.
+? Acemi sürücü yazısı taşıyan aracın yavaş kalkması karşısında hangi davranış uygundur?
++ Beklemek ve mesafe bırakmak
+- Tampon tampona yaklaşmak
+- Sürekli selektör yapmak
+- Yanından bağırarak geçmek
+! Baskı yapmak yeni sürücünün hata olasılığını artırır. Sabır ve mesafe herkesi korur.
+? Stresi azaltmak isteyen sürücü yolculuğunu nasıl planlamalıdır?
++ Olası gecikmeleri hesaba katıp erken çıkarak
+- Son dakikada çıkıp hızlanarak
+- Hiç mola vermeyerek
+- Yol durumuna bakmadan en kısa yolu seçerek
+! Zamanı bol olan sürücü gecikmeye öfkelenmez ve risk almaz.
+#10
+@IY
+? Kaza yerinde birden çok yaralı varsa ilk yardıma kimden başlanır?
++ Yaşamsal tehlikesi en fazla olandan
+- En çok bağırandan
+- En genç olandan
+- En yakın duran yaralıdan
+! Bağıran kişinin solunumu vardır. Sessiz, solunumu bozuk ya da ağır kanamalı kazazedeler önceliklidir.
+? Kaza bölgesinde gaz kokusu alınıyorsa ilk yardımcı hangisini yapmamalıdır?
++ Işık açıp kapatmak
+- Ortamı havalandırmak
+- Çevredekileri uzaklaştırmak
+- 112'ye haber vermek
+! Elektrik düğmesinin kıvılcımı gazı patlatabilir. Sigara içilmez, kıvılcım çıkaran araç kullanılmaz.
+? Kazazedenin solunumunu değerlendirirken "bak" adımında neye bakılır?
++ Göğüs kafesinin hareketine
+- Göz rengine
+- Kolun duruşuna
+- Boyundaki damarların rengine
+! Bak-dinle-hisset yönteminde göğüs hareketi izlenir, soluk sesi dinlenir ve nefes yanakta hissedilir.
+? Bilinci kapalı olan kazazede normal solumuyorsa ne yapılır?
++ 112 aranıp temel yaşam desteğine başlanır
+- Koma pozisyonu verilip ambulansın gelmesi beklenir
+- Ayağa kaldırılıp yürütülür
+- Ağzına su damlatılır
+! Koma pozisyonu yalnızca soluyan kazazedeye verilir. Solunum yoksa kalp masajı ve yapay solunuma başlanır.
+? Kalp masajı yetişkinde vücudun neresine uygulanır?
++ Göğüs kemiğinin alt yarısına
+- Karnın üst kısmına
+- Sol omzun altına
+- Köprücük kemiğinin üstüne
+! El topuğu göğüs kemiğinin alt yarısına, orta hatta yerleştirilir ve kollar bükülmeden bası yapılır.
+? Hangi durumda kalp masajı ve yapay solunum sonlandırılabilir?
++ Kazazede solumaya başladığında
+- Bir dakika dolduğunda
+- Çevrede kalabalık oluştuğunda
+- Kazazedenin rengi solduğunda
+! Uygulama; yaşam belirtileri dönene, sağlık ekibi gelene ya da ilk yardımcı tükenene kadar sürdürülür.
+? Kafa travması geçiren kazazedede hangi belirti ciddi yaralanmayı düşündürür?
++ Fışkırır tarzda kusma
+- Hafif açlık hissi
+- Ellerde terleme
+- Diz ağrısı
+! Kusma, uykuya eğilim, göz bebeklerinde eşitsizlik ve bilinç bulanıklığı kafa içi hasarı gösterebilir.
+? Kaburga kırığı olan, bilinci açık kazazede hangi pozisyonda rahat solur?
++ Yarı oturur
+- Yüzüstü
+- Baş aşağı
+- Ayakta öne eğik
+! Yarı oturur pozisyon akciğerlerin genişlemesini kolaylaştırır. Kaburga kırığına atel uygulanmaz.
+? Turnikenin uygulandığı saat neden yazılır?
++ Sağlık ekibi sürenin ne kadar olduğunu bilsin diye
+- Kazanın kusur oranı belirlensin diye
+- Kanın rengi takip edilsin diye
+- Kazazedenin yarasının ne kadar derin olduğu anlaşılsın diye
+! Kansız kalan dokuda süre uzadıkça hasar artar. Saat, kazazedenin görünür bir yerine yazılır.
+? Turnike için hangi malzeme uygundur?
++ Geniş ve esnemeyen bir kumaş
+- İnce bir tel
+- Naylon ip
+- Misina
+! İnce malzeme dokuyu keser. Geniş ve sağlam kumaş basıncı dengeli dağıtır.
+? Baldırı kesilen ve kanaması duran kazazedenin yarasına ne yapılmaz?
++ Pamuk basılması
+- Temiz bezle örtülmesi
+- Temiz suyla yıkanması
+- Sargı beziyle sarılması
+! Pamuk lifleri yaraya yapışır, iyileşmeyi geciktirir ve enfeksiyona zemin hazırlar.
+? Suda boğulan ve sudan çıkarılan kişide solunum yoksa ilk yapılacak hangisidir?
++ Temel yaşam desteğine başlamak
+- Baş aşağı sallayıp su boşaltmak
+- Sırtına havlu sarıp beklemek
+- Karnına oturup bastırmak
+! Yutulan suyu boşaltmaya çalışmak zaman kaybettirir. Öncelik solunum ve dolaşımı sağlamaktır.
+@TC
+? [t-3a] Şekildeki trafik işaretini gören sürücü hangisini yapmalıdır?
++ İnişten önce küçük vitese geçmelidir
+- Yakıt için motoru durdurup inmelidir
+- Vitesi boşa almalıdır
+- Hızını artırmalıdır
+! Levha tehlikeli inişi bildirir. Küçük viteste motor freni sağlanır, frenlerin ısınması önlenir.
+? [t-15] Bu levha sürücüye ne ile karşılaşabileceğini anlatır?
++ Yolda çalışan işçi ve iş makineleriyle
+- Karşıya geçen öğrencilerle
+- Yola çıkan evcil hayvanlarla
+- Kapanan demir yolu bariyeriyle
+! Levha yolda çalışma yapıldığını bildirir. Hız düşürülür, geçici işaretlere ve görevlilere uyulur.
+? [t-18] Şekildeki levhanın bulunduğu yerde sürücü neye dikkat etmelidir?
++ Yandan esen kuvvetli rüzgâra
+- Yakındaki havalimanına
+- Karşıdan gelen trene
+- Yolun ıslak oluşuna
+! Rüzgâr tulumu yan rüzgârı gösterir. Direksiyon iki elle kavranır ve hız azaltılır.
+? [tt-3] Dar köprü girişinde bu levhayı gören sürücü ne yapar?
++ Karşıdan gelen araca yol verir
+- Karşıdan gelenden önce geçer
+- Köprüde geri manevra yapar
+- Köprüye park eder
+! Kırmızı ok levhayı gören sürücünün yönüdür ve bekleyecek tarafı gösterir. Siyah ok yönündeki araç önceliklidir.
+? [tt-42a] Şekildeki işaret hangi donanımın takılmasını zorunlu kılar?
++ Kar zinciri
+- Yedek lastik
+- Çekme halatı
+- Römork
+! Mavi daire mecburiyet bildirir. Zincir simgesi, bu kesimde zincir takmanın zorunlu olduğunu gösterir.
+? [b-49] Bu bilgi levhasından sonra sürücü hangisini yapmalıdır?
++ Kısa farlarını yakmalıdır
+- Uzun farlarını yakmalıdır
+- Aracını park etmelidir
+- U dönüşü yapmalıdır
+! Levha tünele yaklaşıldığını bildirir. Tünelde kısa far yakılır, zorunluluk dışında durulmaz.
+? Taşıt yolu üzerindeki sarı ya da beyaz taralı alan için hangisi doğrudur?
++ Üzerine girmek ve park etmek yasaktır
+- Kısa süreli park için ayrılmıştır
+- Sadece otomobiller kullanabilir
+- Geçme yapmak için kullanılır
+! Taralı alanlar trafiği yönlendirmek ve ayırmak için çizilir. Araçlar bu alana girmez.
+? Kavşak girişinde enine çizilmiş kalın devamlı çizgi neyi gösterir?
++ Durulması gereken yeri
+- Yavaşlama şeridinin başını
+- Park alanının sınırını
+- Bisiklet yolunun sonunu
+! Bu çizgiye durma çizgisi denir. Kırmızı ışıkta ve DUR levhasında araç çizgiyi geçmeden durur.
+? DUR levhası bulunan kavşakta başka araç görünmüyorsa sürücü ne yapmalıdır?
++ Yine de durmalı, sonra uygunsa geçmelidir
+- Yavaşlayıp durmadan geçmelidir
+- Sağı solu kontrol ederek hızını koruyup geçmelidir
+- Korna çalıp geçmelidir
+! DUR levhası araç olsun olmasın tam durmayı gerektirir. Kontrol yapıldıktan sonra geçilir.
+? Bölünmüş yolda karşı yöne ait bölüme girerek ilerlemek hangi ihlaldir?
++ Ters yönde seyretmek
+- Yakın takip yapmak
+- Hatalı park etmek
+- Gereksiz şerit değiştirmek
+! Ters yönde seyretmek kafa kafaya çarpışmalara yol açar ve en ağır ihlallerden biridir.
+? Geçiş üstünlüğü olan araç arkadan yaklaşırken sürücü hangisini yapmalıdır?
++ Güvenli biçimde sağa yanaşıp yol açmalıdır
+- Hızlanarak onun önünden gitmelidir
+- Bulunduğu şeritte aniden durmalıdır
+- Geçtikten sonra onu yakından izlemelidir
+! Yol açılırken ani hareket yapılmaz. Geçen aracın arkasına takılmak hem yasak hem tehlikelidir.
+? Aksine bir işaret yoksa yerleşim yeri dışındaki iki yönlü yolda otobüsler için azami hız saatte kaç kilometredir?
+= 50
+= 60
+= 80 *
+= 110
+! İki yönlü yolda otobüs sınırı 80 km/saattir. Otomobilde bu değer 90'dır.
+? Otoyolda aksine bir işaret yoksa asgari hız saatte kaç kilometredir?
+= 15
+= 40 *
+= 60
+= 80
+! Otoyolda çok yavaş gitmek arkadan çarpma riski doğurur. Zorunlu hâller dışında 40 km/saatin altına inilmez.
+? Yanından geçtiği bisikletliye karşı sürücünün en doğru davranışı hangisidir?
++ Yavaşlayıp arada güvenli yan mesafe bırakmak
+- Bisikletliye yaklaşıp korna çalmak
+- Aynı şeritte sıkıştırarak geçmek
+- Geçerken ani fren yapmak
+! Bisikletli rüzgârdan ya da çukurdan etkilenip yana kayabilir. Yan mesafe bu payı sağlar.
+? Sisli havada seyreden sürücü hangisini yapmalıdır?
++ Hızını düşürüp takip mesafesini artırmalıdır
+- Uzun farla öndeki araca yaklaşmalıdır
+- Öndeki aracın lambasını yakından izlemelidir
+- Farlarını kapatıp sağa çekmeden durmalıdır
+! Uzun farın ışığı sisten yansır ve görüşü azaltır. Kısa far ve sis lambası kullanılır, hız düşürülür.
+? Motosiklet sürücüsü ve yolcusu için hangi donanım zorunludur?
++ Koruma başlığı (kask)
+- Fosforlu yağmurluk
+- Boyun yastığı
+- Dizlik ve dirseklik
+! Kask, kafa yaralanmalarını azaltan en önemli donanımdır ve yolcu için de zorunludur.
+? Trafik kazasına karışan sürücünün yapması gereken ilk iş hangisidir?
++ Güvenli biçimde durup başka kazayı önleyecek tedbiri almak
+- Karşı tarafla kusurun kimde olduğunu tartışıp tutanak hazırlamak
+- Aracını tamirciye götürmek
+- Olay yerinden ayrılıp evden aramak
+! Önce çevre güvenliği sağlanır: dörtlü ikaz yakılır, reflektör konur. Yaralı varsa 112 aranır.
+? Aracın satış ve devir işlemi nerede yapılır?
++ Noterde
+- Belediyede
+- Muayene istasyonunda
+- Sürücü kursunda
+! Tescilli araçların satış ve devri noterlerce yapılır. Noter dışındaki satış sözleşmesi geçerli değildir.
+? Araç muayene istasyonlarının işletilmesinden ve denetiminden hangi bakanlık sorumludur?
++ Ulaştırma ve Altyapı Bakanlığı
+- Millî Eğitim Bakanlığı
+- Sağlık Bakanlığı
+- Adalet Bakanlığı
+! Muayene istasyonları Ulaştırma ve Altyapı Bakanlığına bağlıdır. Sürücü kursları ise Millî Eğitim Bakanlığının alanındadır.
+? Yaya yolu ayrılmamış kara yolunda, taşıt yolu kenarı ile şev başı arasında kalan bölüme ne denir?
++ Banket
+- Refüj
+- Kavşak
+- Ada
+! Banketi olağan olarak yayalar kullanır, zorunlu hâllerde taşıtlar da yararlanır.
+? Karşılıklı iki taşıt yolunu birbirinden ayıran yapıya ne ad verilir?
++ Ayırıcı
+- Geçiş yolu
+- Bağlantı yolu
+- Tırmanma şeridi
+! Ayırıcı, taşıtların karşı yöne geçmesini engelleyen ya da güçleştiren yapıdır. Refüj buna örnektir.
+? Şehir içinde kısa mesafeler için hangisi hava kirliliğini en çok azaltır?
++ Yürümek ya da bisiklet kullanmak
+- Motoru rölantide bekletmek
+- Tek kişiyle araç kullanmak
+- Sık sık ani hızlanmak
+! Yürümek ve bisiklet sürmek egzoz gazı üretmez. Soğuk motorla yapılan kısa yolculuklar ise çok yakıt harcar.
+? Otoyola hangisi giremez?
++ Lastik tekerlekli traktör
+- Otobüs
+- Kamyon
+- Otomobil
+! Yayalar, hayvanlar, bisikletler, lastik tekerlekli traktörler ve iş makineleri otoyola giremez.
+@AT
+? Dizel motorda yakıtı silindire püskürten parça hangisidir?
++ Enjektör
+- Buji
+- Karbüratör
+- Distribütör
+! Enjektör motorini yüksek basınçla ince zerreler hâlinde püskürtür. Yakıt ısınmış havada tutuşur.
+? Devirdaim (su) pompasının görevi hangisidir?
++ Soğutma suyunu motorda dolaştırmak
+- Yakıtı depodan çekmek
+- Eksilen motor yağını karterde toplamak
+- Fren hidroliğini basmak
+! Pompa çalışmazsa su radyatöre ulaşamaz ve motor hararet yapar.
+? Seyir hâlindeyken motordan duman çıktığını gören sürücü ilk olarak ne yapmalıdır?
++ Güvenle durup kontağı kapatmalıdır
+- Hızlanıp dumanı dağıtmalıdır
+- Kaputu hareket hâlinde açmalıdır
+- Klimayı en yüksek devire almalıdır
+! Duman kablo yanığının ya da yangının habercisi olabilir. Araç durdurulur, kontak kapatılır ve yolcular uzaklaştırılır.
+? Direksiyonda boşluk oluşmasının en olası nedeni hangisidir?
++ Rot başlarının aşınması
+- Silecek lastiğinin eskimesi
+- Bujilerin kirlenmesi
+- Hava filtresinin tozlanması
+! Rot başları direksiyon hareketini tekerleğe iletir. Aşınınca boşluk oluşur ve araç yolda gezinir.
+? Araçta patlayan lastik değiştirilirken bijonlar ne zaman gevşetilir?
++ Araç krikoyla kaldırılmadan önce
+- Araç tamamen havadayken
+- Yeni lastik takıldıktan sonra
+- Kriko indirilip kaldırılırken
+! Tekerlek yerdeyken dönmediği için bijonlar güvenle gevşetilir. Sonra kriko kullanılır.
+? Hibrit araçların özelliği hangisidir?
++ İçten yanmalı motorla elektrik motorunu birlikte kullanması
+- Yalnızca dizel yakıtla çalışması
+- Elektrikle çalıştığı için hiç yakıt deposu bulundurmaması
+- Yalnızca güneş enerjisiyle çalışması
+! Hibrit araçta iki güç kaynağı vardır. Frenleme sırasında elde edilen enerji bataryayı şarj edebilir.
+? Geri vitese takıldığında aracın arkasında hangi renk lamba yanar?
++ Beyaz
+- Kırmızı
+- Mavi
+- Yeşil
+! Beyaz geri vites lambası hem arkayı aydınlatır hem çevredekileri uyarır. Kırmızı lamba fren içindir.
+? Yağ çubuğunda seviyenin alt çizginin altında olduğu görülürse ne yapılmalıdır?
++ Uygun özellikte yağ eklenmelidir
+- Radyatöre su konulmalıdır
+- Motor yüksek devirde çalıştırılmalıdır
+- Yağ filtresi sökülmelidir
+! Seviye iki çizgi arasında olmalıdır. Eksik yağ motor parçalarını aşındırır, fazla yağ da zararlıdır.
+? Amortisörü bozulan araçta hangisi görülür?
++ Tümsekten sonra yaylanmanın sürmesi
+- Akünün hızla boşalması
+- Egzozdan su damlaması
+- Farların sürekli yanması
+! Amortisör yayın salınımını bastırır. Bozulduğunda araç sallanmaya devam eder ve yol tutuşu azalır.
+@TA
+? Görme engelli bir yayanın beyaz bastonunu kaldırdığını gören sürücü ne yapmalıdır?
++ Durup yayanın geçişini beklemelidir
+- Kornayla yönünü göstermelidir
+- Önünden hızla geçmelidir
+- Yanına yaklaşıp selektör yapmalıdır
+! Beyaz baston, yayanın görme engelli olduğunu bildirir. Korna sesi onu şaşırtabilir, durup beklemek gerekir.
+? Trafikte adil davranan bir sürücü hangisini yapar?
++ Kuyruğa girerek sırasını bekler
+- Kuyruğun önünden araya girer
+- Emniyet şeridinden ilerler
+- Boş engelli yerine park eder
+! Sıraya uymak herkesin hakkını eşit gözetmektir.
+? Uyarıldığı hâlde hatasını kabul etmeyen sürücü hangi özellikten yoksundur?
++ Öz eleştiri yapabilmekten
+- Sürüş hızından
+- Yol bilgisinden
+- Araç gücünden
+! Hatasını görebilen kişi davranışını düzeltebilir. Öz eleştiri gelişmenin ilk adımıdır.
+? Aracın camından dışarı çöp atan kişi için hangisi söylenir?
++ Hem çevreye hem topluma karşı saygısızdır
+- Aracını temiz tuttuğu için duyarlıdır
+- Yalnızca kendisini ilgilendiren bir davranış yapmıştır
+- Trafik güvenliğine katkı sağlamıştır
+! Atılan çöp çevreyi kirletir, arkadaki sürücünün dikkatini dağıtır ve yangın çıkarabilir.
+? Arkasındaki aracın geçmek istediğini anlayan sürücünün hızını sabit tutup sağda kalması hangi davranıştır?
++ Yardımlaşma
+- İnatlaşma
+- Umursamazlık
+- Gösteriş
+! Geçişi kolaylaştırmak, iki sürücünün de güvenliği için iş birliği yapmaktır.
+? Tartışma çıkaran bir sürücüyle göz göze gelen kişinin en doğru tutumu hangisidir?
++ Tartışmaya girmeden yoluna devam etmek
+- Aracından inip karşısına çıkmak
+- El hareketiyle cevap vermek
+- Önüne geçip fren yapmak
+! Karşılık vermek olayı büyütür. Uzaklaşmak ve tehlike sürerse 112'yi aramak güvenlidir.

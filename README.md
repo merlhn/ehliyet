@@ -2,7 +2,7 @@
 
 **Türkiye ehliyet (sürücü belgesi) sınavına ücretsiz hazırlık platformu.**
 
-MEB MTSK müfredatına uygun 50 ders notu, 80 hap bilgi, 300 soru (200 çıkmış + 100 özgün) ve gerçek formatta 6 deneme sınavı. Reklamsız, açık kaynak.
+MEB MTSK müfredatına uygun 50 ders notu, 80 hap bilgi, 500 soru (200 çıkmış + 300 özgün) ve gerçek formatta 10 deneme sınavı. Reklamsız, açık kaynak.
 
 🌐 **Site:** [ehliyet.digital](https://ehliyet.digital)
 📄 **LLM dizini:** [llms.txt](https://ehliyet.digital/llms.txt) · [llms-full.txt](https://ehliyet.digital/llms-full.txt)
@@ -196,7 +196,7 @@ python3 -m http.server 8000
 ├── mcp/                        MCP sunucusu + veri dosyaları
 ├── assets/js/sinav-kayit.js   Süren sınavı 24 saat saklar
 ├── assets/js/sonraki-adim.js   Sonuç ekranı ve panelde tek sonraki adım + sınav tarihi sorusu
-├── assets/js/questions-*.js    Soru bankaları (1-4 MEB çıkmış, 5-6 kendi hazırladığımız)
+├── assets/js/questions-*.js    Soru bankaları (1-4 MEB çıkmış, 5-10 kendi hazırladığımız)
 ├── tools/                      Üretici scriptler
 │   ├── schema-uret.py          JSON-LD yapısal veri
 │   ├── sitemap-uret.py         sitemap.xml
@@ -210,7 +210,7 @@ python3 -m http.server 8000
 │   ├── konu-listesi-uret.py    Konu listeleri ve ders özetleri (sınav konuları, ders hub'ları; lessons-nav.js'ten)
 │   ├── yil-guncelle.py         1 Ocak'ta başlıklardaki yılı yeniler (ücret sayfaları --veri ile)
 │   ├── soru-kontrol.py         Soru bankalarını yayından önce denetler (dağılım, seçenek, açıklama, benzerlik)
-│   ├── soru-banka/             Kendi hazırladığımız sınavların kaynağı (sinav-5-6.py → questions-5/6.js)
+│   ├── soru-banka/             Kendi hazırladığımız sınavların kaynağı (sinav-5-6.py, sinav-7-10.py → questions-5…10.js)
 │   ├── bilgi-sayfa-uret.py     Yaş/puan hesaplama, ehliyet sınıfları ve gerekli belgeler sayfaları
 │   ├── mini-test-ekle.py       Ders, hap, soru ve konu sayfalarına 5 soruluk mini test (sayfa üreticilerinden sonra, banner-ekle'den önce)
 │   ├── banner-ekle.py          Header üstü deneme sınavı banner'ı (zincirin en sonunda çalışır)

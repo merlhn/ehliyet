@@ -67,9 +67,9 @@ window.QUESTIONS = [
     note:`Yerleşim yeri içinde otomobiller için azami hız 50 km/s'tir.` },
 
   { n:14, section:"Trafik ve Çevre",
-    stem:`Aksine bir işaret yoksa otoyolda otomobil için azami hız saatte kaç kilometredir?`,
-    options:[`90`,`100`,`110`,`120`], correct:3,
-    note:`Otoyolda otomobil için azami hız 120 km/s'tir.` },
+    stem:`Aksine bir işaret yoksa devlet otoyollarında otomobil için azami hız saatte kaç kilometredir?`,
+    options:[`90`,`100`,`110`,`130`], correct:3,
+    note:`Devlet otoyollarında otomobil için azami hız 130, yap-işlet-devret otoyollarında 140 km/s'tir.` },
 
   { n:15, section:"Trafik ve Çevre",
     stem:`Aksine bir işaret yoksa bölünmüş yolda otomobil için azami hız saatte kaç kilometredir?`,

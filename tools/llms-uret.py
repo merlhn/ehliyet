@@ -127,6 +127,8 @@ satirlar.append(f"- Deneme Sınavı (girişsiz başlanır, sonuç ücretsiz üye
 satirlar.append(f"- Ehliyet Fiyatları 2026-2027 (harç, sınav ve kurs ücretleri): {BASE}/ehliyet-fiyatlari/")
 for _k, _a in (("ilk-yardim", "İlk Yardım"), ("trafik-ve-cevre", "Trafik ve Çevre"), ("arac-teknigi", "Araç Tekniği"), ("trafik-adabi", "Trafik Adabı")):
     satirlar.append(f"- {_a} çıkmış sorular: {BASE}/ehliyet-sinav-sorulari/{_k}/")
+for _p in sorted((ROOT / "ehliyet-sinav-sorulari").glob("test-*"), key=lambda p: int(p.name[5:])):
+    satirlar.append(f"- Test {_p.name[5:]} (50 özgün soru, cevap ve açıklama): {BASE}/ehliyet-sinav-sorulari/{_p.name}/")
 satirlar.append(f"- Ehliyet Nasıl Alınır: {BASE}/ehliyet-nasil-alinir/")
 satirlar.append(f"- Sınav Konuları: {BASE}/ehliyet-sinav-konulari/")
 satirlar.append(f"- Direksiyon Sınavı: {BASE}/direksiyon-sinavi/")
