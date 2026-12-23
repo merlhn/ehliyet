@@ -594,6 +594,7 @@
 </div>
 
 <script src="/assets/js/sinav-kayit.js"></script>
+<script src="/assets/js/sonraki-adim.js"></script>
 <script>
 let Q = [];
 const LETTERS = ["A","B","C","D"];
@@ -771,7 +772,7 @@ function resultHTML(){
         <div class="stat p"><b>${s.points}</b>Puan</div>
       </div>
       ${sectionBreakdownHTML()}
-      ${window.siradakiHTML?.() ?? ''}
+      ${window.sonrakiAdimHTML?.() ?? ''}
       <p style="color:var(--muted);margin:8px 0 2px">Geçme koşulu: en az ${PASS_CORRECT} doğru (100 üzerinden 70 puan).</p>
       <p style="color:#444;max-width:660px;margin:12px auto 4px;font-size:13px;line-height:1.6;background:#f6f7f9;border:1px solid var(--line);border-radius:10px;padding:14px 18px;text-align:left">
         <b>Puanlama:</b> Ehliyet sınavında yanlış cevaplar doğru yanıtları silmez veya puanınızı düşürmez. Sınavda 50 soru sorulur ve her sorunun puan değeri 2'dir. Başarılı olmak için en az 35 doğru yaparak 70 puan almanız yeterlidir. Yanlış cevaplarınız net sayınızı etkilemediği için, emin olmadığınız sorularda boş bırakmak yerine şansınızı denemeniz önerilir.

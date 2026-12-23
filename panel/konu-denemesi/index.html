@@ -240,14 +240,35 @@
 <script src="/assets/js/questions-6.js"></script>
 <script>window.TUM_SORULAR.push(...window.QUESTIONS.map(q => ({...q, sn: 6})));</script>
 <script src="/assets/js/sinav-kayit.js"></script>
+<script src="/assets/js/sonraki-adim.js"></script>
 <script>
 const KONULAR = {'ilk-yardim':'İlk Yardım','trafik-ve-cevre':'Trafik ve Çevre','arac-teknigi':'Araç Tekniği','trafik-adabi':'Trafik Adabı'};
 const KONU = KONULAR[new URLSearchParams(location.search).get('k')] ? new URLSearchParams(location.search).get('k') : null;
 if (!KONU) location.replace('/panel/?g=sinavlar');
-const Q = KONU ? window.TUM_SORULAR.filter(q => q.section === KONULAR[KONU]) : [];
+// ?n=10: sonraki adım kartının kısa turu. x=1-2: soruları alınmayacak sınavlar.
+const TUR = new URLSearchParams(location.search).get('n') === '10';
+const SINAV_ADI = KONU ? KONULAR[KONU] + (TUR ? ' 10 Soru' : ' Denemesi') : '';
+const Q = KONU ? sorulariSec(window.TUM_SORULAR.filter(q => q.section === KONULAR[KONU])) : [];
+function sorulariSec(havuz){
+  if (!TUR) return havuz;
+  const kimlik = q => q.sn + '-' + q.n, anahtar = 'ehliyet-tur-sorular:' + KONU;
+  // Yarım kalan tur aynı sorularla açılır (cevapları sinav-kayit.js saklar).
+  try {
+    if (localStorage.getItem('ehliyet-suren-sinav:' + SINAV_ADI)) {
+      const eski = JSON.parse(localStorage.getItem(anahtar) || '[]').map(k => havuz.find(q => kimlik(q) === k)).filter(Boolean);
+      if (eski.length === 10) return eski;
+      localStorage.removeItem('ehliyet-suren-sinav:' + SINAV_ADI);
+    }
+  } catch(_){}
+  const haric = (new URLSearchParams(location.search).get('x') || '').split('-').map(Number);
+  const secim = havuz.filter(q => !haric.includes(q.sn));
+  for (let i = secim.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [secim[i], secim[j]] = [secim[j], secim[i]]; }
+  const on = secim.slice(0, 10);
+  try { localStorage.setItem(anahtar, JSON.stringify(on.map(kimlik))); } catch(_){}
+  return on;
+}
 const LETTERS = ["A","B","C","D"];
 const PASS_CORRECT = Math.ceil(Q.length * 0.7); // yüzde 70
-const SINAV_ADI = KONU ? KONULAR[KONU] + ' Denemesi' : '';
 if (KONU) { document.title = SINAV_ADI + ' — ehliyet.digital'; document.querySelector('.h-title').textContent = SINAV_ADI; }
 const DURATION = Q.length * 54;  // soru başına 54 sn
 
@@ -421,7 +442,7 @@ function resultHTML(){
         <div class="stat p"><b>${s.points}</b>Puan</div>
       </div>
       ${sectionBreakdownHTML()}
-      ${window.siradakiHTML?.() ?? ''}
+      ${window.sonrakiAdimHTML?.() ?? ''}
       <p style="color:var(--muted);margin:8px 0 2px">Geçme koşulu: en az ${PASS_CORRECT} doğru (100 üzerinden 70 puan).</p>
       <div class="row">
         <button class="nav-btn next" onclick="restart()">Tekrar Başla</button>
@@ -510,6 +531,7 @@ function exitExam(){
 }
 function restart(){
   window.surenSil?.();
+  if (TUR) { window.SINAV_DEVAM_EDIYOR = false; location.reload(); return; }
   _examStarted=false;
   answers=new Array(Q.length).fill(null);
   cur=0; finished=false; remaining=DURATION;

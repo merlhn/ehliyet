@@ -182,6 +182,7 @@
   .hap-icerik .hap-list{display:flex;flex-direction:column;gap:10px}
   .hap-icerik .hap{display:flex;align-items:baseline;gap:14px;font-size:15px;line-height:1.65;color:#3a3d42}
   .hap-icerik .hap-num{font-family:'Geist Mono',monospace;font-size:12px;color:var(--muted);flex-shrink:0;min-width:22px}
+  .hap-icerik .hap-detay{display:none}
   .hap-icerik .hap b{color:var(--fg);font-weight:600}
 
   /* ---- Skeleton loading ---- */
@@ -646,6 +647,8 @@
 </template>
 
 <script src="/assets/js/feedback.js" defer></script>
+<script src="/assets/js/sonraki-adim.js"></script>
+<script src="/assets/js/mini-test.js?v=2"></script>
 <script type="module">
 import { MENU_CSS, menuHTML } from '/assets/js/panel-menu.js';
 import { kullaniciDinle, profiliHazirla, cikisYap, oturumBekleniyorMu,
@@ -798,6 +801,7 @@ function kabuguKur() {
     return `
       <h1 class="hos-geldin">Hoş geldin, ${ad} 👋</h1>
       <p class="hos-alt">Ehliyet sınavına hazırlanmaya başla.</p>
+      <div id="sonraki-adim-yer"></div>
       <div class="hizli-erisim">
         <div class="he-kart" data-he="sinavlar">
           <h3>Deneme Sınavı</h3>
@@ -868,6 +872,7 @@ function kabuguKur() {
     // 3) Cache varsa hemen göster (stale-while-revalidate)
     if (_anasayfaCache) {
       veriRoot.innerHTML = veriHTMLOlustur(_anasayfaCache);
+      adimDoldur(_anasayfaCache);
       veriListenerEkle();
       return;
     }
@@ -879,6 +884,7 @@ function kabuguKur() {
       const denemeler = await denemeleriGetir(user.uid, 20);
       _anasayfaCache = denemeler;
       veriRoot.innerHTML = veriHTMLOlustur(denemeler);
+      adimDoldur(denemeler);
       veriListenerEkle();
     } catch (e) {
       console.error('Sonuçlar yüklenemedi:', e);
@@ -892,6 +898,11 @@ function kabuguKur() {
         anasayfaGoster();
       });
     }
+  }
+
+  function adimDoldur(denemeler) {
+    const yer = anasayfaRoot.querySelector('#sonraki-adim-yer');
+    if (yer) window.sonrakiAdimPanel?.(yer, denemeler);
   }
 
   function veriHTMLOlustur(denemeler) {
@@ -1041,6 +1052,15 @@ function kabuguKur() {
     kutu.querySelector('.yanlis-daha')?.addEventListener('click', () => { kutu.innerHTML = anahtarlar.map(kart).join(''); });
   }
 
+  // Ders ve hap metninin altına o konudan 5 soru (bkz. mini-test.js).
+  function miniTestEkle(icerik, konu) {
+    const s = document.createElement('section');
+    s.className = 'mini-test'; s.dataset.konu = konu; s.dataset.panel = '';
+    s.setAttribute('aria-label', 'Mini test');
+    icerik.after(s);
+    window.miniTestKur?.(s);
+  }
+
   const dersOnbellek = {};
   const derslerRoot = kabuk.querySelector('#dersler-root');
 
@@ -1132,6 +1152,7 @@ function kabuguKur() {
       icerikDiv.className = 'ders-icerik';
       icerikDiv.innerHTML = veri.govde;
       yukEl.replaceWith(icerikDiv);
+      miniTestEkle(icerikDiv, katId);
     } catch (err) {
       const yukEl = derslerRoot.querySelector('.ders-yukleniyor');
       if (!yukEl) return;
@@ -1198,7 +1219,8 @@ function kabuguKur() {
         if (bStart !== -1 && bEnd !== -1) {
           govde = html.slice(bStart + '<!-- BODY_START -->'.length, bEnd).trim();
         } else {
-          govde = '<p>İçerik bulunamadı.</p>';
+          // Hap kategori sayfalarında işaret yok; liste <main> içindeki .icerik bölümündedir.
+          govde = new DOMParser().parseFromString(html, 'text/html').querySelector('main .icerik')?.innerHTML || '<p>İçerik bulunamadı.</p>';
         }
         hapOnbellek[katId] = govde;
       }
@@ -1210,6 +1232,7 @@ function kabuguKur() {
       icerikDiv.className = 'hap-icerik';
       icerikDiv.innerHTML = govde;
       yukEl.replaceWith(icerikDiv);
+      miniTestEkle(icerikDiv, katId);
     } catch (err) {
       const yukEl = hapRoot.querySelector('.ders-yukleniyor');
       if (!yukEl) return;

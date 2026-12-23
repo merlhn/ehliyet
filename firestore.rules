@@ -18,6 +18,14 @@ service cloud.firestore {
       return girisYapmis() && request.auth.uid == uid;
     }
 
+    // Gerçek sınav tarihi: 'YYYY-AA-GG' ya da 'belirsiz'. Alan yoksa geçerli sayılır.
+    function sinavTarihiGecerli() {
+      let d = request.resource.data;
+      return d.get('sinavTarihi', 'belirsiz') is string
+        && d.get('sinavTarihi', 'belirsiz').matches('^(belirsiz|[0-9]{4}-[0-9]{2}-[0-9]{2})$')
+        && d.get('sinavTarihiAt', request.time) is timestamp;
+    }
+
     // ---- Profil ----
     // Kullanıcı kendi profilini okur ve günceller. Yalnızca beyaz listedeki
     // alanlar yazılabilir; ileride 'rol' veya 'premium' gibi bir alan eklenirse
@@ -30,12 +38,16 @@ service cloud.firestore {
       // değiştiremez. Profildeki e-posta ile giriş yapılan hesap hep aynı kalır.
       allow create: if sahibi(uid)
         && request.resource.data.keys().hasOnly(
-             ['email', 'ad', 'soyad', 'telefon', 'ehliyetTuru', 'fotoUrl', 'olusturulmaAt', 'sonGirisAt'])
+             ['email', 'ad', 'soyad', 'telefon', 'ehliyetTuru', 'fotoUrl', 'olusturulmaAt', 'sonGirisAt',
+              'sinavTarihi', 'sinavTarihiAt'])
+        && sinavTarihiGecerli()
         && request.resource.data.email == request.auth.token.email;
 
       allow update: if sahibi(uid)
         && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['ad', 'soyad', 'telefon', 'ehliyetTuru', 'fotoUrl', 'sonGirisAt']);
+             .hasOnly(['ad', 'soyad', 'telefon', 'ehliyetTuru', 'fotoUrl', 'sonGirisAt',
+                       'sinavTarihi', 'sinavTarihiAt'])
+        && sinavTarihiGecerli();
 
       // Hesabı Sil (Panel › Ayarlar) önce denemeleri, sonra bu belgeyi siler,
       // en son Auth hesabını. KVKK silme hakkı: kullanıcı kendi verisini

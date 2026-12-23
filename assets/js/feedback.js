@@ -11,7 +11,7 @@
 
   window.addEventListener('deneme-kaydedildi', function (e) {
     if (!e.detail || e.detail.sayi !== 1 || gosterildi()) return;
-    setTimeout(ac, 2500);
+    setTimeout(ac, 15000); // önce sonraki adım kartı ve sınav tarihi sorusu görülsün
   });
 
   function ac() {
@@ -28,33 +28,27 @@
       '.ia-yildiz{display:flex;gap:6px}' +
       '.ia-yildiz button{border:0;background:none;padding:2px;cursor:pointer;color:#d6d8db}' +
       '.ia-yildiz button.dolu{color:#f59e0b}' +
-      '.ia-cip{display:flex;flex-wrap:wrap;gap:8px}' +
-      '.ia-cip button{font:inherit;font-size:13.5px;padding:7px 12px;border:1px solid #d6d8db;border-radius:999px;background:#fff;cursor:pointer;color:#08090a}' +
-      '.ia-cip button.secili{border-color:#08090a;background:#08090a;color:#fff}' +
       '.ia-kutu textarea{width:100%;min-height:70px;box-sizing:border-box;font:inherit;font-size:14px;padding:10px;border:1px solid #d6d8db;border-radius:10px;resize:vertical}' +
       '.ia-alt{display:flex;justify-content:flex-end;gap:10px}' +
       '.ia-btn{font:inherit;font-size:13.5px;font-weight:500;padding:9px 16px;border-radius:999px;border:1px solid #08090a;background:#08090a;color:#fff;cursor:pointer}' +
       '.ia-btn:disabled{opacity:.4;cursor:default}' +
       '.ia-btn.ia-ikincil{background:#fff;color:#08090a;border-color:#ececec}';
     document.head.appendChild(css);
-    var puan = 0, ne = '';
-    var ZAMAN = ['Bu ay', '1-3 ay içinde', 'Daha sonra', 'Henüz belli değil'];
+    var puan = 0;
     var yildiz = '';
     for (var i = 1; i <= 5; i++) yildiz += '<button type="button" data-p="' + i + '" aria-label="' + i + ' yıldız"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>';
     var ort = document.createElement('div');
     ort.className = 'ia-ort';
     ort.setAttribute('role', 'dialog');
     ort.setAttribute('aria-modal', 'true');
-    ort.innerHTML = '<div class="ia-kutu"><h2>İlk denemen nasıl geçti?</h2><p>İki kısa soru. Cevapların siteyi geliştirmemize yardım ediyor.</p>' +
+    ort.innerHTML = '<div class="ia-kutu"><h2>İlk denemen nasıl geçti?</h2><p>Cevabın siteyi geliştirmemize yardım ediyor.</p>' +
       '<div class="ia-satir"><span class="ia-etiket">Bu deneme sınavı sana ne kadar faydalı oldu?</span><div class="ia-yildiz">' + yildiz + '</div></div>' +
-      '<div class="ia-satir"><span class="ia-etiket">Gerçek sınava ne zaman gireceksin?</span><div class="ia-cip">' +
-      ZAMAN.map(function (z) { return '<button type="button">' + z + '</button>'; }).join('') + '</div></div>' +
       '<div class="ia-satir"><label class="ia-etiket" for="iaYorum">Neyi eklememizi ya da düzeltmemizi istersin? <span style="font-weight:400;color:#6a6f76">(isteğe bağlı)</span></label><textarea id="iaYorum" maxlength="1500"></textarea></div>' +
       '<div class="ia-alt"><button type="button" class="ia-btn ia-ikincil" data-kapat>Şimdi değil</button><button type="button" class="ia-btn" data-gonder disabled>Gönder</button></div></div>';
     document.body.appendChild(ort);
     olay('ilk_deneme_anket_view');
     var gonder = ort.querySelector('[data-gonder]');
-    function guncelle() { gonder.disabled = !(puan || ne); }
+    function guncelle() { gonder.disabled = !puan; }
     ort.querySelectorAll('.ia-yildiz button').forEach(function (b) {
       b.addEventListener('click', function () {
         puan = +b.getAttribute('data-p');
@@ -62,24 +56,17 @@
         guncelle();
       });
     });
-    ort.querySelectorAll('.ia-cip button').forEach(function (b) {
-      b.addEventListener('click', function () {
-        ne = b.textContent;
-        ort.querySelectorAll('.ia-cip button').forEach(function (x) { x.classList.toggle('secili', x === b); });
-        guncelle();
-      });
-    });
     function kapat() { ort.remove(); }
     ort.querySelector('[data-kapat]').addEventListener('click', function () { olay('ilk_deneme_anket_dismiss'); kapat(); });
     gonder.addEventListener('click', function () {
       var yorum = (ort.querySelector('#iaYorum').value || '').trim();
-      var mesaj = '[İlk deneme anketi] Faydalı: ' + (puan || '-') + '/5 | Sınav: ' + (ne || '-') + ' | Yorum: ' + (yorum || '-');
+      var mesaj = '[İlk deneme anketi] Faydalı: ' + (puan || '-') + '/5 | Yorum: ' + (yorum || '-');
       gonder.disabled = true;
       gonder.textContent = 'Gönderiliyor...';
       import('/assets/js/firebase.js').then(function (m) {
         return m.geriBildirimKaydet({ mesaj: mesaj, email: '', puan: puan || null });
       }).then(function () {
-        olay('ilk_deneme_anket_submit', { rating: puan || 0, sinav_zamani: ne || '', has_message: !!yorum });
+        olay('ilk_deneme_anket_submit', { rating: puan || 0, has_message: !!yorum });
         ort.querySelector('.ia-kutu').innerHTML = '<h2>Teşekkürler!</h2><p>Cevabın bize ulaştı.</p><div class="ia-alt"><button type="button" class="ia-btn" data-tamam>Kapat</button></div>';
         ort.querySelector('[data-tamam]').addEventListener('click', kapat);
       }).catch(function (err) {

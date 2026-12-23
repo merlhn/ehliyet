@@ -1,9 +1,10 @@
 // Sayfa içi mini test: <section class="mini-test" data-konu="..."> içine o konudan 5 soru koyar.
 // Sorular /assets/data/mini-test.json'dan, bölüm görünür olmaya yaklaşınca yüklenir
 // (tools/mini-test-ekle.py üretir). Analytics: ilk cevapta mini_test_start, bitişte mini_test_complete.
-(function () {
-  var kok = document.querySelector('.mini-test[data-konu]');
+// Panel, dersi sayfaya sonradan koyduğu için window.miniTestKur(section) ile kurar.
+window.miniTestKur = function (kok) {
   if (!kok) return;
+  var PANEL = kok.hasAttribute('data-panel');
   var KONU = kok.getAttribute('data-konu');
   var AD = { 'ilk-yardim': 'İlk Yardım', 'trafik-ve-cevre': 'Trafik ve Çevre', 'arac-teknigi': 'Araç Tekniği', 'trafik-adabi': 'Trafik Adabı' };
   var ADET = 5, sorular = [], sira = 0, dogru = 0, basladi = false;
@@ -27,8 +28,11 @@
     '.mt-btn.mt-ikincil{background:#fff;color:#08090a;border-color:#ececec}' +
     '.mt-sonuc{margin:0 0 6px;font-size:22px;font-weight:600;color:#08090a}' +
     '.mt-not{margin:0;font-size:15px;line-height:1.6;color:#3a3d42}' +
+    '.mini-test.mt-dar{width:min(1044px,100% - 40px);margin:40px auto 56px;box-sizing:border-box}' +
     '@media(max-width:640px){.mini-test{padding:18px}}';
-  document.head.appendChild(css);
+  if (!document.getElementById('mini-test-css')) { css.id = 'mini-test-css'; document.head.appendChild(css); }
+  // Kategori sayfalarında <main> kenar boşluğu bırakmaz; kutu içerikle hizalanır.
+  if (kok.getBoundingClientRect().left < 8) kok.classList.add('mt-dar');
 
   function olay(ad, p) { try { typeof gtag === 'function' && gtag('event', ad, p); } catch (e) {} }
   function kacis(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
@@ -73,8 +77,8 @@
       : oran >= 0.6 ? 'Fena değil, ama sınavda geçmek için %70 gerekir. Konu testiyle eksiklerini kapat.'
       : 'Bu konuya biraz daha çalışmalısın. Ders notunu tekrar et, ardından konu testini çöz.';
     kok.innerHTML = '<p class="mt-sonuc">' + sorular.length + ' sorudan ' + dogru + ' doğru</p><p class="mt-not">' + not + '</p>' +
-      '<div class="mt-alt"><a class="mt-btn" href="/deneme-sinavi/#basla">50 soruluk Test 1\'i çöz</a>' +
-      '<a class="mt-btn mt-ikincil" href="/panel/konu-denemesi/?k=' + KONU + '" rel="nofollow">' + AD[KONU] + ' konu testi</a>' +
+      '<div class="mt-alt">' + (PANEL ? '' : '<a class="mt-btn" href="/deneme-sinavi/#basla">50 soruluk Test 1\'i çöz</a>') +
+      '<a class="mt-btn' + (PANEL ? '' : ' mt-ikincil') + '" href="/panel/konu-denemesi/?k=' + KONU + '" rel="nofollow">' + AD[KONU] + ' konu testi</a>' +
       '<button type="button" class="mt-btn mt-ikincil" data-tekrar>Yeni 5 soru</button></div>';
     kok.querySelector('[data-tekrar]').addEventListener('click', function () { basla(havuz); });
   }
@@ -98,4 +102,5 @@
     }, { rootMargin: '600px 0px' });
     io.observe(kok);
   } else yukle();
-})();
+};
+window.miniTestKur(document.querySelector('.mini-test[data-konu]'));

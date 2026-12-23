@@ -8,7 +8,7 @@ Ders, hap, soru ve konu soru sayfalarına o konudan 5 soruluk mini test ekler.
 2. Hedef sayfalara </main> öncesine işaretli bir blok koyar; blok varsa yeniler
    (idempotent). Sorular istemcide assets/js/mini-test.js ile yüklenir.
 
-Hedefler: dersler/<konu>/<ders>/, hap-bilgiler/<konu>/<hap>/, ehliyet-sinav-sorulari/<konu>/
+Hedefler: dersler/<konu>/ ve altındaki dersler, hap-bilgiler/<konu>/ ve altındaki haplar, ehliyet-sinav-sorulari/<konu>/
 ve soru/<slug>/ (konusu sayfadaki /ehliyet-sinav-sorulari/<konu>/ bağlantısından okunur).
 
 soru-sayfa-uret, hap-sayfa-uret gibi üreticiler sayfaları yeniden yazdığı için
@@ -42,14 +42,14 @@ def sorulari_topla():
             assert len(secenek) == 4 and 0 <= dogru < 4, (n, kok[:40])
             gorsel = re.search(r'media:\{type:"image", file:"([^"]+)"', blok)
             tum[f"{n}-{no}"] = {"k": KONULAR[bolum], "s": kok, "o": secenek, "c": dogru, **({"g": gorsel.group(1)} if gorsel else {})}
-            if "media:" not in blok:
+            if "media:" not in blok and "optionImages:" not in blok:  # şıkları görsel olan soru metinle çözülemez
                 veri[KONULAR[bolum]].append({"s": kok, "o": secenek, "c": dogru})
     return veri, tum
 
 
 def konu_bul(yol, html):
     parca = yol.relative_to(ROOT).parts
-    if parca[0] in ("dersler", "hap-bilgiler") and len(parca) == 4 and parca[1] in KONULAR.values():
+    if parca[0] in ("dersler", "hap-bilgiler") and len(parca) in (3, 4) and parca[1] in KONULAR.values():
         return parca[1]
     if parca[0] == "ehliyet-sinav-sorulari" and len(parca) == 3 and parca[1] in KONULAR.values():
         return parca[1]
