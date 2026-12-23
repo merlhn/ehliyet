@@ -107,7 +107,12 @@ acilis_css = """
   .sonuc-kilit .kilit-ikon{width:52px;height:52px;margin:0 auto 14px;border-radius:50%;background:#f3f4f6;color:#08090a;display:flex;align-items:center;justify-content:center}
   .sonuc-kilit h2{margin:0 0 8px;font-size:22px;font-weight:600;letter-spacing:-.02em}
   .sonuc-kilit>p{margin:0 0 20px;font-size:15px;line-height:1.6;color:#444}
-  .kilit-btn{background:#08090a;color:#fff;border:1px solid #08090a;border-radius:999px;padding:12px 22px;font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+  .kilit-onizleme{display:flex;gap:10px;margin:0 0 20px}
+  .kilit-onizleme span{flex:1;padding:12px 6px;border-radius:12px;background:#f6f7f9;font-size:12.5px;color:var(--muted)}
+  .kilit-onizleme b{display:block;font-size:22px;line-height:1.2;color:#08090a;filter:blur(3px)}
+  .sonuc-kilit>.kilit-not{margin:12px 0 0;font-size:13px;color:var(--muted)}
+  .kilit-btn{display:flex;width:100%;min-height:48px;align-items:center;justify-content:center;gap:10px;background:#08090a;color:#fff;border:1px solid #08090a;border-radius:999px;padding:12px 22px;font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+  .kilit-btn svg{flex-shrink:0;padding:3px;border-radius:50%;background:#fff;box-sizing:content-box}
   .kilit-btn:hover{background:#26282c}
   .kilit-btn:disabled{opacity:.6;cursor:default}
   .sonuc-kilit .kilit-hata{margin:12px 0 0;font-size:13.5px;color:#dc2626}
@@ -237,11 +242,14 @@ function kilitHTML(){
   const cevaplanan = answers.filter(a => a !== null).length;
   return `<div class="sonuc-kilit">
     <div class="kilit-ikon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
-    <h2>Sınavı tamamladın</h2>
-    <p>${Q.length} sorunun ${cevaplanan} tanesini cevapladın. Puanını, doğru ve yanlışlarını ve her sorunun doğru cevabını görmek için ücretsiz üye ol.</p>
-    <button type="button" class="kilit-btn" onclick="sonucIcinGiris(this)">Google ile devam et, sonucu gör</button>
-    <p class="kilit-hata" hidden>Giriş başlatılamadı. Lütfen tekrar dene.</p>
-    <ul class="kilit-madde"><li>Ücretsiz, reklamsız</li><li>Sonucun hesabına kaydedilir</li><li>3 farklı deneme sınavına daha erişebilir ve her konu ile ilgili konu deneme sınavlarını görebilirsin</li></ul>
+    <h2>Sonucun hazır</h2>
+    <p>${Q.length} sorunun ${cevaplanan} tanesini cevapladın. Geçip geçmediğini ve yanlışlarının doğru cevaplarını görmek için Google hesabınla devam et.</p>
+    <div class="kilit-onizleme" aria-hidden="true"><span><b>••</b>Puan</span><span><b>••</b>Doğru</span><span><b>••</b>Yanlış</span></div>
+    <button type="button" class="kilit-btn" onclick="sonucIcinGiris(this)"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Google ile sonucu gör</span></button>
+    <p class="kilit-not">Ücretsiz. Yeni şifre oluşturman gerekmez.</p>
+    <p class="kilit-hata" role="alert" hidden>Giriş tamamlanamadı. Sonucun duruyor, tekrar deneyebilirsin.</p>
+    <ul class="kilit-madde"><li>Puanın ve konu konu başarın</li><li>Her sorunun doğru cevabı</li><li>5 deneme sınavı daha</li></ul>
+    <p class="kilit-not">Şimdi giriş yapmazsan sonucun bu tarayıcıda 24 saat saklanır.</p>
   </div>`;
 }
 async function sonucuKaydet(user){
@@ -325,17 +333,32 @@ async function bekleyeniAc(b){
   render();
   if (fb && fb.auth.currentUser) sonucuAc(fb.auth.currentUser);
 }
-function sonucIcinGiris(btn){
+function kilitOlay(ad){ if (typeof gtag === 'function') gtag('event', ad, { exam_name: SINAV_ADI }); }
+async function sonucIcinGiris(btn){
   const hata = btn.parentNode.querySelector('.kilit-hata');
   hata.hidden = true; btn.disabled = true;
+  kilitOlay('kilit_giris_tikla');
   // auth-ui.js bu akıştan gelen yeni üyeyi standart_sign_up olarak saymaz.
   window.__girisAkisi = 'sinav1';
-  const giris = fb ? fb.girisYap().then(() => fb) : import('/assets/js/firebase.js').then(m => m.girisYap().then(() => m));
-  giris.then(m => sonucuAc(m.auth.currentUser)).catch(e => {
+  try {
+    const m = fb || await import('/assets/js/firebase.js');
+    try { await m.girisYap(); }
+    catch (e) {
+      // Tarayıcı açılır pencereyi engellediyse aynı sekmede girilir. Cevaplar localStorage'da;
+      // dönüşte bekleyeniAc kilidi, oturum gelince de sonucuAc sonucu açar.
+      const engellendi = ['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment'].includes(e?.code);
+      if (!engellendi || !m.girisYonlendir || !bekleyenOku()) throw e;
+      kilitOlay('kilit_giris_yonlendirme');
+      await m.girisYonlendir('sinav1');
+      return;
+    }
+    sonucuAc(m.auth.currentUser);
+  } catch (e) {
     window.__girisAkisi = null;
     btn.disabled = false;
-    if (e?.code !== 'auth/popup-closed-by-user' && e?.code !== 'auth/cancelled-popup-request') { console.error('Giriş başarısız:', e); hata.hidden = false; }
-  });
+    if (e?.code === 'auth/popup-closed-by-user' || e?.code === 'auth/cancelled-popup-request') { kilitOlay('kilit_giris_iptal'); return; }
+    console.error('Giriş başarısız:', e); hata.hidden = false; kilitOlay('kilit_giris_hata');
+  }
 }
 async function sinaviBaslat(){
   const btn = document.querySelector('[data-sinav]');
@@ -358,7 +381,6 @@ async function sinaviBaslat(){
   overlay.querySelector('.wrap').scrollTop = 0;
 }
 function kapat(){
-  if (finished && sonucKilitli) bekleyenSil(); // kişi kilit ekranından kendisi çıktı
   clearInterval(timerId);
   window.SINAV_DEVAM_EDIYOR = false;
   overlay.classList.remove('acik');
