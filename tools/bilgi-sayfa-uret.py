@@ -31,6 +31,7 @@ iskelet = re.sub(r"<!-- schema.org — .*?<!-- /schema.org -->\n", "", iskelet, 
 iskelet = re.sub(r'<style id="ust-banner-css">.*?</style>\n', "", iskelet, flags=re.S)
 iskelet = re.sub(r"<!-- ust-banner -->.*?<!-- /ust-banner -->\n", "", iskelet, flags=re.S)
 EK_CSS = """  /* Bilgi sayfaları: araç kartı, sonuç kutusu */
+  @media(max-width:640px){.tbl-kap table.tbl{min-width:0}.tbl th,.tbl td{white-space:normal;padding-left:8px;padding-right:8px;overflow-wrap:break-word}}
   .arac{margin:18px 0 22px;padding:20px;border:1px solid var(--line);border-radius:14px;background:#fafafa}
   .arac label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:500;color:var(--fg);max-width:320px}
   .arac input,.arac select{font:inherit;font-size:15px;padding:9px 10px;border:1px solid #d6d8db;border-radius:9px;background:#fff;color:var(--fg)}
@@ -456,7 +457,7 @@ SAYFALAR = [
       <h2>Kaçırmaman gereken süreler</h2>
       {tablo(["Aşama", "Süre"], [("Yazılı sınavda kalınca yeni randevu", "En erken 15 gün sonra, en geç 45 gün içinde"), ("Randevuyu değiştirme", "Sınavdan en az 3 gün önce"), ("Yazılı sınav haklarının kullanılması", "Grubun başladığı tarihten itibaren 90 gün içinde son randevu alınmalı"), ("Direksiyon eğitiminin tamamlanması", "Yazılı sınavı geçtikten sonra 90 gün"), ("Direksiyon sınavı ücretinin yatırılması", "Sınavdan 6 iş günü önce"), ("Dördüncü direksiyon sınavından sonra yeni dört hak için başvuru", "Sonucun açıklanmasından itibaren 60 gün")])}
       <h2>Sınav sonucu ne zaman açıklanır?</h2>
-      <p>E-sınav bilgisayarda yapılır; sonucunu salondan çıkınca, aynı gün alırsın. Direksiyon sınavının sonucunu komisyon sınav günü değerlendirme formuna işler, kursun seninle paylaşır.</p>
+      <p>E-sınav bilgisayarda yapılır; sonucunu salondan çıkınca, aynı gün alırsın. Direksiyon sınavının sonucunu komisyon sınav günü listeye yazar, kursun seninle paylaşır. Adım adım: <a class="inline" href="/ehliyet-sinav-sonucu/">ehliyet sınav sonucu öğrenme</a>.</p>
       <div class="cta-box">
         <p>Randevudan önce kendini dene: 50 soru, 45 dakika</p>
         <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
@@ -467,6 +468,107 @@ SAYFALAR = [
     ("Ehliyet sınavı hafta sonu mu yapılır?", "Yazılı sınav haftanın her günü yapılabilir. Direksiyon sınavı yönetmeliğe göre hafta sonları 07.00 ile 21.00 arasında yapılır."),
     ("Ehliyet sınavında kalırsam ne zaman yeniden girerim?", "Yazılı sınav için en erken 15 gün sonra yeni randevu alınır; 45 gün içinde başvurmazsan bir hakkın yanar. Direksiyon sınavı için kursta en az 2 saat ders aldıktan sonra ilçenin sonraki sınav döneminde girersin."),
     ("Ehliyet sınav yeri nasıl öğrenilir?", "Randevu alındığında sınav salonu, gün ve saat belli olur; bilgiyi kursun paylaşır."),
+)}""",
+    },
+    {
+        "yol": "ehliyet-yenileme",
+        "tarih": "2026-12-24",
+        "baslik": "Ehliyet Yenileme 2026-2027: Ücret, Belgeler, Randevu",
+        "aciklama": "Ehliyet yenileme ücreti 2026'da 2.115 TL. Süresi dolan, kayıp ve eski tip ehliyet nasıl yenilenir? Gerekli belgeler, randevu, ceza ve 2027 ücretleri.",
+        "h1": "Ehliyet Yenileme 2026-2027",
+        "kirinti": [("Ehliyet Fiyatları", "/ehliyet-fiyatlari/")],
+        "govde": f"""      <p class="lead">Yeni tip (2016 ve sonrası) ehliyeti yenilemek 2026'da <b>2.115 TL</b> tutar ve harç ödenmez. Randevu alıp nüfus müdürlüğüne kendin gidersin; yeni ehliyet adresine postayla gelir. Eski tip ehliyetler ise Kasım 2025'ten beri geçersizdir, onlarda harç da ödenir.</p>
+      <h2 id="ucret">Ehliyet yenileme ücreti ne kadar?</h2>
+      <p>Süre dolması, kayıp, çalıntı, yıpranma ya da soyadı değişikliği nedeniyle yenilenen yeni tip ehliyette ücret her sınıfta aynıdır:</p>
+      {tablo(["Kalem", "2026", "2027"], [("Değerli kağıt bedeli", "1.690 TL", "2.159,20 TL"), ("Vakıf payı", "425 TL", "Henüz açıklanmadı"), ("<b>Toplam</b>", "<b>2.115 TL</b>", "Henüz kesin değil")])}
+      <h3>Eski tip ehliyeti yenileme ücreti</h3>
+      <p>2016 öncesi verilen eski tip ehliyette sınıf harcı da ödenir. 2026 toplamları:</p>
+      {tablo(["Ehliyet sınıfı", "2026 toplam"], [("A1, A2, A, F", "4.354,90 TL"), ("B", "8.869,60 TL"), ("Diğer sınıflar (C, D, E gibi)", "13.386,20 TL")])}
+      <p>Harçlar 1 Ocak 2027'de %27,83 artar. Sınıflara göre yeni harçlar <a class="inline" href="/ehliyet-fiyatlari/">ehliyet fiyatları</a> sayfasında.</p>
+      <h2 id="nasil">Ehliyet nasıl yenilenir?</h2>
+      <ol>
+        <li><b>Sağlık raporu al.</b> Sağlık Bakanlığının yetkilendirdiği bir sağlık kuruluşundan sürücü sağlık raporu alınır.</li>
+        <li><b>Ücreti yatır.</b> Değerli kağıt bedeli (ve varsa harç) vergi dairesi vezneleri, anlaşmalı bankalar ya da PTT'ye; vakıf payı anlaşmalı bankalara yatırılır.</li>
+        <li><b>Randevu al.</b> <a class="inline" href="https://randevu.nvi.gov.tr" target="_blank" rel="noopener">randevu.nvi.gov.tr</a>, e-Devlet, NVİ Mobil ya da ALO 199 üzerinden alınır.</li>
+        <li><b>Nüfus müdürlüğüne git.</b> Başvuruyu kendin yaparsın, vekaletle yapılamaz. Randevuna 60 dakikadan fazla gecikirsen başvurun alınmaz.</li>
+        <li><b>Geçici belgeyi iste.</b> Yeni ehliyetin gelene kadar araç kullanabilmen için 15 gün geçerli geçici belge verilebilir.</li>
+      </ol>
+      <p>Yeni ehliyet, başvuruda verdiğin adrese PTT ile gelir; gönderim için ayrıca ücret ödenmez.</p>
+      <h2 id="belgeler">Ehliyet yenileme için gerekli belgeler</h2>
+      <ul>
+        <li>Kimlik belgesi</li>
+        <li>Mevcut ehliyet (kayıp ya da çalıntı değilse)</li>
+        <li>Sürücü sağlık raporu</li>
+        <li>1 adet biyometrik fotoğraf (son 6 ay içinde çekilmiş)</li>
+        <li>Kan grubunu gösteren belge ya da sözlü veya yazılı beyan</li>
+      </ul>
+      <p>Ücretin ödendiği ve adli sicil kaydı sistemden kontrol edilir; bunlar için belge götürmene gerek yok. İlk kez ehliyet alacaklar için liste farklıdır: <a class="inline" href="/ehliyet-icin-gerekli-belgeler/">ehliyet için gerekli belgeler</a>.</p>
+      <h2 id="sure">Ehliyet kaç yılda bir yenilenir?</h2>
+      {tablo(["Ehliyet sınıfı", "Geçerlilik süresi"], [("M, A1, A2, A, B1, B, BE, F, G", "10 yıl"), ("C1, C1E, C, CE, D1, D1E, D, DE", "5 yıl")])}
+      <p>1 Ocak 2016'da verilen ilk yeni tip B sınıfı ehliyetlerin süresi 1 Ocak 2026'da doldu. 2017'de alınan B sınıfı ehliyetlerin süresi de 2027'de dolar. Son geçerlilik tarihi ehliyetin ön yüzünde, 4b numaralı satırda yazar.</p>
+      <p><b>65 yaş üstü için yeni kural var mı?</b> Haberlerde 65 yaşını geçenlerin ehliyetini 3 yılda bir yenileyeceği yazıyor. Bu, Meclis'e sunulmuş bir kanun teklifidir. 24 Aralık 2026 itibarıyla yürürlüğe girdiğini gösteren resmî bir metin bulamadık.</p>
+      <h2 id="ceza">Süresi dolmuş ehliyetle araç kullanmanın cezası</h2>
+      <p>Süresi biten ehliyetle araç kullanana 2026'da <b>4.712 TL</b> para cezası kesilir ve ehliyet geri alınır. Eski tip ehliyetle araç kullananlar için de aynı kanun maddesi uygulanır.</p>
+      <h2 id="kayip">Kayıp ya da çalınan ehliyet nasıl yenilenir?</h2>
+      <p>Adımlar aynıdır, yalnızca eski ehliyet istenmez. Kayıp bildirimini e-Devlet'teki <a class="inline" href="https://www.turkiye.gov.tr/nvv-surucu-belgesi-kayip-bildirimi" target="_blank" rel="noopener">Sürücü Belgesi Kayıp Bildirimi</a> hizmetinden yapabilirsin. Ücret 2026'da yine 2.115 TL'dir.</p>
+      <h2>Yenilemede sınav var mı?</h2>
+      <p>Hayır. Yenilemede yazılı sınava ya da direksiyon sınavına girilmez, kursa gidilmez. Yeni bir sınıf eklemek istersen direksiyon eğitimi ve sınavı gerekir: <a class="inline" href="/ehliyet-siniflari/">ehliyet sınıfları</a>.</p>
+      <p>Kaynaklar: <a class="inline" href="https://www.nvi.gov.tr/sss-surucu-belgeleri-hizmetleri" target="_blank" rel="noopener">Nüfus ve Vatandaşlık İşleri, sürücü belgesi soruları</a> ve Karayolları Trafik Yönetmeliği madde 87.</p>
+      <div class="cta-box">
+        <p>Yakının ilk ehliyetini mi alacak? 50 soruluk denemeyle başlasın</p>
+        <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
+        <a class="btn btn-outline" href="/ehliyet-nasil-alinir/">Ehliyet Nasıl Alınır?</a>
+      </div>
+{sss(
+    ("Ehliyet yenileme ücreti ne kadar?", "Yeni tip ehliyette 2026 ücreti 2.115 TL'dir: 1.690 TL değerli kağıt bedeli ve 425 TL vakıf payı. Eski tip B sınıfı ehliyette harçla birlikte 8.869,60 TL ödenir."),
+    ("2027 ehliyet yenileme ücreti belli oldu mu?", "Kısmen. Değerli kağıt bedeli 2027'de 2.159,20 TL olur. Vakıf payı 24 Aralık 2026 itibarıyla açıklanmadı; bu yüzden toplam henüz kesin değil."),
+    ("Eski tip ehliyet hâlâ geçerli mi?", "Hayır. Eski tip ehliyetler Kasım 2025'ten beri geçersiz. Nüfus müdürlüğüne başvurup sınıf harcı, değerli kağıt bedeli ve vakıf payını ödeyerek yeni tip ehliyet alınabilir."),
+    ("Ehliyet yenileme nereden yapılır?", "Randevu alınarak nüfus müdürlüğünden yapılır. Randevu randevu.nvi.gov.tr, e-Devlet, NVİ Mobil ya da ALO 199 üzerinden alınır."),
+    ("Ehliyet süresi dolmadan yenilenir mi?", "Kayıp, çalıntı, kimlik bilgisi değişikliği, kartın kırılması ya da sınıf eklenmesi gibi bir neden varsa süresi dolmadan da değiştirilebilir."),
+)}""",
+    },
+    {
+        "yol": "ehliyet-sinav-sonucu",
+        "tarih": "2026-12-24",
+        "baslik": "Ehliyet Sınav Sonucu Öğrenme: E-Sınav ve Direksiyon",
+        "aciklama": "Ehliyet e-sınav sonucu aynı gün esinav.meb.gov.tr'de e-Devlet girişiyle öğrenilir. Direksiyon sınav sonucu, itiraz süresi, sertifika ve sonraki adımlar.",
+        "h1": "Ehliyet Sınav Sonucu Nasıl Öğrenilir?",
+        "kirinti": [],
+        "govde": f"""      <p class="lead">Yazılı sınav (e-sınav) sonucunu sınavdan çıkınca salondaki bilgisayardan ya da <b>esinav.meb.gov.tr</b> adresinden öğrenirsin. Direksiyon sınavının sonucunu kursundan öğrenirsin; geçtiysen sertifikan <b>e-Devlet</b>'te görünür.</p>
+      {tablo(["Sınav", "Sonuç nerede?", "Ne zaman?"], [("Yazılı sınav (e-sınav)", "Salondaki bilgisayar, esinav.meb.gov.tr, kursun", "Aynı gün"), ("Direksiyon sınavı", "Kursun; geçtiysen e-Devlet'te sertifika", "Müdürlük sonucu sisteme işleyince")])}
+      <h2 id="e-sinav">E-sınav sonucu nasıl öğrenilir?</h2>
+      <ol>
+        <li><a class="inline" href="https://esinav.meb.gov.tr" target="_blank" rel="noopener">esinav.meb.gov.tr</a> adresini aç.</li>
+        <li>Üstteki <b>Sonuç Öğren</b> düğmesine bas.</li>
+        <li>e-Devlet ile giriş yap; sonucun listelenir.</li>
+      </ol>
+      <p>Giriş yaparken hata alırsan e-Devlet'te <b>İki Aşamalı Giriş</b> ayarını kontrol et. MEB'in sistemi sonucu göstermek için bu özelliğin açık olmasını istiyor.</p>
+      <p>Geçme notu 70'tir, yani 50 sorudan en az 35 doğru gerekir. Doğru sayını puana çevirmek için <a class="inline" href="/ehliyet-sinavi-puan-hesaplama/">puan hesaplama</a> sayfasını kullan.</p>
+      <h2 id="direksiyon">Direksiyon sınav sonucu nasıl öğrenilir?</h2>
+      <p>Komisyon sonuçları sınav günü listeye yazar. Millî Eğitim Müdürlüğü bu listeyi sistemde onaylar ve bir örneğini kursa verir. Bu yüzden sonucu en hızlı kursundan öğrenirsin.</p>
+      <p>Geçtiysen sürücü sertifikan e-Devlet'teki <a class="inline" href="https://www.turkiye.gov.tr/milli-egitim-motorlu-tasit-surucu-sertifikasi-sorgulama" target="_blank" rel="noopener">Motorlu Taşıt Sürücü Sertifikası Sorgulama</a> hizmetinde görünür. Hangi hatalarla kalındığı <a class="inline" href="/direksiyon-sinavi/">direksiyon sınavı rehberinde</a>.</p>
+      <h2 id="gectim">Sınavı geçtim, şimdi ne yapacağım?</h2>
+      {tablo(["Geçtiğin sınav", "Sonraki adım"], [("Yazılı sınav", "Direksiyon eğitimi; 90 gün içinde tamamlanmalı"), ("Direksiyon sınavı", "Harcı yatır, sağlık raporu ve fotoğrafla nüfus müdürlüğünden ehliyet başvurusu yap")])}
+      <p>Sertifika tek başına araç kullanma hakkı vermez; ehliyetini almadan trafiğe çıkma. 9 Temmuz 2022 ve sonrasında alınan sertifikalarda süre sınırı yoktur. Başvuruda istenenler: <a class="inline" href="/ehliyet-icin-gerekli-belgeler/">ehliyet için gerekli belgeler</a>.</p>
+      <h2 id="kaldim">Sınavdan kaldım, ne olacak?</h2>
+      <ul>
+        <li><b>Yazılı sınav:</b> En erken 15 gün sonra yeni randevu alırsın. 45 gün içinde başvurmazsan bir hakkın daha yanar.</li>
+        <li><b>Direksiyon sınavı:</b> Kursta en az 2 saat ders alıp ilçenin sonraki sınavına girersin.</li>
+      </ul>
+      <p>İkisinde de dört hakkın var. Ödenecek tutar: <a class="inline" href="/direksiyon-sinavi-ucreti/">sınavda kalınca ne ödenir?</a></p>
+      <h2 id="itiraz">E-sınav sonucuna itiraz</h2>
+      <p>MEB'in e-sınav kılavuzuna göre itiraz, sonucun yayımlanmasından itibaren <b>5 takvim günü</b> içinde dilekçeyle MEB Ölçme, Değerlendirme ve Sınav Hizmetleri Genel Müdürlüğüne yapılır. Dilekçeye itiraz ücretinin dekontu eklenir. Faksla yapılan itiraz kabul edilmez. Güncel ücreti kursundan öğren.</p>
+      <div class="cta-box">
+        <p>Yeniden mi gireceksin? 50 soruluk denemeyle eksiklerini gör</p>
+        <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
+        <a class="btn btn-outline" href="/ehliyet-sinav-sorulari/">Çıkmış Sorular</a>
+      </div>
+{sss(
+    ("Ehliyet sınav sonucu ne zaman açıklanır?", "Yazılı sınavın (e-sınav) sonucu aynı gün, sınav bitince öğrenilir. Direksiyon sınavının sonucu sınav günü listeye yazılır, Millî Eğitim Müdürlüğü onaylayınca sisteme işlenir."),
+    ("Direksiyon sınav sonucu e-Devlet'te görünür mü?", "Sınavı geçenlerin sürücü sertifikası e-Devlet'te görünür. Sertifika görünmüyorsa sonucu kursuna sor; henüz işlenmemiş ya da sınavdan kalınmış olabilir."),
+    ("Ehliyet sınav sonucu T.C. kimlik numarasıyla öğrenilir mi?", "MEB'in e-sınav sitesi artık e-Devlet girişi istiyor. Sonuç Öğren düğmesine basıp e-Devlet ile giriş yapman gerekir."),
+    ("Direksiyon sınavından kaldığımı nasıl anlarım?", "Bir kırmızı ya da iki sarı hata yapan aday kalır. Kesin sonucu kursundan öğrenirsin."),
+    ("Ehliyet sınavı sonucu kaç gün geçerli?", "Yazılı sınavı geçtikten sonra direksiyon eğitimini 90 gün içinde tamamlaman gerekir. 9 Temmuz 2022 ve sonrasında alınan sürücü sertifikasında süre sınırı yoktur."),
 )}""",
     },
 ]

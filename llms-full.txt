@@ -923,3 +923,5 @@ Alt başlıklar:
 - Direksiyon Sınavı: https://ehliyet.digital/direksiyon-sinavi/
 - Direksiyon Sınavı Ücreti 2027: https://ehliyet.digital/direksiyon-sinavi-ucreti/
 - Ehliyet Sınav Tarihleri 2027: https://ehliyet.digital/ehliyet-sinav-tarihleri/
+- Ehliyet Sınav Sonucu Öğrenme: https://ehliyet.digital/ehliyet-sinav-sonucu/
+- Ehliyet Yenileme: https://ehliyet.digital/ehliyet-yenileme/

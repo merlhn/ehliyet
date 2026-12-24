@@ -134,6 +134,8 @@ satirlar.append(f"- Sınav Konuları: {BASE}/ehliyet-sinav-konulari/")
 satirlar.append(f"- Direksiyon Sınavı: {BASE}/direksiyon-sinavi/")
 satirlar.append(f"- Direksiyon Sınavı Ücreti 2027: {BASE}/direksiyon-sinavi-ucreti/")
 satirlar.append(f"- Ehliyet Sınav Tarihleri 2027: {BASE}/ehliyet-sinav-tarihleri/")
+satirlar.append(f"- Ehliyet Sınav Sonucu Öğrenme: {BASE}/ehliyet-sinav-sonucu/")
+satirlar.append(f"- Ehliyet Yenileme: {BASE}/ehliyet-yenileme/")
 satirlar.append("")
 
 hedef = ROOT / "llms-full.txt"

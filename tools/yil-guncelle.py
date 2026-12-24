@@ -27,7 +27,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 HARIC = (".git", ".claude", "panel", "mcp", "node_modules", "tools")
 # Ücret içeren sayfalar: ehliyet-nasil-alinir ve direksiyon-sinavi de 2026 tutarlarını anar.
 VERI_SAYFALARI = {"ehliyet-fiyatlari", "ehliyet-nasil-alinir", "direksiyon-sinavi",
-                  "direksiyon-sinavi-ucreti", "ehliyet-sinav-tarihleri"}
+                  "direksiyon-sinavi-ucreti", "ehliyet-sinav-tarihleri", "ehliyet-yenileme"}
 
 # dosya -> yıl içeren başlık kalıpları ({y} yerine yıl gelir)
 KAYNAK_KALIPLARI = {
