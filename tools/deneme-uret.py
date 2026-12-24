@@ -380,7 +380,7 @@ site_footer = kes(pillar, '  <footer class="site-footer">', '  </footer>', dahil
 ga = kes(pillar, "<!-- Google tag (gtag.js) — sayfa yüklendikten sonra yüklenir -->", "</body>", dahil=False)
 ga = "<!-- Google tag (gtag.js) — sayfa yüklendikten sonra yüklenir -->" + ga
 
-TITLE = "Ehliyet Deneme Sınavı Çöz: 50 Soru, 45 Dakika | ehliyet.digital"
+TITLE = "Ehliyet Deneme Sınavı Çöz 2026-2027: Ücretsiz 50 Soru"
 DESC = ("Ücretsiz ehliyet deneme sınavı: MEB e-sınav formatında 50 soru, 45 dakika. Girişsiz başla;"
         " puanın ve çözümlü cevaplar ücretsiz üyelikle açılır.")
 assert len(DESC) <= 155, len(DESC)
@@ -400,7 +400,7 @@ html = f"""<!DOCTYPE html>
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ehliyet.digital">
-<meta property="og:title" content="Ehliyet Deneme Sınavı Çöz: 50 Soru, 45 Dakika">
+<meta property="og:title" content="Ehliyet Deneme Sınavı Çöz 2026-2027: Ücretsiz 50 Soru">
 <meta property="og:description" content="{DESC}">
 <meta property="og:url" content="https://ehliyet.digital/deneme-sinavi/">
 <meta property="og:locale" content="tr_TR">
@@ -410,7 +410,7 @@ html = f"""<!DOCTYPE html>
 <meta property="og:image:alt" content="ehliyet.digital — Ehliyet deneme sınavı">
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ehliyet Deneme Sınavı Çöz: 50 Soru, 45 Dakika">
+<meta name="twitter:title" content="Ehliyet Deneme Sınavı Çöz 2026-2027: Ücretsiz 50 Soru">
 <meta name="twitter:description" content="{DESC}">
 <meta name="twitter:image" content="https://ehliyet.digital/og-image.png">
 <meta name="twitter:image:alt" content="ehliyet.digital — Ehliyet deneme sınavı">

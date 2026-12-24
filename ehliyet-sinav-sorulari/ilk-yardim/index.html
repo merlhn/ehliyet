@@ -7,14 +7,14 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<title>İlk Yardım Ehliyet Sınav Soruları: 43 Çıkmış Soru ve Cevabı</title>
-<meta name="description" content="Ehliyet sınavında İlk Yardım bölümünden çıkmış 43 soru ve cevabı. Sınavda bu konudan 12 soru gelir. Soruları incele, ardından ücretsiz deneme sınavını çöz.">
+<title>Ehliyet İlk Yardım Çıkmış Sorular ve Cevapları 2026-2027</title>
+<meta name="description" content="İlk Yardım çıkmış sorular: 43 soru ve cevabı, girişsiz. Sınavda bu konudan 12 soru gelir. Cevaplarıyla çöz, istersen PDF olarak kaydet.">
 <link rel="canonical" href="https://ehliyet.digital/ehliyet-sinav-sorulari/ilk-yardim/">
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ehliyet.digital">
-<meta property="og:title" content="İlk Yardım Ehliyet Sınav Soruları: 43 Çıkmış Soru ve Cevabı">
-<meta property="og:description" content="Ehliyet sınavında İlk Yardım bölümünden çıkmış 43 soru ve cevabı. Sınavda bu konudan 12 soru gelir. Soruları incele, ardından ücretsiz deneme sınavını çöz.">
+<meta property="og:title" content="Ehliyet İlk Yardım Çıkmış Sorular ve Cevapları 2026-2027">
+<meta property="og:description" content="İlk Yardım çıkmış sorular: 43 soru ve cevabı, girişsiz. Sınavda bu konudan 12 soru gelir. Cevaplarıyla çöz, istersen PDF olarak kaydet.">
 <meta property="og:url" content="https://ehliyet.digital/ehliyet-sinav-sorulari/ilk-yardim/">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:image" content="https://ehliyet.digital/og-image.png">
@@ -23,8 +23,8 @@
 <meta property="og:image:alt" content="ehliyet.digital — İlk Yardım sınav soruları">
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="İlk Yardım Ehliyet Sınav Soruları: 43 Çıkmış Soru ve Cevabı">
-<meta name="twitter:description" content="Ehliyet sınavında İlk Yardım bölümünden çıkmış 43 soru ve cevabı. Sınavda bu konudan 12 soru gelir. Soruları incele, ardından ücretsiz deneme sınavını çöz.">
+<meta name="twitter:title" content="Ehliyet İlk Yardım Çıkmış Sorular ve Cevapları 2026-2027">
+<meta name="twitter:description" content="İlk Yardım çıkmış sorular: 43 soru ve cevabı, girişsiz. Sınavda bu konudan 12 soru gelir. Cevaplarıyla çöz, istersen PDF olarak kaydet.">
 <meta name="twitter:image" content="https://ehliyet.digital/og-image.png">
 <meta name="twitter:image:alt" content="ehliyet.digital — İlk Yardım sınav soruları">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -67,6 +67,16 @@
   .hero-actions{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
 
   /* Sections */
+  .testler{max-width:1100px;margin:0 auto;padding:8px 28px 40px}
+  .testler h2{margin:0 0 8px;font-size:24px;font-weight:600;letter-spacing:-.02em}
+  .testler h3{margin:28px 0 8px;font-size:18px;font-weight:600;letter-spacing:-.015em}
+  .test-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:14px 0}
+  .test-kart{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--fg);transition:.15s}
+  .test-kart:hover{border-color:#c8c8c8;background:#fafafa}
+  .test-kart b{font-size:16px;font-weight:600}
+  .test-kart span{font-size:13.5px;color:var(--muted)}
+  .test-kart .test-etiket{align-self:flex-start;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:#f1f2f4;color:#3a3d42;margin-bottom:4px}
+  .test-kart .test-etiket.test-acik{background:#dcfce7;color:#166534}
   .icerik{max-width:1100px;margin:0 auto;padding:0 28px 48px}
   .soru-grup{padding:32px 0;border-top:1px solid var(--line)}
   .soru-grup h2{margin:0 0 8px;font-size:24px;font-weight:600;letter-spacing:-.025em}
@@ -146,6 +156,7 @@
     .nav a{font-size:11px}
     .hero{padding:52px 20px 40px}
     .icerik{padding:0 20px 36px}
+    .testler{padding:4px 20px 32px}
     .cta-inner{padding:44px 22px}
     .marka img{width:22px;height:22px}
     .foot-wrap{gap:26px}
@@ -175,6 +186,12 @@
   .konu-nav{display:flex;flex-wrap:wrap;gap:8px}
   .konu-nav a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13.5px;color:var(--fg);text-decoration:none}
   .konu-nav a[aria-current]{background:#08090a;color:#fff;border-color:#08090a}
+  .sopt,.sopt:hover{cursor:default;background:none}
+  @media print{
+    header,.ust-banner,.hero-actions,.cta,.site-footer,.mini-test,.breadcrumb,.yazdir,#sorular,.konu-nav,.ders-liste,.gizle-yazdir{display:none!important}
+    .soru{break-inside:avoid}
+    .soru-cevap summary{display:none}
+  }
 </style>
 <!-- schema.org — tools/schema-uret.py tarafından üretilir, elle düzenlenmez -->
 <script type="application/ld+json">
@@ -183,8 +200,8 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "name": "İlk Yardım Ehliyet Sınav Soruları",
-      "description": "Ehliyet sınavında İlk Yardım bölümünden çıkmış 43 soru ve cevabı. Sınavda bu konudan 12 soru gelir. Soruları incele, ardından ücretsiz deneme sınavını çöz.",
+      "name": "İlk Yardım Çıkmış Sorular ve Cevapları",
+      "description": "İlk Yardım çıkmış sorular: 43 soru ve cevabı, girişsiz. Sınavda bu konudan 12 soru gelir. Cevaplarıyla çöz, istersen PDF olarak kaydet.",
       "url": "https://ehliyet.digital/ehliyet-sinav-sorulari/ilk-yardim/",
       "inLanguage": "tr-TR",
       "isPartOf": {
@@ -237,7 +254,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "İlk Yardım Ehliyet Sınav Soruları",
+          "name": "İlk Yardım Çıkmış Sorular ve Cevapları",
           "item": "https://ehliyet.digital/ehliyet-sinav-sorulari/ilk-yardim/"
         }
       ]
@@ -268,11 +285,11 @@
       <nav class="breadcrumb" aria-label="Gezinme">
         <a href="/">Ana Sayfa</a> <span class="sep">›</span> <a href="/ehliyet-sinav-sorulari/">Ehliyet Sınav Soruları</a> <span class="sep">›</span> <span>İlk Yardım</span>
       </nav>
-      <h1>İlk Yardım Ehliyet Sınav Soruları</h1>
+      <h1>İlk Yardım Çıkmış Sorular ve Cevapları</h1>
       <p>Ehliyet sınavında İlk Yardım bölümünden <b>12 soru</b> gelir. Sorular temel yaşam desteği, kanamalar, kırık-çıkık, şok ve koma pozisyonları, taşıma teknikleri ve hava yolu açma gibi konulardan çıkar. Çoğu soru sayı, sıra ya da pozisyon adı sorar; ezber gerektiren ama kısa sürede toplanan bir bölümdür.</p>
       <div class="hero-actions">
         <a class="btn btn-primary btn-lg" href="/deneme-sinavi/#basla">Deneme Sınavına Başla</a>
-        <a class="btn btn-outline btn-lg" href="#sorular">43 soruyu incele</a>
+        <a class="btn btn-outline btn-lg" href="#cevapli">Soruları Gör</a>
       </div>
       <div class="ozet" aria-label="Özet">
         <div><b>12</b><span>sınavda soru</span></div>
@@ -282,7 +299,102 @@
     </div>
 
     <div class="icerik">
-      <section class="soru-grup">
+      <section class="soru-grup" id="cevapli">
+        <h2>İlk Yardım soruları ve cevapları</h2>
+        <p class="grup-desc">MEB e-sınavında çıkmış 12 soru, şıkları ve cevabıyla. Önce kendin çöz, sonra cevabı aç.</p>
+        <p class="yazdir"><button type="button" class="btn btn-outline" onclick="document.querySelectorAll('.soru-cevap').forEach(function(d){d.open=true});window.print()">Yazdır ya da PDF olarak kaydet</button></p>
+        <div class="soru">
+          <p class="soru-stem"><span class="soru-no">1.</span> I. Ambulans ekiplerince müdahale yapılması
+II. Olay yerinde, ilk yardımcı tarafından temel yaşam desteği yapılması
+III. Hastane acil servislerinde müdahale yapılması
+IV. Sağlık kuruluşuna haber verilmesi
+
+Hayat kurtarma zinciri halkalarının doğru sıralaması hangisinde verilmiştir?</p>
+          <div class="soru-opts"><div class="sopt"><span class="sl">A)</span> I - III - II - IV</div><div class="sopt"><span class="sl">B)</span> II - III - I - IV</div><div class="sopt"><span class="sl">C)</span> III - II - IV - I</div><div class="sopt"><span class="sl">D)</span> IV - II - I - III</div></div>
+          <details class="soru-cevap"><summary>Cevabı Gör</summary><p><b>Doğru cevap: D)</b> IV - II - I - III</p></details>
+        </div>
+        <div class="soru">
+          <p class="soru-stem"><span class="soru-no">2.</span> Yetişkinlerde temel yaşam desteği ile ilgili uygulamalardan hangisi doğrudur?</p>
+          <div class="soru-opts"><div class="sopt"><span class="sl">A)</span> Göğüs kemiği 3 cm aşağı inecek şekilde bası yapılması</div><div class="sopt"><span class="sl">B)</span> Temel yaşam desteğine yapay solunum ile başlanması</div><div class="sopt"><span class="sl">C)</span> 30 kalp masajı, 2 yapay solunum şeklinde uygulanması</div><div class="sopt"><span class="sl">D)</span> Kalp masajı hızının dakikada 30 bası olacak şekilde ayarlanması</div></div>
+          <details class="soru-cevap"><summary>Cevabı Gör</summary><p><b>Doğru cevap: C)</b> 30 kalp masajı, 2 yapay solunum şeklinde uygulanması</p></details>
+        </div>
+        <div class="soru">
+          <p class="soru-stem"><span class="soru-no">3.</span> • Bir el alna, diğer elin iki parmağı çene kemiğinin üzerine yerleştirilir.
+• Alından bastırılıp çeneden kaldırılarak baş geriye doğru itilir.
+
+Uygulama basamakları verilen ve kazazedenin hava yolunu açmak için kullanılan pozisyon hangisidir?</p>
+          <div class="soru-opts"><div class="sopt"><span class="sl">A)</span> Şok</div><div class="sopt"><span class="sl">B)</span> Yarı oturuş</div><div class="sopt"><span class="sl">C)</span> Baş geri-çene yukarı</div><div class="sopt"><span class="sl">D)</span> Yarı yüzükoyun-yan yatış</div></div>
+          <details class="soru-cevap"><summary>Cevabı Gör</summary><p><b>Doğru cevap: C)</b> Baş geri-çene yukarı</p></details>
+        </div>
+        <div class="soru">
+          <p class="soru-stem"><span class="soru-no">4.</span> Açık kırıkla ilgili hangisi söylenemez?</p>
+          <div class="soru-opts"><div class="sopt"><span class="sl">A)</span> Kan kaybı olur.</div><div class="sopt"><span class="sl">B)</span> Deri bütünlüğü bozulmaz.</div><div class="sopt"><span class="sl">C)</span> Enfeksiyon tehlikesi yüksektir.</div><div class="sopt"><span class="sl">D)</span> Kemik bütünlüğü bozulur.</div></div>
+          <details class="soru-cevap"><summary>Cevabı Gör</summary><p><b>Doğru cevap: B)</b> Deri bütünlüğü bozulmaz.</p></details>
+        </div>
+        <div class="soru">
+          <p class="soru-stem"><span class="soru-no">5.</span> I. Vücudu sıkan giysiler gevşetilir.
+II. Sırtüstü yatırılarak ayakları 45 cm kaldırılır.
+III. Kusma varsa mide içeriğini yutmaması için yarı oturur pozisyonda tutulur.
+IV. Solunum yolu açıklığı kontrol edilir ve açıklığın korunması sağlanır.
+
+Numaralanmış ifadelerden hangileri bayılmış olan kazazedeye yapılması gereken ilk yardım uygulamalarındandır?</p>
+          <div class="soru-opts"><div class="sopt"><span class="sl">A)</span> I ve IV</div><div class="sopt"><span class="sl">B)</span> II ve III</div><div class="sopt"><span class="sl">C)</span> I, III ve IV</div><div class="sopt"><span class="sl">D)</span> I, II, III ve IV</div></div>
+          <details class="soru-cevap"><summary>Cevabı Gör</summary><p><b>Doğru cevap: A)</b> I ve IV</p></details>
+        </div>
+        <div class="soru">
+          <p class="soru-stem"><span class="soru-no">6.</span> Bir kazazedenin taşınmasında, uyulması gereken genel kurallardan hangisi doğrudur?</p>
+          <div class="soru-opts"><div class="sopt"><span class="sl">A)</span> Kazazedenin baş-boyun-gövde ekseni esas alınarak en az 6 destek noktasından kavranması</div><div class="sopt"><span class="sl">B)</span> Kazazedenin mümkün olduğunca çok hareket ettirilmesi</div><div class="sopt"><span class="sl">C)</span> İlk yardımcının kalkarken ağırlığını karın kaslarına vermesi</div><div class="sopt"><span class="sl">D)</span> İlk yardımcının kendi sağlığını riske atması</div></div>
+          <details class="soru-cevap"><summary>Cevabı Gör</summary><p><b>Doğru cevap: A)</b> Kazazedenin baş-boyun-gövde ekseni esas alınarak en az 6 destek noktasından kavranması</p></details>
+        </div>
+        <div class="soru">
+          <p class="soru-stem"><span class="soru-no">7.</span> Sinir sistemine aittir ve omurga kanalı içinde, boyundan başlayıp kuyruk sokumuna kadar uzanır. Bu organ beyin ve vücut arasında bağlantıyı sağlar ve reflekslerin merkezidir.
+
+Bu bilgi, hangi organa aittir?</p>
+          <div class="soru-opts"><div class="sopt"><span class="sl">A)</span> Beyin</div><div class="sopt"><span class="sl">B)</span> Beyincik</div><div class="sopt"><span class="sl">C)</span> Omurilik</div><div class="sopt"><span class="sl">D)</span> Omurilik soğanı</div></div>
+          <details class="soru-cevap"><summary>Cevabı Gör</summary><p><b>Doğru cevap: C)</b> Omurilik</p></details>
+        </div>
+        <div class="soru">
+          <p class="soru-stem"><span class="soru-no">8.</span> Olay yerindeki ilk yardımcının, bilinçleri kapalı ve solunumu olmayan dört farklı kazazedeye ilişkin tespitleri tabloda verilmiştir.
+
+Kazazede — Tespit Edilen Durum
+I. Ağız ve çevresinde yaralanma
+II. Bacakta açık kırık ve yaralanma
+III. Göz çevresinde morluk ve kulağında kanama
+IV. Karın gölgesinde vücut eksenine dik olan açık yara
+
+Buna göre ilk yardımcı, numaralanmış kazazedelerden hangilerine &quot;ağızdan buruna&quot; suni solunum yapmalıdır?</p>
+          <div class="soru-opts"><div class="sopt"><span class="sl">A)</span> Yalnız I</div><div class="sopt"><span class="sl">B)</span> Yalnız IV</div><div class="sopt"><span class="sl">C)</span> II ve III</div><div class="sopt"><span class="sl">D)</span> III ve IV</div></div>
+          <details class="soru-cevap"><summary>Cevabı Gör</summary><p><b>Doğru cevap: A)</b> Yalnız I</p></details>
+        </div>
+        <div class="soru">
+          <p class="soru-stem"><span class="soru-no">9.</span> Meydana gelen trafik kazasına tanık olan ilk yardımcı, gerekli güvenlik önlemlerini alarak hemen 112&#x27;yi aramıştır. Yaralanan araç sürücüsünün durumunu değerlendirdiğinde; bilincinin kapalı, parmak uçlarında ve dudaklarında solukluk, gözlerinde donukluk, derisinin nemli ve soğuk olduğunu tespit etmiştir.
+
+Bu değerlendirmeye göre, ilk yardımcının yaralı için hangisini yapması doğrudur?</p>
+          <div class="soru-opts"><div class="sopt"><span class="sl">A)</span> Ağızdan sıcak içecekler vermesi</div><div class="sopt"><span class="sl">B)</span> Başını 30 cm olacak şekilde yukarı kaldırması</div><div class="sopt"><span class="sl">C)</span> Vücut sıcaklığını korumak için üzerini örtmesi</div><div class="sopt"><span class="sl">D)</span> Hareket ettirmeye çalışması</div></div>
+          <details class="soru-cevap"><summary>Cevabı Gör</summary><p><b>Doğru cevap: C)</b> Vücut sıcaklığını korumak için üzerini örtmesi</p></details>
+        </div>
+        <div class="soru">
+          <p class="soru-stem"><span class="soru-no">10.</span> İlk yardımcı, kalça veya alt taraf kemiklerinde kırık olan kazazedeye tespit işlemi yaparken hangisine dikkat etmelidir?</p>
+          <div class="soru-opts"><div class="sopt"><span class="sl">A)</span> Bacaklar arasına yerleştirilecek destek malzemelerinin sert olmasına</div><div class="sopt"><span class="sl">B)</span> Açık kırık oluşmuş ise yaranın temiz bir bezle kapatılmasına</div><div class="sopt"><span class="sl">C)</span> Şerit sargıların kırık bölgenin üzerine gelecek şekilde bağlanmasına</div><div class="sopt"><span class="sl">D)</span> Yaralının oturur pozisyonda olmasına</div></div>
+          <details class="soru-cevap"><summary>Cevabı Gör</summary><p><b>Doğru cevap: B)</b> Açık kırık oluşmuş ise yaranın temiz bir bezle kapatılmasına</p></details>
+        </div>
+        <div class="soru">
+          <p class="soru-stem"><span class="soru-no">11.</span> • Ölüm korkusu ve yoğun sıkıntı hissedilir.
+• Ağrı şiddetli ve uzun sürelidir, dinlenmekle geçmez.
+• Ağrı hissi; sıklıkla kravat bölgesinde görülür, omuzlara, boyuna, çeneye ve sol kola doğru yayılır.
+
+Bu belirtiler, acil bakım gerektiren hastalıklardan hangisiyle ilgilidir?</p>
+          <div class="soru-opts"><div class="sopt"><span class="sl">A)</span> Bayılma</div><div class="sopt"><span class="sl">B)</span> Kalp krizi</div><div class="sopt"><span class="sl">C)</span> Sara krizi</div><div class="sopt"><span class="sl">D)</span> Havale</div></div>
+          <details class="soru-cevap"><summary>Cevabı Gör</summary><p><b>Doğru cevap: B)</b> Kalp krizi</p></details>
+        </div>
+        <div class="soru">
+          <p class="soru-stem"><span class="soru-no">12.</span> Hangisi &quot;kısa süreli, yüzeysel ve geçici bilinç kaybı&quot; olarak tanımlanmaktadır?</p>
+          <div class="soru-opts"><div class="sopt"><span class="sl">A)</span> Koma</div><div class="sopt"><span class="sl">B)</span> Bayılma</div><div class="sopt"><span class="sl">C)</span> Epilepsi</div><div class="sopt"><span class="sl">D)</span> Kalp spazmı</div></div>
+          <details class="soru-cevap"><summary>Cevabı Gör</summary><p><b>Doğru cevap: B)</b> Bayılma</p></details>
+        </div>
+      </section>
+
+      <section class="soru-grup gizle-yazdir">
         <h2>Sınavda en çok çıkan ilk yardım bilgileri</h2>
         <p class="grup-desc">Aşağıdaki bilgiler bu bölümdeki soruların çoğunu doğrudan çözdürür. Tamamı için <a href="/hap-bilgiler/ilk-yardim/">İlk Yardım hap bilgileri</a> sayfasına bak.</p>
         <ul class="hap-liste">
@@ -298,7 +410,7 @@
       </section>
 
       <section class="soru-grup" id="sorular">
-        <h2>İlk Yardım çıkmış sorular (43)</h2>
+        <h2>Tüm İlk Yardım çıkmış soruları (43)</h2>
         <p class="grup-desc">MEB e-sınavında çıkmış İlk Yardım soruları. Her bağlantıda soru, şıklar ve doğru cevap var; yanındaki etiket sorunun hangi denemede olduğunu gösterir.</p>
         <ol class="konu-sorular">
           <li data-no="1"><a href="/soru/acik-kirikla-ilgili-hangisi-soylenemez/">Açık kırıkla ilgili hangisi söylenemez?</a><span class="sinav">Sınav 1</span></li>
@@ -347,7 +459,7 @@
         </ol>
       </section>
 
-      <section class="soru-grup">
+      <section class="soru-grup gizle-yazdir">
         <h2>İlk Yardım ders notları</h2>
         <p class="grup-desc">Yanlış yaptığın soruların konusunu buradan tekrar et.</p>
         <ul class="ders-liste">
@@ -366,7 +478,7 @@
         </ul>
       </section>
 
-      <section class="soru-grup">
+      <section class="soru-grup gizle-yazdir">
         <h2>Diğer konular</h2>
         <nav class="konu-nav" aria-label="Konular">
           <a href="/ehliyet-sinav-sorulari/ilk-yardim/" aria-current="page">İlk Yardım</a>
@@ -424,6 +536,8 @@
         <a href="/ehliyet-sinav-konulari/">Sınav Konuları</a>
         <a href="/direksiyon-sinavi/">Direksiyon Sınavı</a>
         <a href="/ehliyet-fiyatlari/">Ehliyet Fiyatları</a>
+        <a href="/direksiyon-sinavi-ucreti/">Direksiyon Sınavı Ücreti</a>
+        <a href="/ehliyet-sinav-tarihleri/">Sınav Tarihleri</a>
         <a href="/ehliyet-siniflari/">Ehliyet Sınıfları</a>
         <a href="/ehliyet-yas-hesaplama/">Ehliyet Yaş Hesaplama</a>
         <a href="/ehliyet-sinavi-puan-hesaplama/">Sınav Puanı Hesaplama</a>

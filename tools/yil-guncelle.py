@@ -7,7 +7,7 @@ Kullanım (depo kökünden):
     python3 tools/yil-guncelle.py 2026 2027 --uygula   # dosyalara yazar
 
 Yalnızca "güncellik" işareti olan yerlere dokunur: <title>, og:title, twitter:title,
-<h1> ve JSON-LD "headline". Gövde metnine, tarihlere ("Eylül 2026", ISO tarihler) ve
+<h1> ve JSON-LD "headline". Geçiş dönemi yazımı "2026-2027" tek yıla iner. Gövde metnine, tarihlere ("Eylül 2026", ISO tarihler) ve
 tutar tablolarına dokunmaz.
 
 VERI_SAYFALARI hariç tutulur: oradaki yıl bir tarifeyi anlatır (ör. 2026 harçları);
@@ -26,7 +26,8 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HARIC = (".git", ".claude", "panel", "mcp", "node_modules", "tools")
 # Ücret içeren sayfalar: ehliyet-nasil-alinir ve direksiyon-sinavi de 2026 tutarlarını anar.
-VERI_SAYFALARI = {"ehliyet-fiyatlari", "ehliyet-nasil-alinir", "direksiyon-sinavi"}
+VERI_SAYFALARI = {"ehliyet-fiyatlari", "ehliyet-nasil-alinir", "direksiyon-sinavi",
+                  "direksiyon-sinavi-ucreti", "ehliyet-sinav-tarihleri"}
 
 # dosya -> yıl içeren başlık kalıpları ({y} yerine yıl gelir)
 KAYNAK_KALIPLARI = {
@@ -53,8 +54,9 @@ def yenile(metin, eski, yeni):
     for alan in ALANLAR:
         def degistir(m):
             nonlocal sayac
-            ic, n = desen.subn(yeni, m.group(2))
-            sayac += n
+            ic, m1 = re.subn(f"{eski}-{yeni}", yeni, m.group(2))  # geçiş dönemi: "2026-2027" -> "2027"
+            ic, n = desen.subn(yeni, ic)
+            sayac += n + m1
             return m.group(1) + ic + m.group(3)
         metin = alan.sub(degistir, metin)
     return metin, sayac

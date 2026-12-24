@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """
 Ehliyet alma bilgi sayfalarını üretir: yaş hesaplama, sınav puanı hesaplama,
-ehliyet sınıfları (hub + sınıf sayfaları) ve gerekli belgeler.
+ehliyet sınıfları (hub + sınıf sayfaları), gerekli belgeler, direksiyon sınav ücreti
+ve sınav tarihleri.
 
 Sayfa iskeleti (head stilleri, header, footer, analytics) /ehliyet-fiyatlari/
 sayfasından alınır; içerik bu dosyadaki SAYFALAR listesindedir. Yaş ve deneyim
 şartları Karayolları Trafik Yönetmeliği md. 76'dan, harçlar NVİ 2026 başvuru
-ücretleri tablosundan alınmıştır (bkz. /ehliyet-fiyatlari/).
+ücretleri tablosundan alınmıştır (bkz. /ehliyet-fiyatlari/). Sınav hakkı, telafi eğitimi,
+sınav günleri ve ücretin belirlenme zamanı MEB Özel MTSK Yönetmeliği md. 7, 15, 28, 39 ve
+43'ten; e-sınav günleri MEB 2027 Yılı Sınav Uygulama Takvimi'nden alınmıştır.
 
 Üretimden sonra schema-uret, sitemap-uret, mini-test-ekle ve banner-ekle çalıştırılır.
 
@@ -18,7 +21,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://ehliyet.digital"
-GUNCELLEME = "Kasım 2026"
+GUNCELLEME = "Aralık 2026"
 
 iskelet = (ROOT / "ehliyet-fiyatlari/index.html").read_text(encoding="utf-8")
 # Fiyat sayfasına özgü SSS yapısal verisi, schema-uret bloğu ve banner üretim sırasında çıkarılır;
@@ -128,19 +131,24 @@ def harc_satiri(sinif):
 SAYFALAR = [
     {
         "yol": "ehliyet-yas-hesaplama",
-        "baslik": "Ehliyet Yaş Hesaplama 2026: Hangi Ehliyeti Ne Zaman Alırım?",
-        "aciklama": "Doğum tarihini gir, B, A1, A2, A, C ve D sınıfı ehliyet için yaş şartını ne zaman dolduracağını gör. Sınıflara göre ehliyet yaşı tablosu ve şartlar.",
+        "baslik": "Ehliyet Yaş Hesaplama 2026-2027: Kaç Yaşında Alınır?",
+        "aciklama": "Doğum tarihini gir, hangi ehliyeti hangi gün alabileceğini hemen gör. 16, 18, 21 ve 24 yaşında alınabilen sınıflar ve doğum yılına göre 2027 tablosu.",
         "h1": "Ehliyet Yaş Hesaplama",
         "kirinti": [],
         "govde": f"""      <p class="lead">Doğum tarihini gir; her ehliyet sınıfı için yaş şartını hangi tarihte dolduracağını ve kaç gün kaldığını anında göster. Hesap, Karayolları Trafik Yönetmeliği'ndeki yaş şartlarına göre yapılır.</p>
       <div class="arac">
-        <label for="yDogum">Doğum tarihin<input id="yDogum" type="date" max="2026-12-31"></label>
+        <label for="yDogum">Doğum tarihin<input id="yDogum" type="date" max="2027-12-31"></label>
         <div class="arac-sonuc"><p id="yOzet"></p><div class="tbl-kap"><table class="tbl" id="yTablo"></table></div></div>
       </div>
 {YAS_JS}
       <h2>Sınıflara göre ehliyet yaşı</h2>
       {tablo(["Sınıf", "Kullanabileceği araç", "Asgari yaş", "Ayrıca gereken belge"], [(sinif_hucre(s, p), a, y, d) for s, a, y, d, p in SINIFLAR])}
       <p>A sınıfı (tüm motosikletler) için iki yol var: en az iki yıldır A2 ehliyeti olanlar 20 yaşında, A2 ehliyeti olmayanlar 24 yaşında alabilir. Römorklu sınıflar (BE, C1E, CE, D1E, DE) ve ağır vasıtalar (C1, C, D1, D) için önce tabloda yazan sınıfın ehliyeti gerekir.</p>
+      <h2>Hangi yaşta hangi ehliyet alınır?</h2>
+      {tablo(["Yaşın", "Alabileceğin sınıflar"], [("16", "M, A1 (125 cc motosiklet), B1"), ("18", "16 yaş sınıfları + B (otomobil), A2, F, G; B ehliyeti varsa BE ve C1"), ("20", "18 yaş sınıfları + A (en az 2 yıllık A2 ile)"), ("21", "B ehliyeti varsa C ve D1 (minibüs)"), ("24", "A (A2 olmadan) ve B ehliyeti varsa D (otobüs)")])}
+      <h2>Doğum yılına göre ehliyet yaşı: 2026 ve 2027</h2>
+      <p>Yaş şartı yıla göre değil, doğum gününe göre dolar. Aşağıdaki tabloda her sınıf için o yıl içinde yaşını dolduranların doğum yılı var:</p>
+      {tablo(["Yaş şartı", "2026'da dolduranlar", "2027'de dolduranlar"], [("16 (M, A1, B1)", "2010 doğumlular", "2011 doğumlular"), ("18 (B, A2, F, G)", "2008 doğumlular", "2009 doğumlular"), ("21 (C, D1)", "2005 doğumlular", "2006 doğumlular"), ("24 (A, D)", "2002 doğumlular", "2003 doğumlular")])}
       <h2>Yaş dışındaki şartlar</h2>
       <ul>
         <li><b>Öğrenim:</b> En az ilkokul mezunu olmak.</li>
@@ -158,13 +166,14 @@ SAYFALAR = [
     ("Kaç yaşında ehliyet alınır?", "Otomobil (B sınıfı) ehliyeti için 18 yaşını doldurmak gerekir. Motorlu bisiklet (M), 125 cc'ye kadar motosiklet (A1) ve dört tekerlekli motosiklet (B1) için 16, kamyon (C) ve minibüs (D1) için 21, otobüs (D) için 24 yaş şartı vardır."),
     ("16 yaşında hangi ehliyet alınır?", "16 yaşını dolduran biri M (motorlu bisiklet), A1 (125 cc ve 11 kW'a kadar motosiklet) ve B1 (dört tekerlekli motosiklet) sınıfı ehliyet alabilir."),
     ("A sınıfı motosiklet ehliyeti kaç yaşında alınır?", "En az iki yıldır A2 ehliyeti olanlar 20 yaşında, A2 ehliyeti olmayanlar 24 yaşında A sınıfı ehliyet alabilir."),
+    ("2009 doğumlular ne zaman ehliyet alabilir?", "2009 doğumlular 2027 yılında, 18 yaşını doldurdukları günden itibaren B sınıfı (otomobil) ehliyet alabilir."),
     ("Ehliyet yaşı gün olarak mı hesaplanır?", "Evet. Yaş şartı, doğum gününde ilgili yaşın doldurulmasıyla sağlanır. Hesaplayıcı her sınıf için bu tarihi ve kalan gün sayısını gösterir."),
 )}""",
     },
     {
         "yol": "ehliyet-sinavi-puan-hesaplama",
-        "baslik": "Ehliyet Sınavı Puan Hesaplama: Kaç Doğru ile Geçilir?",
-        "aciklama": "Ehliyet e-sınavında doğru sayılarını gir, puanını ve geçip geçmediğini hemen gör. 50 soru, her doğru 2 puan, geçme notu 70: en az 35 doğru gerekir.",
+        "baslik": "Ehliyet Sınavı Puan Hesaplama: Kaç Doğru Kaç Puan?",
+        "aciklama": "35 doğru 70 puan eder ve sınavı geçer. Doğru sayını gir, puanını hemen gör; 0 ile 50 arası doğru ve yanlış sayılarının puan karşılığı tek tabloda.",
         "h1": "Ehliyet Sınavı Puan Hesaplama",
         "kirinti": [],
         "govde": f"""      <p class="lead">Ehliyet e-sınavında her dersten kaç doğru yaptığını gir; puanını ve sınavı geçip geçmediğini göster. Sınav 50 sorudur, her doğru 2 puandır, yanlış cevap doğruyu götürmez ve geçme notu 70'tir.</p>
@@ -181,7 +190,10 @@ SAYFALAR = [
       <h2>Ehliyet sınavı puanı nasıl hesaplanır?</h2>
       {tablo(["Kural", "Değer"], [("Soru sayısı", "50"), ("Süre", "45 dakika"), ("Her doğru", "2 puan"), ("Yanlış ve boş", "Puan düşürmez"), ("Geçme notu", "70 puan (en az 35 doğru)")])}
       <p>Puan yalnızca toplam doğru sayısına bakılarak hesaplanır; derslere göre ayrı baraj yoktur. Yine de soruların neredeyse yarısı Trafik ve Çevre dersinden geldiği için bu dersteki eksik sonucu en çok etkiler. Soru dağılımı ve konular <a class="inline" href="/ehliyet-sinav-konulari/">ehliyet sınav konuları</a> sayfasında.</p>
-      {tablo(["Doğru sayısı", "Puan", "Sonuç"], [(str(d), str(d * 2), "Geçti" if d >= 35 else "Kaldı") for d in (30, 33, 34, 35, 36, 40, 45, 50)])}
+      <h2>Doğru sayısına göre ehliyet sınavı puan tablosu</h2>
+      <p>Sınırda iki satır var: <b>34 doğru 16 yanlış 68 puandır, kalır</b>; <b>35 doğru 15 yanlış 70 puandır, geçer</b>.</p>
+      {tablo(["Doğru", "Yanlış ya da boş", "Puan", "Sonuç"], [(str(d), str(50 - d), str(d * 2), "Geçti" if d >= 35 else "Kaldı") for d in range(50, 19, -1)])}
+      <p>20'den az doğru için de hesap aynıdır: doğru sayısını 2 ile çarp.</p>
       <div class="cta-box">
         <p>Gerçek puanını öğrenmenin en iyi yolu bir deneme çözmek</p>
         <a class="btn btn-primary" href="/deneme-sinavi/#basla">50 Soruluk Testi Çöz</a>
@@ -189,9 +201,12 @@ SAYFALAR = [
       </div>
 {sss(
     ("Ehliyet sınavı kaç doğru ile geçilir?", "50 sorudan en az 35 doğru gerekir. Her doğru 2 puan olduğu için 35 doğru 70 puan eder ve geçme notu 70'tir."),
+    ("36 doğru 14 yanlış kaç puan?", "36 doğru 72 puan eder ve sınavı geçer. Yanlış sayısı puanı etkilemez."),
+    ("30 doğru ile ehliyet sınavı geçilir mi?", "Hayır. 30 doğru 60 puandır; geçmek için 5 doğru daha, yani en az 35 doğru gerekir."),
+    ("Direksiyon sınavında puan var mı?", "Hayır. Direksiyon sınavı puanla değil, hata sayısıyla değerlendirilir: bir kırmızı ya da iki sarı hata yapan aday kalır."),
     ("Yanlış cevap doğruyu götürür mü?", "Hayır. Ehliyet e-sınavında yanlış ve boş cevaplar puanı düşürmez; yalnızca doğru sayısı sayılır."),
     ("Derslere göre baraj var mı?", "Hayır. Sınavda ders bazında baraj yoktur; toplam 70 puan yeterlidir."),
-    ("Sınavdan kalırsam ne olur?", "E-sınava yeniden girmek için sınav ücretini tekrar ödersin. Tutarlar ve sınav hakları ehliyet fiyatları sayfasında anlatılıyor."),
+    ("Sınavdan kalırsam ne olur?", "Kurs ücreti ödemeden, yalnızca sınav ücretini yatırarak üç kez daha girebilirsin; yani toplam dört hakkın var. Dört hak da biterse kursa yeniden kayıt gerekir."),
 )}""",
     },
     {
@@ -262,28 +277,45 @@ SAYFALAR = [
     },
     {
         "yol": "ehliyet-siniflari/motor-ehliyeti",
-        "baslik": "Motor Ehliyeti 2026: A1, A2, A Sınıfları, Yaş ve Fiyat",
-        "aciklama": "Motor ehliyeti sınıfları: 125 cc için A1 (16 yaş), 35 kW'a kadar A2 (18 yaş), tüm motosikletler için A (20/24 yaş). 2026 harç 2.239,90 TL, kurs ve toplam fiyat.",
-        "h1": "Motor Ehliyeti: A1, A2 ve A Sınıfı",
+        "baslik": "Motor Ehliyeti Ne Kadar? 2026-2027 Fiyatı, Yaş, Sınıflar",
+        "aciklama": "Motor ehliyeti 2026'da kursla birlikte 17.600 – 25.600 TL. B ehliyeti olan yazılı sınava girmez, daha az öder. 125 cc için A1, 16 yaş şartları ve 2027 harcı.",
+        "h1": "Motor Ehliyeti Ne Kadar? A1, A2 ve A Sınıfı",
         "kirinti": [("Ehliyet Sınıfları", "/ehliyet-siniflari/")],
-        "govde": f"""      <p class="lead">Motosiklet kullanmak için hangi ehliyetin gerektiği motorun gücüne bağlıdır. Bu sayfada M, A1, A2 ve A sınıflarının farkı, yaş şartları ve 2026 fiyatları var.</p>
+        "govde": f"""      <p class="lead">Motor ehliyeti 2026'da kurs ücretiyle birlikte <b>A1 (125 cc) için yaklaşık 17.600 – 22.600 TL</b>, <b>A2 için 19.600 – 25.600 TL</b> tutar. Bunun 7.604,90 TL'si resmi ücrettir. B sınıfı ehliyeti olanlar yazılı sınava girmediği için 1.250 TL daha az öder.</p>
+      <h2>Motor ehliyeti ne kadar? 2026 ve 2027</h2>
+      <p>A1, A2 ve A sınıflarında resmi ücretler aynıdır; toplamı kurs ücreti değiştirir. İlk kez ehliyet alan biri için:</p>
+      {tablo(["Kalem", "2026", "2027"], [("Harç (A1, A2, A)", "2.239,90 TL", "≈ 2.863 TL"), ("Değerli kağıt bedeli", "1.690 TL", "2.159,20 TL"), ("Vakıf hizmet bedeli", "425 TL", "Açıklanmadı"), ("Yazılı sınav (e-sınav)", "1.250 TL", "Açıklanmadı"), ("Direksiyon sınavı", "2.000 TL", "Açıklanmadı"), ("<b>Resmi toplam</b>", "<b>7.604,90 TL</b>", "<b>≈ 8.697 TL</b>"), ("Kurs (A1)", "10.000 – 15.000 TL", "Şubatta yenilenir"), ("Kurs (A2)", "12.000 – 18.000 TL", "Şubatta yenilenir")])}
+      <p>2027 harcı %27,83 yeniden değerleme oranıyla hesaplanmıştır. Açıklanmayan kalemler 2027 toplamına 2026 tutarıyla girer, bu yüzden gerçek toplam daha yüksek çıkabilir.</p>
+      <h2>B ehliyeti olan motor ehliyetini kaça alır?</h2>
+      <p>Sürücü belgesi olan biri başka bir sınıf için kursa yazıldığında <b>yalnızca direksiyon eğitimi alır ve direksiyon sınavına girer</b>. Teorik ders ve e-sınav yoktur. Sınıf harcı yine ödenir:</p>
+      {tablo(["Durum (2026)", "Resmi ücretler", "Yazılı sınav"], [("İlk ehliyetin motor ehliyeti", "7.604,90 TL", "Var"), ("B ehliyetine motosiklet ekleme", "6.354,90 TL", "Yok")])}
+      <p>Kurs ücreti de daha düşüktür, çünkü teorik ders alınmaz. Teklif alırken "B ehliyetim var" diye belirt.</p>
+      <h2>16 yaş motor ehliyeti: hangi sınıf, kaç cc?</h2>
+      <p>16 yaşını dolduran biri <b>A1</b> ve <b>M</b> sınıfı ehliyet alabilir. A1, <b>125 cc</b> ve 11 kW'a kadar motosikletleri; M ise motorlu bisikleti (moped) kapsar. 16 yaş için ayrı bir ücret yoktur: A1 resmi toplamı 7.604,90 TL, kursla birlikte yaklaşık 17.600 – 22.600 TL'dir.</p>
       <h2>Motor ehliyeti sınıfları karşılaştırması</h2>
-      {tablo(["Sınıf", "Kullanabileceği araç", "Asgari yaş"], [("M", "Motorlu bisiklet (moped)", "16"), ('<a class="inline" href="/ehliyet-siniflari/a1-ehliyet/">A1</a>', "125 cm³'e ve 11 kW'a kadar motosiklet", "16"), ('<a class="inline" href="/ehliyet-siniflari/a2-ehliyet/">A2</a>', "Gücü 35 kW'ı geçmeyen motosiklet", "18"), ("A", "Tüm motosikletler", "20 (2 yıllık A2 ile) ya da 24")])}
-      <p><b>125 cc motor ehliyeti</b> A1 sınıfıdır. Daha güçlü motosikletler için A2, güç sınırı olmayan motosikletler için A sınıfı gerekir. A sınıfına iki yoldan ulaşılır: en az iki yıldır A2 ehliyeti olanlar 20 yaşında, olmayanlar 24 yaşında başvurabilir.</p>
-      <h2>Motor ehliyeti fiyatı</h2>
-      {tablo(["Kalem", "2026", "2027"], [("Harç (A1, A2, A)", "2.239,90 TL", "≈ 2.863 TL"), ("Değerli kağıt bedeli", "1.690 TL", "2.159,20 TL"), ("Vakıf hizmet bedeli", "425 TL", "Açıklanmadı"), ("Yazılı sınav + direksiyon sınavı", "3.250 TL", "Açıklanmadı"), ("<b>Resmi toplam</b>", "<b>7.604,90 TL</b>", ""), ("Kurs (A2)", "12.000 – 18.000 TL", ""), ("Kurs (A1)", "10.000 – 15.000 TL", "")])}
-      <p>B ehliyeti olan biri motosiklet sınıfı eklerse sınıf harcını yeniden öder; teorik derslerden muaf olup olmadığını kursa sor. Tüm kalemler <a class="inline" href="/ehliyet-fiyatlari/">ehliyet fiyatları</a> sayfasında.</p>
+      {tablo(["Sınıf", "Kullanabileceği araç", "Asgari yaş", "Akan trafikte en az direksiyon dersi"], [("M", "Motorlu bisiklet (moped)", "16", "12 saat"), ('<a class="inline" href="/ehliyet-siniflari/a1-ehliyet/">A1</a>', "125 cm³'e ve 11 kW'a kadar motosiklet", "16", "12 saat"), ('<a class="inline" href="/ehliyet-siniflari/a2-ehliyet/">A2</a>', "Gücü 35 kW'ı geçmeyen motosiklet", "18", "12 saat"), ("A", "Tüm motosikletler", "20 (2 yıllık A2 ile) ya da 24", "6 saat; 24 yaş yolunda 12 saat")])}
+      <p><b>125 cc motor ehliyeti</b> A1 sınıfıdır. Daha güçlü motosikletler için A2, güç sınırı olmayan motosikletler için A sınıfı gerekir. Doğum tarihine göre hesap için <a class="inline" href="/ehliyet-yas-hesaplama/">ehliyet yaş hesaplama</a> aracını kullan.</p>
       <h2>Motor ehliyeti sınavı</h2>
-      <p>Motosiklet adayları da otomobil adaylarıyla aynı e-sınava girer: 50 soru, 45 dakika, geçme notu 70. Ardından motosikletle uygulamalı direksiyon sınavı yapılır. Motor ve araç tekniği soruları için <a class="inline" href="/ehliyet-sinav-sorulari/arac-teknigi/">araç tekniği soruları</a> sayfasına bak.</p>
+      <p>İlk kez ehliyet alan motosiklet adayları otomobil adaylarıyla aynı e-sınava girer: 50 soru, 45 dakika, geçme notu 70. Direksiyon sınavı iki bölümdür. Önce kapalı alanda şu hareketler istenir:</p>
+      <ul>
+        <li>Dokuz koni arasında slalom</li>
+        <li>Yedi metre çapındaki iki çemberde sekiz çizme</li>
+        <li>20 metre uzunluğunda, 20 cm genişliğindeki denge çizgisinden geçme</li>
+        <li>Dar alanda U dönüşü</li>
+        <li>40 km hıza ulaşıp durma, engelden kaçma ve ani fren</li>
+      </ul>
+      <p>Bu alanda başarılı olan aday akan trafikte devam eder. Sınavdan kalınca ne ödeneceği <a class="inline" href="/direksiyon-sinavi-ucreti/">direksiyon sınavı ücreti</a> sayfasında.</p>
       <div class="cta-box">
         <p>Motor ehliyeti e-sınavına hazırlan</p>
         <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
-        <a class="btn btn-outline" href="/ehliyet-yas-hesaplama/">Yaş Hesaplama</a>
+        <a class="btn btn-outline" href="/ehliyet-fiyatlari/#hesapla">Maliyetini Hesapla</a>
       </div>
 {sss(
+    ("Motor ehliyeti ne kadar?", "2026'da resmi ücretler 7.604,90 TL'dir. Kursla birlikte A1 için yaklaşık 17.600 – 22.600 TL, A2 için 19.600 – 25.600 TL tutar."),
+    ("16 yaş motor ehliyeti ne kadar?", "16 yaşında A1 sınıfı alınır. 2026'da resmi ücretler 7.604,90 TL, kurs 10.000 – 15.000 TL, toplam yaklaşık 17.600 – 22.600 TL'dir."),
     ("125 cc motor için hangi ehliyet gerekir?", "125 cm³'e ve 11 kW'a kadar motosikletler için A1 sınıfı ehliyet gerekir; 16 yaşında alınabilir."),
+    ("B ehliyeti olan motor ehliyeti için yazılı sınava girer mi?", "Hayır. Sürücü belgesi olan aday farklı bir sınıf için yalnızca direksiyon eğitimi alır ve direksiyon sınavına girer."),
     ("Motor ehliyeti kaç yaşında alınır?", "A1 ve M için 16, A2 için 18 yaş gerekir. A sınıfı için iki yıllık A2 ile 20, A2 olmadan 24 yaş şartı vardır."),
-    ("Motor ehliyeti ne kadar?", "2026'da A1, A2 ve A sınıfı için resmi ücretler 7.604,90 TL'dir. Kurs ücretiyle birlikte A2 için toplam yaklaşık 19.600 – 25.600 TL tutar."),
 )}""",
     },
     {
@@ -366,6 +398,77 @@ SAYFALAR = [
     ("Ehliyet için en az hangi okul mezunu olmak gerekir?", "Sürücü belgesi için en az ilkokul düzeyinde eğitim almış olmak gerekir."),
 )}""",
     },
+    {
+        "yol": "direksiyon-sinavi-ucreti",
+        "tarih": "2026-12-24",
+        "baslik": "Direksiyon Sınavı Ücreti 2027: Ne Kadar, Kalınca Ne Ödenir?",
+        "aciklama": "Direksiyon sınavı ücreti 2026'da 2.000 TL; 2027 tutarını MEB henüz açıklamadı. Sınavdan kalınca ödenenler, 2 saatlik ders şartı ve sınav hakkı sayısı.",
+        "h1": "Direksiyon Sınavı Ücreti 2027",
+        "kirinti": [("Ehliyet Fiyatları", "/ehliyet-fiyatlari/")],
+        "govde": f"""      <p class="lead">Direksiyon sınavı ücreti 2026'da <b>2.000 TL</b>'dir. <b>2027 ücretini MEB henüz açıklamadı</b> (24 Aralık 2026). Yönetmeliğe göre bu ücret her yıl aralık ayında belirlenir ve ocaktan itibaren uygulanır; açıklandığında bu sayfa güncellenir.</p>
+      <h2>2027 direksiyon sınavı ücreti ne kadar olacak?</h2>
+      {tablo(["Ücret", "2026", "2027"], [("Direksiyon sınavı", "2.000 TL", "Açıklanmadı"), ("Yazılı sınav (e-sınav)", "1.250 TL", "Açıklanmadı"), ("B sınıfı ehliyet harcı", "6.754,60 TL", "≈ 8.634 TL")])}
+      <p>Haberlerde 2027 için 2.557 TL ile 3.500 TL arasında tutarlar geçiyor. Bunlar tahmindir. 2.557 TL, 2026 ücretine %27,83 yeniden değerleme oranı eklenince çıkan sayıdır; MEB sınav ücretini bu orana göre artırmak zorunda değildir.</p>
+      <p>Bazı şehirlerde sürücü kursu derneklerinin açıkladığı daha yüksek "direksiyon sınavı ücretleri" kursun kendi fiyat listesidir. Yönetmeliğe göre MEB sınav ücreti dışında, direksiyon sınavı için adaydan başka bir ad altında ücret alınamaz.</p>
+      <h2>Direksiyon sınavından kalınca ne kadar ödenir?</h2>
+      <p>Her yeni giriş için iki ödeme yapılır: sınav ücreti ve kursta alınan <b>en az 2 saatlik direksiyon dersi</b>. Dersin fiyatını kurs ilan eder.</p>
+      {tablo(["Kaçıncı giriş", "Sınav ücreti (2026)", "Ek ders"], [("1. giriş", "2.000 TL", "Yok"), ("2. giriş", "2.000 TL", "En az 2 saat"), ("3. giriş", "2.000 TL", "En az 2 saat"), ("4. giriş", "2.000 TL", "En az 2 saat"), ("<b>Dört giriş toplamı</b>", "<b>8.000 TL</b>", "En az 6 saat ders ücreti")])}
+      <h2>Dört hak da biterse ne olur?</h2>
+      <p>Dördüncü sınavdan da kalan aday hemen baştan başlamaz. Son sınavın sonucundan itibaren <b>60 gün içinde</b> sınıfının direksiyon eğitimini yeniden alırsa (B sınıfında akan trafikte 14 saat) <b>dört hak daha</b> kazanır. Bunun için direksiyon dersi ücretini yeniden öder; isterse başka bir kursa geçebilir.</p>
+      <p>İkinci dört hak da biterse kursa yeniden kayıt gerekir. Son sınavdan sonraki üç yıl içinde kayıt olan aday teorik eğitim ve e-sınavdan muaftır.</p>
+      <h2>Yazılı sınavdan kalınca ne kadar ödenir?</h2>
+      <p>Yazılı sınavda (e-sınav) kalan aday kurs ücreti ödemeden, yalnızca <b>1.250 TL</b> sınav ücretini (2026) yatırarak üç kez daha girebilir. Yani ilk girişle birlikte dört hakkı vardır. Dört hak da biterse kursa yeniden kayıt yaptırır.</p>
+      <h2>Direksiyon sınavı ücreti nereye yatırılır?</h2>
+      <p>Ücret MEB'in belirlediği banka hesabına, sınav tarihinden <b>6 iş günü önce</b> yatırılır. Ödemeyi aday kendisi yapabilir ya da kurs onun adına yapar; dekontu kurs Millî Eğitim Müdürlüğüne iletir.</p>
+      <p>Harç, değerli kağıt ve kurs ücretiyle birlikte toplam maliyet için <a class="inline" href="/ehliyet-fiyatlari/#hesapla">ehliyet maliyeti hesaplayıcıyı</a> kullan. Sınavda neye bakıldığı <a class="inline" href="/direksiyon-sinavi/">direksiyon sınavı rehberinde</a>.</p>
+      <div class="cta-box">
+        <p>Yazılı sınavı ilk girişte geç, 1.250 TL cebinde kalsın</p>
+        <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
+        <a class="btn btn-outline" href="/direksiyon-sinavi/">Direksiyon Sınavı Rehberi</a>
+      </div>
+{sss(
+    ("2027 direksiyon sınavı ücreti belli oldu mu?", "Hayır. 24 Aralık 2026 itibarıyla MEB 2027 tutarını açıklamadı. 2026 ücreti 2.000 TL'dir. Yeni ücret aralıkta belirlenir ve ocaktan itibaren uygulanır."),
+    ("Direksiyon sınavında kalınca ne kadar ödenir?", "2026'da her yeni giriş için 2.000 TL sınav ücreti ve kursta en az 2 saat direksiyon dersi ücreti ödenir. Dersin fiyatını kurs belirler."),
+    ("Direksiyon sınavına kaç kez girilir?", "Dört hak vardır. Dördünde de kalan aday 60 gün içinde direksiyon eğitimini yeniden alırsa dört hak daha kazanır."),
+    ("Direksiyon sınavı ücreti her sınıfta aynı mı?", "2026'da sınav ücreti 2.000 TL olarak uygulanır. Sınıfa göre değişen kalemler harç ve kurs ücretidir."),
+)}""",
+    },
+    {
+        "yol": "ehliyet-sinav-tarihleri",
+        "tarih": "2026-12-24",
+        "baslik": "Ehliyet Sınav Tarihleri 2027: E-Sınav ve Direksiyon Takvimi",
+        "aciklama": "2027 ehliyet yazılı sınavı haftanın 7 günü randevuyla yapılır, tek bir sınav tarihi yok. Direksiyon sınavı hafta sonları. Randevu, süreler ve MEB takvimi.",
+        "h1": "Ehliyet Sınav Tarihleri 2027",
+        "kirinti": [],
+        "govde": f"""      <p class="lead">2027'de ehliyet yazılı sınavının tek bir tarihi yok: MEB takvimine göre e-sınav <b>haftanın yedi günü, randevuyla</b> yapılır. Direksiyon sınavı ise <b>hafta sonları</b> yapılır ve tarihini ilçe Millî Eğitim Müdürlüğü belirler.</p>
+      <h2>2027 ehliyet sınav takvimi</h2>
+      {tablo(["Sınav", "Ne zaman?", "Tarihi kim belirler?"], [("Yazılı sınav (MTSK e-sınavı)", "Haftanın 7 günü, randevulu", "Kurs aracılığıyla alınan randevu"), ("Direksiyon sınavı", "Hafta sonları, 07.00 – 21.00 arası", "İl ve ilçe Millî Eğitim Müdürlüğü")])}
+      <p>E-sınav bilgisi MEB'in <a class="inline" href="https://odsgm.meb.gov.tr/meb_iys_dosyalar/2026_10/6ae1f9bdee789687307821_2027_YILI_SINAV_UYGULAMA_TAKVIMI.pdf" target="_blank" rel="noopener">2027 Yılı Sınav Uygulama Takvimi</a>'nin 16. sırasında yer alır: "Motorlu Taşıt Sürücü Kursiyerleri e-Sınavı", 81 ildeki e-sınav salonlarında. İnternette gün gün yazılan "2027 ehliyet sınav tarihleri" listeleri resmî değildir.</p>
+      <h2>Yazılı sınav (e-sınav) tarihi nasıl alınır?</h2>
+      <ol>
+        <li>Sürücü kursuna kaydolur, teorik eğitimi tamamlarsın.</li>
+        <li>Sınav ücreti yatırılır (2026'da 1.250 TL).</li>
+        <li>Kurs, sana uygun gün ve saat için e-sınav randevusunu alır.</li>
+        <li>Sınava kimliğin ve kurstan aldığın sınav giriş belgesiyle girersin.</li>
+      </ol>
+      <h2>Direksiyon sınavı ne zaman yapılır?</h2>
+      <p>Yazılı sınavı geçince direksiyon eğitimine başlarsın. Eğitim bitince kurs seni ilçenin açtığı sınav tarihine yazar; bu işlem sınavdan en az dört iş günü önce yapılır. Sınavlar ilçeden ilçeye farklı hafta sonlarına denk gelebildiği için kesin tarihi kursundan öğren.</p>
+      <h2>Kaçırmaman gereken süreler</h2>
+      {tablo(["Aşama", "Süre"], [("Yazılı sınavda kalınca yeni randevu", "En erken 15 gün sonra, en geç 45 gün içinde"), ("Randevuyu değiştirme", "Sınavdan en az 3 gün önce"), ("Yazılı sınav haklarının kullanılması", "Grubun başladığı tarihten itibaren 90 gün içinde son randevu alınmalı"), ("Direksiyon eğitiminin tamamlanması", "Yazılı sınavı geçtikten sonra 90 gün"), ("Direksiyon sınavı ücretinin yatırılması", "Sınavdan 6 iş günü önce"), ("Dördüncü direksiyon sınavından sonra yeni dört hak için başvuru", "Sonucun açıklanmasından itibaren 60 gün")])}
+      <h2>Sınav sonucu ne zaman açıklanır?</h2>
+      <p>E-sınav bilgisayarda yapılır; sonucunu salondan çıkınca, aynı gün alırsın. Direksiyon sınavının sonucunu komisyon sınav günü değerlendirme formuna işler, kursun seninle paylaşır.</p>
+      <div class="cta-box">
+        <p>Randevudan önce kendini dene: 50 soru, 45 dakika</p>
+        <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
+        <a class="btn btn-outline" href="/ehliyet-sinav-konulari/">Sınav Konuları</a>
+      </div>
+{sss(
+    ("2027 ehliyet sınavı ne zaman?", "Yazılı sınav (e-sınav) 2027'de haftanın yedi günü randevuyla yapılır; herkes için ortak bir tarih yoktur. Direksiyon sınavı hafta sonları yapılır."),
+    ("Ehliyet sınavı hafta sonu mu yapılır?", "Yazılı sınav haftanın her günü yapılabilir. Direksiyon sınavı yönetmeliğe göre hafta sonları 07.00 ile 21.00 arasında yapılır."),
+    ("Ehliyet sınavında kalırsam ne zaman yeniden girerim?", "Yazılı sınav için en erken 15 gün sonra yeni randevu alınır; 45 gün içinde başvurmazsan bir hakkın yanar. Direksiyon sınavı için kursta en az 2 saat ders aldıktan sonra ilçenin sonraki sınav döneminde girersin."),
+    ("Ehliyet sınav yeri nasıl öğrenilir?", "Randevu alındığında sınav salonu, gün ve saat belli olur; bilgiyi kursun paylaşır."),
+)}""",
+    },
 ]
 
 
@@ -375,7 +478,7 @@ def sayfa_uret(p):
     s = iskelet
     s = s.replace(ESKI_T, p["baslik"]).replace(ESKI_D, p["aciklama"])
     s = s.replace(f"{BASE}/ehliyet-fiyatlari/", url)
-    s = re.sub(r'<meta property="article:published_time" content="[^"]*">', '<meta property="article:published_time" content="2026-11-26">', s)
+    s = re.sub(r'<meta property="article:published_time" content="[^"]*">', '<meta property="article:published_time" content="' + p.get("tarih", "2026-11-26") + '">', s)
     kirinti = '      <nav class="breadcrumb" aria-label="Gezinme"><a href="/">Ana Sayfa</a>'
     for ad, href in p["kirinti"]:
         kirinti += f' <span class="sep">›</span> <a href="{href}">{ad}</a>'

@@ -132,6 +132,8 @@ for _p in sorted((ROOT / "ehliyet-sinav-sorulari").glob("test-*"), key=lambda p:
 satirlar.append(f"- Ehliyet Nasıl Alınır: {BASE}/ehliyet-nasil-alinir/")
 satirlar.append(f"- Sınav Konuları: {BASE}/ehliyet-sinav-konulari/")
 satirlar.append(f"- Direksiyon Sınavı: {BASE}/direksiyon-sinavi/")
+satirlar.append(f"- Direksiyon Sınavı Ücreti 2027: {BASE}/direksiyon-sinavi-ucreti/")
+satirlar.append(f"- Ehliyet Sınav Tarihleri 2027: {BASE}/ehliyet-sinav-tarihleri/")
 satirlar.append("")
 
 hedef = ROOT / "llms-full.txt"

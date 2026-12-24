@@ -559,6 +559,8 @@ def generate_page(d, hap, onceki, sonraki, ders, satirlar):
         <a href="/ehliyet-sinav-konulari/">Sınav Konuları</a>
         <a href="/direksiyon-sinavi/">Direksiyon Sınavı</a>
         <a href="/ehliyet-fiyatlari/">Ehliyet Fiyatları</a>
+        <a href="/direksiyon-sinavi-ucreti/">Direksiyon Sınavı Ücreti</a>
+        <a href="/ehliyet-sinav-tarihleri/">Sınav Tarihleri</a>
         <a href="/ehliyet-siniflari/">Ehliyet Sınıfları</a>
         <a href="/ehliyet-yas-hesaplama/">Ehliyet Yaş Hesaplama</a>
         <a href="/ehliyet-sinavi-puan-hesaplama/">Sınav Puanı Hesaplama</a>

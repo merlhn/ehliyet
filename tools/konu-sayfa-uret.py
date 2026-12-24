@@ -15,6 +15,7 @@ ders kategori dizini); ikinci bir liste tutulmaz.
 """
 import html as H
 import importlib.util
+import json
 import pathlib
 import re
 
@@ -127,6 +128,25 @@ def dersler(slug):
     return sonuc
 
 
+def cevapli_sorular(slug, adet=12):
+    """Çıkmış sorulardan (Sınav 1-4) görselsiz ilk N tanesi, şık ve cevabıyla; mini-test-ekle verisinden."""
+    veri = ROOT / "assets" / "data"
+    metinli = {q["s"] for q in json.loads((veri / "mini-test.json").read_text(encoding="utf-8"))[slug]}
+    gorulen, secilen = set(), []
+    for anahtar, q in json.loads((veri / "sorular.json").read_text(encoding="utf-8")).items():
+        if int(anahtar.split("-")[0]) > 4 or q["k"] != slug or q["s"] not in metinli or q["s"] in gorulen:
+            continue
+        gorulen.add(q["s"])
+        secilen.append(q)
+    parca = []
+    for i, q in enumerate(secilen[:adet], 1):
+        sik = "".join(f'<div class="sopt"><span class="sl">{h})</span> {H.escape(o)}</div>' for h, o in zip("ABCD", q["o"]))
+        parca.append(f'        <div class="soru">\n          <p class="soru-stem"><span class="soru-no">{i}.</span> {H.escape(q["s"])}</p>\n'
+                     f'          <div class="soru-opts">{sik}</div>\n'
+                     f'          <details class="soru-cevap"><summary>Cevabı Gör</summary><p><b>Doğru cevap: {"ABCD"[q["c"]]})</b> {H.escape(q["o"][q["c"]])}</p></details>\n        </div>')
+    return len(parca), "\n".join(parca)
+
+
 def kisalt(b, n=120):
     return b if len(b) <= n else b[:n].rsplit(" ", 1)[0] + "…"
 
@@ -167,6 +187,12 @@ EK_CSS = """
   .konu-nav{display:flex;flex-wrap:wrap;gap:8px}
   .konu-nav a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13.5px;color:var(--fg);text-decoration:none}
   .konu-nav a[aria-current]{background:#08090a;color:#fff;border-color:#08090a}
+  .sopt,.sopt:hover{cursor:default;background:none}
+  @media print{
+    header,.ust-banner,.hero-actions,.cta,.site-footer,.mini-test,.breadcrumb,.yazdir,#sorular,.konu-nav,.ders-liste,.gizle-yazdir{display:none!important}
+    .soru{break-inside:avoid}
+    .soru-cevap summary{display:none}
+  }
 """
 
 
@@ -174,12 +200,13 @@ def sayfa(konu, liste, stil, header, footer, ga):
     slug, ad = konu["slug"], konu["ad"]
     n = len(liste)
     url = f"{BASE}/ehliyet-sinav-sorulari/{slug}/"
-    title = f"{ad} Ehliyet Sınav Soruları: {n} Çıkmış Soru ve Cevabı"
-    desc = (f"Ehliyet sınavında {ad} bölümünden çıkmış {n} soru ve cevabı. Sınavda bu konudan {konu['sinavda']} soru gelir. "
-            f"Soruları incele, ardından ücretsiz deneme sınavını çöz.")
+    title = f"Ehliyet {ad} Çıkmış Sorular ve Cevapları 2026-2027"
+    desc = (f"{ad} çıkmış sorular: {n} soru ve cevabı, girişsiz. Sınavda bu konudan {konu['sinavda']} soru gelir. "
+            f"Cevaplarıyla çöz, istersen PDF olarak kaydet.")
     assert len(desc) <= 165, (slug, len(desc))
 
     haplar = hap_bilgiler(slug)
+    cevapli_n, cevapli = cevapli_sorular(slug)
     hap_html = "\n".join(
         f'          <li><span class="no">{i+1:02d}</span><a href="{u}">{m}</a></li>'
         for i, (u, m) in enumerate(haplar))
@@ -233,11 +260,11 @@ def sayfa(konu, liste, stil, header, footer, ga):
       <nav class="breadcrumb" aria-label="Gezinme">
         <a href="/">Ana Sayfa</a> <span class="sep">›</span> <a href="/ehliyet-sinav-sorulari/">Ehliyet Sınav Soruları</a> <span class="sep">›</span> <span>{ad}</span>
       </nav>
-      <h1>{ad} Ehliyet Sınav Soruları</h1>
+      <h1>{ad} Çıkmış Sorular ve Cevapları</h1>
       <p>{konu["giris"]}</p>
       <div class="hero-actions">
         <a class="btn btn-primary btn-lg" href="/deneme-sinavi/#basla">Deneme Sınavına Başla</a>
-        <a class="btn btn-outline btn-lg" href="#sorular">{n} soruyu incele</a>
+        <a class="btn btn-outline btn-lg" href="#cevapli">Soruları Gör</a>
       </div>
       <div class="ozet" aria-label="Özet">
         <div><b>{konu["sinavda"]}</b><span>sınavda soru</span></div>
@@ -247,7 +274,14 @@ def sayfa(konu, liste, stil, header, footer, ga):
     </div>
 
     <div class="icerik">
-      <section class="soru-grup">
+      <section class="soru-grup" id="cevapli">
+        <h2>{ad} soruları ve cevapları</h2>
+        <p class="grup-desc">MEB e-sınavında çıkmış {cevapli_n} soru, şıkları ve cevabıyla. Önce kendin çöz, sonra cevabı aç.</p>
+        <p class="yazdir"><button type="button" class="btn btn-outline" onclick="document.querySelectorAll('.soru-cevap').forEach(function(d){{d.open=true}});window.print()">Yazdır ya da PDF olarak kaydet</button></p>
+{cevapli}
+      </section>
+
+      <section class="soru-grup gizle-yazdir">
         <h2>Sınavda en çok çıkan {ad.lower() if slug != "ilk-yardim" else "ilk yardım"} bilgileri</h2>
         <p class="grup-desc">Aşağıdaki bilgiler bu bölümdeki soruların çoğunu doğrudan çözdürür. Tamamı için <a href="/hap-bilgiler/{slug}/">{ad} hap bilgileri</a> sayfasına bak.</p>
         <ul class="hap-liste">
@@ -256,14 +290,14 @@ def sayfa(konu, liste, stil, header, footer, ga):
       </section>
 
       <section class="soru-grup" id="sorular">
-        <h2>{ad} çıkmış sorular ({n})</h2>
+        <h2>Tüm {ad} çıkmış soruları ({n})</h2>
         <p class="grup-desc">MEB e-sınavında çıkmış {ad} soruları. Her bağlantıda soru, şıklar ve doğru cevap var; yanındaki etiket sorunun hangi denemede olduğunu gösterir.</p>
         <ol class="konu-sorular">
 {soru_html}
         </ol>
       </section>
 
-      <section class="soru-grup">
+      <section class="soru-grup gizle-yazdir">
         <h2>{ad} ders notları</h2>
         <p class="grup-desc">Yanlış yaptığın soruların konusunu buradan tekrar et.</p>
         <ul class="ders-liste">
@@ -271,7 +305,7 @@ def sayfa(konu, liste, stil, header, footer, ga):
         </ul>
       </section>
 
-      <section class="soru-grup">
+      <section class="soru-grup gizle-yazdir">
         <h2>Diğer konular</h2>
         <nav class="konu-nav" aria-label="Konular">
 {nav_html}

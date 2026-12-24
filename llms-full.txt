@@ -921,3 +921,5 @@ Alt başlıklar:
 - Ehliyet Nasıl Alınır: https://ehliyet.digital/ehliyet-nasil-alinir/
 - Sınav Konuları: https://ehliyet.digital/ehliyet-sinav-konulari/
 - Direksiyon Sınavı: https://ehliyet.digital/direksiyon-sinavi/
+- Direksiyon Sınavı Ücreti 2027: https://ehliyet.digital/direksiyon-sinavi-ucreti/
+- Ehliyet Sınav Tarihleri 2027: https://ehliyet.digital/ehliyet-sinav-tarihleri/

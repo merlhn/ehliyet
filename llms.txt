@@ -38,7 +38,9 @@ Site 4 ana ders kategorisi altında 50 konu içerir:
 - [Ehliyet Sınavı Puan Hesaplama](https://ehliyet.digital/ehliyet-sinavi-puan-hesaplama/) — Doğru sayısından puan ve geçme durumu
 - [Ehliyet İçin Gerekli Belgeler](https://ehliyet.digital/ehliyet-icin-gerekli-belgeler/) — Kurs kaydı ve Nüfus Müdürlüğü başvurusu belgeleri
 - [Sınav Konuları](https://ehliyet.digital/ehliyet-sinav-konulari/) — Konu dağılımı ve çalışma rehberi
-- [Direksiyon Sınavı](https://ehliyet.digital/direksiyon-sinavi/) — Direksiyon sınavı bilgileri
+- [Direksiyon Sınavı](https://ehliyet.digital/direksiyon-sinavi/) — Aşamalar, kırmızı ve sarı hatalar, dört sınav hakkı, sınav günleri
+- [Direksiyon Sınavı Ücreti 2027](https://ehliyet.digital/direksiyon-sinavi-ucreti/) — Güncel ücret, sınavda kalınca ödenenler, ek ders şartı
+- [Ehliyet Sınav Tarihleri 2027](https://ehliyet.digital/ehliyet-sinav-tarihleri/) — MEB takvimi, e-sınav randevusu, direksiyon sınavı günleri ve süreler
 
 ## API (makine erişimi)
 
