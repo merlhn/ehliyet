@@ -31,7 +31,6 @@ iskelet = re.sub(r"<!-- schema.org — .*?<!-- /schema.org -->\n", "", iskelet, 
 iskelet = re.sub(r'<style id="ust-banner-css">.*?</style>\n', "", iskelet, flags=re.S)
 iskelet = re.sub(r"<!-- ust-banner -->.*?<!-- /ust-banner -->\n", "", iskelet, flags=re.S)
 EK_CSS = """  /* Bilgi sayfaları: araç kartı, sonuç kutusu */
-  @media(max-width:640px){.tbl-kap table.tbl{min-width:0}.tbl th,.tbl td{white-space:normal;padding-left:8px;padding-right:8px;overflow-wrap:break-word}}
   .arac{margin:18px 0 22px;padding:20px;border:1px solid var(--line);border-radius:14px;background:#fafafa}
   .arac label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:500;color:var(--fg);max-width:320px}
   .arac input,.arac select{font:inherit;font-size:15px;padding:9px 10px;border:1px solid #d6d8db;border-radius:9px;background:#fff;color:var(--fg)}
@@ -288,8 +287,9 @@ SAYFALAR = [
       {tablo(["Kalem", "2026", "2027"], [("Harç (A1, A2, A)", "2.239,90 TL", "≈ 2.863 TL"), ("Değerli kağıt bedeli", "1.690 TL", "2.159,20 TL"), ("Vakıf hizmet bedeli", "425 TL", "Açıklanmadı"), ("Yazılı sınav (e-sınav)", "1.250 TL", "Açıklanmadı"), ("Direksiyon sınavı", "2.000 TL", "Açıklanmadı"), ("<b>Resmi toplam</b>", "<b>7.604,90 TL</b>", "<b>≈ 8.697 TL</b>"), ("Kurs (A1)", "10.000 – 15.000 TL", "Şubatta yenilenir"), ("Kurs (A2)", "12.000 – 18.000 TL", "Şubatta yenilenir")])}
       <p>2027 harcı %27,83 yeniden değerleme oranıyla hesaplanmıştır. Açıklanmayan kalemler 2027 toplamına 2026 tutarıyla girer, bu yüzden gerçek toplam daha yüksek çıkabilir.</p>
       <h2>B ehliyeti olan motor ehliyetini kaça alır?</h2>
-      <p>Sürücü belgesi olan biri başka bir sınıf için kursa yazıldığında <b>yalnızca direksiyon eğitimi alır ve direksiyon sınavına girer</b>. Teorik ders ve e-sınav yoktur. Sınıf harcı yine ödenir:</p>
-      {tablo(["Durum (2026)", "Resmi ücretler", "Yazılı sınav"], [("İlk ehliyetin motor ehliyeti", "7.604,90 TL", "Var"), ("B ehliyetine motosiklet ekleme", "6.354,90 TL", "Yok")])}
+      <p>Sürücü belgesi olan biri başka bir sınıf için kursa yazıldığında <b>yalnızca direksiyon eğitimi alır ve direksiyon sınavına girer</b>. Teorik ders ve e-sınav yoktur. Yeni sınıf ehliyete eklenirse sınıf harcı yine ödenir:</p>
+      {tablo(["Durum (2026)", "Resmi ücretler", "Yazılı sınav"], [("İlk ehliyetin motor ehliyeti", "7.604,90 TL", "Var"), ("B ehliyetine motosiklet sınıfı ekleme", "6.354,90 TL", "Yok"), ("2 yıllık B ehliyetiyle 125 cc (sınıf ekletmeden)", "2.000 TL", "Yok")])}
+      <p><b>125 cc için kolaylık:</b> En az 2 yıllık B ehliyeti olanlar A1 direksiyon eğitimini ve sınavını geçince, ehliyetine sınıf ekletmeden ve harç ödemeden 125 cc'ye kadar motosiklet kullanabilir. Ticari kullanım bunun dışındadır. Şartlar: <a class="inline" href="/ehliyet-siniflari/a1-ehliyet/#b-ehliyeti">B ehliyeti olan A1 için ne öder?</a></p>
       <p>Kurs ücreti de daha düşüktür, çünkü teorik ders alınmaz. Teklif alırken "B ehliyetim var" diye belirt.</p>
       <h2>16 yaş motor ehliyeti: hangi sınıf, kaç cc?</h2>
       <p>16 yaşını dolduran biri <b>A1</b> ve <b>M</b> sınıfı ehliyet alabilir. A1, <b>125 cc</b> ve 11 kW'a kadar motosikletleri; M ise motorlu bisikleti (moped) kapsar. 16 yaş için ayrı bir ücret yoktur: A1 resmi toplamı 7.604,90 TL, kursla birlikte yaklaşık 17.600 – 22.600 TL'dir.</p>
@@ -321,31 +321,40 @@ SAYFALAR = [
     },
     {
         "yol": "ehliyet-siniflari/a1-ehliyet",
-        "baslik": "A1 Ehliyet: 125 cc Motor Ehliyeti, 16 Yaş, Fiyat 2026",
+        "baslik": "A1 Ehliyet Fiyatı 2026-2027: 125 cc Motor, 16 Yaş",
         "aciklama": "A1 ehliyet 125 cm³ ve 11 kW'a kadar motosiklet içindir, 16 yaşında alınır. 2026 harcı 2.239,90 TL, resmi toplam 7.604,90 TL, kurs ücreti 10.000 – 15.000 TL.",
         "h1": "A1 Ehliyet (125 cc Motor)",
         "kirinti": [("Ehliyet Sınıfları", "/ehliyet-siniflari/")],
         "govde": f"""      <p class="lead">A1 sınıfı ehliyet, silindir hacmi 125 cm³'e ve gücü 11 kW'a kadar motosikletleri kullanma yetkisi verir. 16 yaşında alınabilen motosiklet ehliyetidir.</p>
       <h2>A1 ehliyet şartları</h2>
       <ul><li><b>Yaş:</b> 16 yaşını doldurmak.</li><li><b>Öğrenim:</b> En az ilkokul mezunu olmak.</li><li><b>Sağlık:</b> "Sürücü olur" sağlık raporu.</li><li><b>Kurs ve sınav:</b> A1 kursu, e-sınav ve motosikletle direksiyon sınavı.</li></ul>
-      <h2>A1 ehliyet fiyatı (2026)</h2>
-      {tablo(["Kalem", "Tutar"], [("Harç", "2.239,90 TL (2027: ≈ 2.863 TL)"), ("Değerli kağıt + vakıf", "2.115 TL"), ("E-sınav + direksiyon sınavı", "3.250 TL"), ("<b>Resmi toplam</b>", "<b>7.604,90 TL</b>"), ("Kurs ücreti", "10.000 – 15.000 TL")])}
+      <h2 id="fiyat">A1 ehliyet ne kadar? 2026 ve 2027</h2>
+      {tablo(["Kalem", "2026", "2027"], [("Harç", "2.239,90 TL", "≈ 2.863 TL"), ("Değerli kağıt bedeli", "1.690 TL", "2.159,20 TL"), ("Vakıf payı", "425 TL", "Açıklanmadı"), ("Yazılı sınav (e-sınav)", "1.250 TL", "Açıklanmadı"), ("Direksiyon sınavı", "2.000 TL", "Açıklanmadı"), ("<b>Resmi toplam</b>", "<b>7.604,90 TL</b>", "Açıklanınca belli olur"), ("Kurs ücreti", "10.000 – 15.000 TL", "1 Şubat'ta yenilenir"), ("<b>Kursla birlikte</b>", "<b>≈ 17.600 – 22.600 TL</b>", "—")])}
+      <p>Kurs ücretinin alt sınırını her ilde bir komisyon belirler: <a class="inline" href="/surucu-kursu-fiyatlari/">sürücü kursu fiyatları</a>.</p>
+      <h2 id="b-ehliyeti">B ehliyeti olan A1 için ne öder?</h2>
+      <p>En az 2 yıllık B ehliyetin varsa 125 cc motosiklet için ehliyetine yeni sınıf ekletmen gerekmez. Yazılı sınava girmez, direksiyon eğitiminin yarısını alır ve direksiyon sınavına girersin. Geçince yetkin sisteme işlenir; <b>harç, değerli kağıt bedeli ve vakıf payı ödenmez</b>.</p>
+      {tablo(["Durum (2026)", "Resmi ücret"], [("2 yıllık B ehliyetiyle, sınıf ekletmeden", "2.000 TL (direksiyon sınavı)"), ("A1'i ehliyete ekletirsen", "6.354,90 TL"), ("İlk ehliyetin A1 ise", "7.604,90 TL")])}
+      <p>Bu kolaylığın üç şartı var: son 5 yılda ehliyetin geri alınmamış olmalı, motosiklet için sağlık şartlarını taşımalısın ve motosikleti kurye gibi ticari işlerde kullanmamalısın. Yetki yalnızca Türkiye'de geçerlidir. Ticari kullanacaksan A1'i ehliyetine ekletmen gerekir. Kurs ücreti bu tutarlara dahil değildir.</p>
       <p>Daha güçlü motosikletler için <a class="inline" href="/ehliyet-siniflari/a2-ehliyet/">A2 ehliyet</a> gerekir. Tüm motosiklet sınıfları <a class="inline" href="/ehliyet-siniflari/motor-ehliyeti/">motor ehliyeti</a> sayfasında karşılaştırılıyor.</p>
-{sss(("A1 ehliyet kaç yaşında alınır?", "A1 sınıfı ehliyet 16 yaşını dolduranlara verilir."), ("A1 ehliyetle hangi motor kullanılır?", "Silindir hacmi 125 cm³'e ve gücü 11 kW'a kadar motosikletler A1 ehliyetle kullanılır."))}""",
+{sss(("A1 ehliyet ne kadar?", "2026'da resmi ücretler 7.604,90 TL'dir. Kursla birlikte yaklaşık 17.600 – 22.600 TL tutar."), ("B ehliyetiyle 125 cc motor kullanılır mı?", "Doğrudan kullanılmaz. En az 2 yıllık B ehliyeti olan kişi direksiyon eğitimi alıp sınavı geçerse, ehliyetine sınıf ekletmeden 125 cc'ye kadar motosiklet kullanabilir. Ticari kullanım bunun dışındadır."), ("A1 ehliyet kaç yaşında alınır?", "A1 sınıfı ehliyet 16 yaşını dolduranlara verilir."), ("A1 ehliyetle hangi motor kullanılır?", "Silindir hacmi 125 cm³'e ve gücü 11 kW'a kadar motosikletler A1 ehliyetle kullanılır."))}""",
     },
     {
         "yol": "ehliyet-siniflari/a2-ehliyet",
-        "baslik": "A2 Ehliyet: 35 kW'a Kadar Motosiklet, 18 Yaş, Fiyat 2026",
+        "baslik": "A2 Ehliyet Fiyatı 2026-2027: Şartları, 18 Yaş, 35 kW",
         "aciklama": "A2 ehliyet gücü 35 kW'ı geçmeyen motosikletler içindir, 18 yaşında alınır. 2026 harcı 2.239,90 TL, resmi toplam 7.604,90 TL, kurs 12.000 – 18.000 TL.",
         "h1": "A2 Ehliyet",
         "kirinti": [("Ehliyet Sınıfları", "/ehliyet-siniflari/")],
         "govde": f"""      <p class="lead">A2 sınıfı ehliyet, gücü 35 kW'ı geçmeyen motosikletleri kullanma yetkisi verir. 18 yaşında alınır; iki yıl A2 kullanan sürücü 20 yaşında A sınıfına geçebilir.</p>
       <h2>A2 ehliyet şartları</h2>
       <ul><li><b>Yaş:</b> 18 yaşını doldurmak.</li><li><b>Öğrenim:</b> En az ilkokul mezunu olmak.</li><li><b>Sağlık:</b> "Sürücü olur" sağlık raporu.</li><li><b>Kurs ve sınav:</b> A2 kursu, e-sınav ve motosikletle direksiyon sınavı.</li></ul>
-      <h2>A2 ehliyet fiyatı (2026)</h2>
-      {tablo(["Kalem", "Tutar"], [("Harç", "2.239,90 TL (2027: ≈ 2.863 TL)"), ("Değerli kağıt + vakıf", "2.115 TL"), ("E-sınav + direksiyon sınavı", "3.250 TL"), ("<b>Resmi toplam</b>", "<b>7.604,90 TL</b>"), ("Kurs ücreti", "12.000 – 18.000 TL")])}
+      <h2 id="fiyat">A2 ehliyet ne kadar? 2026 ve 2027</h2>
+      {tablo(["Kalem", "2026", "2027"], [("Harç", "2.239,90 TL", "≈ 2.863 TL"), ("Değerli kağıt bedeli", "1.690 TL", "2.159,20 TL"), ("Vakıf payı", "425 TL", "Açıklanmadı"), ("Yazılı sınav (e-sınav)", "1.250 TL", "Açıklanmadı"), ("Direksiyon sınavı", "2.000 TL", "Açıklanmadı"), ("<b>Resmi toplam</b>", "<b>7.604,90 TL</b>", "Açıklanınca belli olur"), ("Kurs ücreti", "12.000 – 18.000 TL", "1 Şubat'ta yenilenir"), ("<b>Kursla birlikte</b>", "<b>≈ 19.600 – 25.600 TL</b>", "—")])}
+      <p>Kurs ücretinin alt sınırını her ilde bir komisyon belirler: <a class="inline" href="/surucu-kursu-fiyatlari/">sürücü kursu fiyatları</a>.</p>
+      <h2 id="b-ehliyeti">B ehliyeti olan A2 için ne öder?</h2>
+      <p>B ehliyeti olan aday teorik ders almaz ve yazılı sınava girmez; yalnızca direksiyon eğitimi alıp direksiyon sınavına girer. 1.250 TL yazılı sınav ücreti düşer, resmi toplam 2026'da <b>6.354,90 TL</b> olur. Kurs ücreti de genelde daha düşüktür.</p>
+      <p>Yalnızca 125 cc'ye kadar motosiklet kullanacaksan daha ucuz bir yol var: en az 2 yıllık B ehliyetiyle <a class="inline" href="/ehliyet-siniflari/a1-ehliyet/#b-ehliyeti">A1 yetkisi</a> için sınıf harcı ödenmez.</p>
       <p>125 cc'ye kadar motosiklet için <a class="inline" href="/ehliyet-siniflari/a1-ehliyet/">A1 ehliyet</a> yeterlidir. Tüm motosiklet sınıfları <a class="inline" href="/ehliyet-siniflari/motor-ehliyeti/">motor ehliyeti</a> sayfasında.</p>
-{sss(("A2 ehliyet kaç yaşında alınır?", "A2 sınıfı ehliyet için 18 yaşını doldurmak gerekir."), ("A2'den A sınıfına nasıl geçilir?", "En az iki yıldır A2 ehliyeti olan sürücü 20 yaşını doldurunca A sınıfı ehliyet alabilir."))}""",
+{sss(("A2 ehliyet ne kadar?", "2026'da resmi ücretler 7.604,90 TL'dir. Kursla birlikte yaklaşık 19.600 – 25.600 TL tutar. B ehliyeti olanlarda resmi toplam 6.354,90 TL'dir."), ("A2 ehliyet kaç yaşında alınır?", "A2 sınıfı ehliyet için 18 yaşını doldurmak gerekir."), ("A2'den A sınıfına nasıl geçilir?", "En az iki yıldır A2 ehliyeti olan sürücü 20 yaşını doldurunca A sınıfı ehliyet alabilir."))}""",
     },
     {
         "yol": "ehliyet-siniflari/c-sinifi-ehliyet",
@@ -569,6 +578,96 @@ SAYFALAR = [
     ("Ehliyet sınav sonucu T.C. kimlik numarasıyla öğrenilir mi?", "MEB'in e-sınav sitesi artık e-Devlet girişi istiyor. Sonuç Öğren düğmesine basıp e-Devlet ile giriş yapman gerekir."),
     ("Direksiyon sınavından kaldığımı nasıl anlarım?", "Bir kırmızı ya da iki sarı hata yapan aday kalır. Kesin sonucu kursundan öğrenirsin."),
     ("Ehliyet sınavı sonucu kaç gün geçerli?", "Yazılı sınavı geçtikten sonra direksiyon eğitimini 90 gün içinde tamamlaman gerekir. 9 Temmuz 2022 ve sonrasında alınan sürücü sertifikasında süre sınırı yoktur."),
+)}""",
+    },
+    {
+        "yol": "surucu-kursu-fiyatlari",
+        "tarih": "2026-12-24",
+        "baslik": "Sürücü Kursu Fiyatları 2026-2027: Ehliyet Kursu Ücreti",
+        "aciklama": "Sürücü kursu fiyatları 2026'da B sınıfı için 18.000 – 30.000 TL. İl taban fiyatları, ücrete dahil olanlar, ek ders ücreti ve 2027 zammı ne zaman belli olur?",
+        "h1": "Sürücü Kursu Fiyatları 2026-2027",
+        "kirinti": [("Ehliyet Fiyatları", "/ehliyet-fiyatlari/")],
+        "govde": f"""      <p class="lead">Ehliyet kursu 2026'da B sınıfı (otomobil) için <b>18.000 – 30.000 TL</b> arasındadır. Her ilin bir taban fiyatı vardır; kurslar bunun altına inemez. 2027 taban fiyatlarını iller <b>ocakta</b> belirler, yeni fiyatlar <b>1 Şubat 2027</b>'de başlar.</p>
+      <h2 id="fiyat">Sınıfa göre ehliyet kursu fiyatları</h2>
+      {tablo(["Sınıf", "Kurs ücreti (2026)", "İstanbul taban fiyatı"], [("B (otomobil)", "18.000 – 30.000 TL", "20.076 TL"), ("A1 (125 cc motosiklet)", "10.000 – 15.000 TL", "14.326 TL"), ("A2 (35 kW'a kadar motosiklet)", "12.000 – 18.000 TL", "16.717 TL"), ("A (tüm motosikletler)", "Kursa göre değişir", "20.041 TL"), ("F (traktör)", "Kursa göre değişir", "16.677 TL")])}
+      <p>İstanbul tutarları, bir sürücü kursunun yayımladığı komisyon listesinden alındı ve liraya yuvarlandı. Ağrı'da 2026 B sınıfı taban fiyatı 21.950 TL olarak açıklandı. İlinin güncel tutarını il Millî Eğitim Müdürlüğünden ya da kurstan öğrenebilirsin.</p>
+      <p>Kurs ücreti toplam maliyetin bir parçasıdır. Harç ve sınav ücretleriyle birlikte B sınıfı ehliyet 2026'da yaklaşık 30.000 – 42.000 TL tutar: <a class="inline" href="/ehliyet-fiyatlari/#hesapla">toplam maliyetini hesapla</a>.</p>
+      <h2 id="2027">2027 sürücü kursu fiyatları belli oldu mu?</h2>
+      <p>Hayır. 24 Aralık 2026 itibarıyla açıklanmış bir taban fiyat bulamadık. Haberlere göre kurslar yüzde 50 ile 80 arasında zam istiyor; İstanbul ve Ankara'daki kurs temsilcileri B sınıfı için yaklaşık <b>35.000 TL</b> bekliyor. Bu bir beklentidir, karar değildir.</p>
+      <h2 id="taban">Taban fiyat nasıl belirlenir?</h2>
+      <p>Her ilde vali ya da vali yardımcısının başkanlığında 7 kişilik bir komisyon, ocak ayında ders saati ücretlerini belirler. Tutarlar 1 Şubat'tan itibaren bir yıl geçerlidir. Kurslar daha yüksek fiyat verebilir ama bu tutarın altına inemez.</p>
+      <p>Bu yüzden taban fiyatın çok altındaki bir teklifte dikkatli ol: hangi derslerin ve ücretlerin dışarıda bırakıldığını sor.</p>
+      <h2 id="dahil">Kurs ücretine neler dahil?</h2>
+      {tablo(["Genelde dahil", "Genelde ayrı ödenir"], [("Teorik dersler (34 saat)", "Yazılı sınav ücreti: 1.250 TL (2026)"), ("Direksiyon eğitimi (B için en az 16 saat)", "Direksiyon sınavı ücreti: 2.000 TL (2026)"), ("Eğitim aracı ve usta öğretici", "Harç, değerli kağıt ve vakıf payı"), ("Sınav başvuru işlemleri", "Sağlık raporu ve ek direksiyon dersleri")])}
+      <p>Direksiyon sınavında kalırsan yeni sınavdan önce kursta en az 2 saat ders almak zorundasın ve bu ders ücretlidir. Ayrıntılar: <a class="inline" href="/direksiyon-sinavi-ucreti/">direksiyon sınavı ücreti</a>.</p>
+      <h2 id="sor">Kayıt olmadan önce kursa ne sormalı?</h2>
+      <ul>
+        <li>Fiyata yazılı sınav ve direksiyon sınavı ücretleri dahil mi?</li>
+        <li>Kaç saat direksiyon dersi var, kaçı trafikte?</li>
+        <li>Ek direksiyon dersinin saati ne kadar?</li>
+        <li>Taksit olursa toplam tutar değişiyor mu?</li>
+        <li>Vazgeçersem ne kadar iade alırım?</li>
+        <li>Otomatik vites için fiyat farkı var mı?</li>
+      </ul>
+      <p>Cevapları sözleşmede yazılı olarak iste.</p>
+      <h2 id="ne-zaman">Kursa şimdi mi, 2027'de mi yazılmalı?</h2>
+      <p>Yeni taban fiyatlar 1 Şubat 2027'de başlar; sektör zam bekliyor. Kayıt yaptıracaksan kurstan, hangi yılın fiyatının uygulanacağını yazılı olarak iste. Harç ve sınav ücretleri ise kursa kayıt gününe göre değil, ödendikleri zamanki tarifeye göre alınır.</p>
+      <div class="cta-box">
+        <p>Yazılı sınavı ilk seferde geç, yeniden ücret ödeme</p>
+        <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
+        <a class="btn btn-outline" href="/ehliyet-nasil-alinir/">Ehliyet Nasıl Alınır?</a>
+      </div>
+{sss(
+    ("Ehliyet kursu ne kadar?", "2026'da B sınıfı ehliyet kursu 18.000 – 30.000 TL arasındadır. Harç ve sınav ücretleri bu tutara dahil değildir."),
+    ("Sürücü kurslarının fiyatı neden farklı?", "Taban fiyatı her ilde ayrı bir komisyon belirler. Kurslar taban fiyatın üzerinde istedikleri fiyatı verebilir; ders saati, araç ve otomatik vites seçeneği de fiyatı değiştirir."),
+    ("2027 ehliyet kursu fiyatları ne zaman açıklanır?", "İl komisyonları yeni ders ücretlerini ocak ayında belirler. Yeni fiyatlar 1 Şubat 2027'den itibaren bir yıl uygulanır."),
+    ("B ehliyetim var, motor için kurs ücreti daha mı az?", "Genelde evet. Ehliyeti olan aday teorik ders almaz ve yazılı sınava girmez, yalnızca direksiyon eğitimi alır."),
+)}""",
+    },
+    {
+        "yol": "dijital-ehliyet",
+        "tarih": "2026-12-24",
+        "baslik": "Dijital Ehliyet Nedir, Nasıl Alınır? Kimliğe Ehliyet Yükleme",
+        "aciklama": "Ehliyetini çipli kimlik kartına ücretsiz yükletebilirsin. Telefondan gösterilen ehliyet trafikte geçerli mi? Dijital ehliyet başvurusu ve takograf kartı ücreti.",
+        "h1": "Dijital Ehliyet Nedir, Nasıl Alınır?",
+        "kirinti": [],
+        "govde": f"""      <p class="lead">Ehliyetini çipli kimlik kartına <b>ücretsiz</b> yükletebilir, trafiğe yalnızca kimliğinle çıkabilirsin. Türkiye'de telefondan gösterilen ve ehliyet yerine geçen bir uygulama ise henüz yok. Tır ve otobüs şoförlerinin "dijital ehliyet" dediği kart da ayrı bir belgedir.</p>
+      <h2>Dijital ehliyet denince üç farklı şey kastedilir</h2>
+      {tablo(["Hangisi?", "Kimin için?", "Ücret"], [("Kimlik kartına yüklenen ehliyet", "Çipli kimliği ve ehliyeti olan herkes", "Ücretsiz"), ("Telefonda ehliyet", "Türkiye'de henüz yok", "—"), ("Takograf sürücü kartı", "Takograflı kamyon, tır ve otobüs kullananlar", "2.334 TL")])}
+      <h2 id="kimlik">Ehliyet kimlik kartına nasıl yüklenir?</h2>
+      <ol>
+        <li><a class="inline" href="https://randevu.nvi.gov.tr" target="_blank" rel="noopener">randevu.nvi.gov.tr</a> adresinden ya da ALO 199'dan randevu al. Randevusuz işlem yapılmaz.</li>
+        <li>Çipli kimlik kartın ve ehliyetinle nüfus müdürlüğüne git.</li>
+        <li>Ehliyet bilgilerin kimliğinin çipine yüklenir; işlem kısa sürer.</li>
+      </ol>
+      <p>Yükleme isteğe bağlıdır ve ücret alınmaz. Yeni kimlik ve yeni ehliyete aynı anda başvuruyorsan ehliyetinin kimliğe yüklü gelmesini isteyebilirsin. İşlemden sonra araç kullanırken ehliyet taşıman gerekmez, ama <b>kimliğin yanında olmalı</b>.</p>
+      <p>Yurt dışında araç kullanacaksan ehliyet kartını yanına al; kimliğe yükleme Türkiye'deki denetimler için yapılan bir uygulamadır.</p>
+      <h2 id="telefon">Telefondan ehliyet göstermek geçerli mi?</h2>
+      <p>Hayır. e-Devlet'te ehliyet bilgilerini görebilirsin ama bu ekran ehliyet kartının yerini tutmaz. Karayolları Trafik Kanunu, sürücünün belgesini yanında bulundurmasını ve istendiğinde göstermesini zorunlu tutar; uymayana para cezası kesilir.</p>
+      <p>"Mobil ehliyet başladı" haberlerinin bir kısmı Almanya'daki uygulamayla ilgilidir. 24 Aralık 2026 itibarıyla Türkiye'de böyle bir uygulamanın başladığını gösteren resmî bir duyuru bulamadık.</p>
+      <h2 id="e-devlet">e-Devlet'te ehliyetle ilgili neler yapılır?</h2>
+      <ul>
+        <li>Sürücü belgesi bilgilerini görme</li>
+        <li>Ehliyet başvurusu için randevu alma ve başvuru durumuna bakma</li>
+        <li>Kayıp ehliyet bildirimi</li>
+        <li>Sürücü sertifikası sorgulama: <a class="inline" href="/ehliyet-sinav-sonucu/">sınav sonucu öğrenme</a></li>
+      </ul>
+      <p>e-Devlet'ten ehliyet kartının kendisi alınmaz; başvuru için nüfus müdürlüğüne gitmek gerekir. Süresi dolan ehliyet için <a class="inline" href="/ehliyet-yenileme/">ehliyet yenileme</a> sayfasına bak.</p>
+      <h2 id="takograf">Takograf sürücü kartı (şoförler için dijital ehliyet)</h2>
+      <p>Sayısal takograf, aracın hızını ve şoförün çalışma ve dinlenme sürelerini kaydeden cihazdır. Bu cihazın bulunduğu ticari araçları kullananlar kendi adlarına bir <b>sürücü kartı</b> alır. Kart ehliyet yerine geçmez, ehliyete ek olarak kullanılır.</p>
+      <p>Kartı Türkiye Odalar ve Borsalar Birliği (TOBB) verir. Başvuru e-Devlet'teki <a class="inline" href="https://www.turkiye.gov.tr/sayisal-takograf-kart-basvuru-sistemi-6617" target="_blank" rel="noopener">Sayısal Takograf Kart Başvuru Sistemi</a> üzerinden başlar. Sürücü kartı ücreti 1 Temmuz 2026'dan beri <b>2.334 TL</b>'dir.</p>
+      <p>Otomobilini özel işlerin için kullanıyorsan bu karta ihtiyacın yok. Araç kullanma süreleri için: <a class="inline" href="/dersler/trafik-ve-cevre/arac-kullanma-sureleri/">araç kullanma süreleri</a>.</p>
+      <p>Kaynaklar: <a class="inline" href="https://www.icisleri.gov.tr/cipli-kimlikte-yeni-donem-basladi" target="_blank" rel="noopener">İçişleri Bakanlığı duyurusu</a>, <a class="inline" href="https://staum.tobb.org.tr/" target="_blank" rel="noopener">TOBB Sayısal Takograf</a>, Karayolları Trafik Kanunu madde 44.</p>
+      <div class="cta-box">
+        <p>Ehliyetin henüz yok mu? 50 soruluk denemeyle başla</p>
+        <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
+        <a class="btn btn-outline" href="/ehliyet-nasil-alinir/">Ehliyet Nasıl Alınır?</a>
+      </div>
+{sss(
+    ("Dijital ehliyet ücretli mi?", "Ehliyetin kimlik kartına yüklenmesi ücretsizdir. Şoförlerin kullandığı takograf sürücü kartı ise 2.334 TL'dir (1 Temmuz 2026 tarifesi)."),
+    ("Ehliyet kimliğe yüklenince ehliyet kartı taşımak gerekir mi?", "Türkiye'de gerekmez; ehliyet yüklü çipli kimlik kartını yanında bulundurman yeterlidir. Yurt dışında ehliyet kartını yanına al."),
+    ("e-Devlet'ten dijital ehliyet alınır mı?", "Hayır. e-Devlet'te ehliyet bilgilerin görünür ve randevu alınır, ancak ehliyet yerine geçen bir dijital belge verilmez."),
+    ("Otomobil kullananlar takograf kartı almak zorunda mı?", "Hayır. Kart, sayısal takograf bulunan ticari araçları kullanan şoförler içindir."),
 )}""",
     },
 ]

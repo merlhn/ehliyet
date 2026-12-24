@@ -136,6 +136,8 @@ satirlar.append(f"- Direksiyon Sınavı Ücreti 2027: {BASE}/direksiyon-sinavi-u
 satirlar.append(f"- Ehliyet Sınav Tarihleri 2027: {BASE}/ehliyet-sinav-tarihleri/")
 satirlar.append(f"- Ehliyet Sınav Sonucu Öğrenme: {BASE}/ehliyet-sinav-sonucu/")
 satirlar.append(f"- Ehliyet Yenileme: {BASE}/ehliyet-yenileme/")
+satirlar.append(f"- Sürücü Kursu Fiyatları: {BASE}/surucu-kursu-fiyatlari/")
+satirlar.append(f"- Dijital Ehliyet: {BASE}/dijital-ehliyet/")
 satirlar.append("")
 
 hedef = ROOT / "llms-full.txt"

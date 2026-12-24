@@ -81,7 +81,6 @@
   .tbl tr:last-child td{border-bottom:none}
 
   /* Bilgi sayfaları: araç kartı, sonuç kutusu */
-  @media(max-width:640px){.tbl-kap table.tbl{min-width:0}.tbl th,.tbl td{white-space:normal;padding-left:8px;padding-right:8px;overflow-wrap:break-word}}
   .arac{margin:18px 0 22px;padding:20px;border:1px solid var(--line);border-radius:14px;background:#fafafa}
   .arac label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:500;color:var(--fg);max-width:320px}
   .arac input,.arac select{font:inherit;font-size:15px;padding:9px 10px;border:1px solid #d6d8db;border-radius:9px;background:#fff;color:var(--fg)}
@@ -96,6 +95,7 @@
   .ozet ul{margin:0}
   .tbl-kap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 14px}
   .tbl-kap .tbl{margin:0;min-width:520px}
+  @media(max-width:640px){.tbl-kap table.tbl{min-width:0}.tbl th,.tbl td{white-space:normal;padding-left:8px;padding-right:8px;overflow-wrap:break-word}}
   /* Maliyet hesaplayıcı */
   .hesap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:0 0 18px;padding:20px;border:1px solid var(--line);border-radius:14px;background:#fafafa}
   .hesap label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:500;color:var(--fg)}
@@ -239,8 +239,9 @@
       <div class="tbl-kap"><table class="tbl"><tr><th>Kalem</th><th>2026</th><th>2027</th></tr><tr><td>Harç (A1, A2, A)</td><td>2.239,90 TL</td><td>≈ 2.863 TL</td></tr><tr><td>Değerli kağıt bedeli</td><td>1.690 TL</td><td>2.159,20 TL</td></tr><tr><td>Vakıf hizmet bedeli</td><td>425 TL</td><td>Açıklanmadı</td></tr><tr><td>Yazılı sınav (e-sınav)</td><td>1.250 TL</td><td>Açıklanmadı</td></tr><tr><td>Direksiyon sınavı</td><td>2.000 TL</td><td>Açıklanmadı</td></tr><tr><td><b>Resmi toplam</b></td><td><b>7.604,90 TL</b></td><td><b>≈ 8.697 TL</b></td></tr><tr><td>Kurs (A1)</td><td>10.000 – 15.000 TL</td><td>Şubatta yenilenir</td></tr><tr><td>Kurs (A2)</td><td>12.000 – 18.000 TL</td><td>Şubatta yenilenir</td></tr></table></div>
       <p>2027 harcı %27,83 yeniden değerleme oranıyla hesaplanmıştır. Açıklanmayan kalemler 2027 toplamına 2026 tutarıyla girer, bu yüzden gerçek toplam daha yüksek çıkabilir.</p>
       <h2>B ehliyeti olan motor ehliyetini kaça alır?</h2>
-      <p>Sürücü belgesi olan biri başka bir sınıf için kursa yazıldığında <b>yalnızca direksiyon eğitimi alır ve direksiyon sınavına girer</b>. Teorik ders ve e-sınav yoktur. Sınıf harcı yine ödenir:</p>
-      <div class="tbl-kap"><table class="tbl"><tr><th>Durum (2026)</th><th>Resmi ücretler</th><th>Yazılı sınav</th></tr><tr><td>İlk ehliyetin motor ehliyeti</td><td>7.604,90 TL</td><td>Var</td></tr><tr><td>B ehliyetine motosiklet ekleme</td><td>6.354,90 TL</td><td>Yok</td></tr></table></div>
+      <p>Sürücü belgesi olan biri başka bir sınıf için kursa yazıldığında <b>yalnızca direksiyon eğitimi alır ve direksiyon sınavına girer</b>. Teorik ders ve e-sınav yoktur. Yeni sınıf ehliyete eklenirse sınıf harcı yine ödenir:</p>
+      <div class="tbl-kap"><table class="tbl"><tr><th>Durum (2026)</th><th>Resmi ücretler</th><th>Yazılı sınav</th></tr><tr><td>İlk ehliyetin motor ehliyeti</td><td>7.604,90 TL</td><td>Var</td></tr><tr><td>B ehliyetine motosiklet sınıfı ekleme</td><td>6.354,90 TL</td><td>Yok</td></tr><tr><td>2 yıllık B ehliyetiyle 125 cc (sınıf ekletmeden)</td><td>2.000 TL</td><td>Yok</td></tr></table></div>
+      <p><b>125 cc için kolaylık:</b> En az 2 yıllık B ehliyeti olanlar A1 direksiyon eğitimini ve sınavını geçince, ehliyetine sınıf ekletmeden ve harç ödemeden 125 cc'ye kadar motosiklet kullanabilir. Ticari kullanım bunun dışındadır. Şartlar: <a class="inline" href="/ehliyet-siniflari/a1-ehliyet/#b-ehliyeti">B ehliyeti olan A1 için ne öder?</a></p>
       <p>Kurs ücreti de daha düşüktür, çünkü teorik ders alınmaz. Teklif alırken "B ehliyetim var" diye belirt.</p>
       <h2>16 yaş motor ehliyeti: hangi sınıf, kaç cc?</h2>
       <p>16 yaşını dolduran biri <b>A1</b> ve <b>M</b> sınıfı ehliyet alabilir. A1, <b>125 cc</b> ve 11 kW'a kadar motosikletleri; M ise motorlu bisikleti (moped) kapsar. 16 yaş için ayrı bir ücret yoktur: A1 resmi toplamı 7.604,90 TL, kursla birlikte yaklaşık 17.600 – 22.600 TL'dir.</p>
@@ -315,6 +316,8 @@
         <a href="/ehliyet-sinav-tarihleri/">Sınav Tarihleri</a>
         <a href="/ehliyet-sinav-sonucu/">Sınav Sonucu</a>
         <a href="/ehliyet-yenileme/">Ehliyet Yenileme</a>
+        <a href="/surucu-kursu-fiyatlari/">Kurs Fiyatları</a>
+        <a href="/dijital-ehliyet/">Dijital Ehliyet</a>
         <a href="/ehliyet-siniflari/">Ehliyet Sınıfları</a>
         <a href="/ehliyet-yas-hesaplama/">Ehliyet Yaş Hesaplama</a>
         <a href="/ehliyet-sinavi-puan-hesaplama/">Sınav Puanı Hesaplama</a>

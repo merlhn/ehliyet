@@ -43,6 +43,8 @@ Site 4 ana ders kategorisi altında 50 konu içerir:
 - [Ehliyet Sınav Tarihleri 2027](https://ehliyet.digital/ehliyet-sinav-tarihleri/) — MEB takvimi, e-sınav randevusu, direksiyon sınavı günleri ve süreler
 - [Ehliyet Sınav Sonucu Öğrenme](https://ehliyet.digital/ehliyet-sinav-sonucu/) — E-sınav ve direksiyon sonucu nerede görünür, itiraz, sonraki adım
 - [Ehliyet Yenileme 2026-2027](https://ehliyet.digital/ehliyet-yenileme/) — Ücret, gerekli belgeler, randevu, eski tip ve kayıp ehliyet, ceza
+- [Sürücü Kursu Fiyatları 2026-2027](https://ehliyet.digital/surucu-kursu-fiyatlari/) — Sınıfa göre kurs ücretleri, il taban fiyatları, ücrete dahil olanlar
+- [Dijital Ehliyet](https://ehliyet.digital/dijital-ehliyet/) — Ehliyeti kimlik kartına yükleme, telefonda ehliyet, takograf kartı
 
 ## API (makine erişimi)
 

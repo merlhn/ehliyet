@@ -925,3 +925,5 @@ Alt başlıklar:
 - Ehliyet Sınav Tarihleri 2027: https://ehliyet.digital/ehliyet-sinav-tarihleri/
 - Ehliyet Sınav Sonucu Öğrenme: https://ehliyet.digital/ehliyet-sinav-sonucu/
 - Ehliyet Yenileme: https://ehliyet.digital/ehliyet-yenileme/
+- Sürücü Kursu Fiyatları: https://ehliyet.digital/surucu-kursu-fiyatlari/
+- Dijital Ehliyet: https://ehliyet.digital/dijital-ehliyet/
