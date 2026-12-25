@@ -21,7 +21,7 @@
   ],
   // Üye e-postaları (worker/mail.js). MAIL_ACIK: "1" herkese açık,
   // bir e-posta adresi yalnızca o üyeye açık (test), "0" kapalı.
-  "vars": { "MAIL_ACIK": "omerlhn@gmail.com" },
+  "vars": { "MAIL_ACIK": "1" },
   "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["merhaba@ehliyet.digital"] }],
   "durable_objects": { "bindings": [{ "name": "UYE_MAIL", "class_name": "UyeMail" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["UyeMail"] }],
