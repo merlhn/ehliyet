@@ -221,11 +221,12 @@
 }
 </script>
 <!-- /schema.org -->
-<style id="ust-banner-css">.ust-banner{display:flex;align-items:center;justify-content:center;gap:10px;min-height:40px;padding:8px 16px;background:#08090a;color:#fff;font-size:13.5px;line-height:1.35;text-decoration:none;text-align:center}.ust-banner:hover b{text-decoration:underline}.ust-banner-rozet{background:#16a34a;border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:600;letter-spacing:.02em;flex-shrink:0}.ust-banner b{font-weight:600;white-space:nowrap}.ust-banner-kisa{display:none}@media(max-width:640px){.ust-banner{font-size:12.5px;gap:8px;padding:8px 12px}.ust-banner-uzun{display:none}.ust-banner-kisa{display:inline}}</style>
+<style id="ust-banner-css">.ust-bannerlar{display:grid;background:#08090a}.ust-banner{grid-area:1/1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:40px;padding:8px 16px;box-sizing:border-box;background:#08090a;color:#fff;font-size:13.5px;line-height:1.35;text-decoration:none;text-align:center}.ust-banner-topluluk{background:#166534;animation:ust-banner-don 10s infinite}.ust-bannerlar:hover .ust-banner-topluluk,.ust-banner-topluluk:focus-visible{animation-play-state:paused}.ust-banner:focus-visible{outline:2px solid #fff;outline-offset:-4px}.ust-banner:focus-visible+.ust-banner-topluluk{animation:none;visibility:hidden}@keyframes ust-banner-don{0%,47%{opacity:0;visibility:hidden}50%,97%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}.ust-banner:hover b{text-decoration:underline}.ust-banner-rozet{background:#16a34a;border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:600;letter-spacing:.02em;flex-shrink:0}.ust-banner-topluluk .ust-banner-rozet{background:#fff;color:#166534}.ust-banner b{font-weight:600;white-space:nowrap}.ust-banner-kisa{display:none}@media(max-width:640px){.ust-banner{font-size:12.5px;gap:8px;padding:8px 12px}.ust-banner-uzun{display:none}.ust-banner-kisa{display:inline}}.topluluk-buton{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px 0 14px;box-sizing:border-box;border-radius:999px;background:#166534;color:#fff;font-size:14.5px;font-weight:600;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.22)}.topluluk-buton:hover{background:#14532d}.topluluk-buton:focus-visible{outline:2px solid #fff;outline-offset:-4px}.site-footer{padding-bottom:88px}@media print{.ust-bannerlar,.topluluk-buton{display:none!important}}</style>
 </head>
 <body data-test="6">
 <!-- ust-banner -->
-<a class="ust-banner" href="/deneme-sinavi/#basla"><span class="ust-banner-rozet">Ücretsiz</span><span class="ust-banner-uzun">Ehliyet deneme sınavı: 50 soru, 45 dakika, gerçek sınav formatı.</span><span class="ust-banner-kisa">50 soruluk deneme sınavı.</span><b>Hemen çöz →</b></a>
+<div class="ust-bannerlar"><a class="ust-banner" href="/deneme-sinavi/#basla"><span class="ust-banner-rozet">Ücretsiz</span><span class="ust-banner-uzun">Ehliyet deneme sınavı: 50 soru, 45 dakika, gerçek sınav formatı.</span><span class="ust-banner-kisa">50 soruluk deneme sınavı.</span><b>Hemen çöz →</b></a><a class="ust-banner ust-banner-topluluk" href="/topluluk" target="_blank" rel="nofollow noopener"><span class="ust-banner-rozet">WhatsApp</span><span class="ust-banner-uzun">Senin gibi sınava hazırlananlarla tanış, sorunu sor.</span><span class="ust-banner-kisa">Sınava birlikte hazırlan.</span><b>Topluluğa katıl →</b></a></div>
+<a class="topluluk-buton" href="/topluluk" target="_blank" rel="nofollow noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Topluluğa katıl</a>
 <!-- /ust-banner -->
 
   <header>
@@ -801,6 +802,7 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           Geri bildirim gönder
         </a>
+        <a class="foot-feedback" href="/topluluk" target="_blank" rel="nofollow noopener" style="margin-top:10px">WhatsApp topluluğuna katıl</a>
       </div>
       <nav class="foot-col" aria-label="Hap Bilgiler">
         <span class="foot-label">Hap Bilgiler</span>
