@@ -9,6 +9,9 @@ import yonlendirmeler from './yonlendirmeler.json';
 
 const ANA_HOST = 'ehliyet.digital';
 const FIREBASE = 'https://ehliyet-52d4d.firebaseapp.com';
+// WhatsApp topluluğunun davet bağlantısı. Sitedeki bütün davetler /topluluk adresini
+// kullanır; bağlantı yenilenirse yalnızca burası değişir.
+const TOPLULUK = 'https://chat.whatsapp.com/FjMV7UVbsDRJBij6kJUTo8';
 const API = {
   '/api/lesson-summary': dersOzeti,
   '/api/mock-exam': deneme,
@@ -85,6 +88,11 @@ async function yanitla(request, env, url) {
   if (yol === '/api' || yol.startsWith('/api/')) {
     const isleyici = API[yol.replace(/\/$/, '')];
     return isleyici ? apiCalistir(isleyici, url) : new Response('Not found', { status: 404 });
+  }
+
+  if (yol === '/topluluk' || yol === '/topluluk/') {
+    // Geçici yönlendirme: tarayıcı eski bağlantıyı hatırlamasın.
+    return new Response(null, { status: 302, headers: { Location: TOPLULUK, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
   }
 
   if (yol.endsWith('.mp4')) return aralikSun(request, env);

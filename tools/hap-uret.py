@@ -272,6 +272,7 @@ FOOTER_HTML_YENI = """  <footer class="site-footer">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           Geri bildirim gönder
         </a>
+        <a class="foot-feedback" href="/topluluk" target="_blank" rel="nofollow noopener" style="margin-top:10px">WhatsApp topluluğuna katıl</a>
       </div>
       <nav class="foot-col" aria-label="Hap Bilgiler">
         <h4>Hap Bilgiler</h4>
@@ -701,6 +702,7 @@ ESKI_FOOTER = """  <footer class="site-footer">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         Geri bildirim gönder
       </a>
+      <a class="foot-feedback" href="/topluluk" target="_blank" rel="nofollow noopener" style="margin-top:10px">WhatsApp topluluğuna katıl</a>
     </div>
   </footer>"""
 

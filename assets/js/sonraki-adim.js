@@ -103,6 +103,12 @@
     yenile();
   }
 
+  /* WhatsApp topluluğu daveti: sonuç ekranında ve panel ana sayfasında görünür. */
+  window.toplulukHTML = () => `<div class="topluluk"><div><p class="tp-baslik">Birlikte hazırlanalım</p>
+      <p class="tp-metin">WhatsApp topluluğumuzda senin gibi sınava hazırlananlarla tanış, takıldığın soruyu sor.</p>
+      <p class="tp-not">Ücretsiz. Telefon numaran gruptaki üyelere görünür.</p></div>
+      <a class="tp-git" href="/topluluk" target="_blank" rel="nofollow noopener">Topluluğa katıl</a></div>`;
+
   /* Sonuç ekranı: motorun Q, answers ve SINAV_ADI değişkenlerini okur. */
   window.sonrakiAdimHTML = function () {
     const bolumler = {};
@@ -112,7 +118,7 @@
       if (answers[i] === q.correct) b.dogru++;
     });
     son = { sinav: SINAV_ADI, dogru: scoreObj().correct, toplam: Q.length, bolumler };
-    return kart();
+    return kart() + window.toplulukHTML();
   };
   /* Panel ana sayfası: denemeler yeniden eskiye sıralıdır. */
   window.sonrakiAdimPanel = function (kutu, denemeler) {
@@ -145,6 +151,15 @@
 .sonraki-adim .sa-baslik{font-size:18px;font-weight:600;letter-spacing:-.015em}
 .sonraki-adim .sa-metin{margin:6px 0 14px;font-size:14.5px;line-height:1.55;color:#d6d8db}
 .sonraki-adim .sa-git{display:inline-flex;align-items:center;min-height:44px;padding:0 24px;border-radius:999px;background:#fff;color:#08090a;font-size:15px;font-weight:600;text-decoration:none}
+.topluluk{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;margin:14px auto 18px;max-width:660px;padding:18px 20px;border:1px solid #ececec;border-radius:14px;background:#fff;text-align:left;box-sizing:border-box}
+.topluluk p{margin:0}
+.topluluk .tp-baslik{font-size:16px;font-weight:600;letter-spacing:-.015em;color:#08090a}
+.topluluk .tp-metin{margin-top:4px;font-size:14px;line-height:1.5;color:#444}
+.topluluk .tp-not{margin-top:4px;font-size:12.5px;line-height:1.5;color:#6a6f76}
+.topluluk .tp-git{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;background:#15803d;color:#fff;font-size:14.5px;font-weight:600;text-decoration:none}
+.topluluk .tp-git:hover{background:#166534}
+#anasayfa-root .topluluk{max-width:none;margin:0 0 40px}
+@media(max-width:560px){.topluluk{flex-direction:column;align-items:stretch}}
 .sa-tarih{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin-top:18px;padding-top:14px;border-top:1px solid #33363b;font-size:14px;color:#fff}
 .sa-alan{display:inline-flex;gap:8px}
 .sa-alan input{min-width:140px;height:40px;padding:0 10px;border:1px solid #d6d8db;border-radius:10px;background:#fff;color:#08090a;font:inherit;font-size:16px;box-sizing:border-box}
