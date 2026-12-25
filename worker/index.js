@@ -5,7 +5,10 @@ import dersOzeti from '../api/lesson-summary.js';
 import deneme from '../api/mock-exam.js';
 import sorular from '../api/questions.js';
 import hapBilgiler from '../api/quick-facts.js';
+import { mailApi, mailCikis } from './mail.js';
 import yonlendirmeler from './yonlendirmeler.json';
+
+export { UyeMail } from './mail.js';
 
 const ANA_HOST = 'ehliyet.digital';
 const FIREBASE = 'https://ehliyet-52d4d.firebaseapp.com';
@@ -85,6 +88,8 @@ async function yanitla(request, env, url) {
   if (yol.startsWith('/__/auth/')) {
     return fetch(new Request(FIREBASE + yol + url.search, request), { redirect: 'manual' });
   }
+  if (yol === '/api/mail') return mailApi(request, env);
+  if (yol === '/mail-cikis/') return mailCikis(request, env, url);
   if (yol === '/api' || yol.startsWith('/api/')) {
     const isleyici = API[yol.replace(/\/$/, '')];
     return isleyici ? apiCalistir(isleyici, url) : new Response('Not found', { status: 404 });

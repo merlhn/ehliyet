@@ -607,6 +607,13 @@
         </div>
       </div>
 
+      <div class="kart" data-mail-kart style="max-width:640px;margin-top:24px" hidden>
+        <h2 style="margin:0 0 8px;font-size:17px;font-weight:600;letter-spacing:-.02em">E-postalar</h2>
+        <label style="display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.55;cursor:pointer"><input type="checkbox" data-mail-tercih style="width:18px;height:18px;margin:2px 0 0;flex-shrink:0;accent-color:#08090a"><span>Çalışma hatırlatmaları ve duyurular e-postama gelsin. İstediğim zaman durdurabilirim.</span></label>
+        <p style="margin:10px 0 0;font-size:13px;color:var(--muted);line-height:1.55">Hoş geldin ve sınav sonucu e-postaları bu seçime bağlı değildir; onları e-postanın altındaki bağlantıyla durdurabilirsin.</p>
+        <p data-mail-durum role="status" style="margin:8px 0 0;font-size:13px;color:var(--muted)"></p>
+      </div>
+
       <div class="kart tehlike-kart" style="max-width:640px;margin-top:24px">
         <h2 style="margin:0 0 8px;font-size:17px;font-weight:600;letter-spacing:-.02em;color:#b3261e">Hesabı Sil</h2>
         <p style="margin:0 0 18px;font-size:14px;color:var(--muted);line-height:1.55">Hesabını sildiğinde tüm verilerin (profil, sınav sonuçları, yetkiler) kalıcı olarak silinir. Bu işlem geri alınamaz.</p>
@@ -1484,6 +1491,31 @@ function kullaniciyiYaz(user) {
     ayarTarih.value = new Date(user.metadata.creationTime).toLocaleDateString('tr-TR', {
       year: 'numeric', month: 'long', day: 'numeric'
     });
+  }
+
+  // E-posta tercihi: gönderim kapalıysa kart hiç görünmez
+  const mailKart = kabuk.querySelector('[data-mail-kart]');
+  if (mailKart && !mailKart.dataset.hazir) {
+    mailKart.dataset.hazir = '1';
+    const kutu = mailKart.querySelector('[data-mail-tercih]'), durum = mailKart.querySelector('[data-mail-durum]');
+    import('/assets/js/firebase.js').then(async (m) => {
+      const d = await m.mailOlay?.('durum');
+      if (!d?.acik) return;
+      kutu.checked = d.izin;
+      mailKart.hidden = false;
+      kutu.addEventListener('change', async () => {
+        kutu.disabled = true; durum.textContent = 'Kaydediliyor…';
+        try {
+          const p = kutu.checked ? await m.profiliGetir(user.uid) : null;
+          await m.mailOlay('tercih', { izin: kutu.checked, sinavTarihi: p?.sinavTarihi });
+          durum.textContent = kutu.checked ? 'Açıldı.' : 'Kapatıldı.';
+        } catch (e) {
+          console.error('E-posta tercihi kaydedilemedi:', e);
+          kutu.checked = !kutu.checked; durum.textContent = 'Kaydedilemedi, tekrar dene.';
+        }
+        kutu.disabled = false;
+      });
+    }).catch((e) => console.error('E-posta tercihi okunamadı:', e));
   }
 
   // Hesap silme
