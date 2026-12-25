@@ -106,7 +106,7 @@
   /* WhatsApp topluluğu daveti: sonuç ekranında ve panel ana sayfasında görünür. */
   window.toplulukHTML = () => `<div class="topluluk"><div><p class="tp-baslik">Birlikte hazırlanalım</p>
       <p class="tp-metin">WhatsApp topluluğumuzda senin gibi sınava hazırlananlarla tanış, takıldığın soruyu sor.</p>
-      <p class="tp-not">Ücretsiz. Telefon numaran gruptaki üyelere görünür.</p></div>
+      <p class="tp-not">Ücretsiz.</p></div>
       <a class="tp-git" href="/topluluk" target="_blank" rel="nofollow noopener">Topluluğa katıl</a></div>`;
 
   /* Sonuç ekranı: motorun Q, answers ve SINAV_ADI değişkenlerini okur. */

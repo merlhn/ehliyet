@@ -3,6 +3,6 @@ Allow: /
 
 # Panel giriş yapan kullanıcıya özeldir, arama sonuçlarında yeri yok.
 Disallow: /panel/
-Disallow: /assets/kilavuz-govde.html
+Disallow: /assets/data/kilavuz-govde.txt
 
 Sitemap: https://ehliyet.digital/sitemap.xml

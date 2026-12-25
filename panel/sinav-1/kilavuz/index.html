@@ -32,7 +32,7 @@
       <a class="modal-close" href="/panel/?g=sinavlar" title="Geri dön (Esc)" aria-label="Kapat">✕</a>
     </div>
 
-    <!-- Kılavuz metni tüm sınavlarda ortaktır: /assets/kilavuz-govde.html -->
+    <!-- Kılavuz metni tüm sınavlarda ortaktır: /assets/data/kilavuz-govde.txt -->
     <div class="modal-body" id="kilavuzGovde"></div>
 
     <div class="modal-foot">
@@ -52,7 +52,7 @@
     var GERI = '/panel/?g=sinavlar';
 
     // Kılavuz gövdesi tek kaynaktan gelir; sınav sayısı arttıkça metin çoğalmaz.
-    fetch('/assets/kilavuz-govde.html')
+    fetch('/assets/data/kilavuz-govde.txt')
       .then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
       .then(function(html){
         document.getElementById('kilavuzGovde').innerHTML = html;

@@ -92,7 +92,7 @@ export const SABLON = {
     parcalar: [
       { p: 'Ehliyet sınavına hazırlananlar için bir WhatsApp topluluğumuz var. Takıldığın soruyu sorabilir, senin gibi hazırlananlarla tanışabilirsin.' },
       { dugme: 'Topluluğa katıl', href: `${SITE}/topluluk` },
-      { p: 'Katılmak ücretsiz. Telefon numaran gruptaki üyelere görünür, istediğin zaman çıkabilirsin.' },
+      { p: 'Ücretsiz.' },
     ],
     neden: IZINLI,
   }),
