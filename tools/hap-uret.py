@@ -345,8 +345,6 @@ ORTAK_CSS = """  :root{--fg:#08090a;--muted:#6a6f76;--line:#ececec;--bg:#fff}
 
   @media(max-width:640px){
     header{padding:0 16px;gap:12px;height:58px}
-    .nav{gap:14px}
-    .nav a{font-size:11px}
     .marka img{width:22px;height:22px}
     .foot-wrap{gap:26px}
   }""".replace("{FOOTER_CSS}", FOOTER_CSS_YENI)
@@ -409,8 +407,8 @@ KUYRUK = f"""
 {FOOTER_HTML_YENI}
 
   <script src="/assets/js/feedback.js" defer></script>
-  <script src="/assets/js/ziyaret.js" defer></script>
   <script type="module" src="/assets/js/auth-ui.js"></script>
+  <script src="/assets/js/mobile-nav.js" defer></script>
 </body>
 </html>
 """

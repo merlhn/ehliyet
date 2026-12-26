@@ -71,11 +71,37 @@ CSS = """
   .test-nav a[aria-current]{background:#08090a;color:#fff;border-color:#08090a}
   .test-skor{position:sticky;bottom:12px;width:max-content;max-width:calc(100% - 32px);margin:0 auto 12px;padding:9px 16px;border-radius:999px;background:#08090a;color:#fff;font-size:13.5px;z-index:10}
   .test-skor[hidden]{display:none}
+  /* Telefonda bölümler katlanır: ilki açık gelir, başlığa dokununca açılır (sınıfları sayfa sonundaki betik verir). */
+  @media(max-width:720px){
+    .soru-grup.katlanir>h2{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;cursor:pointer;font-size:20px}
+    .soru-grup.katlanir>h2::after{content:'';flex-shrink:0;width:9px;height:9px;margin:0 6px 0 0;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-135deg)}
+    .soru-grup.kapali>h2::after{transform:rotate(45deg);margin-top:-6px}
+    .soru-grup.katlanir>.grup-desc{margin-top:8px}
+    .soru-grup.kapali>:not(h2){display:none}
+    .soru-grup.katlanir{padding:22px 0}
+    .test-skor{bottom:76px}  /* sağ alttaki topluluk butonunun üstünde */
+  }
 """
 
 JS = """<script>
 (function(){
   var dogru=0,yanlis=0,skor=document.getElementById('testSkor');
+  // Telefonda bölümler katlanır: ilki (ya da adresteki #hedefin bölümü) açık gelir, bölüm bitince sıradaki açılır.
+  var gruplar=[].slice.call(document.querySelectorAll('.icerik .soru-grup'));
+  function ac(g,acik){g.classList.toggle('kapali',!acik);g.querySelector('h2').setAttribute('aria-expanded',acik)}
+  function hedefGrup(){var h=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));return h&&h.closest('.soru-grup')}
+  if(window.matchMedia('(max-width:720px)').matches){
+    var hg=hedefGrup();
+    gruplar.forEach(function(g,i){
+      var b=g.querySelector('h2');
+      g.classList.add('katlanir');b.setAttribute('role','button');b.tabIndex=0;
+      ac(g,hg?g===hg:i===0);
+      b.addEventListener('click',function(){ac(g,g.classList.contains('kapali'))});
+      b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click()}});
+    });
+    if(hg)document.getElementById(decodeURIComponent(location.hash.slice(1))).scrollIntoView();
+    window.addEventListener('hashchange',function(){var g=hedefGrup();if(g&&g.classList.contains('kapali')){ac(g,true);document.getElementById(decodeURIComponent(location.hash.slice(1))).scrollIntoView()}});
+  }
   document.addEventListener('click',function(e){
     var o=e.target.closest('.soru .sopt');if(!o)return;
     var s=o.closest('.soru');if(s.classList.contains('bitti'))return;
@@ -85,6 +111,8 @@ JS = """<script>
     if(iyi)dogru++;else{yanlis++;o.classList.add('yanlis')}
     s.querySelector('.soru-cevap').open=true;
     skor.hidden=false;skor.textContent=(dogru+yanlis)+' / 50 soru · '+dogru+' doğru, '+yanlis+' yanlış';
+    var g=s.closest('.soru-grup'),n=gruplar[gruplar.indexOf(g)+1];
+    if(n&&g.classList.contains('katlanir')&&!g.querySelector('.soru:not(.bitti)'))ac(n,true);
   });
 })();
 </script>

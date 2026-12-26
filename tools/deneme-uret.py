@@ -128,7 +128,7 @@ sinav_js = degistir(sinav_js, "  location.href='index.html';\n", "  kapat();\n")
 sinav_js = degistir(sinav_js, "let finished = false;",
                               "let finished = false;\nlet sonucKilitli = false; // girişsiz bitirildiyse sonuç girişe kadar gizli\nlet kaydedildi = false;\nlet sureDoldu = false;")
 sinav_js = degistir(sinav_js, "function render(){\n  window.surenSakla?.();\n  const q = Q[cur];",
-                              "function render(){\n  window.surenSakla?.();\n  basligiGuncelle();\n  if (finished && sonucKilitli) { app.innerHTML = kilitHTML(); return; }\n  const q = Q[cur];")
+                              "function render(){\n  window.surenSakla?.();\n  basligiGuncelle();\n  if (finished && sonucKilitli) { app.innerHTML = kilitHTML(); altbar.innerHTML = ''; return; }\n  const q = Q[cur];")
 sinav_js = degistir(sinav_js, "  finished=true; window.SINAV_DEVAM_EDIYOR=false;\n",
                               "  finished=true; window.SINAV_DEVAM_EDIYOR=false;\n  sonucKilitli = !window.__girisVar; sureDoldu = !!timeUp;\n  if (sonucKilitli) { bekleyenSakla(); window.huniYaz?.('finished'); }\n")
 sinav_js = degistir(sinav_js, "function restart(){\n  window.surenSil?.();\n",
@@ -204,7 +204,7 @@ function kilitHTML(){
     <p class="kilit-not">Ücretsiz. Yeni şifre oluşturman gerekmez.</p>
     <label class="kilit-izin"><input type="checkbox" id="mailIzin"><span>Çalışma hatırlatmaları ve duyurular e-postama gelsin. İstediğim zaman durdurabilirim.</span></label>
     <p class="kilit-hata" role="alert" hidden>Giriş tamamlanamadı. Sonucun duruyor, tekrar deneyebilirsin.</p>
-    <ul class="kilit-madde"><li>Puanın ve konu konu başarın</li><li>Her sorunun doğru cevabı</li><li>5 deneme sınavı daha</li></ul>
+    <ul class="kilit-madde"><li>Puanın ve konu konu başarın</li><li>Her sorunun doğru cevabı</li><li>9 deneme sınavı daha</li></ul>
     <p class="kilit-not">Şimdi giriş yapmazsan sonucun bu tarayıcıda 24 saat saklanır.</p>
   </div>`;
 }
@@ -300,7 +300,7 @@ async function sinaviBaslat(){
   btn.disabled = false; btn.textContent = 'Deneme Sınavına Başla';
   kaydedildi = false; bekleyenSil();
   answers = new Array(Q.length).fill(null);
-  cur = 0; finished = false; remaining = DURATION;
+  cur = 0; finished = false; remaining = DURATION; gridAcik = false; clearTimeout(gecisId);
   timerEl.classList.remove('low');
   document.querySelector('.timer-label').style.display = '';
   timerEl.style.display = '';
@@ -450,17 +450,17 @@ html = f"""<!DOCTYPE html>
     <div class="icerik">
       <section class="blok" id="diger-denemeler">
         <h2>Daha fazla deneme</h2>
-        <p>Bu sayfadaki deneme herkese açık. Beş tam deneme daha ve konu bazlı denemeler panelde; hepsi ücretsiz, Google ile giriş yapman yeterli. Panelde sonuçların kaydedilir, puan gelişimini ve eksik konularını görürsün.</p>
+        <p>Bu sayfadaki deneme herkese açık. Dokuz tam deneme daha ve konu bazlı denemeler panelde; hepsi ücretsiz, Google ile giriş yapman yeterli. Panelde sonuçların kaydedilir, puan gelişimini ve eksik konularını görürsün.</p>
         <div class="sinav-grid">
-          <div class="sinav-kart"><span class="no">Deneme 2</span><h3>Sınav 2</h3><p>Görselli trafik işareti ve kavşak soruları ağırlıklı.</p><a class="btn btn-outline" href="/panel/sinav-2/kilavuz/" data-panel="/panel/sinav-2/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
-          <div class="sinav-kart"><span class="no">Deneme 3</span><h3>Sınav 3</h3><p>İlk yardım ve araç tekniği çeldiricileri yoğun.</p><a class="btn btn-outline" href="/panel/sinav-3/kilavuz/" data-panel="/panel/sinav-3/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
-          <div class="sinav-kart"><span class="no">Deneme 4</span><h3>Sınav 4</h3><p>Video ve görsel sorularıyla en güncel e-sınav formatı.</p><a class="btn btn-outline" href="/panel/sinav-4/kilavuz/" data-panel="/panel/sinav-4/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
-          <div class="sinav-kart"><span class="no">Deneme 5</span><h3>Sınav 5</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-5/kilavuz/" data-panel="/panel/sinav-5/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
-          <div class="sinav-kart"><span class="no">Deneme 6</span><h3>Sınav 6</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-6/kilavuz/" data-panel="/panel/sinav-6/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
-          <div class="sinav-kart"><span class="no">Deneme 7</span><h3>Sınav 7</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-7/kilavuz/" data-panel="/panel/sinav-7/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
-          <div class="sinav-kart"><span class="no">Deneme 8</span><h3>Sınav 8</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-8/kilavuz/" data-panel="/panel/sinav-8/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
-          <div class="sinav-kart"><span class="no">Deneme 9</span><h3>Sınav 9</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-9/kilavuz/" data-panel="/panel/sinav-9/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
-          <div class="sinav-kart"><span class="no">Deneme 10</span><h3>Sınav 10</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-10/kilavuz/" data-panel="/panel/sinav-10/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
+          <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 2</h3><p>Görselli trafik işareti ve kavşak soruları ağırlıklı.</p><a class="btn btn-outline" href="/panel/sinav-2/kilavuz/" data-panel="/panel/sinav-2/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
+          <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 3</h3><p>İlk yardım ve araç tekniği çeldiricileri yoğun.</p><a class="btn btn-outline" href="/panel/sinav-3/kilavuz/" data-panel="/panel/sinav-3/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
+          <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 4</h3><p>Video ve görsel sorularıyla en güncel e-sınav formatı.</p><a class="btn btn-outline" href="/panel/sinav-4/kilavuz/" data-panel="/panel/sinav-4/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
+          <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 5</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-5/kilavuz/" data-panel="/panel/sinav-5/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
+          <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 6</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-6/kilavuz/" data-panel="/panel/sinav-6/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
+          <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 7</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-7/kilavuz/" data-panel="/panel/sinav-7/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
+          <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 8</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-8/kilavuz/" data-panel="/panel/sinav-8/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
+          <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 9</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-9/kilavuz/" data-panel="/panel/sinav-9/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
+          <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 10</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-10/kilavuz/" data-panel="/panel/sinav-10/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
           <div class="sinav-kart"><span class="no">Konu bazlı</span><h3>Konu denemeleri</h3><p>İlk Yardım, Trafik ve Çevre, Araç Tekniği, Trafik Adabı: seçtiğin konudan 50 soru tek denemede.</p><a class="btn btn-outline" href="/panel/?g=sinavlar" data-panel="/panel/?g=sinavlar" rel="nofollow">Çözmek için giriş yap!</a></div>
         </div>
       </section>

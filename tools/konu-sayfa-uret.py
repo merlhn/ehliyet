@@ -351,7 +351,10 @@ def pillar_listesi(tum):
             blok.append(f'          <li><a href="/soru/{slug}/">{H.escape(kisalt(b, 110))}</a></li>')
         blok.append('        </ol>')
         blok.append('      </details>')
-    blok += ['    </section>', PILLAR_SON]
+    # 182 bağlantılık dizin telefonda kapalı gelir (kaynakta açık kalır; bağlantılar HTML'de durur).
+    blok += ['    </section>',
+             "    <script>if(window.matchMedia('(max-width:720px)').matches)document.querySelectorAll('#tum-sorular details').forEach(function(d){d.open=false})</script>",
+             PILLAR_SON]
     return "\n".join(blok) + "\n"
 
 

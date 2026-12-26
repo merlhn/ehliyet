@@ -77,6 +77,7 @@
   .test-kart span{font-size:13.5px;color:var(--muted)}
   .test-kart .test-etiket{align-self:flex-start;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:#f1f2f4;color:#3a3d42;margin-bottom:4px}
   .test-kart .test-etiket.test-acik{background:#dcfce7;color:#166534}
+  @media(max-width:640px){.test-grid{grid-template-columns:1fr 1fr;gap:10px}.test-kart{padding:12px 14px}.test-kart b{font-size:15px}.test-kart span{font-size:12.5px}}
   .icerik{max-width:1100px;margin:0 auto;padding:0 28px 48px}
   .soru-grup{padding:32px 0;border-top:1px solid var(--line)}
   .soru-grup h2{margin:0 0 8px;font-size:24px;font-weight:600;letter-spacing:-.025em}
@@ -308,6 +309,31 @@
     .h-title{font-size:12px}
   }
 
+  /* ---------- Telefonda sınav: ilerleme çubuğu, kapalı gelen soru numaraları, altta sabit gezinme ---------- */
+  .ilerleme,.altbar{display:none}
+  @media(max-width:820px){
+    .sinav-modal .wrap{padding:10px 10px 14px}
+    .ilerleme{display:block;margin:0 0 10px}
+    .il-ust{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+    .il-ust b{color:#000;font-weight:600}
+    .il-ac{background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:36px;font:inherit;font-size:13px;font-weight:500;color:#000;cursor:pointer}
+    .il-cubuk{height:4px;background:#e6e6e6;border-radius:999px;overflow:hidden;margin-top:8px}
+    .il-cubuk i{display:block;height:100%;background:#000;border-radius:999px;transition:width .2s}
+    .sinav-suruyor .grid,.sinav-suruyor .legend{display:none}
+    .sinav-suruyor.grid-acik .grid,.sinav-suruyor.grid-acik .legend{display:flex}
+    .sinav-suruyor .grid{margin-top:0}
+    .sinav-suruyor .legend{margin-bottom:12px}
+    .sinav-suruyor .qprog{display:none}
+    .sinav-suruyor .card > .footer{display:none}
+    .altbar{display:flex;align-items:center;gap:8px;flex-shrink:0;background:#fff;border-top:1px solid var(--line);
+      padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+    .altbar:empty{display:none}
+    .altbar .nav-btn{flex:0 0 auto;order:0;min-height:48px;padding:0 16px;font-size:15px}
+    .altbar .nav-btn.next{flex:1 1 auto}
+    .exit-btn,.finish-btn{padding:10px 14px}
+    .cell{width:40px;height:40px;font-size:13px}
+  }
+
   /* Sınav, panelin üzerinde tam ekran bir modal olarak açılır:
      panel (altta) -> koyu overlay -> sınav modalı. Yan menü overlay'in altında
      kaldığı için sınav sürerken yanlışlıkla tıklanamaz. */
@@ -407,6 +433,7 @@
     <a class="marka" href="/" aria-label="ehliyet.digital"><img src="/assets/img/marka/logo.png" alt="ehliyet.digital" width="26" height="26"></a>
     <nav class="nav" aria-label="Ana navigasyon">
       <a href="/">Ana Sayfa</a>
+      <a href="/deneme-sinavi/">Deneme Sınavı</a>
       <a href="/ehliyet-sinav-sorulari/">Soru Çöz</a>
       <a href="/dersler/">Ders Notları</a>
       <a href="/hap-bilgiler/">Hap Bilgiler</a>
@@ -435,17 +462,17 @@
     <div class="icerik">
       <section class="blok" id="diger-denemeler">
         <h2>Daha fazla deneme</h2>
-        <p>Bu sayfadaki deneme herkese açık. Beş tam deneme daha ve konu bazlı denemeler panelde; hepsi ücretsiz, Google ile giriş yapman yeterli. Panelde sonuçların kaydedilir, puan gelişimini ve eksik konularını görürsün.</p>
+        <p>Bu sayfadaki deneme herkese açık. Dokuz tam deneme daha ve konu bazlı denemeler panelde; hepsi ücretsiz, Google ile giriş yapman yeterli. Panelde sonuçların kaydedilir, puan gelişimini ve eksik konularını görürsün.</p>
         <div class="sinav-grid">
-          <div class="sinav-kart"><span class="no">Deneme 2</span><h3>Sınav 2</h3><p>Görselli trafik işareti ve kavşak soruları ağırlıklı.</p><a class="btn btn-outline" href="/panel/sinav-2/kilavuz/" data-panel="/panel/sinav-2/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
-          <div class="sinav-kart"><span class="no">Deneme 3</span><h3>Sınav 3</h3><p>İlk yardım ve araç tekniği çeldiricileri yoğun.</p><a class="btn btn-outline" href="/panel/sinav-3/kilavuz/" data-panel="/panel/sinav-3/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
-          <div class="sinav-kart"><span class="no">Deneme 4</span><h3>Sınav 4</h3><p>Video ve görsel sorularıyla en güncel e-sınav formatı.</p><a class="btn btn-outline" href="/panel/sinav-4/kilavuz/" data-panel="/panel/sinav-4/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
-          <div class="sinav-kart"><span class="no">Deneme 5</span><h3>Sınav 5</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-5/kilavuz/" data-panel="/panel/sinav-5/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
-          <div class="sinav-kart"><span class="no">Deneme 6</span><h3>Sınav 6</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-6/kilavuz/" data-panel="/panel/sinav-6/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
-          <div class="sinav-kart"><span class="no">Deneme 7</span><h3>Sınav 7</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-7/kilavuz/" data-panel="/panel/sinav-7/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
-          <div class="sinav-kart"><span class="no">Deneme 8</span><h3>Sınav 8</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-8/kilavuz/" data-panel="/panel/sinav-8/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
-          <div class="sinav-kart"><span class="no">Deneme 9</span><h3>Sınav 9</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-9/kilavuz/" data-panel="/panel/sinav-9/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
-          <div class="sinav-kart"><span class="no">Deneme 10</span><h3>Sınav 10</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-10/kilavuz/" data-panel="/panel/sinav-10/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
+          <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 2</h3><p>Görselli trafik işareti ve kavşak soruları ağırlıklı.</p><a class="btn btn-outline" href="/panel/sinav-2/kilavuz/" data-panel="/panel/sinav-2/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
+          <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 3</h3><p>İlk yardım ve araç tekniği çeldiricileri yoğun.</p><a class="btn btn-outline" href="/panel/sinav-3/kilavuz/" data-panel="/panel/sinav-3/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
+          <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 4</h3><p>Video ve görsel sorularıyla en güncel e-sınav formatı.</p><a class="btn btn-outline" href="/panel/sinav-4/kilavuz/" data-panel="/panel/sinav-4/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
+          <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 5</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-5/kilavuz/" data-panel="/panel/sinav-5/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
+          <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 6</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-6/kilavuz/" data-panel="/panel/sinav-6/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
+          <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 7</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-7/kilavuz/" data-panel="/panel/sinav-7/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
+          <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 8</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-8/kilavuz/" data-panel="/panel/sinav-8/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
+          <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 9</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-9/kilavuz/" data-panel="/panel/sinav-9/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
+          <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 10</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-10/kilavuz/" data-panel="/panel/sinav-10/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
           <div class="sinav-kart"><span class="no">Konu bazlı</span><h3>Konu denemeleri</h3><p>İlk Yardım, Trafik ve Çevre, Araç Tekniği, Trafik Adabı: seçtiğin konudan 50 soru tek denemede.</p><a class="btn btn-outline" href="/panel/?g=sinavlar" data-panel="/panel/?g=sinavlar" rel="nofollow">Çözmek için giriş yap!</a></div>
         </div>
       </section>
@@ -538,6 +565,7 @@
 </header>
 
 <div class="wrap" id="app"></div>
+<div class="altbar" id="altbar"></div>
 </div>
 </div>
 
@@ -570,9 +598,13 @@ let kaydedildi = false;
 let sureDoldu = false;
 let remaining = DURATION;
 let timerId = null;
+let gridAcik = false;             // telefonda soru numaraları kapalı gelir
+let gecisId = null;               // işaretleyince sıradaki soruya geçiş zamanlayıcısı
+const DAR = window.matchMedia('(max-width:820px)');
 
 const app = document.getElementById('app');
 const timerEl = document.getElementById('timer');
+const altbar = document.getElementById('altbar');
 
 function fmt(s){const m=Math.floor(s/60),x=s%60;return `${String(m).padStart(2,'0')}:${String(x).padStart(2,'0')}`;}
 function tick(){
@@ -612,10 +644,12 @@ function mediaHTML(q){
 function render(){
   window.surenSakla?.();
   basligiGuncelle();
-  if (finished && sonucKilitli) { app.innerHTML = kilitHTML(); return; }
+  if (finished && sonucKilitli) { app.innerHTML = kilitHTML(); altbar.innerHTML = ''; return; }
   const q = Q[cur];
   const sel = answers[cur];
   const answeredCount = answers.filter(a=>a!==null).length;
+  app.classList.toggle('sinav-suruyor', !finished);
+  app.classList.toggle('grid-acik', gridAcik);
 
   let opts = q.options.map((o,i)=>{
     const hasImg = !!q.optionImages;
@@ -639,7 +673,11 @@ function render(){
   const noteHTML = (finished && q.note) ? `<div class="note">${q.uncertain?'⚠️':'ℹ️'} ${q.note}</div>` : '';
 
   app.innerHTML = `
-  ${finished ? resultHTML() : ''}
+  ${finished ? resultHTML() : `<div class="ilerleme">
+    <div class="il-ust"><span><b>${answeredCount}</b>/${Q.length} işaretlendi</span>
+      <button class="il-ac" onclick="gridAcKapa()" aria-expanded="${gridAcik}" aria-controls="grid">${gridAcik?'Soruları gizle':'Tüm sorular'}</button></div>
+    <div class="il-cubuk"><i style="width:${Math.round(answeredCount/Q.length*100)}%"></i></div>
+  </div>`}
   <div class="grid" id="grid">${gridHTML()}</div>
   <div class="legend">
     ${finished
@@ -671,6 +709,26 @@ function render(){
     </div>
   </div>
   `;
+  altbar.innerHTML = altHTML();
+}
+
+// Telefonda sınav sürerken gezinme düğmeleri ekranın altında sabit durur; son soruda "Sonraki" yerine
+// "Sınavı Bitir" gelir. Sınav bitince çubuk kalkar, inceleme modunda düğmeler soru kartının altındadır.
+function altHTML(){
+  if(finished) return '';
+  const son = cur===Q.length-1;
+  return `<button class="nav-btn" onclick="go(-1)" ${cur===0?'disabled':''}>‹ Önceki</button>
+    ${answers[cur]!==null ? `<button class="nav-btn" onclick="clearAns()">Temizle</button>` : ''}
+    ${son
+      ? `<button class="nav-btn next" onclick="document.getElementById('finishBtn').click()">Sınavı Bitir</button>`
+      : `<button class="nav-btn next" onclick="go(1)" ${son?'disabled':''}>Sonraki Soru ›</button>`}`;
+}
+function gridAcKapa(){ gridAcik=!gridAcik; render(); }
+// Soru değişince telefonda soru kartı ekranın başına gelir (sınavda en üst, incelemede soru başlığı).
+function soruyaGit(){
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(!DAR.matches) return;
+  if(finished) app.querySelector('.qhead')?.scrollIntoView({block:'start'}); else app.scrollTop=0;
 }
 
 function gridHTML(){
@@ -743,10 +801,15 @@ function resultHTML(){
   </div>`;
 }
 
-function pick(i){ answers[cur]=i; render(); }
-function clearAns(){ answers[cur]=null; render(); }
-function go(d){ const n=cur+d; if(n>=0&&n<Q.length){cur=n; render(); window.scrollTo({top:0,behavior:'smooth'});} }
-function jump(i){ cur=i; render(); window.scrollTo({top:0,behavior:'smooth'}); }
+// Telefonda şık işaretlenince sıradaki soruya kendiliğinden geçilir (klavyeyle seçimde ve son soruda geçilmez).
+function pick(i,klavye){
+  answers[cur]=i; render();
+  clearTimeout(gecisId);
+  if(!klavye && DAR.matches && cur<Q.length-1) gecisId=setTimeout(()=>go(1),350);
+}
+function clearAns(){ clearTimeout(gecisId); answers[cur]=null; render(); }
+function go(d){ clearTimeout(gecisId); const n=cur+d; if(n>=0&&n<Q.length){cur=n; render(); soruyaGit();} }
+function jump(i){ clearTimeout(gecisId); cur=i; if(!finished) gridAcik=false; render(); soruyaGit(); }
 
 // finish flow
 const confirmModal=document.getElementById('confirmModal');
@@ -760,6 +823,7 @@ document.getElementById('finishBtn').onclick=()=>{
 function closeConfirm(){ confirmModal.classList.remove('show'); }
 function doFinish(timeUp){
   closeConfirm();
+  clearTimeout(gecisId);
   finished=true; window.SINAV_DEVAM_EDIYOR=false;
   sonucKilitli = !window.__girisVar; sureDoldu = !!timeUp;
   if (sonucKilitli) { bekleyenSakla(); window.huniYaz?.('finished'); }
@@ -770,6 +834,7 @@ function doFinish(timeUp){
   timerEl.style.display='none';
   if(timeUp) alert('Süre doldu! Sınav otomatik olarak bitirildi.');
   render();
+  app.scrollTop=0;
   // Sonucu Firestore'a kaydet
   (async () => {
     try {
@@ -791,12 +856,12 @@ function exitExam(){
 function restart(){
   window.surenSil?.();
   kaydedildi=false; bekleyenSil();  answers=new Array(Q.length).fill(null);
-  cur=0; finished=false; remaining=DURATION;
+  cur=0; finished=false; remaining=DURATION; gridAcik=false; clearTimeout(gecisId);
   timerEl.classList.remove('low');
   document.querySelector('.timer-label').style.display='';
   timerEl.style.display='';
   document.getElementById('finishBtn').textContent='Sınavı Bitir';
-  clearInterval(timerId); startTimer(); render(); window.sinavBasla?.(true);
+  clearInterval(timerId); startTimer(); render(); app.scrollTop=0; window.sinavBasla?.(true);
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -808,7 +873,7 @@ document.addEventListener('keydown',e=>{
   else if(!finished){
     const k=e.key.toUpperCase();
     const idx=LETTERS.indexOf(k);
-    if(idx>=0) pick(idx);
+    if(idx>=0) pick(idx,true);
   }
 });
 
@@ -838,7 +903,7 @@ function kilitHTML(){
     <p class="kilit-not">Ücretsiz. Yeni şifre oluşturman gerekmez.</p>
     <label class="kilit-izin"><input type="checkbox" id="mailIzin"><span>Çalışma hatırlatmaları ve duyurular e-postama gelsin. İstediğim zaman durdurabilirim.</span></label>
     <p class="kilit-hata" role="alert" hidden>Giriş tamamlanamadı. Sonucun duruyor, tekrar deneyebilirsin.</p>
-    <ul class="kilit-madde"><li>Puanın ve konu konu başarın</li><li>Her sorunun doğru cevabı</li><li>5 deneme sınavı daha</li></ul>
+    <ul class="kilit-madde"><li>Puanın ve konu konu başarın</li><li>Her sorunun doğru cevabı</li><li>9 deneme sınavı daha</li></ul>
     <p class="kilit-not">Şimdi giriş yapmazsan sonucun bu tarayıcıda 24 saat saklanır.</p>
   </div>`;
 }
@@ -934,7 +999,7 @@ async function sinaviBaslat(){
   btn.disabled = false; btn.textContent = 'Deneme Sınavına Başla';
   kaydedildi = false; bekleyenSil();
   answers = new Array(Q.length).fill(null);
-  cur = 0; finished = false; remaining = DURATION;
+  cur = 0; finished = false; remaining = DURATION; gridAcik = false; clearTimeout(gecisId);
   timerEl.classList.remove('low');
   document.querySelector('.timer-label').style.display = '';
   timerEl.style.display = '';

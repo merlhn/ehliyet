@@ -214,6 +214,7 @@ python3 -m http.server 8000
 │   ├── bilgi-sayfa-uret.py     Yaş/puan hesaplama, ehliyet sınıfları ve gerekli belgeler sayfaları
 │   ├── mini-test-ekle.py       Ders, hap, soru ve konu sayfalarına 5 soruluk mini test (sayfa üreticilerinden sonra, banner-ekle'den önce)
 │   ├── footer-ekle.py          Bütün sayfaların footer'ı; bağlantılar yalnızca burada değişir (banner-ekle ile birlikte, en sonda)
+│   ├── menu-ekle.py            Üst menüdeki "Deneme Sınavı" bağlantısı (footer-ekle'den sonra, banner-ekle'den önce)
 │   ├── banner-ekle.py          Header üstü deneme sınavı banner'ı (zincirin en sonunda çalışır)
 │   ├── atomik-ekle.py          Ders atomik özetleri
 │   ├── cevap-ac.py             Soru cevaplarını HTML'e taşı
