@@ -130,7 +130,7 @@ sinav_js = degistir(sinav_js, "let finished = false;",
 sinav_js = degistir(sinav_js, "function render(){\n  window.surenSakla?.();\n  const q = Q[cur];",
                               "function render(){\n  window.surenSakla?.();\n  basligiGuncelle();\n  if (finished && sonucKilitli) { app.innerHTML = kilitHTML(); return; }\n  const q = Q[cur];")
 sinav_js = degistir(sinav_js, "  finished=true; window.SINAV_DEVAM_EDIYOR=false;\n",
-                              "  finished=true; window.SINAV_DEVAM_EDIYOR=false;\n  sonucKilitli = !window.__girisVar; sureDoldu = !!timeUp;\n  if (sonucKilitli) bekleyenSakla();\n")
+                              "  finished=true; window.SINAV_DEVAM_EDIYOR=false;\n  sonucKilitli = !window.__girisVar; sureDoldu = !!timeUp;\n  if (sonucKilitli) { bekleyenSakla(); window.huniYaz?.('finished'); }\n")
 sinav_js = degistir(sinav_js, "function restart(){\n  window.surenSil?.();\n",
                               "function restart(){\n  window.surenSil?.();\n  kaydedildi=false; bekleyenSil();")
 # Sonuç kaydı: kayıt yalnızca giriş varsa.
@@ -177,7 +177,7 @@ sinav_js = degistir(sinav_js,
 # Klavye kısayolları yalnızca sınav açıkken
 sinav_js = degistir(sinav_js, "document.addEventListener('keydown',e=>{\n  if(e.key==='ArrowLeft') go(-1);",
                               "document.addEventListener('keydown',e=>{\n  if(!Q.length || !overlay.classList.contains('acik')) return;\n  if(e.key==='ArrowLeft') go(-1);")
-sinav_js = degistir(sinav_js, "\nwindow.surenYukle?.();\nstartTimer();\nrender();", """
+sinav_js = degistir(sinav_js, "\nwindow.surenYukle?.() || window.sinavBasla?.();\nstartTimer();\nrender();", """
 /* ---- Açık deneme: Sınav 1 ---- */
 const overlay = document.getElementById('sinavOverlay');
 let yuklenen = null;
@@ -272,10 +272,11 @@ async function bekleyeniAc(b){
 async function sonucIcinGiris(btn){
   const hata = btn.parentNode.querySelector('.kilit-hata');
   hata.hidden = true; btn.disabled = true;
+  window.huniYaz?.('login_click');
   try {
     const m = fb || await import('/assets/js/firebase.js');
     m.mailIzniSec?.(document.getElementById('mailIzin')?.checked);
-    try { await m.girisYap(); }
+    try { await m.girisYap('sonuc'); }
     catch (e) {
       // Tarayıcı açılır pencereyi engellediyse aynı sekmede girilir. Cevaplar localStorage'da;
       // dönüşte bekleyeniAc kilidi, oturum gelince de sonucuAc sonucu açar.
@@ -308,7 +309,8 @@ async function sinaviBaslat(){
   document.body.style.overflow = 'hidden';
   // ?s= kullanılmaz: GA4 onu site içi arama sayıp view_search_results gönderir.
   history.replaceState(null, '', '?basla=1');
-  window.surenYukle?.();
+  window.surenYukle?.() || window.sinavBasla?.();
+  window.huniYaz?.('started');
   clearInterval(timerId); startTimer(); render();
   overlay.querySelector('.wrap').scrollTop = 0;
 }

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dashboard | ehliyet.digital</title>
+<style>
+:root{--ink:#08090a;--ink2:#52514e;--mut:#6f6e69;--cizgi:#e6e5e1;--zemin:#f6f6f4;--kart:#fcfcfb;--mavi:#2a78d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--zemin);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--mavi);outline-offset:2px}
+main{max-width:1160px;margin:0 auto;padding:24px 20px 56px}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin-bottom:20px}
+h1{margin:0;font-size:22px;letter-spacing:-.02em;margin-right:auto}
+h2{margin:0;font-size:16px}
+.secim{display:flex;padding:3px;border-radius:10px;background:#e9e8e4}
+.secim button{border:0;background:none;padding:6px 14px;border-radius:8px;font-size:14px}
+.secim [aria-pressed=true]{background:#fff;font-weight:600;box-shadow:0 1px 2px #0002}
+.sade{border:1px solid var(--cizgi);background:var(--kart);border-radius:10px;padding:7px 14px;font-size:14px}
+.kartlar{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.kutu{background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:16px;min-width:0}
+.kutu dt{font-size:13px;color:var(--ink2)}
+.kutu dd{margin:4px 0 2px;font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.kutu small,.not{font-size:12.5px;color:var(--mut)}
+.grafik{margin-top:12px}
+.bas{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.bas .not{margin:0;flex-basis:100%}
+.alan{position:relative;height:210px;margin-top:10px}
+.alan svg{display:block;width:100%;height:100%;overflow:visible}
+.alan text{font-size:11.5px;fill:var(--mut)}
+.bos{display:grid;place-items:center;height:100%;color:var(--mut);font-size:14px;text-align:center;padding:0 20px}
+.ipucu{position:absolute;top:0;pointer-events:none;background:#fff;border:1px solid var(--cizgi);border-radius:8px;padding:7px 10px;font-size:12.5px;line-height:1.5;white-space:nowrap;box-shadow:0 4px 14px #0001}
+.ikili{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.ikili .grafik{margin-top:0;min-width:0}
+.dagilim{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:12px 32px}.dagilim .alan{height:340px}
+.ist{margin:0;align-self:center}.ist div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--cizgi);font-size:14px}.ist div:last-child{border:0}.kutu .ist dt{font-size:14px}.kutu .ist dd{margin:0;font-size:14px;letter-spacing:0;line-height:inherit;font-variant-numeric:tabular-nums}
+.alan .deger{fill:var(--ink);font-weight:600}
+summary{cursor:pointer;font-weight:600}
+.kaydir{overflow:auto;max-height:420px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--cizgi)}
+th{position:sticky;top:0;background:var(--kart);font-weight:600;color:var(--ink2)}
+th:first-child,td:first-child{text-align:left}
+#giris{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:20px}
+#giris button{border:0;border-radius:12px;background:var(--ink);color:#fff;padding:12px 24px}
+#giris p{margin:0;max-width:340px;color:var(--ink2)}
+.gosterge{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0;padding:0;list-style:none;font-size:13px;color:var(--ink2)}.gosterge li{display:flex;align-items:center;gap:6px}.gosterge b{color:var(--ink);font-variant-numeric:tabular-nums}.gosterge i{width:11px;height:11px;border-radius:3px;flex:none}.gosterge i.cizgi{width:16px;height:2px;border-radius:0}
+.huni{list-style:none;margin:14px 0 0;padding:0}.huni li{display:grid;grid-template-columns:190px minmax(0,1fr) 116px;align-items:center;gap:4px 16px}.huni .ad{font-size:14px}.huni .yol{height:34px;border-radius:6px;background:#efeeea}.huni .dolu{height:100%;border-radius:6px;background:var(--mavi)}.huni .say{font-variant-numeric:tabular-nums;font-size:14px;color:var(--ink2);text-align:right}.huni .say b{font-size:18px;color:var(--ink)}.huni .ara{padding:5px 0;font-size:13px;color:var(--ink2)}.huni .ara span{grid-column:2}.huni .ara b{color:var(--ink)}
+.ikili .tam{grid-column:1/-1}
+@media(max-width:960px){.kartlar{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.kartlar{grid-template-columns:1fr 1fr}.ikili,.dagilim{grid-template-columns:minmax(0,1fr)}.huni li{grid-template-columns:minmax(0,1fr) auto}.huni .yol{grid-row:2;grid-column:1/-1;height:26px}.huni .ara span{grid-column:1/-1}.kutu dd{font-size:26px}h1{flex-basis:100%}header{gap:10px 8px}.secim button,.sade{padding:6px 10px;font-size:13.5px}}
+</style>
+</head>
+<body>
+<section id="giris"><h1>ehliyet.digital dashboard</h1><p id="mesaj" role="status">Yükleniyor…</p><button id="girisBtn" hidden>Google ile giriş yap</button></section>
+<main id="pano" hidden>
+  <header><h1>ehliyet.digital</h1>
+    <div class="secim" role="group" aria-label="Dönem"><button data-gun="7">7 gün</button><button data-gun="30">30 gün</button><button data-gun="90">90 gün</button></div>
+    <button class="sade" id="yenile">Yenile</button><button class="sade" id="cikis">Çıkış</button></header>
+  <p id="durum" class="not" role="status"></p>
+  <dl class="kartlar" id="kartlar" style="margin:0"></dl>
+  <div class="ikili">
+    <section class="kutu grafik"><div class="bas"><h2>DAU (günlük login)</h2><p class="not">O gün en az bir kez login olan üye sayısı</p></div><div class="alan" id="gLogin"></div></section>
+    <section class="kutu grafik"><div class="bas"><h2>WAU</h2><p class="not">O günle biten son 7 günde en az bir kez login olan üye sayısı</p></div><div class="alan" id="gWau"></div></section>
+    <section class="kutu grafik"><div class="bas"><h2>MAU</h2><p class="not">O günle biten son 30 günde en az bir kez login olan üye sayısı</p></div><div class="alan" id="gMau"></div></section>
+    <section class="kutu grafik"><div class="bas"><h2>Sign up</h2><p class="not">O gün üye olan kişi sayısı, geldiği akışa göre</p></div><ul class="gosterge" id="uyeGosterge"></ul><div class="alan" id="gUye"></div></section>
+    <section class="kutu grafik tam"><div class="bas"><h2>Conversion rate (visit to sign up)</h2><p class="not" id="crNot">O gün üye olanların, o gün gelen ziyaretçilere oranı</p></div><ul class="gosterge"><li><i style="background:#9dc1ee"></i>Günlük</li><li><i class="cizgi" style="background:var(--ink)"></i>Son 7 gün ortalaması</li></ul><div class="alan" id="gCr"></div></section>
+    <section class="kutu grafik tam"><div class="bas"><h2>Sınav 1 üyelik funnel'ı</h2><p class="not">Bu dönemde Sınav 1'e başlayan, üye olmayan ziyaretçiler. Aynı tarayıcı 24 saat içinde bir kez sayılır</p></div><div id="gHuni"></div></section>
+    <section class="kutu grafik tam"><div class="bas"><h2>Çözülen deneme</h2><p class="not" id="denemeNot">O gün üyelerin bitirdiği deneme sayısı</p></div><div class="alan" id="gDeneme"><div class="bos">Yükleniyor…</div></div></section>
+  </div>
+  <section class="kutu grafik"><div class="bas"><h2>Üye başına çözülen deneme</h2><p class="not">Kaç üye kaç deneme bitirdi. Bugüne kadarki bütün üyeler; konu denemeleri ve 10 soruluk tekrarlar dahil, dönem seçiminden etkilenmez</p></div>
+    <div class="dagilim"><div class="alan" id="gDagilim"><div class="bos">Yükleniyor…</div></div><dl class="ist" id="ist"></dl></div></section>
+  <details class="kutu grafik"><summary>Gün gün tablo</summary><div class="kaydir"><table><thead><tr><th>Gün</th><th>Ziyaretçi</th><th>Conversion</th><th>7 gün ort.</th><th>Sign up</th><th>Sonuç ekranı</th><th>Giriş penceresi</th><th>Login (DAU)</th><th>WAU</th><th>MAU</th><th>Deneme</th></tr></thead><tbody id="tablo"></tbody></table></div></details>
+</main>
+<script type="module">
+import { auth, girisYap, cikisYap, kullaniciDinle } from '/assets/js/firebase.js';
+import * as F from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+
+const SAHIP = 'omerlhn@gmail.com', GUN = 864e5, SAKLA = 180;
+const $ = (id) => document.getElementById(id);
+const trGun = (ms) => new Date(ms + 108e5).toISOString().slice(0, 10); // Türkiye günü
+const ekle = (gun, n) => new Date(Date.parse(gun) + n * GUN).toISOString().slice(0, 10);
+const yaz = (gun, uzun) => new Date(gun).toLocaleDateString('tr-TR', { day: 'numeric', month: uzun ? 'long' : 'short', timeZone: 'UTC' });
+const sayi = (n) => n.toLocaleString('tr-TR');
+const yuzde = (n) => '%' + n.toLocaleString('tr-TR', { maximumFractionDigits: 1 });
+
+/* ---- Veri ---- */
+async function veriAl(bas) {
+  const db = F.getFirestore(), ev = F.collection(db, 'events'), us = F.collection(db, 'users');
+  const vs = F.collection(db, 'visits');
+  const [olay, uye, toplam, ilk, zilk] = await Promise.all([
+    F.getDocs(F.query(ev, F.where('gun', '>=', bas))),
+    F.getDocs(F.query(us, F.where('olusturulmaAt', '>=', new Date(Date.parse(bas) - 108e5)))),
+    F.getCountFromServer(us),
+    F.getDocs(F.query(ev, F.orderBy('gun'), F.limit(1))),
+    F.getDocs(F.query(vs, F.orderBy('gun'), F.limit(1))),
+  ]);
+  const zIlk = zilk.docs[0]?.data().gun || null;
+  return {
+    zIlk, ziyaret: await ziyaretAl(vs, zIlk, ekle(trGun(Date.now()), -(n + 6))),
+    login: olay.docs.map((d) => d.data()).filter((d) => d.ad === 'login').map((d) => [d.gun, d.uid]),
+    akis: olay.docs.map((d) => d.data()).filter((d) => d.ad.startsWith('sign_up_')).map((d) => [d.gun, d.ad === 'sign_up_exam_result' ? 'sonuc' : 'pencere']),
+    huni: olay.docs.filter((d) => d.data().ad.startsWith('exam1_')).map((d) => [d.data().gun, d.data().ad.slice(6), d.id.split('_').pop()]),
+    uye: uye.docs.map((d) => trGun(d.data().olusturulmaAt.toMillis())),
+    toplam: toplam.data().count,
+    ilk: ilk.docs[0]?.data().gun || null,
+  };
+}
+// Günlük ziyaretçi sayısı. Kayıtlar tek tek okunmaz, Firestore'a saydırılır; biten günler bellekte kalır.
+const ziyaretBellek = new Map();
+async function ziyaretAl(vs, ilk, bas) {
+  const bugun = trGun(Date.now()), m = new Map(), gunler = [];
+  if (ilk) for (let g = ilk > bas ? ilk : bas; g <= bugun; g = ekle(g, 1)) gunler.push(g);
+  await Promise.all(gunler.map(async (g) => {
+    const s = ziyaretBellek.get(g) ?? (await F.getCountFromServer(F.query(vs, F.where('gun', '==', g)))).data().count;
+    if (g < bugun) ziyaretBellek.set(g, s);
+    m.set(g, s);
+  }));
+  return m;
+}
+// adetler: her üyenin bitirdiği deneme sayısı (hiç çözmeyenler 0). gunler: her denemenin günü.
+async function denemeAl() {
+  const db = F.getFirestore();
+  const [uye, deneme] = await Promise.all([F.getDocs(F.collection(db, 'users')), F.getDocs(F.collectionGroup(db, 'denemeler'))]);
+  const m = new Map(uye.docs.map((d) => [d.id, 0])), gunler = [];
+  deneme.docs.forEach((d) => { const u = d.ref.parent.parent.id; if (!m.has(u)) return; m.set(u, m.get(u) + 1); gunler.push(trGun(d.data().kaydedilmeAt.toMillis())); });
+  return { adetler: [...m.values()], gunler };
+}
+// Kayıtlar 6 ay tutulur; eskiler dashboard her açıldığında silinir.
+async function eskileriSil() {
+  const db = F.getFirestore();
+  for (const ad of ['events', 'visits']) for (;;) {
+    const s = await F.getDocs(F.query(F.collection(db, ad), F.where('gun', '<', trGun(Date.now() - (SAKLA + 2) * GUN)), F.limit(400)));
+    if (s.empty) break;
+    const b = F.writeBatch(db); s.docs.forEach((d) => b.delete(d.ref)); await b.commit();
+  }
+}
+
+const HUNI = [['started', 'Sınava başladı'], ['finished', 'Sınavı bitirdi'], ['login_click', 'Google\'a tıkladı'], ['signed_up', 'Üye oldu']];
+/* ---- Hesap ---- */
+function hesapla(v, bugun, n) {
+  const gunluk = new Map(), kayit = new Map();
+  for (const [g, u] of v.login) (gunluk.get(g) || gunluk.set(g, new Set()).get(g)).add(u);
+  for (const g of v.uye) kayit.set(g, (kayit.get(g) || 0) + 1);
+  const akis = { sonuc: new Map(), pencere: new Map() };
+  for (const [g, a] of v.akis) akis[a].set(g, (akis[a].get(g) || 0) + 1);
+  const akisSay = (gun) => { // akışı kaydedilmemiş üyeler 'belirsiz'
+    const uye = kayit.get(gun) || 0, sonuc = akis.sonuc.get(gun) || 0, pencere = akis.pencere.get(gun) || 0, k = !!v.ilk && gun >= v.ilk;
+    return { uye, sonuc: k ? sonuc : null, pencere: k ? pencere : null, belirsiz: Math.max(0, uye - sonuc - pencere) };
+  };
+  const aktif = (gun, p) => { const s = new Set(); for (let i = 0; i < p; i++) gunluk.get(ekle(gun, -i))?.forEach((u) => s.add(u)); return s.size; };
+  const var_ = (gun, p = 1) => !!v.ilk && ekle(gun, 1 - p) >= v.ilk; // dönemin tamamında kayıt tutulmuş mu
+  // Conversion rate. Yayın günü yarım olduğundan ziyaret ertesi günden başlar. 7 günlük değer
+  // günlük oranların değil, 7 günün toplam üye / toplam ziyaretçi oranıdır.
+  const zBas = v.zIlk && ekle(v.zIlk, 1);
+  const pay = (gun, p) => { let u = 0, z = 0; for (let i = 0; i < p; i++) { u += kayit.get(ekle(gun, -i)) || 0; z += v.ziyaret.get(ekle(gun, -i)) || 0; } return z ? u / z * 100 : null; };
+  const oran = (gun) => ({ ziyaret: zBas && gun >= zBas ? v.ziyaret.get(gun) || 0 : null, cr: zBas && gun >= zBas ? pay(gun, 1) : null, cr7: zBas && ekle(gun, -6) >= zBas ? pay(gun, 7) : null });
+  const satir = (gun) => ({ gun, ...akisSay(gun), ...oran(gun), dau: var_(gun) ? aktif(gun, 1) : null, wau: var_(gun, 7) ? aktif(gun, 7) : null, mau: var_(gun, 30) ? aktif(gun, 30) : null });
+  const dizi = (son) => Array.from({ length: n }, (_, i) => satir(ekle(son, i - n + 1)));
+  const simdi = dizi(bugun), once = dizi(ekle(bugun, -n)), top = (d, a) => d.reduce((t, x) => t + (x[a] || 0), 0);
+  const tutulan = v.ilk ? Math.round((Date.parse(bugun) - Date.parse(v.ilk)) / GUN) + 1 : 0;
+  // Huni: her numaranın ilk günü ve ulaştığı en ileri adım.
+  const no = new Map();
+  for (const [g, a, k] of v.huni) { const i = HUNI.findIndex((x) => x[0] === a), e = no.get(k); if (i < 0) continue; if (!e) no.set(k, { g, i }); else { if (g < e.g) e.g = g; if (i > e.i) e.i = i; } }
+  const donem = [...no.values()].filter((x) => x.g >= simdi[0].gun && x.g <= bugun);
+  return { gunler: simdi, tutulan, huni: HUNI.map((_, i) => donem.filter((x) => x.i >= i).length),
+    dau: aktif(bugun, 1), dun: var_(ekle(bugun, -1)) ? aktif(ekle(bugun, -1), 1) : null, wau: aktif(bugun, 7), mau: aktif(bugun, 30),
+    uye: top(simdi, 'uye'), uyeOnce: top(once, 'uye'), login: top(simdi, 'dau'), loginOnce: once.every((x) => x.dau !== null) ? top(once, 'dau') : null };
+}
+
+/* ---- Çizim ---- */
+const fark = (a, b, n) => b === null ? `son ${n} gün` : `önceki ${n} gün: ${sayi(b)}`;
+function kartlar(h, toplam, n) {
+  const eksik = (p, ad) => !h.tutulan ? 'henüz kayıt yok' : h.tutulan < p ? `${h.tutulan}/${p} günlük veri` : ad;
+  $('kartlar').innerHTML = [
+    ['DAU, bugün', h.dau, h.dun === null ? eksik(1, 'şu ana kadar') : `dün: ${sayi(h.dun)}`],
+    ['WAU', h.wau, eksik(7, 'son 7 gün')], ['MAU', h.mau, eksik(30, 'son 30 gün')],
+    [`Sign up, ${n} gün`, h.uye, fark(h.uye, h.uyeOnce, n)], [`Login, ${n} gün`, h.login, h.tutulan ? fark(h.login, h.loginOnce, n) : 'henüz kayıt yok'],
+    ['Toplam üye', toplam, 'bugüne kadar'],
+  ].map(([a, b, c]) => `<div class="kutu"><dt>${a}</dt><dd>${sayi(b)}</dd><small>${c}</small></div>`).join('');
+}
+function huniCiz(h) {
+  if (!h[0]) { $('gHuni').innerHTML = '<div class="bos" style="height:120px">Bu dönemde henüz funnel kaydı yok.</div>'; return; }
+  const yz = (a, b) => '%' + (b ? a / b * 100 : 0).toLocaleString('tr-TR', { maximumFractionDigits: 0 });
+  $('gHuni').innerHTML = '<ol class="huni">' + h.map((v, i) => (i ? `<li class="ara"><span>↓ <b>${yz(v, h[i - 1])}</b> geçti, ${sayi(h[i - 1] - v)} kişi ayrıldı</span></li>` : '')
+    + `<li><span class="ad">${i + 1}. ${HUNI[i][1]}</span><div class="yol"><div class="dolu" style="width:${v / h[0] * 100}%"></div></div><span class="say"><b>${sayi(v)}</b> · ${yz(v, h[0])}</span></li>`).join('') + '</ol>';
+}
+// Sign up: iki akış üst üste sütun, toplam çizgi. Sütunun boyu toplama eşittir.
+const AKIS = [{ a: 'sonuc', ad: 'Sonuç ekranı', r: 'var(--mavi)' }, { a: 'pencere', ad: 'Giriş penceresi', r: '#eb6834' }, { a: 'belirsiz', ad: 'Akışı kaydedilmemiş', r: '#cfcdc6' }];
+const TOPLAM = { a: 'uye', ad: 'Toplam', r: 'var(--ink)', cizgi: true };
+function uyeCiz(g) {
+  const top = (a) => g.reduce((t, x) => t + (x[a] || 0), 0), seri = AKIS.filter((s) => s.a !== 'belirsiz' || top('belirsiz'));
+  $('uyeGosterge').innerHTML = [TOPLAM, ...seri].map((s) => `<li><i${s.cizgi ? ' class="cizgi"' : ''} style="background:${s.r}"></i>${s.ad} <b>${sayi(top(s.a))}</b></li>`).join('');
+  const kap = $('gUye'); kap.style.height = '';
+  grafik(kap, g, [...seri, TOPLAM], true, '');
+}
+function ustSinir(m) { for (const k of [4, 8, 12, 20, 40, 60, 80]) if (m <= k) return k; const b = 10 ** Math.floor(Math.log10(m)); return Math.ceil(m / b / 2) * 2 * b; }
+function grafik(kap, gunler, seriler, cubuk, bosYazi, bicim = sayi, ek = () => '') {
+  const dolu = gunler.flatMap((g) => seriler.map((s) => g[s.a])).filter((x) => x !== null);
+  if (!dolu.length) { kap.innerHTML = `<div class="bos">${bosYazi}</div>`; return; }
+  const G = kap.clientWidth, Y = kap.clientHeight, sol = 34, sag = 8, ust = 8, alt = 24, W = G - sol - sag, H = Y - ust - alt;
+  const max = ustSinir(Math.max(...dolu)), adim = W / gunler.length, x = (i) => sol + adim * (i + .5), y = (v) => ust + H - v / max * H;
+  let s = '';
+  for (let i = 0; i <= 4; i++) { const v = max / 4 * i; s += `<line x1="${sol}" x2="${G - sag}" y1="${y(v)}" y2="${y(v)}" stroke="#e6e5e1"/><text x="${sol - 8}" y="${y(v) + 4}" text-anchor="end">${bicim(v)}</text>`; }
+  const her = Math.max(1, Math.ceil(gunler.length / Math.max(2, Math.floor(W / 74))));
+  gunler.forEach((g, i) => { if ((gunler.length - 1 - i) % her === 0) s += `<text x="${x(i)}" y="${Y - 5}" text-anchor="middle">${yaz(g.gun)}</text>`; });
+  const yigin = gunler.map(() => 0), sutun = seriler.filter((r) => !r.cizgi);
+  for (const r of seriler) {
+    if (cubuk && !r.cizgi) gunler.forEach((g, i) => {
+      if (!g[r.a]) return;
+      const w = Math.min(24, Math.max(2, adim - 2)), alt0 = y(yigin[i]) - (yigin[i] ? 2 : 0), t = y(yigin[i] += g[r.a]), h = Math.max(1, alt0 - t), enUst = !sutun.slice(sutun.indexOf(r) + 1).some((q) => g[q.a]), k = enUst ? Math.min(4, w / 2, h) : 0, a = x(i) - w / 2;
+      s += `<path d="M${a} ${t + h}V${t + k}Q${a} ${t} ${a + k} ${t}H${a + w - k}Q${a + w} ${t} ${a + w} ${t + k}V${t + h}Z" fill="${r.r}"/>`;
+    });
+    else {
+      const n = gunler.map((g, i) => g[r.a] === null ? null : [x(i), y(g[r.a])]).filter(Boolean);
+      if (n.length) s += `<polyline points="${n.join(' ')}" fill="none" stroke="${r.r}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${n.at(-1)[0]}" cy="${n.at(-1)[1]}" r="4" fill="${r.r}" stroke="#fcfcfb" stroke-width="2"/>`;
+    }
+  }
+  kap.innerHTML = `<svg role="img" aria-label="${seriler.map((r) => r.ad).join(' ve ')}; değerler gün gün tabloda">${s}<line class="iz" y1="${ust}" y2="${ust + H}" stroke="#8a8984" visibility="hidden"/></svg><div class="ipucu" hidden></div>`;
+  const iz = kap.querySelector('.iz'), ip = kap.querySelector('.ipucu');
+  kap.onpointermove = (e) => {
+    const i = Math.min(gunler.length - 1, Math.max(0, Math.floor((e.clientX - kap.getBoundingClientRect().left - sol) / adim))), g = gunler[i];
+    iz.setAttribute('x1', x(i)); iz.setAttribute('x2', x(i)); iz.setAttribute('visibility', 'visible');
+    ip.innerHTML = `<b>${yaz(g.gun, true)}</b>` + seriler.map((r) => (g[r.a] === null && (r.a === 'sonuc' || r.a === 'pencere')) || (r.a === 'belirsiz' && !g[r.a]) ? '' : `<br>${r.ad}: ${g[r.a] === null ? 'veri yok' : bicim(g[r.a])}`).join('') + ek(g);
+    ip.hidden = false; ip.style.left = Math.max(0, Math.min(G - ip.offsetWidth, x(i) + (x(i) > G / 2 ? -ip.offsetWidth - 10 : 10))) + 'px';
+  };
+  kap.onpointerleave = () => { iz.setAttribute('visibility', 'hidden'); ip.hidden = true; };
+}
+// Üye başına deneme sayılarının dağılımı ve istatistikleri. adetler: her üye için bir sayı.
+const UST_KUTU = 10; // 10 ve üzeri tek çubukta
+function dagilimHesapla(adetler) {
+  const a = [...adetler].sort((x, y) => x - y), n = a.length, t = a.reduce((x, y) => x + y, 0), ort = t / n;
+  const yuzdelik = (p) => a[Math.max(0, Math.ceil(p * n) - 1)], enAz = (k) => a.filter((x) => x >= k).length;
+  const sik = new Map(); a.forEach((x) => sik.set(x, (sik.get(x) || 0) + 1));
+  return { n, t, ort, medyan: n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2, mod: [...sik].sort((x, y) => y[1] - x[1] || x[0] - y[0])[0][0],
+    ss: Math.sqrt(a.reduce((x, y) => x + (y - ort) ** 2, 0) / n), p90: yuzdelik(.9), max: a[n - 1], bir: enAz(1), iki: enAz(2),
+    kutular: Array.from({ length: UST_KUTU + 1 }, (_, i) => i < UST_KUTU ? sik.get(i) || 0 : enAz(UST_KUTU)) };
+}
+let adetler = null, denemeGun = null;
+function dagilimCiz() {
+  const kap = $('gDagilim');
+  if (!adetler) return;
+  if (!adetler.length) { kap.innerHTML = '<div class="bos">Henüz üye yok.</div>'; return; }
+  const d = dagilimHesapla(adetler), G = kap.clientWidth, Y = kap.clientHeight, sol = 34, ust = 18, alt = 44, W = G - sol - 4, H = Y - ust - alt;
+  const max = ustSinir(Math.max(...d.kutular)), adim = W / d.kutular.length, y = (v) => ust + H - v / max * H, yz = (v) => '%' + (v / d.n * 100).toLocaleString('tr-TR', { maximumFractionDigits: 1 });
+  const ad = (i) => i === UST_KUTU ? `${i}+` : String(i);
+  let s = '';
+  for (let i = 0; i <= 4; i++) { const v = max / 4 * i; s += `<line x1="${sol}" x2="${G - 4}" y1="${y(v)}" y2="${y(v)}" stroke="#e6e5e1"/><text x="${sol - 8}" y="${y(v) + 4}" text-anchor="end">${sayi(v)}</text>`; }
+  d.kutular.forEach((v, i) => {
+    const x = sol + adim * (i + .5), w = Math.min(44, adim - 4), h = v / max * H, k = Math.min(4, h), a = x - w / 2, t = y(v);
+    if (v) s += `<path d="M${a} ${t + h}V${t + k}Q${a} ${t} ${a + k} ${t}H${a + w - k}Q${a + w} ${t} ${a + w} ${t + k}V${t + h}Z" fill="var(--mavi)"/>`;
+    s += `<text class="deger" x="${x}" y="${t - 5}" text-anchor="middle">${sayi(v)}</text><text x="${x}" y="${ust + H + 17}" text-anchor="middle">${ad(i)}</text>`;
+  });
+  kap.innerHTML = `<svg role="img" aria-label="Üye başına deneme dağılımı: ${d.kutular.map((v, i) => `${ad(i)} deneme ${v} üye`).join(', ')}">${s}<text x="${sol + W / 2}" y="${Y - 4}" text-anchor="middle">Çözülen deneme sayısı</text></svg><div class="ipucu" hidden></div>`;
+  const ip = kap.querySelector('.ipucu');
+  kap.onpointermove = (e) => {
+    const i = Math.min(d.kutular.length - 1, Math.max(0, Math.floor((e.clientX - kap.getBoundingClientRect().left - sol) / adim))), x = sol + adim * (i + .5);
+    ip.innerHTML = `<b>${ad(i)} deneme</b><br>${sayi(d.kutular[i])} üye, ${yz(d.kutular[i])}`; ip.hidden = false;
+    ip.style.left = Math.max(0, Math.min(G - ip.offsetWidth, x + (x > G / 2 ? -ip.offsetWidth - 26 : 26))) + 'px';
+  };
+  kap.onpointerleave = () => { ip.hidden = true; };
+  const o = (v) => v.toLocaleString('tr-TR', { maximumFractionDigits: 2 });
+  $('ist').innerHTML = [['Üye', sayi(d.n)], ['Toplam deneme', sayi(d.t)], ['Ortalama', o(d.ort)], ['Medyan', o(d.medyan)], ['En sık görülen', sayi(d.mod)], ['Standart sapma', o(d.ss)],
+    ['Üyelerin %90\'ı en çok', sayi(d.p90)], ['En yüksek', sayi(d.max)], ['En az 1 deneme', `${sayi(d.bir)} (${yz(d.bir)})`], ['2 ve üzeri deneme', `${sayi(d.iki)} (${yz(d.iki)})`],
+  ].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+}
+async function dagilimYukle() {
+  try {
+    const v = await denemeAl();
+    adetler = v.adetler; denemeGun = new Map(); v.gunler.forEach((g) => denemeGun.set(g, (denemeGun.get(g) || 0) + 1));
+    dagilimCiz(); ciz();
+  }
+  catch (e) { console.error(e); for (const k of ['gDagilim', 'gDeneme']) $(k).innerHTML = '<div class="bos">Denemeler okunamadı. Yenile\'ye bas.</div>'; }
+}
+let son = null;
+function ciz() {
+  if (!son) return;
+  const { h, toplam, n } = son, g = h.gunler;
+  kartlar(h, toplam, n);
+  const bekle = (ad, p) => h.tutulan ? `${ad} çizgisi ${p} günlük kayıt birikince başlar. Şu an ${h.tutulan} günlük kayıt var.` : 'Henüz login kaydı yok.';
+  grafik($('gWau'), g, [{ a: 'wau', ad: 'WAU', r: 'var(--mavi)' }], false, bekle('WAU', 7));
+  grafik($('gMau'), g, [{ a: 'mau', ad: 'MAU', r: 'var(--mavi)' }], false, bekle('MAU', 30));
+  grafik($('gLogin'), g, [{ a: 'dau', ad: 'DAU', r: 'var(--mavi)' }], true, 'Henüz login kaydı yok.');
+  uyeCiz(g);
+  huniCiz(h.huni);
+  const zg = g.filter((x) => x.ziyaret !== null), zt = zg.reduce((a, x) => a + x.ziyaret, 0), ut = zg.reduce((a, x) => a + x.uye, 0);
+  $('crNot').textContent = 'O gün üye olanların, o gün gelen ziyaretçilere oranı' + (zt ? `. ${zg.length} günde ${sayi(zt)} ziyaretçi, ${sayi(ut)} üye: ${yuzde(ut / zt * 100)}` : '');
+  grafik($('gCr'), g, [{ a: 'cr', ad: 'Günlük', r: '#9dc1ee' }, { a: 'cr7', ad: 'Son 7 gün ortalaması', r: 'var(--ink)', cizgi: true }], true, 'Ziyaret kaydı yayından sonraki gün başlar.', yuzde,
+    (x) => x.ziyaret === null ? '' : `<br>${sayi(x.ziyaret)} ziyaretçi, ${sayi(x.uye)} üye`);
+  if (denemeGun) {
+    g.forEach((x) => { x.deneme = denemeGun.get(x.gun) || 0; });
+    const top = g.reduce((a, x) => a + x.deneme, 0);
+    $('denemeNot').textContent = `O gün üyelerin bitirdiği deneme sayısı. Son ${n} günde ${sayi(top)}, günde ortalama ${(top / n).toLocaleString('tr-TR', { maximumFractionDigits: 1 })}`;
+    grafik($('gDeneme'), g, [{ a: 'deneme', ad: 'Deneme', r: 'var(--mavi)' }], true, '');
+  } else g.forEach((x) => { x.deneme = null; });
+  const t = (v) => v === null ? '–' : sayi(v);
+  $('tablo').innerHTML = [...g].reverse().map((x) => `<tr><td>${yaz(x.gun, true)}</td><td>${t(x.ziyaret)}</td><td>${x.cr === null ? '–' : yuzde(x.cr)}</td><td>${x.cr7 === null ? '–' : yuzde(x.cr7)}</td><td>${t(x.uye)}</td><td>${t(x.sonuc)}</td><td>${t(x.pencere)}</td><td>${t(x.dau)}</td><td>${t(x.wau)}</td><td>${t(x.mau)}</td><td>${t(x.deneme)}</td></tr>`).join('');
+}
+let n = 30, sira = 0;
+async function yukle() {
+  const no = ++sira;
+  document.querySelectorAll('[data-gun]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.gun === n)));
+  $('durum').textContent = 'Yükleniyor…';
+  try {
+    const bugun = trGun(Date.now()), v = await veriAl(ekle(bugun, -(Math.min(2 * n, SAKLA) + 30)));
+    if (no !== sira) return;
+    son = { h: hesapla(v, bugun, n), toplam: v.toplam, n }; ciz();
+    $('durum').textContent = `Güncelleme: ${new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}. ` + (v.ilk ? `Login kaydı ${yaz(v.ilk, true)} tarihinde başladı.` : 'Login kaydı henüz başlamadı.');
+  } catch (e) {
+    console.error(e);
+    if (no === sira) $('durum').textContent = 'Veri okunamadı: ' + (e.code === 'permission-denied' ? 'bu hesabın yetkisi yok ya da kurallar yayında değil.' : 'bağlantını kontrol edip Yenile\'ye bas.');
+  }
+}
+document.querySelectorAll('[data-gun]').forEach((b) => b.onclick = () => { n = +b.dataset.gun; yukle(); });
+$('yenile').onclick = () => { yukle(); dagilimYukle(); }; $('cikis').onclick = () => cikisYap();
+let bekle; addEventListener('resize', () => { clearTimeout(bekle); bekle = setTimeout(() => { ciz(); dagilimCiz(); }, 120); });
+
+/* ---- Giriş: tek hesap. Asıl koruma Firestore kurallarındadır. ---- */
+let red = false;
+$('girisBtn').onclick = async () => { red = false; try { await girisYap(); } catch (e) { console.error(e); $('mesaj').textContent = 'Giriş tamamlanamadı, tekrar dene.'; } };
+kullaniciDinle((u) => {
+  const tamam = u?.email === SAHIP && u.emailVerified;
+  $('pano').hidden = !tamam; $('giris').hidden = tamam; $('girisBtn').hidden = tamam;
+  if (tamam) { yukle(); dagilimYukle(); eskileriSil().catch((e) => console.error('Eski kayıtlar silinemedi:', e)); return; }
+  if (u) { red = true; cikisYap(); }
+  $('mesaj').textContent = red ? 'Bu hesabın erişimi yok.' : 'Devam etmek için giriş yap.';
+});
+</script>
+</body>
+</html>

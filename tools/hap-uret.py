@@ -409,6 +409,7 @@ KUYRUK = f"""
 {FOOTER_HTML_YENI}
 
   <script src="/assets/js/feedback.js" defer></script>
+  <script src="/assets/js/ziyaret.js" defer></script>
   <script type="module" src="/assets/js/auth-ui.js"></script>
 </body>
 </html>

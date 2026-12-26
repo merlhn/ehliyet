@@ -69,7 +69,7 @@ html = html[:i] + html[j:]
 
 
 html = degistir(html, "  location.href='index.html';\n", "  location.href='/panel/?g=sinavlar';\n")
-html = degistir(html, "\nwindow.surenYukle?.();\nstartTimer();\nrender();\n", "\nif (KONU) { window.surenYukle?.(); startTimer(); render(); }\n")
+html = degistir(html, "\nwindow.surenYukle?.() || window.sinavBasla?.();\nstartTimer();\nrender();\n", "\nif (KONU) { window.surenYukle?.() || window.sinavBasla?.(); startTimer(); render(); }\n")
 
 # "Tekrar Başla" yeni sorular getirir: sayfa yeniden yüklenir.
 i = html.index("function restart(){\n")

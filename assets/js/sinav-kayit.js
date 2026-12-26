@@ -11,16 +11,63 @@
 const SUREN_OMUR = 24 * 60 * 60 * 1000;
 const surenAnahtar = () => 'ehliyet-suren-sinav:' + SINAV_ADI;
 
+const noAnahtar = () => 'ehliyet-sinav-no:' + SINAV_ADI;
+
+/* Üyenin yeni başladığı sınavı kaydeder (exam_started). Numara sonuç kaydına da yazılır, böylece
+   başlangıç bitişle eşleşir. Hiç cevap yokken yenilenen sayfa ikinci başlangıç sayılmaz. */
+window.sinavNo = null;
+function sinavBasla(yeniden) {
+  window.sinavNo = null;
+  try {
+    if (localStorage.getItem('ehliyet-oturum') !== '1') return;
+    const eski = !yeniden && sessionStorage.getItem(noAnahtar());
+    if (eski) { window.sinavNo = eski; return; }
+  } catch (_) { return; }
+  const no = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12).padEnd(10, '0');
+  import('/assets/js/firebase.js').then(m => m.sinavBasladi(no, SINAV_ADI)).then(yazildi => {
+    if (!yazildi) return;
+    window.sinavNo = no;
+    try { sessionStorage.setItem(noAnahtar(), no); } catch (_) {}
+  }).catch(e => console.error('Sınav başlangıcı kaydedilemedi:', e));
+}
+
+/* Açık Sınav 1'in üyelik hunisi: started → finished → login_click → signed_up. Yalnız üye olmayan
+   ziyaretçi. Tarayıcı başına son adımdan itibaren 24 saat geçerli rastgele bir numara; her adım bir
+   kez yazılır. Numara üye kaydına ya da sonuca yazılmaz. SDK beklenmesin diye Firestore REST. */
+const HUNI = 'ehliyet-huni';
+window.huniYaz = function (adim) {
+  try {
+    let h = JSON.parse(localStorage.getItem(HUNI) || 'null');
+    if (h && Date.now() - h.t > SUREN_OMUR) h = null;
+    if (!h) {
+      if (adim !== 'started' || localStorage.getItem('ehliyet-oturum') === '1') return;
+      h = { no: [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, '0')).join(''), a: [] };
+    }
+    if (h.a.includes(adim)) return;
+    h.a.push(adim); h.t = Date.now();
+    if (adim === 'signed_up') localStorage.removeItem(HUNI); else localStorage.setItem(HUNI, JSON.stringify(h));
+    if (location.hostname !== 'ehliyet.digital') return;
+    const ad = 'exam1_' + adim, kok = 'projects/ehliyet-52d4d/databases/(default)/documents';
+    fetch('https://firestore.googleapis.com/v1/' + kok + ':commit', {
+      method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ writes: [{
+        update: { name: `${kok}/events/${ad}_${h.no}`, fields: { ad: { stringValue: ad }, gun: { stringValue: new Date(Date.now() + 108e5).toISOString().slice(0, 10) } } },
+        updateTransforms: [{ fieldPath: 't', setToServerValue: 'REQUEST_TIME' }], currentDocument: { exists: false }
+      }] })
+    }).catch(() => {});
+  } catch (_) {}
+};
+
 function surenSakla() {
   if (!window.SINAV_DEVAM_EDIYOR || finished) return;
   try {
     if (!answers.some(a => a !== null)) { localStorage.removeItem(surenAnahtar()); return; }
-    localStorage.setItem(surenAnahtar(), JSON.stringify({ answers, cur, remaining, t: Date.now() }));
+    localStorage.setItem(surenAnahtar(), JSON.stringify({ answers, cur, remaining, no: window.sinavNo, t: Date.now() }));
   } catch (_) {}
 }
 function surenSil() {
   document.getElementById('surenNot')?.remove();
-  try { localStorage.removeItem(surenAnahtar()); } catch (_) {}
+  try { localStorage.removeItem(surenAnahtar()); if (finished) sessionStorage.removeItem(noAnahtar()); } catch (_) {}
 }
 /* Saklı sınav varsa motora yükler. startTimer'dan önce çağrılır; başlangıç event'i yeniden gitmez. */
 function surenYukle() {
@@ -30,7 +77,7 @@ function surenYukle() {
     && b.answers.every((a, i) => a === null || (Number.isInteger(a) && a >= 0 && a < Q[i].options.length))
     && b.remaining > 0 && b.remaining <= DURATION && Date.now() - b.t < SUREN_OMUR;
   if (!gecerli) { surenSil(); return false; }
-  answers = b.answers; remaining = b.remaining;
+  answers = b.answers; remaining = b.remaining; window.sinavNo = b.no || null;
   cur = Number.isInteger(b.cur) && b.cur >= 0 && b.cur < Q.length ? b.cur : 0;
   document.getElementById('surenNot')?.remove();
   const not = document.createElement('div');

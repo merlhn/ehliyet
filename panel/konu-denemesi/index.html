@@ -528,7 +528,7 @@ document.addEventListener('keydown',e=>{
   }
 });
 
-if (KONU) { window.surenYukle?.(); startTimer(); render(); }
+if (KONU) { window.surenYukle?.() || window.sinavBasla?.(); startTimer(); render(); }
 </script>
   <script type="module" src="/assets/js/panel-kabuk.js"></script>
   <script src="/assets/js/feedback.js" defer></script>

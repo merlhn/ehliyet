@@ -5,12 +5,14 @@ import dersOzeti from '../api/lesson-summary.js';
 import deneme from '../api/mock-exam.js';
 import sorular from '../api/questions.js';
 import hapBilgiler from '../api/quick-facts.js';
+import dashboard from './dashboard.html';
 import { mailApi, mailCikis } from './mail.js';
 import yonlendirmeler from './yonlendirmeler.json';
 
 export { UyeMail } from './mail.js';
 
 const ANA_HOST = 'ehliyet.digital';
+const DASHBOARD_HOST = `dashboard.${ANA_HOST}`;
 const FIREBASE = 'https://ehliyet-52d4d.firebaseapp.com';
 // WhatsApp topluluğunun davet bağlantısı. Sitedeki bütün davetler /topluluk adresini
 // kullanır; bağlantı yenilenirse yalnızca burası değişir.
@@ -85,6 +87,13 @@ async function aralikSun(request, env) {
 async function yanitla(request, env, url) {
   const yol = url.pathname;
 
+  // Site sahibinin ekranı. Sayfa boş bir kabuktur; veriyi Firestore yalnızca onun hesabına verir.
+  if (url.hostname === DASHBOARD_HOST) {
+    return yol === '/'
+      ? new Response(dashboard, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } })
+      : new Response('Not found', { status: 404 });
+  }
+
   if (yol.startsWith('/__/auth/')) {
     return fetch(new Request(FIREBASE + yol + url.search, request), { redirect: 'manual' });
   }
@@ -114,8 +123,8 @@ async function yanitla(request, env, url) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.hostname === `www.${ANA_HOST}` || (url.hostname === ANA_HOST && url.protocol === 'http:')) {
-      url.hostname = ANA_HOST;
+    if (url.hostname === `www.${ANA_HOST}` || ([ANA_HOST, DASHBOARD_HOST].includes(url.hostname) && url.protocol === 'http:')) {
+      if (url.hostname !== DASHBOARD_HOST) url.hostname = ANA_HOST;
       url.protocol = 'https:';
       return new Response(null, { status: 308, headers: { Location: url.toString() } });
     }

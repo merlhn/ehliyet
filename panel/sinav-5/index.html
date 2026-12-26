@@ -479,7 +479,7 @@ function restart(){
   document.querySelector('.timer-label').style.display='';
   timerEl.style.display='';
   document.getElementById('finishBtn').textContent='Sınavı Bitir';
-  clearInterval(timerId); startTimer(); render();
+  clearInterval(timerId); startTimer(); render(); window.sinavBasla?.(true);
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -494,7 +494,7 @@ document.addEventListener('keydown',e=>{
   }
 });
 
-window.surenYukle?.();
+window.surenYukle?.() || window.sinavBasla?.();
 startTimer();
 render();
 </script>

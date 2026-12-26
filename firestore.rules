@@ -18,6 +18,23 @@ service cloud.firestore {
       return girisYapmis() && request.auth.uid == uid;
     }
 
+    // Site sahibi: dashboard.ehliyet.digital yalnızca bu hesapla veri okur.
+    function sahip() {
+      return girisYapmis()
+        && request.auth.token.email == 'omerlhn@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function ikiHane(n) {
+      return n < 10 ? '0' + string(n) : string(n);
+    }
+
+    // Türkiye saatine göre bugün: 'YYYY-AA-GG'.
+    function bugunTR() {
+      let z = request.time + duration.value(3, 'h');
+      return string(z.year()) + '-' + ikiHane(z.month()) + '-' + ikiHane(z.day());
+    }
+
     // Gerçek sınav tarihi: 'YYYY-AA-GG' ya da 'belirsiz'. Alan yoksa geçerli sayılır.
     function sinavTarihiGecerli() {
       let d = request.resource.data;
@@ -31,7 +48,7 @@ service cloud.firestore {
     // alanlar yazılabilir; ileride 'rol' veya 'premium' gibi bir alan eklenirse
     // istemcinin onu kendi kendine set etmesi engellenmiş olur.
     match /users/{uid} {
-      allow read: if sahibi(uid);
+      allow read: if sahibi(uid) || sahip();
 
       // E-posta yalnızca oluşturmada ve Google'dan gelen değerle yazılabilir;
       // güncellemede beyaz listede yok, yani kullanıcı kendi kimliğini
@@ -112,6 +129,57 @@ service cloud.firestore {
         && (request.resource.data.uid == null
             || (girisYapmis() && request.resource.data.uid == request.auth.uid));
       allow read, update, delete: if false;
+    }
+
+    // Dashboard, üye başına deneme sayısı için bütün sonuçları okur; yalnızca site sahibi.
+    match /{ust=**}/denemeler/{denemeId} {
+      allow read: if sahip();
+    }
+
+    // ---- Kullanım kayıtları (login, sign_up_*, exam_started, exam1_*) ----
+    // Üye yalnızca kendi adına, bugünün tarihiyle ve sunucu saatiyle kayıt ekler.
+    // login kaydının adı gün + üye olduğundan günde ikinci kayıt yazılamaz.
+    // sign_up_* kaydının adı üyeye bağlıdır: bir üye için tek kayıt olur.
+    // Üye hesabını silerken kendi kayıtlarını siler; site sahibi hepsini okur ve
+    // 180 günden eskileri siler (dashboard açılınca yapılır).
+    match /events/{id} {
+      allow read: if sahip() || sahibi(resource.data.uid);
+      allow create: if sahibi(request.resource.data.uid)
+        && request.resource.data.keys().hasOnly(['ad', 'uid', 'gun', 't', 'sinav'])
+        && request.resource.data.t == request.time
+        && request.resource.data.gun == bugunTR()
+        && ((request.resource.data.ad == 'login'
+              && id == 'login_' + bugunTR() + '_' + request.auth.uid
+              && !('sinav' in request.resource.data))
+            || (request.resource.data.ad in ['sign_up_exam_result', 'sign_up_login_modal']
+              && id == 'signup_' + request.auth.uid
+              && !('sinav' in request.resource.data))
+            || (request.resource.data.ad == 'exam_started'
+              && id.matches('^exam_[a-z0-9-]{10,40}$')
+              && request.resource.data.sinav is string
+              && request.resource.data.sinav.size() <= 80));
+      // Açık Sınav 1'in adımları: üye olmayan ziyaretçi, kimliksiz. Yalnızca adım adı,
+      // gün ve sunucu saati; aynı numarayla aynı adım ikinci kez yazılamaz.
+      allow create: if request.resource.data.keys().hasOnly(['ad', 'gun', 't'])
+        && request.resource.data.t == request.time
+        && request.resource.data.gun == bugunTR()
+        && request.resource.data.ad in ['exam1_started', 'exam1_finished', 'exam1_login_click', 'exam1_signed_up']
+        && id.matches('^' + request.resource.data.ad + '_[a-f0-9]{24}$');
+      allow delete: if sahibi(resource.data.uid)
+        || (sahip() && resource.data.t < request.time - duration.value(180, 'd'));
+      allow update: if false;
+    }
+
+    // ---- Ziyaretçi sayısı (conversion rate) ----
+    // Üye olmayan ziyaretçi, tarayıcı başına 30 günde bir kayıt; yalnızca gün ve sunucu saati.
+    match /visits/{id} {
+      allow read: if sahip();
+      allow create: if request.resource.data.keys().hasOnly(['gun', 't'])
+        && request.resource.data.t == request.time
+        && request.resource.data.gun == bugunTR()
+        && id.matches('^[a-f0-9]{24}$');
+      allow delete: if sahip() && resource.data.t < request.time - duration.value(180, 'd');
+      allow update: if false;
     }
 
     // Geri kalan her şey kapalı.

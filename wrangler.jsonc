@@ -17,7 +17,9 @@
   // Rotalar, DNS'te proxy'si açık (turuncu bulut) kayıtlar üzerinden çalışır.
   "routes": [
     { "pattern": "ehliyet.digital/*", "zone_name": "ehliyet.digital" },
-    { "pattern": "www.ehliyet.digital/*", "zone_name": "ehliyet.digital" }
+    { "pattern": "www.ehliyet.digital/*", "zone_name": "ehliyet.digital" },
+    // DNS kaydını ve sertifikayı Cloudflare açar.
+    { "pattern": "dashboard.ehliyet.digital", "custom_domain": true }
   ],
   // Üye e-postaları (worker/mail.js). MAIL_ACIK: "1" herkese açık,
   // bir e-posta adresi yalnızca o üyeye açık (test), "0" kapalı.
