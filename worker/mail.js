@@ -8,6 +8,7 @@
 // (test), başka her değer kapalı. Kapalıyken hiçbir şey kaydedilmez ve gönderilmez.
 import { DurableObject } from 'cloudflare:workers';
 import { SABLON, KONULAR } from './mail-sablon.js';
+import { isaretle, mailAdi, mailKaydi } from './mail-olcum.js';
 
 const PROJE = 'ehliyet-52d4d';
 const JWK = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
@@ -92,7 +93,7 @@ export async function mailCikis(request, env, url) {
   const gecersiz = () => cikisSayfa('Bağlantı geçersiz', 'E-posta tercihini panelde Ayarlar bölümünden değiştirebilirsin.', '<a href="/panel/?g=ayarlar">Panele git</a>');
   if (!env.UYE_MAIL || !/^[\w-]{1,128}$/.test(u) || !/^[\w-]{20,64}$/.test(t)) return gecersiz();
   if (request.method !== 'POST') return cikisSayfa('E-postaları durdur', 'Sana artık hiçbir e-posta göndermeyelim mi? Hesabın ve sonuçların silinmez.', '<form method="post"><button>Evet, durdur</button></form>');
-  return await env.UYE_MAIL.get(env.UYE_MAIL.idFromName(u)).cikis(t)
+  return await env.UYE_MAIL.get(env.UYE_MAIL.idFromName(u)).cikis(t, mailAdi(url))
     ? cikisSayfa('E-postalar durduruldu', 'Artık e-posta almayacaksın. Fikrini değiştirirsen panelde Ayarlar bölümünden yeniden açabilirsin.', '<a href="/">Siteye dön</a>') : gecersiz();
 }
 
@@ -135,11 +136,13 @@ export class UyeMail extends DurableObject {
     return { izin: u.izin };
   }
   async durum() { return { acik: true, izin: !!(await this.oku())?.izin }; }
-  async cikis(token) {
+  async cikis(token, mail) {
     const u = await this.oku();
     if (!u || u.cikisToken !== token) return false;
+    const yeni = !u.kapali;
     u.izin = false; u.kapali = true; u.izinKalktiAt = Date.now();
     await this.yaz(u);
+    if (yeni && mail) await mailKaydi('mail_stop', mail);
     return true;
   }
   async sil() { await this.ctx.storage.deleteAlarm(); await this.ctx.storage.deleteAll(); }
@@ -195,13 +198,14 @@ export class UyeMail extends DurableObject {
     const onceki = u.gitti[ad];
     u.gitti[ad] = Date.now();
     await this.ctx.storage.put('uye', u);
-    const cikis = `${SITE}/mail-cikis/?u=${encodeURIComponent(u.uid)}&t=${u.cikisToken}`;
+    const cikis = `${SITE}/mail-cikis/?u=${encodeURIComponent(u.uid)}&t=${u.cikisToken}&m=${ad}`;
     const m = SABLON[ad]({ ad: u.ad, cikis, sonuc: u.sonuc });
     try {
       await this.env.EMAIL.send({
-        to: u.email, from: GONDEREN, replyTo: YANIT, subject: m.konu, html: m.html, text: m.metin,
+        to: u.email, from: GONDEREN, replyTo: YANIT, subject: m.konu, html: isaretle(m.html, ad), text: isaretle(m.metin, ad),
         headers: { 'List-Unsubscribe': `<${cikis}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
       });
+      await mailKaydi('mail_sent', ad); // hata fırlatmaz
     } catch (e) {
       console.error('E-posta gönderilemedi:', ad, e?.code, e?.message); // adres yazılmaz
       const y = await this.oku();

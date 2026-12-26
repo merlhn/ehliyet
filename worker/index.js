@@ -7,6 +7,7 @@ import sorular from '../api/questions.js';
 import hapBilgiler from '../api/quick-facts.js';
 import dashboard from './dashboard.html';
 import { mailApi, mailCikis } from './mail.js';
+import { mailAdi, mailKaydi } from './mail-olcum.js';
 import yonlendirmeler from './yonlendirmeler.json';
 
 export { UyeMail } from './mail.js';
@@ -84,7 +85,7 @@ async function aralikSun(request, env) {
   return new Response(veri.slice(bas, son + 1), { status: 206, headers: h });
 }
 
-async function yanitla(request, env, url) {
+async function yanitla(request, env, url, ctx) {
   const yol = url.pathname;
 
   // Site sahibinin ekranı. Sayfa boş bir kabuktur; veriyi Firestore yalnızca onun hesabına verir.
@@ -105,6 +106,8 @@ async function yanitla(request, env, url) {
   }
 
   if (yol === '/topluluk' || yol === '/topluluk/') {
+    const mail = request.method === 'GET' && url.hostname === ANA_HOST && mailAdi(url);
+    if (mail) ctx.waitUntil(mailKaydi('mail_topluluk', mail));
     // Geçici yönlendirme: tarayıcı eski bağlantıyı hatırlamasın.
     return new Response(null, { status: 302, headers: { Location: TOPLULUK, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
   }
@@ -117,11 +120,16 @@ async function yanitla(request, env, url) {
   // Uzantısız ve / ile bitmeyen her yol /'li adrese gider; kopya adres oluşmaz.
   if (/^\/(?!__\/)[^.]*[^/.]$/.test(yol)) return kalici(url, yol + '/');
 
-  return env.ASSETS.fetch(request);
+  const yanit = await env.ASSETS.fetch(request);
+  // E-postadan gelen ziyaret: sayan betik yalnızca bu sayfalara eklenir.
+  if (mailAdi(url) && yanit.status === 200 && /^text\/html/i.test(yanit.headers.get('Content-Type') || '')) {
+    return new HTMLRewriter().on('head', { element: (e) => { e.prepend('<script src="/assets/js/mail-gelis.js" defer></script>', { html: true }); } }).transform(yanit);
+  }
+  return yanit;
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.hostname === `www.${ANA_HOST}` || ([ANA_HOST, DASHBOARD_HOST].includes(url.hostname) && url.protocol === 'http:')) {
       if (url.hostname !== DASHBOARD_HOST) url.hostname = ANA_HOST;
@@ -129,7 +137,7 @@ export default {
       return new Response(null, { status: 308, headers: { Location: url.toString() } });
     }
 
-    const kaynak = await yanitla(request, env, url);
+    const kaynak = await yanitla(request, env, url, ctx);
     const yanit = new Response(kaynak.body, kaynak);
     for (const [ad, deger] of Object.entries(GUVENLIK)) yanit.headers.set(ad, deger);
     // Google giriş sayfası gizli çerçevede açılır; orada X-Frame-Options girişi bozar.

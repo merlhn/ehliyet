@@ -28,7 +28,17 @@ async function loginYaz(){
   catch(e){"permission-denied"===e.code?ls("ehliyet-login",v):console.error("login kaydı yazılamadı:",e)}
   loginSuruyor=false;
 }
-const loginSonra=()=>"requestIdleCallback"in window?requestIdleCallback(loginYaz,{timeout:4e3}):setTimeout(loginYaz,1500);
+/* mail_login: e-postadaki bağlantıyla gelen (mail-gelis.js) ve 24 saat içinde girişli olan üye. */
+async function mailGirisYaz(){
+  const u=auth.currentUser;let k=null;try{k=JSON.parse(ls("ehliyet-mail")||"null")}catch{}
+  if(!u||!olayAcik||document.hidden||!k||k.y||!(Date.now()-k.t<864e5))return;
+  const isaret=y=>ls("ehliyet-mail",JSON.stringify({m:k.m,t:k.t,...(y?{y:1}:{})}));
+  isaret(true);
+  try{await olayYaz(u.uid,"maillogin_"+trGun()+"_"+k.m+"_"+u.uid,{ad:"mail_login",mail:k.m})}
+  catch(e){"permission-denied"!==e.code&&(isaret(false),console.error("mail_login kaydı yazılamadı:",e))}
+}
+const olaylar=()=>{loginYaz();mailGirisYaz()};
+const loginSonra=()=>"requestIdleCallback"in window?requestIdleCallback(olaylar,{timeout:4e3}):setTimeout(olaylar,1500);
 if(olayAcik){r(auth,u=>u&&loginSonra());document.addEventListener("visibilitychange",()=>document.hidden||loginSonra())}
 /* exam_started: yalnız üyeler. Sonuç kaydı aynı numarayı denemeNo olarak taşır. */
 export async function sinavBasladi(no,sinav){await auth.authStateReady();const u=auth.currentUser;if(!u||!olayAcik)return false;await olayYaz(u.uid,"exam_"+no,{ad:"exam_started",sinav:String(sinav).slice(0,80)});return true}
