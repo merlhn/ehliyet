@@ -128,6 +128,10 @@ def harc_satiri(sinif):
     return {"A": ("2.239,90 TL", "≈ 2.863 TL"), "B": ("6.754,60 TL", "≈ 8.634 TL"), "C": ("11.271,20 TL", "≈ 14.408 TL")}[sinif]
 
 
+# f-string ifadelerinde ters eğik çizgi kullanılamadığı için bağlantılar sabit olarak durur.
+HARC_BAG = '<a class="inline" href="/ehliyet-harci/">Harç</a>'
+HARC_B_BAG = '<a class="inline" href="/ehliyet-harci/">B sınıfı ehliyet harcı</a>'
+
 SAYFALAR = [
     {
         "yol": "ehliyet-yas-hesaplama",
@@ -257,7 +261,7 @@ SAYFALAR = [
         <li><b>Kurs ve sınav:</b> Sürücü kursunda eğitimi tamamlayıp e-sınavı ve direksiyon sınavını geçmek.</li>
       </ul>
       <h2>B sınıfı ehliyet fiyatı</h2>
-      {tablo(["Kalem", "2026", "2027"], [("Harç", "6.754,60 TL", "≈ 8.634 TL"), ("Değerli kağıt bedeli", "1.690 TL", "2.159,20 TL"), ("Vakıf hizmet bedeli", "425 TL", "Açıklanmadı"), ("Yazılı sınav (e-sınav)", "1.250 TL", "Açıklanmadı"), ("Direksiyon sınavı", "2.000 TL", "Açıklanmadı"), ("<b>Resmi toplam</b>", "<b>12.119,60 TL</b>", "<b>≈ 14.470 TL</b>"), ("Sürücü kursu", "18.000 – 30.000 TL", "İl komisyonu belirler")])}
+      {tablo(["Kalem", "2026", "2027"], [(HARC_BAG, "6.754,60 TL", "≈ 8.634 TL"), ("Değerli kağıt bedeli", "1.690 TL", "≈ 2.159 TL"), ("Vakıf hizmet bedeli", "425 TL", "Açıklanmadı"), ("Yazılı sınav (e-sınav)", "1.250 TL", "Açıklanmadı"), ("Direksiyon sınavı", "2.000 TL", "Açıklanmadı"), ("<b>Resmi toplam</b>", "<b>12.119,60 TL</b>", "<b>≈ 14.470 TL</b>"), ("Sürücü kursu", "18.000 – 30.000 TL", "İl komisyonu belirler")])}
       <p>Kurs dahil toplam 2026'da yaklaşık 30.000 – 42.000 TL'dir. Hesaplayıcı ve sınavda kalınca ödenenler <a class="inline" href="/ehliyet-fiyatlari/">ehliyet fiyatları</a> sayfasında.</p>
       <h2>B sınıfı ehliyet sınavı</h2>
       <p>Önce MEB e-sınavına girersin: <b>50 soru, 45 dakika</b>, geçme notu 70. Sorular İlk Yardım (12), Trafik ve Çevre (23), Araç Tekniği (9) ve Trafik Adabı (6) derslerinden gelir. E-sınavı geçince direksiyon eğitimi ve <a class="inline" href="/direksiyon-sinavi/">direksiyon sınavı</a> gelir.</p>
@@ -284,7 +288,7 @@ SAYFALAR = [
         "govde": f"""      <p class="lead">Motor ehliyeti 2026'da kurs ücretiyle birlikte <b>A1 (125 cc) için yaklaşık 17.600 – 22.600 TL</b>, <b>A2 için 19.600 – 25.600 TL</b> tutar. Bunun 7.604,90 TL'si resmi ücrettir. B sınıfı ehliyeti olanlar yazılı sınava girmediği için 1.250 TL daha az öder.</p>
       <h2>Motor ehliyeti ne kadar? 2026 ve 2027</h2>
       <p>A1, A2 ve A sınıflarında resmi ücretler aynıdır; toplamı kurs ücreti değiştirir. İlk kez ehliyet alan biri için:</p>
-      {tablo(["Kalem", "2026", "2027"], [("Harç (A1, A2, A)", "2.239,90 TL", "≈ 2.863 TL"), ("Değerli kağıt bedeli", "1.690 TL", "2.159,20 TL"), ("Vakıf hizmet bedeli", "425 TL", "Açıklanmadı"), ("Yazılı sınav (e-sınav)", "1.250 TL", "Açıklanmadı"), ("Direksiyon sınavı", "2.000 TL", "Açıklanmadı"), ("<b>Resmi toplam</b>", "<b>7.604,90 TL</b>", "<b>≈ 8.697 TL</b>"), ("Kurs (A1)", "10.000 – 15.000 TL", "Şubatta yenilenir"), ("Kurs (A2)", "12.000 – 18.000 TL", "Şubatta yenilenir")])}
+      {tablo(["Kalem", "2026", "2027"], [(HARC_BAG + " (A1, A2, A)", "2.239,90 TL", "≈ 2.863 TL"), ("Değerli kağıt bedeli", "1.690 TL", "≈ 2.159 TL"), ("Vakıf hizmet bedeli", "425 TL", "Açıklanmadı"), ("Yazılı sınav (e-sınav)", "1.250 TL", "Açıklanmadı"), ("Direksiyon sınavı", "2.000 TL", "Açıklanmadı"), ("<b>Resmi toplam</b>", "<b>7.604,90 TL</b>", "<b>≈ 8.697 TL</b>"), ("Kurs (A1)", "10.000 – 15.000 TL", "Şubatta yenilenir"), ("Kurs (A2)", "12.000 – 18.000 TL", "Şubatta yenilenir")])}
       <p>2027 harcı %27,83 yeniden değerleme oranıyla hesaplanmıştır. Açıklanmayan kalemler 2027 toplamına 2026 tutarıyla girer, bu yüzden gerçek toplam daha yüksek çıkabilir.</p>
       <h2>B ehliyeti olan motor ehliyetini kaça alır?</h2>
       <p>Sürücü belgesi olan biri başka bir sınıf için kursa yazıldığında <b>yalnızca direksiyon eğitimi alır ve direksiyon sınavına girer</b>. Teorik ders ve e-sınav yoktur. Yeni sınıf ehliyete eklenirse sınıf harcı yine ödenir:</p>
@@ -329,7 +333,7 @@ SAYFALAR = [
       <h2>A1 ehliyet şartları</h2>
       <ul><li><b>Yaş:</b> 16 yaşını doldurmak.</li><li><b>Öğrenim:</b> En az ilkokul mezunu olmak.</li><li><b>Sağlık:</b> "Sürücü olur" sağlık raporu.</li><li><b>Kurs ve sınav:</b> A1 kursu, e-sınav ve motosikletle direksiyon sınavı.</li></ul>
       <h2 id="fiyat">A1 ehliyet ne kadar? 2026 ve 2027</h2>
-      {tablo(["Kalem", "2026", "2027"], [("Harç", "2.239,90 TL", "≈ 2.863 TL"), ("Değerli kağıt bedeli", "1.690 TL", "2.159,20 TL"), ("Vakıf payı", "425 TL", "Açıklanmadı"), ("Yazılı sınav (e-sınav)", "1.250 TL", "Açıklanmadı"), ("Direksiyon sınavı", "2.000 TL", "Açıklanmadı"), ("<b>Resmi toplam</b>", "<b>7.604,90 TL</b>", "Açıklanınca belli olur"), ("Kurs ücreti", "10.000 – 15.000 TL", "1 Şubat'ta yenilenir"), ("<b>Kursla birlikte</b>", "<b>≈ 17.600 – 22.600 TL</b>", "—")])}
+      {tablo(["Kalem", "2026", "2027"], [(HARC_BAG, "2.239,90 TL", "≈ 2.863 TL"), ("Değerli kağıt bedeli", "1.690 TL", "≈ 2.159 TL"), ("Vakıf payı", "425 TL", "Açıklanmadı"), ("Yazılı sınav (e-sınav)", "1.250 TL", "Açıklanmadı"), ("Direksiyon sınavı", "2.000 TL", "Açıklanmadı"), ("<b>Resmi toplam</b>", "<b>7.604,90 TL</b>", "Açıklanınca belli olur"), ("Kurs ücreti", "10.000 – 15.000 TL", "1 Şubat'ta yenilenir"), ("<b>Kursla birlikte</b>", "<b>≈ 17.600 – 22.600 TL</b>", "—")])}
       <p>Kurs ücretinin alt sınırını her ilde bir komisyon belirler: <a class="inline" href="/surucu-kursu-fiyatlari/">sürücü kursu fiyatları</a>.</p>
       <h2 id="b-ehliyeti">B ehliyeti olan A1 için ne öder?</h2>
       <p>En az 2 yıllık B ehliyetin varsa 125 cc motosiklet için ehliyetine yeni sınıf ekletmen gerekmez. Yazılı sınava girmez, direksiyon eğitiminin yarısını alır ve direksiyon sınavına girersin. Geçince yetkin sisteme işlenir; <b>harç, değerli kağıt bedeli ve vakıf payı ödenmez</b>.</p>
@@ -348,7 +352,7 @@ SAYFALAR = [
       <h2>A2 ehliyet şartları</h2>
       <ul><li><b>Yaş:</b> 18 yaşını doldurmak.</li><li><b>Öğrenim:</b> En az ilkokul mezunu olmak.</li><li><b>Sağlık:</b> "Sürücü olur" sağlık raporu.</li><li><b>Kurs ve sınav:</b> A2 kursu, e-sınav ve motosikletle direksiyon sınavı.</li></ul>
       <h2 id="fiyat">A2 ehliyet ne kadar? 2026 ve 2027</h2>
-      {tablo(["Kalem", "2026", "2027"], [("Harç", "2.239,90 TL", "≈ 2.863 TL"), ("Değerli kağıt bedeli", "1.690 TL", "2.159,20 TL"), ("Vakıf payı", "425 TL", "Açıklanmadı"), ("Yazılı sınav (e-sınav)", "1.250 TL", "Açıklanmadı"), ("Direksiyon sınavı", "2.000 TL", "Açıklanmadı"), ("<b>Resmi toplam</b>", "<b>7.604,90 TL</b>", "Açıklanınca belli olur"), ("Kurs ücreti", "12.000 – 18.000 TL", "1 Şubat'ta yenilenir"), ("<b>Kursla birlikte</b>", "<b>≈ 19.600 – 25.600 TL</b>", "—")])}
+      {tablo(["Kalem", "2026", "2027"], [(HARC_BAG, "2.239,90 TL", "≈ 2.863 TL"), ("Değerli kağıt bedeli", "1.690 TL", "≈ 2.159 TL"), ("Vakıf payı", "425 TL", "Açıklanmadı"), ("Yazılı sınav (e-sınav)", "1.250 TL", "Açıklanmadı"), ("Direksiyon sınavı", "2.000 TL", "Açıklanmadı"), ("<b>Resmi toplam</b>", "<b>7.604,90 TL</b>", "Açıklanınca belli olur"), ("Kurs ücreti", "12.000 – 18.000 TL", "1 Şubat'ta yenilenir"), ("<b>Kursla birlikte</b>", "<b>≈ 19.600 – 25.600 TL</b>", "—")])}
       <p>Kurs ücretinin alt sınırını her ilde bir komisyon belirler: <a class="inline" href="/surucu-kursu-fiyatlari/">sürücü kursu fiyatları</a>.</p>
       <h2 id="b-ehliyeti">B ehliyeti olan A2 için ne öder?</h2>
       <p>B ehliyeti olan aday teorik ders almaz ve yazılı sınava girmez; yalnızca direksiyon eğitimi alıp direksiyon sınavına girer. 1.250 TL yazılı sınav ücreti düşer, resmi toplam 2026'da <b>6.354,90 TL</b> olur. Kurs ücreti de genelde daha düşüktür.</p>
@@ -417,7 +421,7 @@ SAYFALAR = [
         "kirinti": [("Ehliyet Fiyatları", "/ehliyet-fiyatlari/")],
         "govde": f"""      <p class="lead">Direksiyon sınavı ücreti 2026'da <b>2.000 TL</b>'dir. <b>2027 ücretini MEB henüz açıklamadı</b> (24 Aralık 2026). Yönetmeliğe göre bu ücret her yıl aralık ayında belirlenir ve ocaktan itibaren uygulanır; açıklandığında bu sayfa güncellenir.</p>
       <h2>2027 direksiyon sınavı ücreti ne kadar olacak?</h2>
-      {tablo(["Ücret", "2026", "2027"], [("Direksiyon sınavı", "2.000 TL", "Açıklanmadı"), ("Yazılı sınav (e-sınav)", "1.250 TL", "Açıklanmadı"), ("B sınıfı ehliyet harcı", "6.754,60 TL", "≈ 8.634 TL")])}
+      {tablo(["Ücret", "2026", "2027"], [("Direksiyon sınavı", "2.000 TL", "Açıklanmadı"), ("Yazılı sınav (e-sınav)", "1.250 TL", "Açıklanmadı"), (HARC_B_BAG, "6.754,60 TL", "≈ 8.634 TL")])}
       <p>Haberlerde 2027 için 2.557 TL ile 3.500 TL arasında tutarlar geçiyor. Bunlar tahmindir. 2.557 TL, 2026 ücretine %27,83 yeniden değerleme oranı eklenince çıkan sayıdır; MEB sınav ücretini bu orana göre artırmak zorunda değildir.</p>
       <p>Bazı şehirlerde sürücü kursu derneklerinin açıkladığı daha yüksek "direksiyon sınavı ücretleri" kursun kendi fiyat listesidir. Yönetmeliğe göre MEB sınav ücreti dışında, direksiyon sınavı için adaydan başka bir ad altında ücret alınamaz.</p>
       <h2>Direksiyon sınavından kalınca ne kadar ödenir?</h2>
@@ -441,6 +445,104 @@ SAYFALAR = [
     ("Direksiyon sınavında kalınca ne kadar ödenir?", "2026'da her yeni giriş için 2.000 TL sınav ücreti ve kursta en az 2 saat direksiyon dersi ücreti ödenir. Dersin fiyatını kurs belirler."),
     ("Direksiyon sınavına kaç kez girilir?", "Dört hak vardır. Dördünde de kalan aday 60 gün içinde direksiyon eğitimini yeniden alırsa dört hak daha kazanır."),
     ("Direksiyon sınavı ücreti her sınıfta aynı mı?", "2026'da sınav ücreti 2.000 TL olarak uygulanır. Sınıfa göre değişen kalemler harç ve kurs ücretidir."),
+)}""",
+    },
+    {
+        "yol": "ehliyet-yenileme-ucreti",
+        "tarih": "2026-12-28",
+        "baslik": "Ehliyet Yenileme Ücreti 2027: Kayıp, Süresi Dolan, Eski Tip",
+        "aciklama": "Ehliyet yenileme ücreti 2026'da 2.115 TL; 2027 tutarı henüz açıklanmadı. Kayıp, süresi dolan ve eski tip ehliyette ne ödenir, nereye yatırılır?",
+        "h1": "Ehliyet Yenileme Ücreti 2027",
+        "kirinti": [("Ehliyet Fiyatları", "/ehliyet-fiyatlari/")],
+        "govde": f"""      <p class="lead">Yeni tip ehliyeti yenilemenin ücreti 2026'da <b>2.115 TL</b>'dir: 1.690 TL değerli kağıt bedeli ve 425 TL vakıf payı. Harç ödenmez. <b>2027 tutarları henüz açıklanmadı</b> (28 Aralık 2026); açıklandığında bu sayfa güncellenir.</p>
+      <h2 id="2027">2027 ehliyet yenileme ücreti ne kadar olacak?</h2>
+      {tablo(["Kalem", "2026", "2027"], [("Değerli kağıt bedeli", "1.690 TL", "Açıklanmadı"), ("Vakıf payı", "425 TL", "Açıklanmadı"), ("<b>Toplam</b>", "<b>2.115 TL</b>", "Açıklanmadı")])}
+      <p>Haberlerde 2027 için 2.676 TL ile 2.704 TL arasında tutarlar geçiyor. Bunlar %27,83 yeniden değerleme oranıyla yapılmış hesaplardır, resmî tarife değildir.</p>
+      <p>Değerli kağıt bedelini Hazine ve Maliye Bakanlığı ayrı bir tebliğle belirler ve bu orana uymak zorunda değildir. Geçen yıl oran %25,49 iken bedel %19 arttı: 1.420 TL'den 1.690 TL'ye çıktı. Vakıf payını ise Türk Polis Teşkilatını Güçlendirme Vakfı duyurur.</p>
+      <p>Geçen yılki %19'luk artış tekrarlanırsa toplam yaklaşık <b>2.517 TL</b>, %27,83 uygulanırsa yaklaşık <b>2.704 TL</b> olur. İkisi de tahmindir.</p>
+      <h2 id="durum">Hangi durumda ne ödenir?</h2>
+      {tablo(["Durum", "Harç", "2026'da ödenen"], [("Süresi dolan yeni tip ehliyet", "Yok", "2.115 TL"), ("Kayıp ya da çalınan ehliyet", "Yok", "2.115 TL"), ("Yıpranan ya da kırılan ehliyet", "Yok", "2.115 TL"), ("Soyadı ya da kimlik bilgisi değişikliği", "Yok", "2.115 TL"), ("Eski tip (2016 öncesi) ehliyeti değiştirme", "Var", "4.354,90 – 13.386,20 TL"), ("Mevcut ehliyete sınıf ekleme", "Var", "4.354,90 – 13.386,20 TL")])}
+      <p>Yeni tip ehliyette ücret sınıfa göre değişmez: B sınıfı da C sınıfı da aynı tutarı öder.</p>
+      <h2 id="eski-tip">Eski tip ehliyet yenileme ücreti</h2>
+      <p>2016'dan önce verilen eski tip ehliyetler Kasım 2025'ten beri geçersiz. Yeni tipe çevirirken değerli kağıt bedeli ve vakıf payına ek olarak <b>sınıf harcı</b> da ödenir:</p>
+      {tablo(["Ehliyet sınıfı", "Harç (2026)", "Toplam (2026)", "Harç (2027, beklenen)"], [("A1, A2, A, F", "2.239,90 TL", "4.354,90 TL", "≈ 2.863 TL"), ("B", "6.754,60 TL", "8.869,60 TL", "≈ 8.634 TL"), ("B1, BE, C1, C1E, C, CE, D1, D1E, D, DE, G, M", "11.271,20 TL", "13.386,20 TL", "≈ 14.408 TL")])}
+      <p>Harçların 1 Ocak 2027'de %27,83 artması bekleniyor. Sınıf sınıf tutarlar: <a class="inline" href="/ehliyet-harci/">ehliyet harcı 2027</a>.</p>
+      <h2 id="kayip">Kayıp ehliyet yenileme ücreti</h2>
+      <p>Kaybolan ya da çalınan yeni tip ehliyetin yerine yenisini çıkarmak 2026'da <b>2.115 TL</b>'dir ve harç ödenmez. Kayıp bildirimini e-Devlet'teki <a class="inline" href="https://www.turkiye.gov.tr/nvv-surucu-belgesi-kayip-bildirimi" target="_blank" rel="noopener">Sürücü Belgesi Kayıp Bildirimi</a> hizmetinden yapabilirsin.</p>
+      <h2 id="degistirme">Ehliyet değiştirme ücreti</h2>
+      <p>"Ehliyet değiştirme" iki ayrı işlem için kullanılıyor ve ücretleri farklı:</p>
+      <ul>
+        <li><b>Eski tip ehliyeti yeni tipe çevirmek:</b> Harç da ödenir. B sınıfında 2026 toplamı 8.869,60 TL.</li>
+        <li><b>Yeni tip ehliyeti yeniden bastırmak</b> (soyadı değişikliği, yıpranma, kırılma): Harç ödenmez, 2026'da 2.115 TL.</li>
+      </ul>
+      <h2 id="odeme">Ehliyet yenileme ücreti nereye yatırılır?</h2>
+      <p>İki kalem ayrı ayrı ödenir:</p>
+      <ul>
+        <li><b>Değerli kağıt bedeli</b> (ve varsa harç): Gelir İdaresi'nin <a class="inline" href="https://dijital.gib.gov.tr" target="_blank" rel="noopener">Dijital Vergi Dairesi</a> ya da vergi tahsiline yetkili bankalar.</li>
+        <li><b>Vakıf payı:</b> Türk Polis Teşkilatını Güçlendirme Vakfı hesaplarına, Ziraat, Halkbank ve VakıfBank gibi anlaşmalı bankaların şubesinden ya da internet ve mobil bankacılığından. Vergi dairesi bu ödemeyi almaz; bankalar havale ücreti kesmez.</li>
+      </ul>
+      <p>Ödemeler sistemde görünür. Yine de randevuya giderken dekontları yanında bulundur.</p>
+      <h2 id="diger">Yenilemede başka masraf var mı?</h2>
+      <p>Sürücü sağlık raporu ve biyometrik fotoğraf gerekir; ikisinin de fiyatı alındığı yere göre değişir. Yeni ehliyet adresine PTT ile gelir, gönderim için ayrıca ücret ödenmez. Yenilemede sınav ya da kurs yoktur.</p>
+      <h2 id="ceza">Süresi dolan ehliyeti yenilemezsem ne olur?</h2>
+      <p>Süresi dolmuş ehliyetle araç kullanana 2026'da <b>4.712 TL</b> para cezası kesilir ve ehliyet geri alınır. Bu tutar yenileme ücretinin iki katından fazladır.</p>
+      <p>Adımlar, gerekli belgeler ve randevu: <a class="inline" href="/ehliyet-yenileme/">ehliyet yenileme</a>. İlk kez ehliyet alanların ödediği tüm kalemler: <a class="inline" href="/ehliyet-fiyatlari/">ehliyet fiyatları</a>.</p>
+      <p>Kaynaklar: <a class="inline" href="https://randevu.nvi.gov.tr/pages/applicationprices" target="_blank" rel="noopener">Nüfus ve Vatandaşlık İşleri, 2026 başvuru ücretleri</a> ve <a class="inline" href="https://www.tptgv.org.tr/SurucuBelgesi.aspx" target="_blank" rel="noopener">Türk Polis Teşkilatını Güçlendirme Vakfı, sürücü belgesi ücretleri</a>.</p>
+      <div class="cta-box">
+        <p>Yakının ilk ehliyetini mi alacak? 50 soruluk denemeyle başlasın</p>
+        <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
+        <a class="btn btn-outline" href="/ehliyet-yenileme/">Ehliyet Nasıl Yenilenir?</a>
+      </div>
+{sss(
+    ("Ehliyet yenileme ücreti ne kadar?", "Yeni tip ehliyette 2026 ücreti 2.115 TL'dir: 1.690 TL değerli kağıt bedeli ve 425 TL vakıf payı. Harç ödenmez ve ücret her sınıfta aynıdır."),
+    ("2027 ehliyet yenileme ücreti belli oldu mu?", "Hayır. 28 Aralık 2026 itibarıyla 2027 değerli kağıt bedeli de vakıf payı da açıklanmadı. Haberlerdeki 2.676 – 2.704 TL arası tutarlar tahmindir."),
+    ("Kayıp ehliyet yenileme ücreti ne kadar?", "Kaybolan ya da çalınan yeni tip ehliyet için 2026'da 2.115 TL ödenir. Harç alınmaz."),
+    ("Eski tip ehliyet yenileme ücreti ne kadar?", "Eski tip ehliyette sınıf harcı da ödenir. 2026 toplamı B sınıfında 8.869,60 TL, A1, A2, A ve F sınıflarında 4.354,90 TL, diğer sınıflarda 13.386,20 TL'dir."),
+    ("Ehliyet yenilemede harç ödenir mi?", "Yeni tip (2016 ve sonrası) ehliyetin yenilenmesinde harç ödenmez. Harç yalnızca eski tip ehliyeti değiştirirken ve sınıf eklerken ödenir."),
+    ("Ehliyet yenileme ücreti nereye yatırılır?", "Değerli kağıt bedeli Dijital Vergi Dairesi ya da yetkili bankalara, vakıf payı ise Türk Polis Teşkilatını Güçlendirme Vakfı hesaplarına anlaşmalı bankalar üzerinden yatırılır."),
+)}""",
+    },
+    {
+        "yol": "ehliyet-harci",
+        "tarih": "2026-12-28",
+        "baslik": "Ehliyet Harcı 2027: Sınıfa Göre Harç Ücretleri",
+        "aciklama": "B sınıfı ehliyet harcı 2026'da 6.754,60 TL, 2027'de yaklaşık 8.634 TL. A, A2, C ve D sınıfı harç ücretleri, kimlerin ödediği ve nereye yatırıldığı.",
+        "h1": "Ehliyet Harcı 2027",
+        "kirinti": [("Ehliyet Fiyatları", "/ehliyet-fiyatlari/")],
+        "govde": f"""      <p class="lead">B sınıfı ehliyet harcı 2026'da <b>6.754,60 TL</b>'dir. 1 Ocak 2027'den itibaren %27,83 artışla <b>yaklaşık 8.634 TL</b> olması bekleniyor. Resmî 2027 tarifesi henüz yayımlanmadı (28 Aralık 2026); yayımlandığında bu sayfa güncellenir.</p>
+      <h2 id="tablo">Sınıfa göre ehliyet harç ücretleri</h2>
+      {tablo(["Ehliyet sınıfı", "2026", "2027 (beklenen)"], [("A1, A2, A (motosiklet), F (traktör)", "2.239,90 TL", "≈ 2.863 TL"), ("B (otomobil)", "6.754,60 TL", "≈ 8.634 TL"), ("B1, BE, C1, C1E, C, CE, D1, D1E, D, DE, G, M", "11.271,20 TL", "≈ 14.408 TL")])}
+      <p>2027 sütunu, 24 Kasım 2026'da Resmî Gazete'de yayımlanan <b>%27,83 yeniden değerleme oranı</b> ile hesaplanmıştır. Harçlar kural olarak her yıl bu oranda artar; Cumhurbaşkanı farklı bir oran belirleyebilir. Kesin tutar Gelir İdaresi'nin yıl sonunda yayımladığı tarifeyle belli olur.</p>
+      <h2 id="toplam">Harçla birlikte ne ödenir?</h2>
+      <p>Harç tek başına ödenmez. Ehliyet başvurusunda 1.690 TL değerli kağıt bedeli ve 425 TL vakıf payı da istenir. 2026 tutarları:</p>
+      {tablo(["Ehliyet sınıfı", "Harç", "Kağıt + vakıf", "Toplam"], [("A1, A2, A, F", "2.239,90 TL", "2.115 TL", "<b>4.354,90 TL</b>"), ("B", "6.754,60 TL", "2.115 TL", "<b>8.869,60 TL</b>"), ("Diğer (C, D, G gibi)", "11.271,20 TL", "2.115 TL", "<b>13.386,20 TL</b>")])}
+      <p>2027 değerli kağıt bedeli ve vakıf payı açıklanmadığı için 2027 toplamı henüz kesin değil. Sınav ve kurs ücretleriyle birlikte toplam için <a class="inline" href="/ehliyet-fiyatlari/#hesapla">ehliyet maliyeti hesaplayıcıyı</a> kullan.</p>
+      <h2 id="kimler">Ehliyet harcını kimler öder?</h2>
+      {tablo(["İşlem", "Harç"], [("İlk kez ehliyet alma", "Ödenir"), ("Mevcut ehliyete sınıf ekleme", "Ödenir (eklenen sınıfın harcı)"), ("Eski tip (2016 öncesi) ehliyeti yeni tipe çevirme", "Ödenir"), ("Süresi dolan yeni tip ehliyeti yenileme", "Ödenmez"), ("Kayıp, çalıntı ya da yıpranma nedeniyle yenileme", "Ödenmez")])}
+      <p>Harç ödenmeyen işlemlerde ne ödendiği: <a class="inline" href="/ehliyet-yenileme-ucreti/">ehliyet yenileme ücreti</a>.</p>
+      <h2 id="zaman">Ehliyet harcı ne zaman ödenir?</h2>
+      <p>Yazılı sınavı ve direksiyon sınavını geçtikten sonra, nüfus müdürlüğü randevusundan önce ödenir. Kursa kayıt olurken harç ödenmez; sınav ücretleri ve kurs ücreti ayrı kalemlerdir.</p>
+      <h2 id="odeme">Ehliyet harcı nereye yatırılır?</h2>
+      <ul>
+        <li><b>İnternetten:</b> Gelir İdaresi'nin <a class="inline" href="https://dijital.gib.gov.tr" target="_blank" rel="noopener">Dijital Vergi Dairesi</a> üzerinden.</li>
+        <li><b>Bankadan:</b> Vergi tahsiline yetkili bankaların şubesi, internet ya da mobil bankacılığından.</li>
+      </ul>
+      <p>Değerli kağıt bedeli de aynı yerlere ödenir. Vakıf payı ayrıdır: Türk Polis Teşkilatını Güçlendirme Vakfı hesaplarına anlaşmalı bankalar üzerinden yatırılır.</p>
+      <h2 id="motor">Motor ehliyeti harcı</h2>
+      <p>A1, A2 ve A sınıfları aynı harç grubundadır: 2026'da <b>2.239,90 TL</b>, 2027'de yaklaşık 2.863 TL. B ehliyeti olan biri motosiklet sınıfı eklerse bu harcı öder. Sınıfların şartları: <a class="inline" href="/ehliyet-siniflari/motor-ehliyeti/">motor ehliyeti</a>, <a class="inline" href="/ehliyet-siniflari/a2-ehliyet/">A2 ehliyet</a>, <a class="inline" href="/ehliyet-siniflari/a1-ehliyet/">A1 ehliyet</a>.</p>
+      <p>Kaynak: <a class="inline" href="https://randevu.nvi.gov.tr/pages/applicationprices" target="_blank" rel="noopener">Nüfus ve Vatandaşlık İşleri, 2026 başvuru ücretleri</a>.</p>
+      <div class="cta-box">
+        <p>Harcı bir kez öde, sınavı ilk girişte geç</p>
+        <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
+        <a class="btn btn-outline" href="/ehliyet-fiyatlari/">Ehliyet Fiyatları</a>
+      </div>
+{sss(
+    ("2027 ehliyet harcı ne kadar?", "Resmî tarife 28 Aralık 2026 itibarıyla yayımlanmadı. %27,83 yeniden değerleme oranıyla B sınıfı harcın yaklaşık 8.634 TL, A1, A2, A ve F sınıflarının yaklaşık 2.863 TL, diğer sınıfların yaklaşık 14.408 TL olması bekleniyor."),
+    ("B sınıfı ehliyet harcı ne kadar?", "2026'da 6.754,60 TL'dir. Değerli kağıt bedeli (1.690 TL) ve vakıf payı (425 TL) ile birlikte 8.869,60 TL ödenir."),
+    ("A2 ehliyet harcı ne kadar?", "A1, A2 ve A sınıflarında harç 2026'da 2.239,90 TL'dir. Değerli kağıt bedeli ve vakıf payı ile birlikte 4.354,90 TL ödenir."),
+    ("Ehliyet yenilemede harç ödenir mi?", "Yeni tip (2016 ve sonrası) ehliyet yenilenirken harç ödenmez; yalnızca değerli kağıt bedeli ve vakıf payı ödenir. Eski tip ehliyeti değiştirirken harç ödenir."),
+    ("Ehliyet harcı nereye yatırılır?", "Gelir İdaresi'nin Dijital Vergi Dairesi üzerinden ya da vergi tahsiline yetkili bankalardan ödenir."),
+    ("Ehliyet harcı ne zaman ödenir?", "Yazılı sınav ve direksiyon sınavı geçildikten sonra, nüfus müdürlüğü randevusundan önce ödenir."),
 )}""",
     },
     {
@@ -489,11 +591,12 @@ SAYFALAR = [
         "govde": f"""      <p class="lead">Yeni tip (2016 ve sonrası) ehliyeti yenilemek 2026'da <b>2.115 TL</b> tutar ve harç ödenmez. Randevu alıp nüfus müdürlüğüne kendin gidersin; yeni ehliyet adresine postayla gelir. Eski tip ehliyetler ise Kasım 2025'ten beri geçersizdir, onlarda harç da ödenir.</p>
       <h2 id="ucret">Ehliyet yenileme ücreti ne kadar?</h2>
       <p>Süre dolması, kayıp, çalıntı, yıpranma ya da soyadı değişikliği nedeniyle yenilenen yeni tip ehliyette ücret her sınıfta aynıdır:</p>
-      {tablo(["Kalem", "2026", "2027"], [("Değerli kağıt bedeli", "1.690 TL", "2.159,20 TL"), ("Vakıf payı", "425 TL", "Henüz açıklanmadı"), ("<b>Toplam</b>", "<b>2.115 TL</b>", "Henüz kesin değil")])}
+      {tablo(["Kalem", "2026", "2027"], [("Değerli kağıt bedeli", "1.690 TL", "Açıklanmadı"), ("Vakıf payı", "425 TL", "Açıklanmadı"), ("<b>Toplam</b>", "<b>2.115 TL</b>", "Açıklanmadı")])}
+      <p>Kayıp, eski tip ve sınıf ekleme için ayrı ayrı tutarlar ve 2027 tahmini: <a class="inline" href="/ehliyet-yenileme-ucreti/">ehliyet yenileme ücreti 2027</a>.</p>
       <h3>Eski tip ehliyeti yenileme ücreti</h3>
       <p>2016 öncesi verilen eski tip ehliyette sınıf harcı da ödenir. 2026 toplamları:</p>
       {tablo(["Ehliyet sınıfı", "2026 toplam"], [("A1, A2, A, F", "4.354,90 TL"), ("B", "8.869,60 TL"), ("Diğer sınıflar (C, D, E gibi)", "13.386,20 TL")])}
-      <p>Harçlar 1 Ocak 2027'de %27,83 artar. Sınıflara göre yeni harçlar <a class="inline" href="/ehliyet-fiyatlari/">ehliyet fiyatları</a> sayfasında.</p>
+      <p>Harçların 1 Ocak 2027'de %27,83 artması bekleniyor. Sınıflara göre tutarlar: <a class="inline" href="/ehliyet-harci/">ehliyet harcı 2027</a>.</p>
       <h2 id="nasil">Ehliyet nasıl yenilenir?</h2>
       <ol>
         <li><b>Sağlık raporu al.</b> Sağlık Bakanlığının yetkilendirdiği bir sağlık kuruluşundan sürücü sağlık raporu alınır.</li>
@@ -530,7 +633,7 @@ SAYFALAR = [
       </div>
 {sss(
     ("Ehliyet yenileme ücreti ne kadar?", "Yeni tip ehliyette 2026 ücreti 2.115 TL'dir: 1.690 TL değerli kağıt bedeli ve 425 TL vakıf payı. Eski tip B sınıfı ehliyette harçla birlikte 8.869,60 TL ödenir."),
-    ("2027 ehliyet yenileme ücreti belli oldu mu?", "Kısmen. Değerli kağıt bedeli 2027'de 2.159,20 TL olur. Vakıf payı 24 Aralık 2026 itibarıyla açıklanmadı; bu yüzden toplam henüz kesin değil."),
+    ("2027 ehliyet yenileme ücreti belli oldu mu?", "Hayır. 28 Aralık 2026 itibarıyla 2027 değerli kağıt bedeli de vakıf payı da açıklanmadı. Haberlerdeki tutarlar tahmindir."),
     ("Eski tip ehliyet hâlâ geçerli mi?", "Hayır. Eski tip ehliyetler Kasım 2025'ten beri geçersiz. Nüfus müdürlüğüne başvurup sınıf harcı, değerli kağıt bedeli ve vakıf payını ödeyerek yeni tip ehliyet alınabilir."),
     ("Ehliyet yenileme nereden yapılır?", "Randevu alınarak nüfus müdürlüğünden yapılır. Randevu randevu.nvi.gov.tr, e-Devlet, NVİ Mobil ya da ALO 199 üzerinden alınır."),
     ("Ehliyet süresi dolmadan yenilenir mi?", "Kayıp, çalıntı, kimlik bilgisi değişikliği, kartın kırılması ya da sınıf eklenmesi gibi bir neden varsa süresi dolmadan da değiştirilebilir."),
