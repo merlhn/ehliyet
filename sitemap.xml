@@ -350,13 +350,19 @@
   </url>
   <url>
     <loc>https://ehliyet.digital/direksiyon-sinavi-ucreti/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://ehliyet.digital/ehliyet-fiyatlari/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ehliyet.digital/ehliyet-harci/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -536,19 +542,19 @@
   </url>
   <url>
     <loc>https://ehliyet.digital/ehliyet-siniflari/a1-ehliyet/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://ehliyet.digital/ehliyet-siniflari/a2-ehliyet/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://ehliyet.digital/ehliyet-siniflari/b-sinifi-ehliyet/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -566,7 +572,7 @@
   </url>
   <url>
     <loc>https://ehliyet.digital/ehliyet-siniflari/motor-ehliyeti/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -578,7 +584,13 @@
   </url>
   <url>
     <loc>https://ehliyet.digital/ehliyet-yenileme/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ehliyet.digital/ehliyet-yenileme-ucreti/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -2939,7 +2951,7 @@
   </url>
   <url>
     <loc>https://ehliyet.digital/llms-full.txt</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.1</priority>
   </url>
