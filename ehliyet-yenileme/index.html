@@ -89,6 +89,10 @@
   .arac-sonuc .buyuk{font-size:26px;font-weight:600;letter-spacing:-.02em;color:var(--fg);margin:0 0 4px}
   .durum-evet{color:#166534;font-weight:600}.durum-hayir{color:#9a3412;font-weight:600}
   .ozet{margin:24px 0 8px;padding:18px 22px;border:1px solid var(--line);border-radius:14px;background:#fafafa}
+  .icindekiler{margin:18px 0 8px;border:1px solid var(--line);border-radius:12px;background:#fafafa}
+  .icindekiler summary{cursor:pointer;padding:12px 18px;font-size:14.5px;font-weight:600}
+  .icindekiler ul{margin:0;padding:0 18px 14px 36px}
+  .doc h2[id]{scroll-margin-top:90px}
   /* Özet kutusu ve kaydırılabilir tablo */
   .ozet{margin:24px 0 8px;padding:18px 22px;border:1px solid var(--line);border-radius:14px;background:#fafafa}
   .ozet-baslik{margin:0 0 8px!important;font-size:13px!important;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)!important}
@@ -218,9 +222,10 @@
   <main>
     <article class="doc">
       <nav class="breadcrumb" aria-label="Gezinme"><a href="/">Ana Sayfa</a> <span class="sep">›</span> <a href="/ehliyet-fiyatlari/">Ehliyet Fiyatları</a> <span class="sep">›</span> <span>Ehliyet Yenileme 2026-2027</span></nav>
-      <span class="eyebrow">Faydalı Bilgiler · Güncelleme: Aralık 2026</span>
+      <span class="eyebrow">Faydalı Bilgiler · Güncelleme: 28.12.2026</span>
       <h1>Ehliyet Yenileme 2026-2027</h1>
       <p class="lead">Yeni tip (2016 ve sonrası) ehliyeti yenilemek 2026'da <b>2.115 TL</b> tutar ve harç ödenmez. Randevu alıp nüfus müdürlüğüne kendin gidersin; yeni ehliyet adresine postayla gelir. Eski tip ehliyetler ise Kasım 2025'ten beri geçersizdir, onlarda harç da ödenir.</p>
+      <details class="icindekiler"><summary>İçindekiler</summary><ul><li><a class="inline" href="#ucret">Ehliyet yenileme ücreti ne kadar?</a></li><li><a class="inline" href="#nasil">Ehliyet nasıl yenilenir?</a></li><li><a class="inline" href="#randevu">Ehliyet randevusu nasıl alınır ve iptal edilir?</a></li><li><a class="inline" href="#belgeler">Ehliyet yenileme için gerekli belgeler</a></li><li><a class="inline" href="#sure">Ehliyet kaç yılda bir yenilenir?</a></li><li><a class="inline" href="#ceza">Süresi dolmuş ehliyetle araç kullanmanın cezası</a></li><li><a class="inline" href="#kayip">Kayıp ya da çalınan ehliyet nasıl yenilenir?</a></li></ul></details>
       <h2 id="ucret">Ehliyet yenileme ücreti ne kadar?</h2>
       <p>Süre dolması, kayıp, çalıntı, yıpranma ya da soyadı değişikliği nedeniyle yenilenen yeni tip ehliyette ücret her sınıfta aynıdır:</p>
       <div class="tbl-kap"><table class="tbl"><tr><th>Kalem</th><th>2026</th><th>2027</th></tr><tr><td>Değerli kağıt bedeli</td><td>1.690 TL</td><td>Açıklanmadı</td></tr><tr><td>Vakıf payı</td><td>425 TL</td><td>Açıklanmadı</td></tr><tr><td><b>Toplam</b></td><td><b>2.115 TL</b></td><td>Açıklanmadı</td></tr></table></div>
@@ -232,12 +237,20 @@
       <h2 id="nasil">Ehliyet nasıl yenilenir?</h2>
       <ol>
         <li><b>Sağlık raporu al.</b> Sağlık Bakanlığının yetkilendirdiği bir sağlık kuruluşundan sürücü sağlık raporu alınır.</li>
-        <li><b>Ücreti yatır.</b> Değerli kağıt bedeli (ve varsa harç) vergi dairesi vezneleri, anlaşmalı bankalar ya da PTT'ye; vakıf payı anlaşmalı bankalara yatırılır.</li>
+        <li><b>Ücreti yatır.</b> Değerli kağıt bedeli (ve varsa harç) vergi dairesi vezneleri, anlaşmalı bankalar ya da PTT'ye; vakıf payı anlaşmalı bankalara yatırılır (<a class="inline" href="/ehliyet-harci/#bankalar">banka listesi</a>).</li>
         <li><b>Randevu al.</b> <a class="inline" href="https://randevu.nvi.gov.tr" target="_blank" rel="noopener">randevu.nvi.gov.tr</a>, e-Devlet, NVİ Mobil ya da ALO 199 üzerinden alınır.</li>
         <li><b>Nüfus müdürlüğüne git.</b> Başvuruyu kendin yaparsın, vekaletle yapılamaz. Randevuna 60 dakikadan fazla gecikirsen başvurun alınmaz.</li>
         <li><b>Geçici belgeyi iste.</b> Yeni ehliyetin gelene kadar araç kullanabilmen için 15 gün geçerli geçici belge verilebilir.</li>
       </ol>
       <p>Yeni ehliyet, başvuruda verdiğin adrese PTT ile gelir; gönderim için ayrıca ücret ödenmez.</p>
+      <h2 id="randevu">Ehliyet randevusu nasıl alınır ve iptal edilir?</h2>
+      <p>Yenileme ve ilk ehliyet başvurusu aynı randevu sisteminden yürür. Randevusuz başvuru alınmaz.</p>
+      <ol>
+        <li><a class="inline" href="https://randevu.nvi.gov.tr" target="_blank" rel="noopener">randevu.nvi.gov.tr</a> adresinde <b>Sürücü Belgesi</b> seçeneğini aç. e-Devlet, NVİ Mobil, Nüfusmatik ve ALO 199 da aynı işi görür.</li>
+        <li>Başvuru yapacağın ilçe nüfus müdürlüğünü, günü ve saati seç.</li>
+        <li>Randevu saatinden 30 dakika öncesinden 60 dakika sonrasına kadar sıra numarası al.</li>
+      </ol>
+      <p><b>Gidemeyeceksen</b> randevu saatinden önce iptal et. İptal etmezsen aynı belge için 15 gün yeni randevu alamazsın. İptal aynı kanallardan ya da telefonuna gelen SMS'teki bağlantıdan yapılır; iptal sayısında sınır yoktur.</p>
       <h2 id="belgeler">Ehliyet yenileme için gerekli belgeler</h2>
       <ul>
         <li>Kimlik belgesi</li>

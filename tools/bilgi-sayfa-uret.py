@@ -46,11 +46,31 @@ ESKI_T = re.search(r"<title>([^<]*)</title>", iskelet).group(1)
 ESKI_D = re.search(r'<meta name="description" content="([^"]*)"', iskelet).group(1)
 
 
+ICINDEKILER_CSS = """  .icindekiler{margin:18px 0 8px;border:1px solid var(--line);border-radius:12px;background:#fafafa}
+  .icindekiler summary{cursor:pointer;padding:12px 18px;font-size:14.5px;font-weight:600}
+  .icindekiler ul{margin:0;padding:0 18px 14px 36px}
+  .doc h2[id]{scroll-margin-top:90px}
+"""
+
+
+def icindekiler(govde):
+    """id'li h2 başlıklarından kapalı bir içindekiler kutusu üretir, giriş paragrafının altına koyar."""
+    ogeler = "".join(f'<li><a class="inline" href="#{i}">{b}</a></li>' for i, b in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', govde))
+    kutu = f'      <details class="icindekiler"><summary>İçindekiler</summary><ul>{ogeler}</ul></details>\n'
+    bas, ayrac, son = govde.partition('</p>\n')
+    return bas + ayrac + kutu + son
+
+
 def tablo(baslik, satirlar):
     h = "<tr>" + "".join(f"<th>{b}</th>" for b in baslik) + "</tr>"
     h += "".join("<tr>" + "".join(f"<td>{h_}</td>" for h_ in s) + "</tr>" for s in satirlar)
     return f'<div class="tbl-kap"><table class="tbl">{h}</table></div>'
 
+
+# Kaynak: GİB "Vergi Tahsil Yetkisi Verilen Bankalar" listesi ve TPTGV sürücü belgesi tahsilatı yapan bankalar (28 Aralık 2026)
+_IKISI = ["Akbank", "Albaraka Türk", "DenizBank", "Emlak Katılım", "Garanti BBVA", "Halkbank", "Kuveyt Türk", "PTT", "QNB", "Şekerbank", "TEB", "Vakıf Katılım", "VakıfBank", "Yapı Kredi", "Ziraat Bankası", "Ziraat Katılım"]
+_YALNIZ_HARC = ["Alternatif Bank", "Anadolubank", "HSBC", "ING", "İş Bankası", "Odeabank", "Türkiye Finans"]
+BANKALAR = [(", ".join(_IKISI), "Evet", "Evet"), (", ".join(_YALNIZ_HARC), "Evet", "Hayır"), ("Aktif Bank", "Hayır", "Evet")]
 
 SINIFLAR = [  # sınıf, araç, yaş, deneyim, sayfa
     ("M", "Motorlu bisiklet (moped)", "16", "—", None),
@@ -226,7 +246,7 @@ SAYFALAR = [
       <h2>Motosiklet ehliyetleri: M, A1, A2, A</h2>
       <p>Motosiklet sınıfları motor gücüne göre ayrılır. 125 cc'ye kadar motosiklet için A1, 35 kW'a kadar motosiklet için A2, tüm motosikletler için A sınıfı gerekir. Karşılaştırma ve fiyatlar <a class="inline" href="/ehliyet-siniflari/motor-ehliyeti/">motor ehliyeti</a> sayfasında.</p>
       <h2>Otomobil ve hafif ticari: B, BE, B1</h2>
-      <p>B sınıfı, azami yüklü ağırlığı 3.500 kg'ı geçmeyen otomobil ve kamyonetleri kapsar. Ağır römork çekmek için BE gerekir. B1 dört tekerlekli motosikletler içindir.</p>
+      <p>B sınıfı, azami yüklü ağırlığı 3.500 kg'ı geçmeyen otomobil ve kamyonetleri kapsar. Ağır römork çekmek için BE gerekir. B1 dört tekerlekli motosikletler içindir. Yalnızca otomatik araç kullanmak isteyenler için: <a class="inline" href="/ehliyet-siniflari/otomatik-ehliyet/">otomatik ehliyet</a>.</p>
       <h2>Ağır vasıta: C1, C, D1, D</h2>
       <p>Kamyon için C1 (3.500 – 7.500 kg) ya da <a class="inline" href="/ehliyet-siniflari/c-sinifi-ehliyet/">C sınıfı</a>, minibüs için D1, otobüs için D sınıfı gerekir. Bu sınıflar için önce B ehliyeti şarttır. Ticari amaçla kullanımda ayrıca mesleki yeterlilik belgesi istenir.</p>
       <h2>Sınıfa göre harç (2026)</h2>
@@ -252,7 +272,7 @@ SAYFALAR = [
         "kirinti": [("Ehliyet Sınıfları", "/ehliyet-siniflari/")],
         "govde": f"""      <p class="lead">B sınıfı ehliyet, Türkiye'de en çok alınan sürücü belgesidir: otomobil ve hafif ticari araç kullanmak için gerekir. Bu sayfada B ehliyetinin kapsadığı araçlar, şartlar, 2026 ve 2027 ücretleri ve sınav süreci var.</p>
       <h2>B sınıfı ehliyet hangi araçları kullanır?</h2>
-      <p>B sınıfı, azami yüklü ağırlığı <b>3.500 kg'ı geçmeyen</b> otomobil ve kamyonetleri kullanma yetkisi verir. Daha ağır römork çekmek için BE, kamyon için C1 ya da C sınıfı gerekir.</p>
+      <p>B sınıfı, azami yüklü ağırlığı <b>3.500 kg'ı geçmeyen</b> otomobil ve kamyonetleri kullanma yetkisi verir. Daha ağır römork çekmek için BE, kamyon için C1 ya da C sınıfı gerekir. Sınavı otomatik araçla verirsen yalnızca otomatik kullanabilirsin: <a class="inline" href="/ehliyet-siniflari/otomatik-ehliyet/">otomatik ehliyet</a>.</p>
       <h2>B sınıfı ehliyet şartları</h2>
       <ul>
         <li><b>Yaş:</b> 18 yaşını doldurmuş olmak (<a class="inline" href="/ehliyet-yas-hesaplama/">yaş hesaplama</a>).</li>
@@ -361,6 +381,65 @@ SAYFALAR = [
 {sss(("A2 ehliyet ne kadar?", "2026'da resmi ücretler 7.604,90 TL'dir. Kursla birlikte yaklaşık 19.600 – 25.600 TL tutar. B ehliyeti olanlarda resmi toplam 6.354,90 TL'dir."), ("A2 ehliyet kaç yaşında alınır?", "A2 sınıfı ehliyet için 18 yaşını doldurmak gerekir."), ("A2'den A sınıfına nasıl geçilir?", "En az iki yıldır A2 ehliyeti olan sürücü 20 yaşını doldurunca A sınıfı ehliyet alabilir."))}""",
     },
     {
+        "yol": "ehliyet-siniflari/otomatik-ehliyet",
+        "guncelleme": "28.12.2026",
+        "icindekiler": True,
+        "tarih": "2026-12-28",
+        "baslik": "Otomatik Ehliyet 2027: Fiyatı, Sınavı, Manuele Çevirme",
+        "aciklama": "Otomatik ehliyetle manuel araç kullanılmaz. Resmî ücretler manuelle aynı: B sınıfı 2026'da 12.119,60 TL. Fiyat farkı, sınav ve manuele çevirme adımları.",
+        "h1": "Otomatik Ehliyet",
+        "kirinti": [("Ehliyet Sınıfları", "/ehliyet-siniflari/")],
+        "govde": f"""      <p class="lead">Otomatik ehliyet, direksiyon eğitimini ve sınavını otomatik vitesli araçla tamamlayanlara verilir ve <b>yalnızca otomatik araç</b> kullandırır. Ayrı bir sınıf değildir; resmî ücretleri manuelle aynıdır. Sonradan manuele çevirmek için dersin yarısını alıp yeniden direksiyon sınavına girersin.</p>
+      <h2 id="fark">Otomatik ve manuel ehliyet farkı</h2>
+      {tablo(["", "Otomatik", "Manuel"], [("Otomatik araç", "Kullanır", "Kullanır"), ("Manuel araç", "<b>Kullanamaz</b>", "Kullanır"), ("Yazılı sınav", "50 soru", "50 soru (aynı)"), ("Direksiyon sınavı", "Otomatik araçla", "Manuel araçla"), ("Resmî ücretler", "Aynı", "Aynı")])}
+      <h2 id="sinif">Otomatik ehliyet hangi sınıf?</h2>
+      <p>Otomatik araba ehliyeti <b>B sınıfıdır</b>. Otomatik, bir sınıf değil sertifikana yazılan bir kısıttır ve diğer sınıflarda da olabilir. Örneğin A2 eğitimini ve sınavını otomatik motosikletle tamamlayan, A2 sınıfında yalnızca otomatik motosiklet kullanabilir. Sınıfların araçları ve yaşları: <a class="inline" href="/ehliyet-siniflari/">ehliyet sınıfları</a>.</p>
+      <h2 id="fiyat">Otomatik ehliyet fiyatı</h2>
+      {tablo(["Kalem (B sınıfı)", "2026"], [(HARC_BAG, "6.754,60 TL"), ("Değerli kağıt + vakıf payı", "2.115 TL"), ("Yazılı sınav", "1.250 TL"), ("Direksiyon sınavı", "2.000 TL"), ("<b>Resmî toplam</b>", "<b>12.119,60 TL</b>")])}
+      <p>Bu tutar manuelde de aynıdır. Fark çıkarsa kurs ücretinden çıkar. Yayımlanmış iki 2026 örneği:</p>
+      {tablo(["Kurs örneği", "Manuel", "Otomatik"], [("İstanbul", "20.076 TL", "20.076 TL"), ("Ankara", "22.500 – 25.000 TL", "23.500 – 26.000 TL")])}
+      <p>İstanbul örneğinde iki seçenek aynı fiyattadır, Ankara örneğinde otomatik 1.000 TL fazladır. Fiyat kursa göre değişir: <a class="inline" href="/surucu-kursu-fiyatlari/">sürücü kursu fiyatları</a>. 2027 tutarları açıklandıkça <a class="inline" href="/ehliyet-fiyatlari/">ehliyet fiyatları</a> sayfasında güncellenir.</p>
+      <h2 id="sinav">Otomatik ehliyet sınavı nasıl?</h2>
+      <p>Yazılı sınav herkes için aynıdır: 50 soru, 45 dakika, geçme notu 70. Direksiyon eğitimi ve sınavı otomatik vitesli araçla yapılır; debriyaj ve vites değiştirme olmaz. Eğitim süresi kısalmaz: B sınıfında akan trafikte en az 14 saat ders alırsın.</p>
+      <h2 id="secim">Kursa yazıldıktan sonra seçim değişir mi?</h2>
+      <ul>
+        <li><b>Yazılı sınavı geçince:</b> Direksiyon dersleri planlanmadan önce yazılı başvuruyla manuelden otomatiğe ya da otomatikten manuele geçebilirsin.</li>
+        <li><b>Direksiyon sınavında kaldıysan:</b> Kalan sınav haklarından vazgeçip ikinci dört hakta diğer vites türüne geçebilirsin. Bunun için direksiyon eğitimini yeni araçla alırsın.</li>
+      </ul>
+      <h2 id="cevirme">Otomatik ehliyet manuele nasıl çevrilir?</h2>
+      <ol>
+        <li><b>Kursa kayıt ol.</b> Teorik derslere ve yazılı sınava girmezsin.</li>
+        <li><b>Direksiyon dersinin yarısını al.</b> B sınıfında akan trafikteki 14 saatin yarısı 7 saattir. Bu kez manuel araç kullanırsın.</li>
+        <li><b>Direksiyon sınavını geç.</b> Sınav manuel araçla yapılır.</li>
+        <li><b>Nüfus müdürlüğüne başvur.</b> Yeni sertifikanla ehliyetini değiştirirsin (<a class="inline" href="/ehliyet-yenileme/#randevu">randevu nasıl alınır?</a>).</li>
+      </ol>
+      <h2 id="cevirme-ucreti">Otomatik ehliyeti manuele çevirme ücreti</h2>
+      {tablo(["Kalem", "2026"], [("Harç", "Ödenmez"), ("Değerli kağıt + vakıf payı", "2.115 TL"), ("Direksiyon sınavı", "2.000 TL"), ("<b>Resmî toplam</b>", "<b>4.115 TL</b>"), ("Direksiyon dersi", "Kursa göre değişir")])}
+      <p>Aynı sınıfın manueline geçerken harç alınmaz. Ders ücretini kursundan yazılı iste.</p>
+      <h2 id="ceza">Otomatik ehliyetle manuel araç kullanırsam ne olur?</h2>
+      <p>Yetkin olmayan bir aracı kullanmış olursun. Ehliyet sınıfına uymayan araç kullanmanın cezası 2026'da <b>11.629 TL</b> ve 20 ceza puanıdır; aracı veren sahibine de aynı ceza yazılır. Emniyet'in ceza rehberinde otomatik kısıtı için ayrı bir satır yoktur; sürücü kursları bu maddenin uygulandığını belirtiyor.</p>
+      <h2 id="hangisi">Hangisini seçmeli?</h2>
+      <ul>
+        <li><b>Manuel:</b> İkisini de kullanabilmek istiyorsan, işte farklı araçlar kullanacaksan ya da ailenin aracı manuelse.</li>
+        <li><b>Otomatik:</b> Yalnızca otomatik ya da elektrikli araç kullanacaksan ve debriyajla uğraşmak istemiyorsan.</li>
+      </ul>
+      <p>Otomatik vitesin çalışması ve P, R, N, D konumları sınavda da çıkar: <a class="inline" href="/dersler/arac-teknigi/otomatik-vites/">otomatik vites dersi</a>.</p>
+      <p>Kaynaklar: MEB Özel Motorlu Taşıt Sürücüleri Kursu Yönetmeliği madde 6, 7, 12 ve 39; <a class="inline" href="https://www.nvi.gov.tr/sss-surucu-belgeleri-hizmetleri" target="_blank" rel="noopener">Nüfus ve Vatandaşlık İşleri, sürücü belgesi soruları</a>; Emniyet Genel Müdürlüğü, 2026 trafik idari para ceza rehberi.</p>
+      <div class="cta-box">
+        <p>Otomatik ya da manuel, yazılı sınav aynı: 50 soru</p>
+        <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
+        <a class="btn btn-outline" href="/ehliyet-siniflari/b-sinifi-ehliyet/">B Sınıfı Ehliyet</a>
+      </div>
+{sss(
+    ("Otomatik ehliyetle manuel araç kullanılır mı?", "Hayır. Eğitimini ve sınavını otomatik araçla tamamlayanların belgesine yalnızca otomatik araç kullanabilecekleri yazılır. Manuel ehliyetle ise iki tür de kullanılabilir."),
+    ("Otomatik ehliyet ne kadar?", "Resmî ücretler manuelle aynıdır: B sınıfında 2026'da 12.119,60 TL. Kurs ücreti bazı kurslarda aynı, bazılarında otomatikte daha yüksektir."),
+    ("Otomatik ehliyet manuele nasıl çevrilir?", "Kursta direksiyon dersinin yarısı manuel araçla alınır ve direksiyon sınavına girilir. Yazılı sınav tekrarlanmaz. Sonra nüfus müdürlüğünde ehliyet değiştirilir; harç alınmaz."),
+    ("Otomatik ehliyeti manuele çevirme ücreti ne kadar?", "2026'da resmî ücretler 4.115 TL'dir: 2.115 TL değerli kağıt bedeli ve vakıf payı, 2.000 TL direksiyon sınavı. Direksiyon dersi ücreti kursa göre değişir."),
+    ("Otomatik motor ehliyeti var mı?", "Evet. A1, A2 ya da A sınıfının eğitimi ve sınavı otomatik motosikletle tamamlanırsa belgeye yalnızca otomatik araç kısıtı yazılır."),
+    ("Otomatik ehliyet için yaş sınırı kaç?", "Manuelle aynıdır: B sınıfı için 18, A1 için 16, A2 için 18 yaş."),
+)}""",
+    },
+    {
         "yol": "ehliyet-siniflari/c-sinifi-ehliyet",
         "baslik": "C Sınıfı Ehliyet: Kamyon Ehliyeti, 21 Yaş, Şartlar 2026",
         "aciklama": "C sınıfı ehliyet kamyon ve çekici kullanmak içindir. 21 yaş ve B sınıfı ehliyet şartı, 2026 harcı 11.271,20 TL, C1 ile farkı ve gerekli belgeler.",
@@ -450,6 +529,8 @@ SAYFALAR = [
     },
     {
         "yol": "ehliyet-yenileme-ucreti",
+        "guncelleme": "28.12.2026",
+        "icindekiler": True,
         "tarih": "2026-12-28",
         "baslik": "Ehliyet Yenileme Ücreti 2027: Kayıp, Süresi Dolan, Eski Tip",
         "aciklama": "Ehliyet yenileme ücreti 2026'da 2.115 TL; 2027 tutarı henüz açıklanmadı. Kayıp, süresi dolan ve eski tip ehliyette ne ödenir, nereye yatırılır?",
@@ -482,7 +563,7 @@ SAYFALAR = [
         <li><b>Değerli kağıt bedeli</b> (ve varsa harç): Gelir İdaresi'nin <a class="inline" href="https://dijital.gib.gov.tr" target="_blank" rel="noopener">Dijital Vergi Dairesi</a> ya da vergi tahsiline yetkili bankalar.</li>
         <li><b>Vakıf payı:</b> Türk Polis Teşkilatını Güçlendirme Vakfı hesaplarına, Ziraat, Halkbank ve VakıfBank gibi anlaşmalı bankaların şubesinden ya da internet ve mobil bankacılığından. Vergi dairesi bu ödemeyi almaz; bankalar havale ücreti kesmez.</li>
       </ul>
-      <p>Ödemeler sistemde görünür. Yine de randevuya giderken dekontları yanında bulundur.</p>
+      <p>Hangi bankanın hangi ödemeyi aldığı: <a class="inline" href="/ehliyet-harci/#bankalar">banka listesi</a>. Ödemeler sistemde görünür. Yine de randevuya giderken dekontları yanında bulundur.</p>
       <h2 id="diger">Yenilemede başka masraf var mı?</h2>
       <p>Sürücü sağlık raporu ve biyometrik fotoğraf gerekir; ikisinin de fiyatı alındığı yere göre değişir. Yeni ehliyet adresine PTT ile gelir, gönderim için ayrıca ücret ödenmez. Yenilemede sınav ya da kurs yoktur.</p>
       <h2 id="ceza">Süresi dolan ehliyeti yenilemezsem ne olur?</h2>
@@ -505,6 +586,8 @@ SAYFALAR = [
     },
     {
         "yol": "ehliyet-harci",
+        "guncelleme": "28.12.2026",
+        "icindekiler": True,
         "tarih": "2026-12-28",
         "baslik": "Ehliyet Harcı 2027: Sınıfa Göre Harç Ücretleri",
         "aciklama": "B sınıfı ehliyet harcı 2026'da 6.754,60 TL, 2027'de yaklaşık 8.634 TL. A, A2, C ve D sınıfı harç ücretleri, kimlerin ödediği ve nereye yatırıldığı.",
@@ -526,12 +609,16 @@ SAYFALAR = [
       <h2 id="odeme">Ehliyet harcı nereye yatırılır?</h2>
       <ul>
         <li><b>İnternetten:</b> Gelir İdaresi'nin <a class="inline" href="https://dijital.gib.gov.tr" target="_blank" rel="noopener">Dijital Vergi Dairesi</a> üzerinden.</li>
-        <li><b>Bankadan:</b> Vergi tahsiline yetkili bankaların şubesi, internet ya da mobil bankacılığından.</li>
+        <li><b>Bankadan ya da PTT'den:</b> Vergi tahsiline yetkili bankaların şubesinden. Birçok bankada internet ve mobil bankacılıkta da "sürücü belgesi" ödemesi bulunur.</li>
+        <li><b>Vezneden:</b> Maliye veznelerinden.</li>
       </ul>
-      <p>Değerli kağıt bedeli de aynı yerlere ödenir. Vakıf payı ayrıdır: Türk Polis Teşkilatını Güçlendirme Vakfı hesaplarına anlaşmalı bankalar üzerinden yatırılır.</p>
+      <p>Değerli kağıt bedeli de aynı yerlere ödenir. Vakıf payı ayrıdır: Türk Polis Teşkilatını Güçlendirme Vakfı hesaplarına anlaşmalı bankalardan yatırılır, vergi dairesi bu ödemeyi almaz.</p>
+      <h2 id="bankalar">Ehliyet harcı hangi bankalara yatırılır?</h2>
+      {tablo(["Banka", "Harç ve değerli kağıt", "Vakıf payı"], BANKALAR)}
+      <p>İki ödemeyi tek yerden yapmak için ilk satırdaki bankalardan birini seç. Bazı bankalar vakıf payını yalnızca şubeden alır: Emlak Katılım, PTT, Şekerbank, Ziraat Katılım ve Aktif Bank.</p>
       <h2 id="motor">Motor ehliyeti harcı</h2>
       <p>A1, A2 ve A sınıfları aynı harç grubundadır: 2026'da <b>2.239,90 TL</b>, 2027'de yaklaşık 2.863 TL. B ehliyeti olan biri motosiklet sınıfı eklerse bu harcı öder. Sınıfların şartları: <a class="inline" href="/ehliyet-siniflari/motor-ehliyeti/">motor ehliyeti</a>, <a class="inline" href="/ehliyet-siniflari/a2-ehliyet/">A2 ehliyet</a>, <a class="inline" href="/ehliyet-siniflari/a1-ehliyet/">A1 ehliyet</a>.</p>
-      <p>Kaynak: <a class="inline" href="https://randevu.nvi.gov.tr/pages/applicationprices" target="_blank" rel="noopener">Nüfus ve Vatandaşlık İşleri, 2026 başvuru ücretleri</a>.</p>
+      <p>Kaynak: <a class="inline" href="https://randevu.nvi.gov.tr/pages/applicationprices" target="_blank" rel="noopener">Nüfus ve Vatandaşlık İşleri, 2026 başvuru ücretleri</a>; Gelir İdaresi Başkanlığı, vergi tahsil yetkisi verilen bankalar; <a class="inline" href="https://www.tptgv.org.tr/SurucuBelgesi.aspx" target="_blank" rel="noopener">Türk Polis Teşkilatını Güçlendirme Vakfı, tahsilat yapan bankalar</a>.</p>
       <div class="cta-box">
         <p>Harcı bir kez öde, sınavı ilk girişte geç</p>
         <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
@@ -542,12 +629,14 @@ SAYFALAR = [
     ("B sınıfı ehliyet harcı ne kadar?", "2026'da 6.754,60 TL'dir. Değerli kağıt bedeli (1.690 TL) ve vakıf payı (425 TL) ile birlikte 8.869,60 TL ödenir."),
     ("A2 ehliyet harcı ne kadar?", "A1, A2 ve A sınıflarında harç 2026'da 2.239,90 TL'dir. Değerli kağıt bedeli ve vakıf payı ile birlikte 4.354,90 TL ödenir."),
     ("Ehliyet yenilemede harç ödenir mi?", "Yeni tip (2016 ve sonrası) ehliyet yenilenirken harç ödenmez; yalnızca değerli kağıt bedeli ve vakıf payı ödenir. Eski tip ehliyeti değiştirirken harç ödenir."),
-    ("Ehliyet harcı nereye yatırılır?", "Gelir İdaresi'nin Dijital Vergi Dairesi üzerinden ya da vergi tahsiline yetkili bankalardan ödenir."),
+    ("Ehliyet harcı nereye yatırılır?", "Gelir İdaresi'nin Dijital Vergi Dairesi üzerinden, PTT'den ya da Ziraat Bankası, Halkbank, VakıfBank, Akbank, Garanti BBVA, İş Bankası ve Yapı Kredi gibi vergi tahsiline yetkili bankalardan ödenir."),
     ("Ehliyet harcı ne zaman ödenir?", "Yazılı sınav ve direksiyon sınavı geçildikten sonra, nüfus müdürlüğü randevusundan önce ödenir."),
 )}""",
     },
     {
         "yol": "agir-vasita-ehliyet-fiyatlari",
+        "guncelleme": "28.12.2026",
+        "icindekiler": True,
         "tarih": "2026-12-28",
         "baslik": "C, CE, D Ehliyet Fiyatı 2027: Kamyon, Tır, Otobüs Ehliyeti",
         "aciklama": "Kamyon (C), tır (CE) ve otobüs (D) ehliyeti 2026'da resmî ücretlerle 15.386,20 TL, kursla İstanbul örneğinde 31.000 – 37.000 TL. 2027 harcı ve şartlar.",
@@ -635,6 +724,8 @@ SAYFALAR = [
     },
     {
         "yol": "ehliyet-yenileme",
+        "guncelleme": "28.12.2026",
+        "icindekiler": True,
         "tarih": "2026-12-24",
         "baslik": "Ehliyet Yenileme 2026-2027: Ücret, Belgeler, Randevu",
         "aciklama": "Ehliyet yenileme ücreti 2026'da 2.115 TL. Süresi dolan, kayıp ve eski tip ehliyet nasıl yenilenir? Gerekli belgeler, randevu, ceza ve 2027 ücretleri.",
@@ -652,12 +743,20 @@ SAYFALAR = [
       <h2 id="nasil">Ehliyet nasıl yenilenir?</h2>
       <ol>
         <li><b>Sağlık raporu al.</b> Sağlık Bakanlığının yetkilendirdiği bir sağlık kuruluşundan sürücü sağlık raporu alınır.</li>
-        <li><b>Ücreti yatır.</b> Değerli kağıt bedeli (ve varsa harç) vergi dairesi vezneleri, anlaşmalı bankalar ya da PTT'ye; vakıf payı anlaşmalı bankalara yatırılır.</li>
+        <li><b>Ücreti yatır.</b> Değerli kağıt bedeli (ve varsa harç) vergi dairesi vezneleri, anlaşmalı bankalar ya da PTT'ye; vakıf payı anlaşmalı bankalara yatırılır (<a class="inline" href="/ehliyet-harci/#bankalar">banka listesi</a>).</li>
         <li><b>Randevu al.</b> <a class="inline" href="https://randevu.nvi.gov.tr" target="_blank" rel="noopener">randevu.nvi.gov.tr</a>, e-Devlet, NVİ Mobil ya da ALO 199 üzerinden alınır.</li>
         <li><b>Nüfus müdürlüğüne git.</b> Başvuruyu kendin yaparsın, vekaletle yapılamaz. Randevuna 60 dakikadan fazla gecikirsen başvurun alınmaz.</li>
         <li><b>Geçici belgeyi iste.</b> Yeni ehliyetin gelene kadar araç kullanabilmen için 15 gün geçerli geçici belge verilebilir.</li>
       </ol>
       <p>Yeni ehliyet, başvuruda verdiğin adrese PTT ile gelir; gönderim için ayrıca ücret ödenmez.</p>
+      <h2 id="randevu">Ehliyet randevusu nasıl alınır ve iptal edilir?</h2>
+      <p>Yenileme ve ilk ehliyet başvurusu aynı randevu sisteminden yürür. Randevusuz başvuru alınmaz.</p>
+      <ol>
+        <li><a class="inline" href="https://randevu.nvi.gov.tr" target="_blank" rel="noopener">randevu.nvi.gov.tr</a> adresinde <b>Sürücü Belgesi</b> seçeneğini aç. e-Devlet, NVİ Mobil, Nüfusmatik ve ALO 199 da aynı işi görür.</li>
+        <li>Başvuru yapacağın ilçe nüfus müdürlüğünü, günü ve saati seç.</li>
+        <li>Randevu saatinden 30 dakika öncesinden 60 dakika sonrasına kadar sıra numarası al.</li>
+      </ol>
+      <p><b>Gidemeyeceksen</b> randevu saatinden önce iptal et. İptal etmezsen aynı belge için 15 gün yeni randevu alamazsın. İptal aynı kanallardan ya da telefonuna gelen SMS'teki bağlantıdan yapılır; iptal sayısında sınır yoktur.</p>
       <h2 id="belgeler">Ehliyet yenileme için gerekli belgeler</h2>
       <ul>
         <li>Kimlik belgesi</li>
@@ -693,6 +792,7 @@ SAYFALAR = [
     },
     {
         "yol": "ehliyet-sinav-sonucu",
+        "guncelleme": "28.12.2026",
         "tarih": "2026-12-24",
         "baslik": "Ehliyet Sınav Sonucu Öğrenme: E-Sınav ve Direksiyon",
         "aciklama": "Ehliyet e-sınav sonucu aynı gün esinav.meb.gov.tr'de e-Devlet girişiyle öğrenilir. Direksiyon sınav sonucu, itiraz süresi, sertifika ve sonraki adımlar.",
@@ -713,7 +813,7 @@ SAYFALAR = [
       <p>Geçtiysen sürücü sertifikan e-Devlet'teki <a class="inline" href="https://www.turkiye.gov.tr/milli-egitim-motorlu-tasit-surucu-sertifikasi-sorgulama" target="_blank" rel="noopener">Motorlu Taşıt Sürücü Sertifikası Sorgulama</a> hizmetinde görünür. Hangi hatalarla kalındığı <a class="inline" href="/direksiyon-sinavi/">direksiyon sınavı rehberinde</a>.</p>
       <h2 id="gectim">Sınavı geçtim, şimdi ne yapacağım?</h2>
       {tablo(["Geçtiğin sınav", "Sonraki adım"], [("Yazılı sınav", "Direksiyon eğitimi; 90 gün içinde tamamlanmalı"), ("Direksiyon sınavı", "Harcı yatır, sağlık raporu ve fotoğrafla nüfus müdürlüğünden ehliyet başvurusu yap")])}
-      <p>Sertifika tek başına araç kullanma hakkı vermez; ehliyetini almadan trafiğe çıkma. 9 Temmuz 2022 ve sonrasında alınan sertifikalarda süre sınırı yoktur. Başvuruda istenenler: <a class="inline" href="/ehliyet-icin-gerekli-belgeler/">ehliyet için gerekli belgeler</a>.</p>
+      <p>Sertifika tek başına araç kullanma hakkı vermez; ehliyetini almadan trafiğe çıkma. Yalnız sertifikayla araç kullanmanın cezası 2026'da 11.629 TL'dir (<a class="inline" href="/ehliyet-nasil-alinir/#ehliyetsiz">ehliyetsiz araç kullanma cezaları</a>). 9 Temmuz 2022 ve sonrasında alınan sertifikalarda süre sınırı yoktur. Başvuruda istenenler: <a class="inline" href="/ehliyet-icin-gerekli-belgeler/">ehliyet için gerekli belgeler</a>.</p>
       <h2 id="kaldim">Sınavdan kaldım, ne olacak?</h2>
       <ul>
         <li><b>Yazılı sınav:</b> En erken 15 gün sonra yeni randevu alırsın. 45 gün içinde başvurmazsan bir hakkın daha yanar.</li>
@@ -762,7 +862,7 @@ SAYFALAR = [
         <li>Ek direksiyon dersinin saati ne kadar?</li>
         <li>Taksit olursa toplam tutar değişiyor mu?</li>
         <li>Vazgeçersem ne kadar iade alırım?</li>
-        <li>Otomatik vites için fiyat farkı var mı?</li>
+        <li><a class="inline" href="/ehliyet-siniflari/otomatik-ehliyet/">Otomatik vites</a> için fiyat farkı var mı?</li>
       </ul>
       <p>Cevapları sözleşmede yazılı olarak iste.</p>
       <h2 id="ne-zaman">Kursa şimdi mi, 2027'de mi yazılmalı?</h2>
@@ -839,9 +939,15 @@ def sayfa_uret(p):
     for ad, href in p["kirinti"]:
         kirinti += f' <span class="sep">›</span> <a href="{href}">{ad}</a>'
     kirinti += f' <span class="sep">›</span> <span>{html.escape(p["h1"])}</span></nav>\n'
-    ust = f'      <span class="eyebrow">Faydalı Bilgiler · Güncelleme: {GUNCELLEME}</span>\n      <h1>{html.escape(p["h1"])}</h1>\n'
+    ust = f'      <span class="eyebrow">Faydalı Bilgiler · Güncelleme: {p.get("guncelleme", GUNCELLEME)}</span>\n      <h1>{html.escape(p["h1"])}</h1>\n'
     bas, son = s.index('      <nav class="breadcrumb"'), s.index("    </article>")
-    s = s[:bas] + kirinti + ust + p["govde"] + "\n" + s[son:]
+    govde = p["govde"]
+    if p.get("icindekiler"):
+        govde = icindekiler(govde)
+        s = s[:bas] + kirinti + ust + govde + "\n" + s[son:]
+        s = s.replace("  /* Özet kutusu ve kaydırılabilir tablo */", ICINDEKILER_CSS + "  /* Özet kutusu ve kaydırılabilir tablo */", 1)
+    else:
+        s = s[:bas] + kirinti + ust + govde + "\n" + s[son:]
     hedef = ROOT / yol / "index.html"
     hedef.parent.mkdir(parents=True, exist_ok=True)
     hedef.write_text(s, encoding="utf-8")

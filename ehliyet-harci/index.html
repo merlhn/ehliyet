@@ -89,6 +89,10 @@
   .arac-sonuc .buyuk{font-size:26px;font-weight:600;letter-spacing:-.02em;color:var(--fg);margin:0 0 4px}
   .durum-evet{color:#166534;font-weight:600}.durum-hayir{color:#9a3412;font-weight:600}
   .ozet{margin:24px 0 8px;padding:18px 22px;border:1px solid var(--line);border-radius:14px;background:#fafafa}
+  .icindekiler{margin:18px 0 8px;border:1px solid var(--line);border-radius:12px;background:#fafafa}
+  .icindekiler summary{cursor:pointer;padding:12px 18px;font-size:14.5px;font-weight:600}
+  .icindekiler ul{margin:0;padding:0 18px 14px 36px}
+  .doc h2[id]{scroll-margin-top:90px}
   /* Özet kutusu ve kaydırılabilir tablo */
   .ozet{margin:24px 0 8px;padding:18px 22px;border:1px solid var(--line);border-radius:14px;background:#fafafa}
   .ozet-baslik{margin:0 0 8px!important;font-size:13px!important;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)!important}
@@ -218,9 +222,10 @@
   <main>
     <article class="doc">
       <nav class="breadcrumb" aria-label="Gezinme"><a href="/">Ana Sayfa</a> <span class="sep">›</span> <a href="/ehliyet-fiyatlari/">Ehliyet Fiyatları</a> <span class="sep">›</span> <span>Ehliyet Harcı 2027</span></nav>
-      <span class="eyebrow">Faydalı Bilgiler · Güncelleme: Aralık 2026</span>
+      <span class="eyebrow">Faydalı Bilgiler · Güncelleme: 28.12.2026</span>
       <h1>Ehliyet Harcı 2027</h1>
       <p class="lead">B sınıfı ehliyet harcı 2026'da <b>6.754,60 TL</b>'dir. 1 Ocak 2027'den itibaren %27,83 artışla <b>yaklaşık 8.634 TL</b> olması bekleniyor. Resmî 2027 tarifesi henüz yayımlanmadı (28 Aralık 2026); yayımlandığında bu sayfa güncellenir.</p>
+      <details class="icindekiler"><summary>İçindekiler</summary><ul><li><a class="inline" href="#tablo">Sınıfa göre ehliyet harç ücretleri</a></li><li><a class="inline" href="#toplam">Harçla birlikte ne ödenir?</a></li><li><a class="inline" href="#kimler">Ehliyet harcını kimler öder?</a></li><li><a class="inline" href="#zaman">Ehliyet harcı ne zaman ödenir?</a></li><li><a class="inline" href="#odeme">Ehliyet harcı nereye yatırılır?</a></li><li><a class="inline" href="#bankalar">Ehliyet harcı hangi bankalara yatırılır?</a></li><li><a class="inline" href="#motor">Motor ehliyeti harcı</a></li></ul></details>
       <h2 id="tablo">Sınıfa göre ehliyet harç ücretleri</h2>
       <div class="tbl-kap"><table class="tbl"><tr><th>Ehliyet sınıfı</th><th>2026</th><th>2027 (beklenen)</th></tr><tr><td>A1, A2, A (motosiklet), F (traktör)</td><td>2.239,90 TL</td><td>≈ 2.863 TL</td></tr><tr><td>B (otomobil)</td><td>6.754,60 TL</td><td>≈ 8.634 TL</td></tr><tr><td>B1, BE, C1, C1E, C, CE, D1, D1E, D, DE, G, M</td><td>11.271,20 TL</td><td>≈ 14.408 TL</td></tr></table></div>
       <p>2027 sütunu, 24 Kasım 2026'da Resmî Gazete'de yayımlanan <b>%27,83 yeniden değerleme oranı</b> ile hesaplanmıştır. Harçlar kural olarak her yıl bu oranda artar; Cumhurbaşkanı farklı bir oran belirleyebilir. Kesin tutar Gelir İdaresi'nin yıl sonunda yayımladığı tarifeyle belli olur.</p>
@@ -236,12 +241,16 @@
       <h2 id="odeme">Ehliyet harcı nereye yatırılır?</h2>
       <ul>
         <li><b>İnternetten:</b> Gelir İdaresi'nin <a class="inline" href="https://dijital.gib.gov.tr" target="_blank" rel="noopener">Dijital Vergi Dairesi</a> üzerinden.</li>
-        <li><b>Bankadan:</b> Vergi tahsiline yetkili bankaların şubesi, internet ya da mobil bankacılığından.</li>
+        <li><b>Bankadan ya da PTT'den:</b> Vergi tahsiline yetkili bankaların şubesinden. Birçok bankada internet ve mobil bankacılıkta da "sürücü belgesi" ödemesi bulunur.</li>
+        <li><b>Vezneden:</b> Maliye veznelerinden.</li>
       </ul>
-      <p>Değerli kağıt bedeli de aynı yerlere ödenir. Vakıf payı ayrıdır: Türk Polis Teşkilatını Güçlendirme Vakfı hesaplarına anlaşmalı bankalar üzerinden yatırılır.</p>
+      <p>Değerli kağıt bedeli de aynı yerlere ödenir. Vakıf payı ayrıdır: Türk Polis Teşkilatını Güçlendirme Vakfı hesaplarına anlaşmalı bankalardan yatırılır, vergi dairesi bu ödemeyi almaz.</p>
+      <h2 id="bankalar">Ehliyet harcı hangi bankalara yatırılır?</h2>
+      <div class="tbl-kap"><table class="tbl"><tr><th>Banka</th><th>Harç ve değerli kağıt</th><th>Vakıf payı</th></tr><tr><td>Akbank, Albaraka Türk, DenizBank, Emlak Katılım, Garanti BBVA, Halkbank, Kuveyt Türk, PTT, QNB, Şekerbank, TEB, Vakıf Katılım, VakıfBank, Yapı Kredi, Ziraat Bankası, Ziraat Katılım</td><td>Evet</td><td>Evet</td></tr><tr><td>Alternatif Bank, Anadolubank, HSBC, ING, İş Bankası, Odeabank, Türkiye Finans</td><td>Evet</td><td>Hayır</td></tr><tr><td>Aktif Bank</td><td>Hayır</td><td>Evet</td></tr></table></div>
+      <p>İki ödemeyi tek yerden yapmak için ilk satırdaki bankalardan birini seç. Bazı bankalar vakıf payını yalnızca şubeden alır: Emlak Katılım, PTT, Şekerbank, Ziraat Katılım ve Aktif Bank.</p>
       <h2 id="motor">Motor ehliyeti harcı</h2>
       <p>A1, A2 ve A sınıfları aynı harç grubundadır: 2026'da <b>2.239,90 TL</b>, 2027'de yaklaşık 2.863 TL. B ehliyeti olan biri motosiklet sınıfı eklerse bu harcı öder. Sınıfların şartları: <a class="inline" href="/ehliyet-siniflari/motor-ehliyeti/">motor ehliyeti</a>, <a class="inline" href="/ehliyet-siniflari/a2-ehliyet/">A2 ehliyet</a>, <a class="inline" href="/ehliyet-siniflari/a1-ehliyet/">A1 ehliyet</a>.</p>
-      <p>Kaynak: <a class="inline" href="https://randevu.nvi.gov.tr/pages/applicationprices" target="_blank" rel="noopener">Nüfus ve Vatandaşlık İşleri, 2026 başvuru ücretleri</a>.</p>
+      <p>Kaynak: <a class="inline" href="https://randevu.nvi.gov.tr/pages/applicationprices" target="_blank" rel="noopener">Nüfus ve Vatandaşlık İşleri, 2026 başvuru ücretleri</a>; Gelir İdaresi Başkanlığı, vergi tahsil yetkisi verilen bankalar; <a class="inline" href="https://www.tptgv.org.tr/SurucuBelgesi.aspx" target="_blank" rel="noopener">Türk Polis Teşkilatını Güçlendirme Vakfı, tahsilat yapan bankalar</a>.</p>
       <div class="cta-box">
         <p>Harcı bir kez öde, sınavı ilk girişte geç</p>
         <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
@@ -257,7 +266,7 @@
       <h3>Ehliyet yenilemede harç ödenir mi?</h3>
       <p>Yeni tip (2016 ve sonrası) ehliyet yenilenirken harç ödenmez; yalnızca değerli kağıt bedeli ve vakıf payı ödenir. Eski tip ehliyeti değiştirirken harç ödenir.</p>
       <h3>Ehliyet harcı nereye yatırılır?</h3>
-      <p>Gelir İdaresi'nin Dijital Vergi Dairesi üzerinden ya da vergi tahsiline yetkili bankalardan ödenir.</p>
+      <p>Gelir İdaresi'nin Dijital Vergi Dairesi üzerinden, PTT'den ya da Ziraat Bankası, Halkbank, VakıfBank, Akbank, Garanti BBVA, İş Bankası ve Yapı Kredi gibi vergi tahsiline yetkili bankalardan ödenir.</p>
       <h3>Ehliyet harcı ne zaman ödenir?</h3>
       <p>Yazılı sınav ve direksiyon sınavı geçildikten sonra, nüfus müdürlüğü randevusundan önce ödenir.</p>
 

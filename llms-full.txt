@@ -928,5 +928,6 @@ Alt başlıklar:
 - Ehliyet Yenileme Ücreti 2027: https://ehliyet.digital/ehliyet-yenileme-ucreti/
 - Ehliyet Harcı 2027: https://ehliyet.digital/ehliyet-harci/
 - C, CE ve D Sınıfı Ehliyet Fiyatları 2027: https://ehliyet.digital/agir-vasita-ehliyet-fiyatlari/
+- Otomatik Ehliyet: https://ehliyet.digital/ehliyet-siniflari/otomatik-ehliyet/
 - Sürücü Kursu Fiyatları: https://ehliyet.digital/surucu-kursu-fiyatlari/
 - Dijital Ehliyet: https://ehliyet.digital/dijital-ehliyet/
