@@ -138,6 +138,7 @@ satirlar.append(f"- Ehliyet Sınav Sonucu Öğrenme: {BASE}/ehliyet-sinav-sonucu
 satirlar.append(f"- Ehliyet Yenileme: {BASE}/ehliyet-yenileme/")
 satirlar.append(f"- Ehliyet Yenileme Ücreti 2027: {BASE}/ehliyet-yenileme-ucreti/")
 satirlar.append(f"- Ehliyet Harcı 2027: {BASE}/ehliyet-harci/")
+satirlar.append(f"- C, CE ve D Sınıfı Ehliyet Fiyatları 2027: {BASE}/agir-vasita-ehliyet-fiyatlari/")
 satirlar.append(f"- Sürücü Kursu Fiyatları: {BASE}/surucu-kursu-fiyatlari/")
 satirlar.append(f"- Dijital Ehliyet: {BASE}/dijital-ehliyet/")
 satirlar.append("")

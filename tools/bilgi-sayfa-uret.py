@@ -370,7 +370,8 @@ SAYFALAR = [
       <h2>C ve C1 farkı</h2>
       {tablo(["Sınıf", "Araç", "Yaş", "Önce gereken"], [("C1", "Azami yüklü ağırlığı 3.500 – 7.500 kg arası kamyon", "18", "B"), ("C", "Kamyon ve çekici", "21", "B"), ("CE", "C sınıfı araç ve römork", "21", "C")])}
       <h2>C sınıfı ehliyet fiyatı (2026)</h2>
-      {tablo(["Kalem", "Tutar"], [("Harç", "11.271,20 TL (2027: ≈ 14.408 TL)"), ("Değerli kağıt + vakıf", "2.115 TL"), ("E-sınav + direksiyon sınavı", "3.250 TL"), ("<b>Resmi toplam</b>", "<b>16.636,20 TL</b>"), ("Kurs ücreti", "Kursa göre değişir")])}
+      {tablo(["Kalem", "Tutar"], [("Harç", "11.271,20 TL (2027: ≈ 14.408 TL)"), ("Değerli kağıt + vakıf", "2.115 TL"), ("Direksiyon sınavı", "2.000 TL"), ("<b>Resmi toplam</b>", "<b>15.386,20 TL</b>"), ("Kurs ücreti", "İstanbul örneği: 19.621 TL")])}
+      <p>C sınıfı için B ehliyeti şart olduğundan yazılı sınava girilmez. CE ve D ile karşılaştırma, 2027 tutarları ve kurs örnekleri: <a class="inline" href="/agir-vasita-ehliyet-fiyatlari/">C, CE ve D sınıfı ehliyet fiyatları</a>.</p>
       <p>Kamyonla ticari taşımacılık yapacaklar için ehliyete ek olarak mesleki yeterlilik belgesi (SRC) istenir. C ve D sınıfı belgeler 5 yılda bir yenilenir.</p>
 {sss(("C sınıfı ehliyet kaç yaşında alınır?", "C sınıfı ehliyet için 21 yaşını doldurmak ve B sınıfı ehliyet sahibi olmak gerekir."), ("C1 ile C arasındaki fark nedir?", "C1, azami yüklü ağırlığı 3.500 – 7.500 kg arası kamyonlar içindir ve 18 yaşında alınabilir; C sınıfında ağırlık sınırı yoktur ve 21 yaş gerekir."))}""",
     },
@@ -543,6 +544,57 @@ SAYFALAR = [
     ("Ehliyet yenilemede harç ödenir mi?", "Yeni tip (2016 ve sonrası) ehliyet yenilenirken harç ödenmez; yalnızca değerli kağıt bedeli ve vakıf payı ödenir. Eski tip ehliyeti değiştirirken harç ödenir."),
     ("Ehliyet harcı nereye yatırılır?", "Gelir İdaresi'nin Dijital Vergi Dairesi üzerinden ya da vergi tahsiline yetkili bankalardan ödenir."),
     ("Ehliyet harcı ne zaman ödenir?", "Yazılı sınav ve direksiyon sınavı geçildikten sonra, nüfus müdürlüğü randevusundan önce ödenir."),
+)}""",
+    },
+    {
+        "yol": "agir-vasita-ehliyet-fiyatlari",
+        "tarih": "2026-12-28",
+        "baslik": "C, CE, D Ehliyet Fiyatı 2027: Kamyon, Tır, Otobüs Ehliyeti",
+        "aciklama": "Kamyon (C), tır (CE) ve otobüs (D) ehliyeti 2026'da resmî ücretlerle 15.386,20 TL, kursla İstanbul örneğinde 31.000 – 37.000 TL. 2027 harcı ve şartlar.",
+        "h1": "C, CE ve D Sınıfı Ehliyet Fiyatları 2027",
+        "kirinti": [("Ehliyet Fiyatları", "/ehliyet-fiyatlari/")],
+        "govde": f"""      <p class="lead">Kamyon (C), tır (CE) ve otobüs (D) ehliyetinde 2026 resmî ücretleri <b>15.386,20 TL</b>'dir: harç, değerli kağıt bedeli, vakıf payı ve direksiyon sınavı. Buna kurs ücreti eklenir. Bu sınıflar için önce başka bir ehliyet gerektiğinden <b>yazılı sınava girilmez</b>.</p>
+      <h2 id="fiyat">Kamyon, tır ve otobüs ehliyeti ne kadar?</h2>
+      {tablo(["Resmî ücret", "2026"], [("Harç", "11.271,20 TL"), ("Değerli kağıt + vakıf payı", "2.115 TL"), ("Direksiyon sınavı", "2.000 TL"), ("<b>Resmî toplam</b>", "<b>15.386,20 TL</b>")])}
+      <p>Resmî ücretler C, CE, D, C1 ve D1 sınıflarında aynıdır. Farkı kurs ücreti belirler:</p>
+      {tablo(["Sınıf", "Kurs (İstanbul örneği)", "Kursla birlikte"], [("C (kamyon)", "19.621 TL", "<b>≈ 35.000 TL</b>"), ("CE (tır)", "21.917 TL", "<b>≈ 37.300 TL</b>"), ("D (otobüs)", "15.864 TL", "<b>≈ 31.250 TL</b>")])}
+      <p>Kurs sütunu, İstanbul'da bir sürücü kursunun yayımladığı 2026 listesindendir: B'den C'ye, C'den CE'ye ve B'den D'ye geçiş. Kocaeli'de bir başka kursun 2026 listesinde C, D, D1 ve römorklu sınıfların hepsi peşin 23.000 TL'dir.</p>
+      <p>Kurs ücreti ile ve kursa göre değişir. İlinin taban fiyatını il Millî Eğitim Müdürlüğünden ya da kurstan öğrenebilirsin: <a class="inline" href="/surucu-kursu-fiyatlari/">sürücü kursu fiyatları</a>. Kurslar römorklu sınıfları (CE, DE) çoğu zaman kısaca "E" diye anar.</p>
+      <h2 id="2027">2027'de ne kadar olacak?</h2>
+      {tablo(["Kalem", "2026", "2027"], [(HARC_BAG, "11.271,20 TL", "≈ 14.408 TL (beklenen)"), ("Değerli kağıt + vakıf payı", "2.115 TL", "Açıklanmadı"), ("Direksiyon sınavı", "2.000 TL", "Açıklanmadı"), ("Kurs ücreti", "İle göre değişir", "1 Şubat 2027'de yenilenir")])}
+      <p>Harçların 1 Ocak 2027'de %27,83 artması bekleniyor; resmî tarife 28 Aralık 2026 itibarıyla yayımlanmadı. MEB de 2027 sınav ücretini henüz açıklamadı: <a class="inline" href="/direksiyon-sinavi-ucreti/">direksiyon sınavı ücreti 2027</a>.</p>
+      <h2 id="sartlar">Yaş ve ön şartlar</h2>
+      {tablo(["Sınıf", "Yaş", "Önce gereken", "En az direksiyon dersi"], [("C1 (7.500 kg'a kadar kamyon)", "18", "B", "10 saat"), ("C (kamyon, çekici)", "21", "B", "20 saat"), ("CE (tır)", "21", "C", "6 saat"), ("D1 (minibüs)", "21", "B", "7 saat"), ("D (otobüs)", "24", "B", "14 saat")])}
+      <p>Ders saatleri, MEB yönetmeliğinde her sınıf için akan trafikte verilmesi gereken en az süredir. Mevcut ehliyetine göre alacağın saati kurs, yönetmelikteki tabloya göre belirler.</p>
+      <h2 id="sinav">Yazılı sınav var mı?</h2>
+      <p>Hayır. Ehliyeti olup farklı bir sınıf almak isteyen aday teorik derslere ve yazılı sınava (e-sınav) girmez; yalnızca direksiyon eğitimi alır ve direksiyon sınavına girer. Bu yüzden yazılı sınav ücreti de ödenmez.</p>
+      <p>Direksiyon sınavı o sınıfın aracıyla yapılır. Sınavda kalırsan her yeni giriş için sınav ücretini yeniden ödersin ve en az 2 saat ders alırsın.</p>
+      <h2 id="adimlar">B ehliyetinden C'ye ya da D'ye nasıl geçilir?</h2>
+      <ol>
+        <li><b>Sağlık raporu al.</b> Almak istediğin sınıf için sürücü sağlık raporu gerekir.</li>
+        <li><b>Kursa kayıt ol.</b> Kayıt mevcut ehliyetinle yapılır.</li>
+        <li><b>Direksiyon eğitimini tamamla.</b> Teorik ders yoktur.</li>
+        <li><b>Direksiyon sınavına gir.</b> Dört hakkın vardır.</li>
+        <li><b>Nüfus müdürlüğüne başvur.</b> Harç, değerli kağıt bedeli ve vakıf payını ödeyip randevu alırsın; yeni ehliyet adresine gelir.</li>
+      </ol>
+      <h2 id="src">Ehliyet dışında ne gerekir?</h2>
+      <p>Ehliyet aracı kullanma yetkisi verir. Ticari yük ya da yolcu taşıyacaksan ayrıca <b>SRC belgesi</b> (mesleki yeterlilik) ve psikoteknik belgesi istenir. Bunlar ehliyet ücretine dahil değildir; SRC belgesini Ulaştırma ve Altyapı Bakanlığı verir.</p>
+      <h2 id="sure">Kaç yıl geçerli?</h2>
+      <p>C ve D grubu ehliyetler <b>5 yıl</b> geçerlidir. Yenilerken harç ödenmez: <a class="inline" href="/ehliyet-yenileme-ucreti/">ehliyet yenileme ücreti</a>.</p>
+      <p>Sınıfların ayrıntıları: <a class="inline" href="/ehliyet-siniflari/c-sinifi-ehliyet/">C sınıfı ehliyet</a> ve <a class="inline" href="/ehliyet-siniflari/">ehliyet sınıfları</a>.</p>
+      <p>Kaynaklar: <a class="inline" href="https://randevu.nvi.gov.tr/pages/applicationprices" target="_blank" rel="noopener">Nüfus ve Vatandaşlık İşleri, 2026 başvuru ücretleri</a>; MEB Özel Motorlu Taşıt Sürücüleri Kursu Yönetmeliği madde 7 ve 39; Karayolları Trafik Yönetmeliği madde 76.</p>
+      <div class="cta-box">
+        <p>Henüz B ehliyetin yoksa önce yazılı sınavı geçmen gerekir</p>
+        <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
+        <a class="btn btn-outline" href="/ehliyet-siniflari/">Ehliyet Sınıfları</a>
+      </div>
+{sss(
+    ("C sınıfı ehliyet fiyatı ne kadar?", "2026'da resmî ücretler 15.386,20 TL'dir: 11.271,20 TL harç, 2.115 TL değerli kağıt ve vakıf payı, 2.000 TL direksiyon sınavı. İstanbul'da bir kursun listesindeki 19.621 TL kurs ücretiyle toplam yaklaşık 35.000 TL eder."),
+    ("CE (tır) ehliyeti ne kadar?", "Resmî ücretler C sınıfıyla aynıdır: 2026'da 15.386,20 TL. İstanbul'da bir kursun listesinde C'den CE'ye geçiş 21.917 TL'dir; toplam yaklaşık 37.300 TL eder."),
+    ("D sınıfı (otobüs) ehliyet fiyatı ne kadar?", "2026'da resmî ücretler 15.386,20 TL'dir. İstanbul'da bir kursun listesinde B'den D'ye geçiş 15.864 TL'dir; toplam yaklaşık 31.250 TL eder."),
+    ("B'den C'ye geçişte yazılı sınav var mı?", "Hayır. Ehliyeti olan aday teorik derslere ve yazılı sınava girmez; yalnızca direksiyon eğitimi alır ve direksiyon sınavına girer."),
+    ("2027'de C ve D sınıfı ehliyet harcı ne kadar olacak?", "Resmî tarife 28 Aralık 2026 itibarıyla yayımlanmadı. %27,83 yeniden değerleme oranıyla harcın 11.271,20 TL'den yaklaşık 14.408 TL'ye çıkması bekleniyor."),
+    ("Kamyon ehliyeti kaç yaşında alınır?", "C sınıfı için 21 yaş ve B sınıfı ehliyet gerekir. 7.500 kg'a kadar kamyonlar için C1 sınıfı 18 yaşında alınabilir."),
 )}""",
     },
     {
