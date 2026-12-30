@@ -10,8 +10,8 @@ export const kodMaili = (kod) => ({
 <tr><td style="padding:26px 26px 0;font-size:15px;font-weight:600;color:#08090a">ehliyet.digital</td></tr>
 <tr><td style="padding:22px 26px 22px"><p style="margin:0 0 14px;font-size:16px;line-height:1.6;color:#26282c">Giriş kodun:</p>
 <p style="margin:0 0 16px;padding:16px;border-radius:12px;background:#f4f5f6;text-align:center;font-size:32px;font-weight:700;letter-spacing:.2em;color:#08090a">${kod}</p>
-<p style="margin:0;font-size:15px;line-height:1.6;color:#26282c">Kodu ehliyet.digital'de açık olan sayfaya yaz. 10 dakika geçerlidir.</p></td></tr>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#26282c">Kodu, sitede ya da uygulamada açık olan ekrana yaz. 10 dakika geçerlidir.</p></td></tr>
 <tr><td style="padding:18px 26px 24px;border-top:1px solid #ececec;font-size:12.5px;line-height:1.6;color:#5c6167">Bu kodu sen istemediysen e-postayı yok sayabilirsin. Kodu kimseyle paylaşma.<br><a href="${SITE}/gizlilik/" style="color:#5c6167">Gizlilik</a></td></tr>
 </table></td></tr></table></body></html>`,
-  metin: `Giriş kodun: ${kod}\n\nKodu ehliyet.digital'de açık olan sayfaya yaz. 10 dakika geçerlidir.\n\nBu kodu sen istemediysen e-postayı yok sayabilirsin. Kodu kimseyle paylaşma.\n`,
+  metin: `Giriş kodun: ${kod}\n\nKodu, sitede ya da uygulamada açık olan ekrana yaz. 10 dakika geçerlidir.\n\nBu kodu sen istemediysen e-postayı yok sayabilirsin. Kodu kimseyle paylaşma.\n`,
 });
