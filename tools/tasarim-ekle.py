@@ -15,23 +15,22 @@ SURUM = hashlib.md5((ROOT / "assets/css/tasarim.css").read_bytes()).hexdigest()[
 LINK = f'<link rel="stylesheet" href="/assets/css/tasarim.css?v={SURUM}">\n'
 
 svg = lambda ic: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ic}</svg>'
-say = lambda *k: sum(1 for _ in ROOT.glob("/".join(k)))
-# (adres, ad, ikon, sayı, o bölüme sayılan yollar)
+# (adres, ad, ikon, o bölüme sayılan yollar)
 MENU = [
-    ("/", "Ana Sayfa", '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>', "", ()),
-    ("/deneme-sinavi/", "Deneme Sınavı", '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>', len([p for p in ROOT.glob("panel/sinav-*") if p.is_dir()]), ("deneme-sinavi",)),
-    ("/ehliyet-sinav-sorulari/", "Soru Çöz", '<circle cx="12" cy="12" r="9"/><path d="M9.2 9.2a2.9 2.9 0 0 1 5.6.9c0 1.9-2.8 2.5-2.8 2.5"/><path d="M12 16.6h.01"/>', "", ("ehliyet-sinav-sorulari", "soru")),
-    ("/dersler/", "Ders Notları", '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>', say("dersler", "*", "*", "index.html"), ("dersler",)),
-    ("/hap-bilgiler/", "Hap Bilgiler", '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>', say("hap-bilgiler", "*", "*", "index.html"), ("hap-bilgiler",)),
+    ("/", "Ana Sayfa", '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>', ()),
+    ("/deneme-sinavi/", "Deneme Sınavı", '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>', ("deneme-sinavi",)),
+    ("/ehliyet-sinav-sorulari/", "Soru Çöz", '<circle cx="12" cy="12" r="9"/><path d="M9.2 9.2a2.9 2.9 0 0 1 5.6.9c0 1.9-2.8 2.5-2.8 2.5"/><path d="M12 16.6h.01"/>', ("ehliyet-sinav-sorulari", "soru")),
+    ("/dersler/", "Ders Notları", '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>', ("dersler",)),
+    ("/hap-bilgiler/", "Hap Bilgiler", '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>', ("hap-bilgiler",)),
 ]
 MARKA = '<a class="marka" href="/" aria-label="ehliyet.digital"><img src="/assets/img/marka/logo.png" alt="ehliyet.digital" width="26" height="26"><span>ehliyet.digital</span></a>'
 
 
 def menu(ilk):
     satir = []
-    for adres, ad, ikon, n, yollar in MENU:
+    for adres, ad, ikon, yollar in MENU:
         bu = ilk in yollar or (adres == "/" and ilk == "index.html")
-        satir.append(f'      <a href="{adres}"{" aria-current=\"page\"" if bu else ""}>{svg(ikon)}{ad}{f"<i>{n}</i>" if n else ""}</a>')
+        satir.append(f'      <a href="{adres}"{" aria-current=\"page\"" if bu else ""}>{svg(ikon)}{ad}</a>')
     return '<nav class="nav" aria-label="Ana navigasyon">\n' + "\n".join(satir) + "\n    </nav>"
 
 

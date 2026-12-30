@@ -31,15 +31,15 @@ body>header{height:52px;padding:0 16px;gap:14px;border-bottom:0;background:var(-
 .nav a:hover{background:var(--dolgu);color:var(--fg)}
 .nav a[aria-current]{background:var(--aktif);color:var(--fg)}
 .nav svg{width:15px;height:15px;flex-shrink:0;color:#4d5562;pointer-events:none}
-.nav i{font-style:normal;font-size:12.5px;font-weight:450;color:var(--soluk);pointer-events:none}
+/* Menü, sayfa içeriğiyle aynı hizada başlar ve biter */
+@media(min-width:861px){body:not(.t-sinav)>header{padding:0 max(16px,(100% - 1044px)/2)}}
 @media(min-width:861px){.nav a{white-space:nowrap}}
 @media(min-width:861px) and (max-width:1120px){.nav a{padding:0 8px}.nav svg{display:none}}
-@media(min-width:861px) and (max-width:980px){.marka span,.nav i{display:none}}
+@media(min-width:861px) and (max-width:980px){.marka span{display:none}}
 @media(max-width:860px){
   body>header{padding:0 12px;height:52px}
   body>header .nav{top:calc(100% - 2px);left:8px;right:8px;padding:6px;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(28,29,32,.12)}
   body>header .nav a{height:44px;padding:0 12px;border-bottom:0;color:var(--fg)}
-  body>header .nav i{margin-left:auto}
 }
 @media(max-width:400px){.marka span{display:none}}
 
