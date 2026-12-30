@@ -37,6 +37,7 @@ function sinavBasla(yeniden) {
 const HUNI = 'ehliyet-huni';
 window.huniYaz = function (adim) {
   try {
+    if (localStorage.getItem('ehliyet-sahip')) return; // site sahibi, bkz. mobile-nav.js
     let h = JSON.parse(localStorage.getItem(HUNI) || 'null');
     if (h && Date.now() - h.t > SUREN_OMUR) h = null;
     if (!h) {

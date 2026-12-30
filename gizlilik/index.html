@@ -187,7 +187,6 @@
         <li><b>Profilde kendi girdiğin bilgiler</b> (isteğe bağlı): telefon numaran, almak istediğin ehliyet türü ve gerçek sınavının tarihi.</li>
         <li><b>Sınav sonuçları</b> (girişliyken bitirdiğin denemeler): denemenin adı, doğru, yanlış ve boş sayın, puanın, geçip geçmediğin ve konu başlıklarına göre dağılım. Yanlış ya da boş bıraktığın soruların listesi de kaydedilir; hangi şıkkı işaretlediğin kaydedilmez.</li>
         <li><b>Üye kullanım kayıtları</b> (giriş yaptıysan): siteyi kullandığın günler, hangi ekrandan üye olduğun ve başladığın denemelerin adı ile zamanı.</li>
-        <li><b>Ziyaretçi sayısı</b> (giriş yapmadıysan): siteye geldiğin gün ve saat, 30 günde bir kez. Seni tanıtan bir bilgi ya da numara eklenmez.</li>
         <li><b>Açık deneme adımları</b> (giriş yapmadıysan): Sınav 1'e başladığın, sınavı bitirdiğin, hangi giriş yöntemini seçtiğin, girişin tamamlanıp tamamlanmadığı ve üye olduğun gün ile saat. Bu adımlar rastgele bir numarayla kaydedilir; adın, hesabın ya da cevapların eklenmez.</li>
         <li><b>Geri bildirim</b>: formdan gönderdiğin mesaj ve puan; yazdıysan ya da girişliysen e-posta adresin; gönderdiğin sayfanın adresi; girişliysen hesap kimliğin.</li>
         <li><b>Kullanım istatistikleri</b>: Google Analytics'in topladığı sayfa görüntülemeleri, yaklaşık konum (ülke ve şehir düzeyinde), cihaz ve tarayıcı türü ve siteye nereden geldiğin.</li>
@@ -200,7 +199,6 @@
         <li><b>Hesap bilgileri, profil bilgileri ve sınav sonuçları</b>: hesabını açmak, sonuçlarını panelde göstermek ve gelişimini takip etmeni sağlamak için. Hukuki sebep: hizmetin sunulması için gerekli olması (KVKK m. 5/2-c). Telefon numaran ve e-posta adresin sana pazarlama mesajı göndermek için kullanılmaz; e-posta yalnızca istediğin giriş kodu için gönderilir.</li>
         <li><b>Geri bildirim</b>: talebini yanıtlamak ve içerikteki hataları düzeltmek için. Hukuki sebep: meşru menfaat (KVKK m. 5/2-f).</li>
         <li><b>Üye kullanım kayıtları</b>: kaç üyenin siteyi düzenli kullandığını, üyeliklerin hangi ekrandan geldiğini ve denemelerin ne kadarının tamamlandığını görmek için. Hukuki sebep: meşru menfaat (KVKK m. 5/2-f).</li>
-        <li><b>Ziyaretçi sayısı</b>: ziyaretçilerin ne kadarının üye olduğunu görmek için. Hukuki sebep: meşru menfaat (KVKK m. 5/2-f).</li>
         <li><b>Açık deneme adımları</b>: ziyaretçilerin sınavın hangi adımında ayrıldığını sayı olarak görüp akışı iyileştirmek için. Hukuki sebep: meşru menfaat (KVKK m. 5/2-f).</li>
         <li><b>Kullanım istatistikleri</b>: hangi sayfaların işe yaradığını görüp içeriği geliştirmek için. Hukuki sebep: meşru menfaat (KVKK m. 5/2-f).</li>
         <li><b>Sunucu kayıtları</b>: siteyi güvenli ve çalışır durumda tutmak için. Hukuki sebep: meşru menfaat (KVKK m. 5/2-f).</li>
@@ -211,7 +209,6 @@
         <li><b>Google Analytics çerezleri</b> (<code>_ga</code>, <code>_ga_*</code>): ziyaretleri saymak için kullanılır, en fazla 2 yıl saklanır.</li>
         <li><b>Giriş kodu işareti</b> (<code>ehliyet-kod</code>): kod istediğin e-posta adresi ve saati; sayfa yenilenirse kod ekranı kaybolmasın diye yalnızca tarayıcında tutulur, giriş yapınca silinir, 10 dakika sonra geçersiz olur.</li>
         <li><b>Oturum bilgisi</b>: giriş yaptıysan Firebase oturumun ve <code>ehliyet-oturum</code> işareti tarayıcının yerel depolamasında tutulur. Girişin çalışması için gereklidir; çıkış yapınca silinir.</li>
-        <li><b>Ziyaret işareti</b> (<code>ehliyet-ziyaret</code>): en son ne zaman sayıldığın; aynı tarayıcıyı 30 gün içinde yeniden saymamak için tutulur.</li>
         <li><b>Açık deneme numarası</b> (<code>ehliyet-huni</code>): Sınav 1'in adımlarını eşleştiren rastgele numara; son adımdan 24 saat sonra geçersiz olur, üye olunca silinir.</li>
         <li><b>Yarım kalan sınav</b>: işaretlediğin cevaplar ve kalan süre, kaldığın yerden devam edebilmen için yalnızca tarayıcında tutulur; 24 saat sonra geçersiz olur, sınavı bitirince silinir.</li>
       </ul>
@@ -220,7 +217,7 @@
       <h2>5. Kimlerle paylaşıyoruz?</h2>
       <p>Verilerini satmıyor, reklam amacıyla kimseyle paylaşmıyoruz. Siteyi çalıştırmak için aşağıdaki hizmet sağlayıcıları kullanıyoruz; veriler onların sunucularında işlenir:</p>
       <ul>
-        <li><b>Google — Firebase Authentication ve Cloud Firestore</b>: hesap bilgileri, profil bilgileri, sınav sonuçları, üye kullanım kayıtları, ziyaretçi sayısı, açık deneme adımları ve geri bildirimler. Firestore veritabanı Avrupa'da (<code>eur3</code> bölgesi) tutulur; Firebase Authentication verileri Google'ın ABD dahil küresel altyapısında işlenebilir.</li>
+        <li><b>Google — Firebase Authentication ve Cloud Firestore</b>: hesap bilgileri, profil bilgileri, sınav sonuçları, üye kullanım kayıtları, açık deneme adımları ve geri bildirimler. Firestore veritabanı Avrupa'da (<code>eur3</code> bölgesi) tutulur; Firebase Authentication verileri Google'ın ABD dahil küresel altyapısında işlenebilir.</li>
         <li><b>Apple</b> (yalnızca Apple ile girersen): giriş isteğin Apple'ın ABD dahil sunucularında işlenir; Apple bu siteye giriş yaptığını bilir.</li>
         <li><b>Google Analytics</b>: kullanım istatistikleri; Google'ın ABD dahil sunucularında işlenir.</li>
         <li><b>Cloudflare</b>: sitenin barındırılması, sunucu kayıtları ve e-posta koduyla giriş (e-posta adresin, kod ve kötüye kullanımı önlemek için IP adresi başına istek sayısı); Cloudflare'in küresel altyapısında işlenir.</li>
@@ -231,7 +228,7 @@
       <ul>
         <li><b>Hesap, profil bilgileri ve sınav sonuçları</b>: hesabını silene kadar. Hesabını sildiğinde hemen kaldırılır.</li>
         <li><b>Üye kullanım kayıtları</b>: 6 ay; hesabını silersen hemen kaldırılır.</li>
-        <li><b>Ziyaretçi sayısı ve açık deneme adımları</b>: 6 ay. 30 Aralık 2026'ya kadar tutulan e-posta ölçümü kayıtları da 6 ay sonunda silinir.</li>
+        <li><b>Açık deneme adımları</b>: 6 ay. 30 Aralık 2026'ya kadar tutulan ziyaretçi sayısı ve e-posta ölçümü kayıtları da 6 ay sonunda silinir.</li>
         <li><b>Giriş kodları</b>: kod 10 dakika geçerlidir; istek sayıları yaklaşık 1 saat tutulur.</li>
         <li><b>Geri bildirimler</b>: hesap silmeyle otomatik silinmez; silinmesini istersen e-postayla yazman yeterli.</li>
         <li><b>Google Analytics verileri</b>: en fazla 14 ay.</li>

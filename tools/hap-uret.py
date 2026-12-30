@@ -247,6 +247,7 @@ GTAG = """<!-- Google tag (gtag.js) -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  try{if(localStorage.getItem('ehliyet-sahip'))window['ga-disable-G-34HL041XN0']=true}catch(e){}
   gtag('js', new Date());
   gtag('config', 'G-34HL041XN0');
 </script>"""

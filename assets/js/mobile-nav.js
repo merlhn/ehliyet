@@ -13,8 +13,8 @@ try{if(/iP(hone|ad|od)/.test(navigator.userAgent)||("MacIntel"===navigator.platf
   ayarla();pay();dik.addEventListener("change",()=>{ayarla();pay()});addEventListener("resize",pay)}}}catch{}
 /* Giriş kodu olmayan sayfalarda (soru, hap bilgi) üyenin günlük login kaydı: günde bir kez firebase.js yüklenir. */
 try{const g=new Date(Date.now()+108e5).toISOString().slice(0,10);if("ehliyet.digital"===location.hostname&&"1"===localStorage.getItem("ehliyet-oturum")&&!(localStorage.getItem("ehliyet-login")||"").startsWith(g))import("/assets/js/firebase.js").catch(()=>{})}catch{}
-/* Ziyaretçi sayısı: ayrıntı ziyaret.js içinde. */
-try{if("1"!==localStorage.getItem("ehliyet-oturum")&&Date.now()-Number(localStorage.getItem("ehliyet-ziyaret")||0)>=2592e6)import("/assets/js/ziyaret.js").catch(()=>{})}catch{}
+/* Site sahibinin tarayıcısı (dashboard açılınca çerez yazılır): Sınav 1 funnel'ı ve Google Analytics saymaz. */
+try{if(/(^|; )sahip=1/.test(document.cookie))localStorage.setItem("ehliyet-sahip","1");if(localStorage.getItem("ehliyet-sahip"))window["ga-disable-G-34HL041XN0"]=true}catch{}
 
 /* Telefonda ve bilgisayarda ekranın altında sabit "Deneme çöz" çubuğu. Sayfa biraz kaydırılınca çıkar (üstteki çağrı ekrandan
    çıktıktan sonra), × ile o oturum boyunca kapanır. Üyeyi paneldeki denemelerine götürür. Test

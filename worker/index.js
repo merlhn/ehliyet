@@ -7,6 +7,7 @@ import sorular from '../api/questions.js';
 import hapBilgiler from '../api/quick-facts.js';
 import dashboard from './dashboard.html';
 import { girisApi } from './giris.js';
+import { trafikApi } from './trafik.js';
 import yonlendirmeler from './yonlendirmeler.json';
 
 export { GirisKod } from './giris.js';
@@ -85,8 +86,9 @@ async function aralikSun(request, env) {
 async function yanitla(request, env, url) {
   const yol = url.pathname;
 
-  // Site sahibinin ekranı. Sayfa boş bir kabuktur; veriyi Firestore yalnızca onun hesabına verir.
+  // Site sahibinin ekranı. Sayfa boş bir kabuktur; veriyi Firestore ve /api/trafik yalnızca onun hesabına verir.
   if (url.hostname === DASHBOARD_HOST) {
+    if (yol === '/api/trafik') return trafikApi(request, env, url);
     return yol === '/'
       ? new Response(dashboard, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } })
       : new Response('Not found', { status: 404 });

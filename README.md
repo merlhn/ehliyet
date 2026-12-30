@@ -158,7 +158,7 @@ Makine-okunur JSON formatında:
 - **Yayın:** `main`'e gönderilen her değişiklik Cloudflare Workers Builds ile otomatik yayınlanır (`npx wrangler@4.142.0 deploy`)
 - **Auth:** Firebase (Google OAuth, or a one-time email code issued by `worker/giris.js`; requires the `FIREBASE_ANAHTAR` secret)
 - **Veritabanı:** Firestore (yalnızca kullanıcı profili ve sınav sonuçları)
-- **Analytics:** GA4, yalnızca sayfa görüntüleme (özel event yok)
+- **Analytics:** GA4, yalnızca sayfa görüntüleme (özel event yok); dashboard günlük trafiği GA4 Data API'den okur (`worker/trafik.js`)
 
 ---
 

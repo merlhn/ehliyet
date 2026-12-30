@@ -176,16 +176,13 @@ service cloud.firestore {
       allow update: if false;
     }
 
-    // ---- Ziyaretçi sayısı (conversion rate) ----
-    // Üye olmayan ziyaretçi, tarayıcı başına 30 günde bir kayıt; yalnızca gün ve sunucu saati.
+    // ---- Eski ziyaretçi sayısı ----
+    // 30 Aralık 2026'da kaldırıldı; trafik Google Analytics'ten okunur. Kalan kayıtları
+    // dashboard 180 gün dolunca siler.
     match /visits/{id} {
       allow read: if sahip();
-      allow create: if request.resource.data.keys().hasOnly(['gun', 't'])
-        && request.resource.data.t == request.time
-        && request.resource.data.gun == bugunTR()
-        && id.matches('^[a-f0-9]{24}$');
       allow delete: if sahip() && resource.data.t < request.time - duration.value(180, 'd');
-      allow update: if false;
+      allow create, update: if false;
     }
 
     // Geri kalan her şey kapalı.

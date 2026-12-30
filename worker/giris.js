@@ -7,7 +7,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import { kodMaili } from './mail-sablon.js';
 
-const PROJE = 'ehliyet-52d4d';
+export const PROJE = 'ehliyet-52d4d';
 const GONDEREN = { email: 'merhaba@ehliyet.digital', name: 'ehliyet.digital' };
 const YANIT = 'omerlhn@gmail.com';
 const DK = 60e3, SAAT = 60 * DK, GUN = 24 * SAAT;
@@ -36,15 +36,20 @@ async function iste(adres, secenek) {
   if (!y.ok) throw new Error(String(v.error?.message || v.error_description || v.error || y.status).slice(0, 120));
   return v;
 }
+// Servis hesabı adına, yalnızca istenen izinle kısa süreli Google erişimi.
+export async function googleErisim(env, scope) {
+  const aud = 'https://oauth2.googleapis.com/token';
+  return (await iste(aud, {
+    body: new URLSearchParams({
+      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+      assertion: await imzala(JSON.parse(env.FIREBASE_ANAHTAR), { aud, scope }),
+    }),
+  })).access_token;
+}
 // { token, yeni }: adresin hesabını bulur, yoksa açar ve oturum belgesini imzalar.
 async function oturumAc(env, eposta) {
   const anahtar = JSON.parse(env.FIREBASE_ANAHTAR), em = env.AUTH_EMULATOR;
-  const erisim = em ? 'owner' : (await iste('https://oauth2.googleapis.com/token', {
-    body: new URLSearchParams({
-      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
-      assertion: await imzala(anahtar, { aud: 'https://oauth2.googleapis.com/token', scope: 'https://www.googleapis.com/auth/cloud-platform' }),
-    }),
-  })).access_token;
+  const erisim = em ? 'owner' : await googleErisim(env, 'https://www.googleapis.com/auth/cloud-platform');
   const kok = `${em ? `${em}/identitytoolkit.googleapis.com` : 'https://identitytoolkit.googleapis.com'}/v1/projects/${PROJE}/accounts`;
   const cagir = (son, veri) => iste(kok + son, { headers: { Authorization: `Bearer ${erisim}`, 'Content-Type': 'application/json' }, body: JSON.stringify(veri) });
   const bul = async () => (await cagir(':lookup', { email: [eposta] })).users?.[0];
