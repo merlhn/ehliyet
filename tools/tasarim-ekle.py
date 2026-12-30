@@ -13,6 +13,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 HARIC = (".git", ".claude", "node_modules", "tools", "mcp", "docs", "worker")
 SURUM = hashlib.md5((ROOT / "assets/css/tasarim.css").read_bytes()).hexdigest()[:8]
 LINK = f'<link rel="stylesheet" href="/assets/css/tasarim.css?v={SURUM}">\n'
+# mobile-nav.js sürümle bağlanır: tarayıcı /assets/ dosyalarını 24 saat sakladığından, sürümsüz bağlantıda
+# değişiklik (ör. oyun düğmesi) geri dönen ziyaretçiye geç ulaşır.
+NAV = hashlib.md5((ROOT / "assets/js/mobile-nav.js").read_bytes()).hexdigest()[:8]
 
 svg = lambda ic: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ic}</svg>'
 # (adres, ad, ikon, o bölüme sayılan yollar)
@@ -51,6 +54,7 @@ for p in sorted(ROOT.rglob("*.html")):
         continue
     t = re.sub(r'<link rel="stylesheet" href="/assets/css/tasarim\.css[^>]*>\n?', "", t)
     t = t.replace("</head>", LINK + "</head>", 1)
+    t = re.sub(r'/assets/js/mobile-nav\.js(?:\?v=[0-9a-f]+)?"', f'/assets/js/mobile-nav.js?v={NAV}"', t)
     t = re.sub(r'<nav class="nav"[^>]*>.*?</nav>', lambda _: menu(yol.parts[0]), t, count=1, flags=re.S)
     t = re.sub(r'(<header>\s*)<a (?:class="marka"|href="/" aria-label="ehliyet\.digital" style=)[^>]*>.*?</a>', lambda m: m[1] + MARKA, t, count=1, flags=re.S)
     s = sinif(yol, t)
