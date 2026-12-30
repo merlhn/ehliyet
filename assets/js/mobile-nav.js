@@ -75,3 +75,22 @@ try{if(/(^|; )sahip=1/.test(document.cookie))localStorage.setItem("ehliyet-sahip
     window.addEventListener("scroll",ayarla,{passive:!0});ayarla();
   }catch(e){}
 }();
+
+/* Sağ kenarda, dikeyde ortalanmış "Oynayarak öğren" düğmesi: uçan araba oyununu tam ekran açar (assets/js/oyun.js ilk
+   tıklamada yüklenir). Sınav çözülen sayfalarda ve panelde yoktur. */
+!function(){
+  try{
+    if(/^\/(panel|deneme-sinavi)\/|^\/ehliyet-sinav-sorulari\/test-\d+\//.test(location.pathname))return;
+    var s=document.createElement("style");
+    s.textContent=".oyun-dugme{position:fixed;right:0;top:50%;transform:translateY(-50%) rotate(180deg);z-index:25;writing-mode:vertical-rl;display:flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:600;letter-spacing:-.01em;line-height:1;color:#08090a;background:#ffd43b;border:0;border-radius:0 12px 12px 0;padding:16px 11px;cursor:pointer;box-shadow:2px -2px 14px rgba(8,9,10,.16);transition:padding .15s}.oyun-dugme:hover{padding-left:15px}.oyun-dugme svg{width:18px;height:18px;transform:rotate(90deg);flex:none}@media(max-width:640px){.oyun-dugme{font-size:12.5px;padding:12px 8px;gap:6px}.oyun-dugme svg{width:15px;height:15px}}@media print{.oyun-dugme{display:none}}";
+    document.head.appendChild(s);
+    var b=document.createElement("button");b.type="button";b.className="oyun-dugme";
+    b.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg><span>Oynayarak öğren</span>';
+    b.addEventListener("click",function(){
+      if(window.ehliyetOyun)return window.ehliyetOyun.ac();
+      var f=document.createElement("script");f.src="/assets/js/oyun.js?v=1";f.onload=function(){window.ehliyetOyun.ac()};document.head.appendChild(f);
+    });
+    document.body.appendChild(b);
+    if(location.hash==="#oyun")b.click();   // paylaşılan bağlantı oyunu doğrudan açar
+  }catch(e){}
+}();
