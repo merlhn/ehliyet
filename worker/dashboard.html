@@ -80,9 +80,9 @@ h1{font-size:30px;font-weight:650;letter-spacing:-.03em}
 .kutu{border-radius:10px}.kutu dd{font-size:28px}th{font-weight:500;color:var(--mut)}
 #giris button{background:#202123;border-radius:9px;font-weight:500}
 @media(max-width:700px){.yan>div{padding:0 8px}.yan strong{display:none}.yan a{height:40px}main{padding:22px 16px 40px}h1{font-size:24px}}
-.akis{margin-top:8px;font-size:13px;max-width:560px}#uyeNot{margin:8px 0 0}.akis th,.akis td{position:static;background:none;padding:6px 4px}.akis thead th{white-space:nowrap}.akis tbody th{font-weight:400;color:var(--ink)}.akis tbody tr:last-child>*{border-bottom:0}
+.akisler{display:flex;gap:64px;align-items:flex-start}.akis{margin-top:8px;font-size:13px;width:auto;flex:3;min-width:0;max-width:560px}#tipTablo{flex:2;max-width:380px;margin-left:auto}#uyeNot{margin:8px 0 0}.akis th,.akis td{position:static;background:none;padding:6px 4px}.akis thead th{white-space:nowrap}.akis tbody th{font-weight:400;color:var(--ink)}.akis tbody tr:last-child>*{border-bottom:0}
 .akis i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px}.akis i.cizgi{height:2px;vertical-align:4px}.akis .sifir{color:var(--mut)}
-@media(max-width:700px){.akis{font-size:12px}.akis th,.akis td{padding:6px 2px}.akis i{margin-right:4px}}
+@media(max-width:700px){.akisler{display:block}.akis,#tipTablo{width:100%;max-width:none}#tipTablo{margin-top:16px}.akis{font-size:12px}.akis th,.akis td{padding:6px 2px}.akis i{margin-right:4px}}
 </style>
 </head>
 <body>
@@ -99,10 +99,10 @@ h1{font-size:30px;font-weight:650;letter-spacing:-.03em}
   <div class="ikili">
     <section class="kutu grafik"><div class="bas"><h2>DAU (günlük login)</h2><p class="not">O gün en az bir kez login olan üye sayısı</p></div><div class="alan" id="gLogin"></div></section>
     <section class="kutu grafik"><div class="bas"><h2>WAU</h2><p class="not">O günle biten son 7 günde en az bir kez login olan üye sayısı</p></div><div class="alan" id="gWau"></div></section>
-    <section class="kutu grafik tam"><div class="bas"><h2>Sign up</h2><p class="not">O gün üye olan kişi sayısı; geldiği akışa ve giriş yöntemine göre</p></div><table class="akis" id="uyeTablo"></table><p class="not" id="uyeNot" hidden></p><div class="alan" id="gUye"></div></section>
+    <section class="kutu grafik tam"><div class="bas"><h2>Sign up</h2><p class="not">O gün üye olan kişi sayısı; geldiği akışa ve sign up tipine göre</p></div><div class="akisler"><table class="akis" id="uyeTablo"></table><table class="akis" id="tipTablo"></table></div><p class="not" id="uyeNot" hidden>Kayıtlı değil: hangi akıştan geldiği bilinmeyen üyelik. Akış 26 Aralık 2026'dan beri kaydediliyor</p><div class="alan" id="gUye"></div></section>
     <section class="kutu grafik tam"><div class="bas"><h2>Conversion rate (visit to sign up)</h2><p class="not" id="crNot">O gün üye olanların, o gün gelen ziyaretçilere oranı</p></div><ul class="gosterge"><li><i style="background:#9dc1ee"></i>Günlük conversion rate (sol eksen)</li><li><i class="cizgi" style="background:var(--ink)"></i>Son 7 gün ortalaması (sol eksen)</li><li><i class="cizgi" style="background:#d9591c"></i>Günlük trafik, ziyaretçi (sağ eksen)</li></ul><div class="alan" id="gCr"></div></section>
   </div>
-  <details class="kutu grafik"><summary>Gün gün tablo</summary><div class="kaydir"><table><thead><tr><th>Gün</th><th>Ziyaretçi</th><th>Conversion</th><th>7 gün ort.</th><th>Sign up</th><th>Sonuç ekranı</th><th>Giriş</th><th>Kaydol</th><th>Login (DAU)</th><th>WAU</th><th>MAU</th><th>Deneme</th></tr></thead><tbody id="tablo"></tbody></table></div></details>
+  <details class="kutu grafik"><summary>Gün gün tablo</summary><div class="kaydir"><table><thead><tr><th>Gün</th><th>Ziyaretçi</th><th>Conversion</th><th>7 gün ort.</th><th>Sign up</th><th>Sonuç ekranı</th><th>Giriş</th><th>Kaydol</th><th>Kayıtlı değil</th><th>Login (DAU)</th><th>WAU</th><th>MAU</th><th>Deneme</th></tr></thead><tbody id="tablo"></tbody></table></div></details>
   </div>
   <div data-gorunum="funnels" hidden>
   <section class="kutu grafik" style="margin-top:0"><div class="bas"><h2>Sınav 1 üyelik funnel'ı</h2><p class="not">Bu dönemde Sınav 1'e başlayan, üye olmayan ziyaretçiler. Aynı tarayıcı 24 saat içinde bir kez sayılır</p></div><div id="gHuni"></div></section>
@@ -136,9 +136,11 @@ const yuzde = (n) => '%' + n.toLocaleString('tr-TR', { maximumFractionDigits: 1 
 
 /* ---- Veri ---- */
 /* Site sahibinin hesabı hiçbir sayıma girmez. Hesap silinip yeniden açılınca numara değişir, o yüzden e-postayla bulunur. */
+// DENEME_UYE: Apple girişi yayına çıkmadan önce yerelde açılan deneme hesabı.
+const DENEME_UYE = 'KgbOVLROPHPyLA5RjiQ3fkcin2O2';
 let sahipSoz = null;
-const sahipNo = () => sahipSoz ??= F.getDocs(F.query(F.collection(F.getFirestore(), 'users'), F.where('email', '==', SAHIP)))
-  .then((s) => Object.assign(new Set([auth.currentUser?.uid, ...s.docs.map((d) => d.id)]), { belge: s.size })).catch((e) => { sahipSoz = null; throw e; });
+const sahipNo = () => sahipSoz ??= Promise.all([F.getDocs(F.query(F.collection(F.getFirestore(), 'users'), F.where('email', '==', SAHIP))), F.getDoc(F.doc(F.getFirestore(), 'users', DENEME_UYE))])
+  .then(([s, d]) => { const b = new Set(s.docs.map((x) => x.id)); if (d.exists()) b.add(DENEME_UYE); const belge = b.size; return Object.assign(b.add(DENEME_UYE).add(auth.currentUser?.uid), { belge }); }).catch((e) => { sahipSoz = null; throw e; });
 /* Sahibin tarayıcısı: ana sitedeki mobile-nav.js bu çerezi görünce funnel ve Google Analytics sayımını kapatır. */
 const sahipCerezi = () => { document.cookie = 'sahip=1; domain=ehliyet.digital; path=/; max-age=34560000; secure; samesite=lax'; };
 async function veriAl(bas) {
@@ -232,8 +234,9 @@ function hesapla(v, bugun, n) {
   for (const [g, a, k] of v.huni) { const i = HUNI.findIndex((x) => x[0] === a), e = no.get(k); if (i < 0) continue; if (!e) no.set(k, { g, i }); else { if (g < e.g) e.g = g; if (i > e.i) e.i = i; } }
   const donem = [...no.values()].filter((x) => x.g >= simdi[0].gun && x.g <= bugun);
   // Yöntem 30 Aralık 2026'dan beri kayıtlı. Apple ve kodla giriş o gün açıldı, yani yöntemi yazmayan eski kayıtların hepsi Google.
-  const bos = () => ({ 'google.com': 0, 'apple.com': 0, custom: 0 }), yontem = { sonuc: bos(), pencere: bos(), kayit: bos() };
+  const bos = () => ({ 'google.com': 0, 'apple.com': 0, custom: 0 }), yontem = { sonuc: bos(), pencere: bos(), kayit: bos(), belirsiz: { ...bos(), yok: 0 } };
   for (const [g, a, y] of v.akis) if (g >= simdi[0].gun && g <= bugun) yontem[a][y in yontem[a] ? y : 'google.com']++;
+  for (const x of simdi) yontem.belirsiz[x.gun <= '2026-12-30' ? 'google.com' : 'yok'] += x.belirsiz;
   return { gunler: simdi, tutulan, yontem, huni: HUNI.map((_, i) => donem.filter((x) => x.i >= i).length),
     dau: aktif(bugun, 1), dun: var_(ekle(bugun, -1)) ? aktif(ekle(bugun, -1), 1) : null, wau: aktif(bugun, 7), mau: aktif(bugun, 30),
     uye: top(simdi, 'uye'), uyeOnce: top(once, 'uye'), login: top(simdi, 'dau'), loginOnce: once.every((x) => x.dau !== null) ? top(once, 'dau') : null };
@@ -257,19 +260,21 @@ function huniCiz(h, kap = $('gHuni'), adlar = HUNI.map((x) => x[1])) {
     + `<li><span class="ad">${i + 1}. ${adlar[i]}</span><div class="yol"><div class="dolu" style="width:${Math.min(100, v / h[0] * 100)}%"></div></div><span class="say"><b>${sayi(v)}</b> · ${yz(v, h[0])}</span></li>`).join('') + '</ol>';
 }
 // Sign up: akışlar üst üste sütun, toplam çizgi. Sütunun boyu toplama eşittir.
-const AKIS = [{ a: 'sonuc', ad: 'Sonuç ekranı', r: 'var(--mavi)' }, { a: 'pencere', ad: 'Giriş', r: '#eb6834' }, { a: 'kayit', ad: 'Kaydol', r: '#1baf7a' }, { a: 'belirsiz', ad: 'Akışı kayıtlı değil', r: '#cfcdc6' }];
+const AKIS = [{ a: 'sonuc', ad: 'Sonuç ekranı', r: 'var(--mavi)' }, { a: 'pencere', ad: 'Giriş', r: '#eb6834' }, { a: 'kayit', ad: 'Kaydol', r: '#1baf7a' }, { a: 'belirsiz', ad: 'Kayıtlı değil', r: '#cfcdc6' }];
 const YONTEM = [['google.com', 'Google'], ['apple.com', 'Apple'], ['custom', 'Kod']];
 const TOPLAM = { a: 'uye', ad: 'Toplam', r: 'var(--ink)', cizgi: true };
 function uyeCiz(g, y) {
   const top = (a) => g.reduce((t, x) => t + (x[a] || 0), 0), seri = AKIS.filter((s) => s.a !== 'belirsiz' || top('belirsiz'));
   // Satır akış, sütun giriş yöntemi; renkler grafiğin açıklaması olarak da çalışır.
   const satir = (s, d, t) => `<tr><th scope="row"><i${s.cizgi ? ' class="cizgi"' : ''} style="background:${s.r}"></i>${s.ad}</th>${d.map((x) => `<td${x ? '' : ' class="sifir"'}>${sayi(x)}</td>`).join('')}<td><b>${sayi(t)}</b></td></tr>`;
-  const uc = AKIS.filter((s) => s.a !== 'belirsiz'), eksik = top('belirsiz');
   $('uyeTablo').innerHTML = `<thead><tr><th>Akış</th>${YONTEM.map((x) => `<th>${x[1]}</th>`).join('')}<th>Toplam</th></tr></thead><tbody>`
-    + uc.map((s) => satir(s, YONTEM.map(([k]) => y[s.a][k]), top(s.a))).join('')
-    + satir(TOPLAM, YONTEM.map(([k]) => uc.reduce((t, s) => t + y[s.a][k], 0)), uc.reduce((t, s) => t + top(s.a), 0)) + '</tbody>';
-  $('uyeNot').hidden = !eksik;
-  $('uyeNot').textContent = `Akış 26 Aralık 2026'dan beri kaydediliyor. Akışı kayıtlı olmayan ${sayi(eksik)} üyelik tabloda yok, grafikte gri.`;
+    + seri.map((s) => satir(s, YONTEM.map(([k]) => y[s.a][k]), top(s.a))).join('')
+    + satir(TOPLAM, YONTEM.map(([k]) => seri.reduce((t, s) => t + y[s.a][k], 0)), top('uye')) + '</tbody>';
+  const tip = [['Apple', 'apple.com'], ['Google', 'google.com'], ['E-posta ve kod', 'custom'], ['Kayıtlı değil', 'yok']].map(([ad, k]) => [ad, AKIS.reduce((t, s) => t + (y[s.a][k] || 0), 0)]).filter(([, n], i) => i < 3 || n);
+  $('tipTablo').innerHTML = '<thead><tr><th>Tip</th><th>Kişi</th><th>Oran</th></tr></thead><tbody>'
+    + tip.map(([ad, n]) => `<tr><th scope="row">${ad}</th><td${n ? '' : ' class="sifir"'}><b>${sayi(n)}</b></td><td${n ? '' : ' class="sifir"'}>${top('uye') ? yuzde(n / top('uye') * 100) : '–'}</td></tr>`).join('')
+    + `<tr><th scope="row">Toplam</th><td><b>${sayi(top('uye'))}</b></td><td></td></tr></tbody>`;
+  $('uyeNot').hidden = !top('belirsiz');
   const kap = $('gUye'); kap.style.height = '';
   grafik(kap, g, [...seri, TOPLAM], true, '');
 }
@@ -442,7 +447,7 @@ function ciz() {
     grafik($('gDeneme'), g, [{ a: 'deneme', ad: 'Deneme', r: 'var(--mavi)' }], true, '');
   } else g.forEach((x) => { x.deneme = null; });
   const t = (v) => v === null ? '–' : sayi(v);
-  $('tablo').innerHTML = [...g].reverse().map((x) => `<tr><td>${yaz(x.gun, true)}</td><td>${t(x.ziyaret)}</td><td>${x.cr === null ? '–' : yuzde(x.cr)}</td><td>${x.cr7 === null ? '–' : yuzde(x.cr7)}</td><td>${t(x.uye)}</td><td>${t(x.sonuc)}</td><td>${t(x.pencere)}</td><td>${t(x.kayit)}</td><td>${t(x.dau)}</td><td>${t(x.wau)}</td><td>${t(x.mau)}</td><td>${t(x.deneme)}</td></tr>`).join('');
+  $('tablo').innerHTML = [...g].reverse().map((x) => `<tr><td>${yaz(x.gun, true)}</td><td>${t(x.ziyaret)}</td><td>${x.cr === null ? '–' : yuzde(x.cr)}</td><td>${x.cr7 === null ? '–' : yuzde(x.cr7)}</td><td>${t(x.uye)}</td><td>${t(x.sonuc)}</td><td>${t(x.pencere)}</td><td>${t(x.kayit)}</td><td>${t(x.belirsiz)}</td><td>${t(x.dau)}</td><td>${t(x.wau)}</td><td>${t(x.mau)}</td><td>${t(x.deneme)}</td></tr>`).join('');
 }
 let n = 30, sira = 0;
 async function yukle() {
