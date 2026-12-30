@@ -312,7 +312,6 @@ let finished = false;
 let remaining = DURATION;
 let timerId = null;
 let gridAcik = false;             // telefonda soru numaraları kapalı gelir
-let gecisId = null;               // işaretleyince sıradaki soruya geçiş zamanlayıcısı
 const DAR = window.matchMedia('(max-width:820px)');
 
 const app = document.getElementById('app');
@@ -508,15 +507,11 @@ function resultHTML(){
   </div>`;
 }
 
-// Telefonda şık işaretlenince sıradaki soruya kendiliğinden geçilir (klavyeyle seçimde ve son soruda geçilmez).
-function pick(i,klavye){
-  answers[cur]=i; render();
-  clearTimeout(gecisId);
-  if(!klavye && DAR.matches && cur<Q.length-1) gecisId=setTimeout(()=>go(1),350);
-}
-function clearAns(){ clearTimeout(gecisId); answers[cur]=null; render(); }
-function go(d){ clearTimeout(gecisId); const n=cur+d; if(n>=0&&n<Q.length){cur=n; render(); soruyaGit();} }
-function jump(i){ clearTimeout(gecisId); cur=i; if(!finished) gridAcik=false; render(); soruyaGit(); }
+// Şık yalnızca işaretlenir; sıradaki soruya "Sonraki" ile geçilir.
+function pick(i){ answers[cur]=i; render(); }
+function clearAns(){ answers[cur]=null; render(); }
+function go(d){ const n=cur+d; if(n>=0&&n<Q.length){cur=n; render(); soruyaGit();} }
+function jump(i){ cur=i; if(!finished) gridAcik=false; render(); soruyaGit(); }
 
 // finish flow
 const confirmModal=document.getElementById('confirmModal');
@@ -530,7 +525,6 @@ document.getElementById('finishBtn').onclick=()=>{
 function closeConfirm(){ confirmModal.classList.remove('show'); }
 function doFinish(timeUp){
   closeConfirm();
-  clearTimeout(gecisId);
   finished=true; window.SINAV_DEVAM_EDIYOR=false;
   window.surenSil?.();
   clearInterval(timerId);

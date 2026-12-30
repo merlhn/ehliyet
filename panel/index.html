@@ -253,10 +253,18 @@
   .yk-sec.dogru{border-color:#16a34a;background:#f0fdf4;font-weight:600}
   .yanlis-daha{margin-top:10px;font:inherit;font-size:13.5px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer}
   /* Puan grafiği */
-  .grafik-wrap{border:1px solid var(--line);border-radius:14px;padding:20px 16px 8px;margin-bottom:28px;overflow-x:auto}
-  .puan-grafik{width:100%;height:auto;display:block}
-  /* Dar ekranda grafik küçülüp yazıları okunmaz olmasın; kutu yatay kaydırılır. */
-  @media(max-width:640px){.puan-grafik{min-width:540px}}
+  .grafik-wrap{border:1px solid var(--line);border-radius:14px;padding:20px 16px 14px;margin-bottom:28px}
+  .puan-grafik{position:relative;height:170px;margin-left:30px;border-bottom:1px solid var(--line)}
+  .pg-cubuklar{display:flex;justify-content:space-around;gap:4px;height:100%}
+  .pg-cubuklar>span{position:relative;flex:1;max-width:46px}
+  .pg-cubuklar i{position:absolute;left:0;right:0;bottom:0;min-height:2px;background:#e4e7ec;border-radius:6px 6px 0 0}
+  .pg-cubuklar b{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:12.5px;font-weight:600;color:#b3261e}
+  .pg-cubuklar b.gecti{color:#196b3b}
+  .pg-cizgi{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
+  .pg-cizgi.gecme{border-top:2px dashed #86cfa3}
+  .pg-cizgi em{position:absolute;right:100%;top:0;margin-right:8px;transform:translateY(-55%);font-style:normal;font-size:12px;line-height:1;color:var(--muted)}
+  .pg-cizgi.gecme em{color:#196b3b;font-weight:600}
+  .pg-tarih{display:flex;justify-content:space-between;margin:8px 0 0 30px;font-size:12px;color:var(--muted)}
 
   /* Sınav geçmişi tablosu */
   .sonuc-tablo{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:28px}
@@ -811,16 +819,15 @@ function kabuguKur() {
   }
 
   function puanGrafigi(l) {
-    const veri = l.slice(0, 20).reverse();
-    if (veri.length < 2) return '<div class="grafik-wrap grafik-bos">İkinci denemeni çözünce puanının nasıl değiştiğini burada görürsün.</div>';
-    const W = 700, H = 180, PL = 34, PR = 50, PT = 24, PB = 36, iW = W - PL - PR, iH = H - PT - PB;
-    const y = v => PT + iH - v / 100 * iH;
-    const nokta = veri.map((d, i) => ({ x: PL + i / (veri.length - 1) * iW, y: y(d.puan), puan: Number(d.puan), renk: d.gecti ? '#1a7f37' : '#b3261e', alt: tarihYaz(d) || kac(d.sinav) }));
-    let svg = `<line x1="${PL}" y1="${PT}" x2="${PL}" y2="${PT + iH}" stroke="#e9ecf0"/>`;
-    for (const v of [0, 50, 100]) svg += `<line x1="${PL}" y1="${y(v)}" x2="${PL + iW}" y2="${y(v)}" stroke="#e9ecf0"/><text x="${PL - 6}" y="${y(v) + 4}" text-anchor="end" fill="#69727f" font-size="10">${v}</text>`;
-    svg += `<path d="${nokta.map((p, i) => `${i ? 'L' : 'M'}${p.x},${p.y}`).join(' ')}" fill="none" stroke="#202123" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
-    for (const p of nokta) svg += `<circle cx="${p.x}" cy="${p.y}" r="4" fill="${p.renk}" stroke="#fff" stroke-width="2"/><text x="${p.x}" y="${p.y - 12}" text-anchor="middle" fill="${p.renk}" font-size="11" font-weight="600">${p.puan}</text><text x="${p.x}" y="${H - 6}" text-anchor="middle" fill="#69727f" font-size="9">${p.alt}</text>`;
-    return `<div class="grafik-wrap"><svg class="puan-grafik" viewBox="0 0 ${W} ${H}" role="img" aria-label="Denemelerdeki puanların, eskiden yeniye: ${nokta.map(p => p.puan).join(', ')}">${svg}</svg></div>`;
+    // Yalnızca tam denemeler; tek dersin sorularından oluşan konu denemelerinin puanı bunlarla karşılaştırılmaz.
+    const veri = l.filter(d => !Object.keys(DERS_ID).some(a => (d.sinav || '').startsWith(a))).slice(0, 12).reverse();
+    if (veri.length < 2) return `<div class="grafik-wrap grafik-bos">${veri.length ? 'İkinci denemeni' : 'Deneme sınavı'} çözünce puanının nasıl değiştiğini burada görürsün.</div>`;
+    const puan = d => Math.max(0, Math.min(100, Number(d.puan) || 0));
+    // Puan sütunun dibinde durur; üstte olsa 70'e yakın puanlar geçme çizgisiyle çakışır.
+    const cubuk = veri.map(d => `<span title="${kac(d.sinav || '')}, ${tarihYaz(d) || ''}"><i style="height:${puan(d)}%"></i><b class="${d.gecti ? 'gecti' : ''}">${puan(d)}</b></span>`).join('');
+    return `<div class="grafik-wrap"><div class="puan-grafik" role="img" aria-label="Denemelerdeki puanların, eskiden yeniye: ${veri.map(puan).join(', ')}. Geçme notu 70.">
+      <div class="pg-cizgi" style="bottom:100%"><em>100</em></div><div class="pg-cubuklar">${cubuk}</div><div class="pg-cizgi gecme" style="bottom:70%"><em>70</em></div></div>
+      <div class="pg-tarih"><span>${tarihYaz(veri[0]) || ''}</span><span>${tarihYaz(veri.at(-1)) || ''}</span></div></div>`;
   }
 
   // Ders bazında toplam doğru; zayıf ders üstte.
@@ -1025,7 +1032,7 @@ function kabuguKur() {
   function veriHTMLOlustur(l) {
     if (!l.length) return BOS_DURUM;
     const ILK = 5;
-    return `<h2 class="oneri-baslik">Puan Grafiğin</h2>${puanGrafigi(l)}
+    return `<h2 class="oneri-baslik">Sınav Performans Grafiği</h2>${puanGrafigi(l)}
       <h2 class="oneri-baslik">Sınav Geçmişin</h2>${gecmisTablosu(l.slice(0, ILK))}
       ${l.length > ILK ? `<button type="button" class="yanlis-daha" data-git="sonuclar">Tüm sonuçlar (${l.length})</button>` : ''}`;
   }

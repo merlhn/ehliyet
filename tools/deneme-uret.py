@@ -315,7 +315,7 @@ async function sinaviBaslat(){
   btn.disabled = false; btn.textContent = 'Deneme Sınavına Başla';
   kaydedildi = false; bekleyenSil();
   answers = new Array(Q.length).fill(null);
-  cur = 0; finished = false; remaining = DURATION; gridAcik = false; clearTimeout(gecisId);
+  cur = 0; finished = false; remaining = DURATION; gridAcik = false;
   timerEl.classList.remove('low');
   document.querySelector('.timer-label').style.display = '';
   timerEl.style.display = '';
