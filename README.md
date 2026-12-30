@@ -18,12 +18,20 @@ MEB MTSK müfredatına uygun 50 ders notu, 80 hap bilgi, 500 soru (200 çıkmı�
 | Hap bilgiler | 80 | Tek cümlelik ezberlenecek kurallar |
 | Atomik özetler | ~630 | Her ders sayfasında makine-okunur bilgi satırları |
 | Çıkmış sorular | 200 | Sınav 1-4: çıkmış MTSK soruları + cevaplar |
-| Özgün sorular | 100 | Sınav 5-6: kendi hazırladığımız, hepsi açıklamalı sorular |
+| Özgün sorular | 300 | Sınav 5-10: kendi hazırladığımız, hepsi açıklamalı sorular; [cevaplı testler](https://ehliyet.digital/ehliyet-sinav-sorulari/) olarak herkese açık |
 | Bireysel soru sayfaları | 182 | Her soru kendi URL'inde, cevap + açıklama ile |
 | Bireysel hap bilgi sayfaları | 80 | Her hap bilgi kendi URL'inde, bağlam + ilgili ders ile |
-| Rehber sayfalar | — | Trafik işaretleri, ehliyet sınıfları, ücretler, gerekli belgeler, direksiyon sınavı, yaş ve puan hesaplama |
+| Rehber sayfalar | — | Trafik işaretleri, ehliyet sınıfları, 2026-2027 ücretleri ve harçları, sınav tarihleri ve sonucu, ehliyet yenileme, dijital ehliyet, gerekli belgeler, direksiyon sınavı, yaş ve puan hesaplama |
 
 Sınav 1 [kayıt olmadan denenebilir](https://ehliyet.digital/deneme-sinavi/); diğer sınavlar ve konu denemesi ücretsiz üyelik ister.
+
+### Üye paneli
+
+- **Ana Sayfa:** sıradaki adım, puan grafiği ve son sınavların ders bazında sonuçları
+- **Deneme Sınavı:** 10 deneme ve derse göre konu denemesi
+- **Sınav Sonuçları:** her sınavın yanlışları ve çalışılması gereken konular; altta bütün sınavlara göre genel konu listesi
+- **Ders Notları:** 50 ders ve derslere göre genel performans
+- **Hap Bilgiler:** sınavdan önce hızlı tekrar
 
 ### Ders kategorileri
 
@@ -156,8 +164,8 @@ Makine-okunur JSON formatında:
 - **Frontend:** Statik HTML/CSS/JS — build adımı yok; sayfalar `tools/` altındaki Python scriptleriyle üretilir
 - **Hosting:** Cloudflare Workers (site ve REST API)
 - **Yayın:** `main`'e gönderilen her değişiklik Cloudflare Workers Builds ile otomatik yayınlanır (`npx wrangler@4.142.0 deploy`)
-- **Auth:** Firebase (Google OAuth, or a one-time email code issued by `worker/giris.js`; requires the `FIREBASE_ANAHTAR` secret)
-- **Veritabanı:** Firestore (yalnızca kullanıcı profili ve sınav sonuçları)
+- **Giriş:** Firebase Auth ile Google, Apple ya da e-postaya gelen tek kullanımlık kod (`worker/giris.js`; `FIREBASE_ANAHTAR` gizli değişkenini ister). E-posta yalnızca bu kod için gönderilir
+- **Veritabanı:** Firestore: üye profili, sınav sonuçları, geri bildirimler, giriş ve üyelik kayıtları. Erişim kuralları `firestore.rules` dosyasında
 - **Analytics:** GA4, yalnızca sayfa görüntüleme (özel event yok); dashboard günlük trafiği GA4 Data API'den okur (`worker/trafik.js`)
 
 ---
@@ -177,26 +185,40 @@ python3 -m http.server 8000
 ├── index.html                  Ana sayfa
 ├── dersler/                    50 ders notu (4 kategori)
 ├── hap-bilgiler/               80 hap bilgi (4 kategori)
-├── ehliyet-sinav-sorulari/     20 örnek soru + 182 soru sayfasının dizini; alt dizinler: konu bazlı soru sayfaları
-├── deneme-sinavi/              Herkese açık deneme sınavı (yalnız Sınav 1, giriş gerekmez)
+├── ehliyet-sinav-sorulari/     Örnek sorular, konu bazlı soru dizinleri ve cevaplı testler (test-5 … test-10)
+├── soru/                       182 bireysel soru sayfası
+├── deneme-sinavi/              Herkese açık deneme sınavı (yalnız Sınav 1)
 ├── trafik-isaretleri/          Trafik işaretleri ve anlamları (4 grup)
 ├── ehliyet-sinav-konulari/     Sınav konuları ve ders dağılımı
+├── ehliyet-sinav-tarihleri/    Sınav tarihleri ve süreler
+├── ehliyet-sinav-sonucu/       Sınav sonucunu öğrenme
 ├── ehliyet-nasil-alinir/       Adım adım ehliyet alma rehberi
-├── ehliyet-siniflari/          Ehliyet sınıfları (A1, A2, B, C, motor)
+├── ehliyet-siniflari/          Ehliyet sınıfları (A1, A2, B, C, motor, otomatik)
 ├── ehliyet-icin-gerekli-belgeler/   Kurs kaydı ve başvuru belgeleri
 ├── ehliyet-yas-hesaplama/      Yaş hesaplama
 ├── ehliyet-sinavi-puan-hesaplama/   Puan hesaplama
-├── ehliyet-fiyatlari/          2026 ehliyet fiyatları (harç, sınav, kurs)
+├── ehliyet-fiyatlari/          2026-2027 ehliyet fiyatları ve maliyet hesaplayıcı
 ├── direksiyon-sinavi/          Direksiyon sınavı rehberi
-├── soru/                       182 bireysel soru sayfası
-├── panel/                      Giriş gerektiren alan (Sınav 1-6, konu denemesi)
+├── direksiyon-sinavi-ucreti/   Direksiyon sınavı ücreti
+├── surucu-kursu-fiyatlari/     Sürücü kursu fiyatları
+├── ehliyet-harci/              Ehliyet harcı
+├── agir-vasita-ehliyet-fiyatlari/   C, CE ve D sınıfı fiyatları
+├── ehliyet-yenileme/           Ehliyet yenileme rehberi
+├── ehliyet-yenileme-ucreti/    Ehliyet yenileme ücreti
+├── dijital-ehliyet/            Dijital ehliyet
+├── panel/                      Üyelere açık alan (panel, Sınav 1-10, konu denemesi)
 ├── api/                        REST API (worker/index.js çalıştırır)
-├── worker/                     Cloudflare Worker: yönlendirmeler, API, giriş proxy'si
+├── worker/                     Cloudflare Worker: yönlendirmeler, API, giriş kodu, yönetim ekranı
 ├── wrangler.jsonc              Cloudflare yayın ayarları
+├── firestore.rules             Firestore erişim kuralları
 ├── mcp/                        MCP sunucusu + veri dosyaları
-├── assets/js/sinav-kayit.js   Süren sınavı 24 saat saklar
+├── assets/css/tasarim.css      Ortak tasarım dili
+├── assets/data/soru-konu.json  500 sorunun ders konusu eşlemesi (çalışma önerileri buradan gelir)
+├── assets/js/questions-*.js    Soru bankaları (1-4 çıkmış, 5-10 kendi hazırladığımız)
+├── assets/js/panel-menu.js     Panelin yan ve alt menüsü
+├── assets/js/sinav-kayit.js    Süren sınavı 24 saat saklar
 ├── assets/js/sonraki-adim.js   Sonuç ekranı ve panelde tek sonraki adım + sınav tarihi sorusu
-├── assets/js/questions-*.js    Soru bankaları (1-4 MEB çıkmış, 5-10 kendi hazırladığımız)
+├── assets/js/feedback.js       Geri bildirim ve değerlendirme pencereleri
 ├── tools/                      Üretici scriptler
 │   ├── schema-uret.py          JSON-LD yapısal veri
 │   ├── sitemap-uret.py         sitemap.xml
@@ -210,8 +232,9 @@ python3 -m http.server 8000
 │   ├── konu-listesi-uret.py    Konu listeleri ve ders özetleri (sınav konuları, ders hub'ları; lessons-nav.js'ten)
 │   ├── yil-guncelle.py         1 Ocak'ta başlıklardaki yılı yeniler (ücret sayfaları --veri ile)
 │   ├── soru-kontrol.py         Soru bankalarını yayından önce denetler (dağılım, seçenek, açıklama, benzerlik)
+│   ├── test-sayfa-uret.py      Kendi hazırladığımız testlerin herkese açık ve panel sayfaları
 │   ├── soru-banka/             Kendi hazırladığımız sınavların kaynağı (sinav-5-6.py, sinav-7-10.py → questions-5…10.js)
-│   ├── bilgi-sayfa-uret.py     Yaş/puan hesaplama, ehliyet sınıfları ve gerekli belgeler sayfaları
+│   ├── bilgi-sayfa-uret.py     Bilgi sayfaları: ücretler, harç, yenileme, sınav tarihleri, ehliyet sınıfları, belgeler, hesaplamalar
 │   ├── mini-test-ekle.py       Ders, hap, soru ve konu sayfalarına 5 soruluk mini test (sayfa üreticilerinden sonra, banner-ekle'den önce)
 │   ├── footer-ekle.py          Bütün sayfaların footer'ı; bağlantılar yalnızca burada değişir (banner-ekle ile birlikte, en sonda)
 │   ├── menu-ekle.py            Üst menüdeki "Deneme Sınavı" bağlantısı (footer-ekle'den sonra, banner-ekle'den önce)
@@ -222,11 +245,13 @@ python3 -m http.server 8000
 │   ├── html-kontrol.py         HTML hatalarını yayından önce yakalar
 │   ├── index-kontrol.py        Giriş gerektiren sayfaların indekslenmediğini doğrular
 │   ├── indexnow.py             Değişen sayfaları Bing/IndexNow'a bildir
+│   ├── og-gorsel-uret.py       Paylaşım görseli (og-image.png)
+│   ├── favicon-uret.py         Favicon seti
 │   └── mcp-veri-uret.py        MCP JSON veri dosyaları
 ├── llms.txt                    AI/LLM site dizini
 ├── llms-full.txt               Detaylı içerik dizini
 ├── feed.xml                    RSS feed
-├── sitemap.xml                 354 URL
+├── sitemap.xml                 370 URL
 ├── robots.txt                  AI tarayıcıları açık
 └── 404.html                    Özel hata sayfası
 ```
@@ -239,7 +264,7 @@ python3 -m http.server 8000
 - 2918 sayılı Karayolları Trafik Kanunu ve ilgili yönetmelikler
 - Türkiye Kızılay Derneği ilk yardım eğitim materyalleri
 - MTSK sınavlarında çıkmış sorular (Sınav 1-4)
-- ehliyet.digital'in hazırladığı özgün sorular (Sınav 5-6)
+- ehliyet.digital'in hazırladığı özgün sorular (Sınav 5-10)
 
 ---
 
