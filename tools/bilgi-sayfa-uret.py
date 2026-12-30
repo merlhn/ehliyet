@@ -224,7 +224,7 @@ SAYFALAR = [
       <p>20'den az doğru için de hesap aynıdır: doğru sayısını 2 ile çarp.</p>
       <div class="cta-box">
         <p>Gerçek puanını öğrenmenin en iyi yolu bir deneme çözmek</p>
-        <a class="btn btn-primary" href="/deneme-sinavi/#basla">50 Soruluk Testi Çöz</a>
+        <a class="btn btn-primary" href="/deneme-sinavi/#basla">Kaç Alacağını Gör</a>
         <a class="btn btn-outline" href="/ehliyet-sinav-sorulari/">Tüm Testler</a>
       </div>
 {sss(
@@ -264,7 +264,7 @@ SAYFALAR = [
       {tablo(["Sınıf grubu", "Harç 2026", "Harç 2027"], [("A1, A2, A, F", *harc_satiri("A")), ("B", *harc_satiri("B")), ("B1, BE, C1, C1E, C, CE, D1, D1E, D, DE, G, M", *harc_satiri("C"))])}
       <p>Değerli kağıt ve vakıf bedeliyle birlikte tüm kalemler <a class="inline" href="/ehliyet-fiyatlari/">ehliyet fiyatları</a> sayfasında.</p>
       <div class="cta-box">
-        <p>Hangi sınıfı alırsan al, teorik sınav aynı: 50 soru</p>
+        <p>Hangi sınıfı alırsan al, yazılı sınavı ilk girişte geç</p>
         <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
         <a class="btn btn-outline" href="/ehliyet-sinav-sorulari/">Soru Çöz</a>
       </div>
@@ -438,7 +438,7 @@ SAYFALAR = [
       <p>Otomatik vitesin çalışması ve P, R, N, D konumları sınavda da çıkar: <a class="inline" href="/dersler/arac-teknigi/otomatik-vites/">otomatik vites dersi</a>.</p>
       <p>Kaynaklar: MEB Özel Motorlu Taşıt Sürücüleri Kursu Yönetmeliği madde 6, 7, 12 ve 39; <a class="inline" href="https://www.nvi.gov.tr/sss-surucu-belgeleri-hizmetleri" target="_blank" rel="noopener">Nüfus ve Vatandaşlık İşleri, sürücü belgesi soruları</a>; Emniyet Genel Müdürlüğü, 2026 trafik idari para ceza rehberi.</p>
       <div class="cta-box">
-        <p>Otomatik ya da manuel, yazılı sınav aynı: 50 soru</p>
+        <p>Otomatik ya da manuel, yazılı sınavı ilk girişte geç</p>
         <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
         <a class="btn btn-outline" href="/ehliyet-siniflari/b-sinifi-ehliyet/">B Sınıfı Ehliyet</a>
       </div>
@@ -588,7 +588,7 @@ SAYFALAR = [
       <p>Adımlar, gerekli belgeler ve randevu: <a class="inline" href="/ehliyet-yenileme/">ehliyet yenileme</a>. İlk kez ehliyet alanların ödediği tüm kalemler: <a class="inline" href="/ehliyet-fiyatlari/">ehliyet fiyatları</a>.</p>
       <p>Kaynaklar: <a class="inline" href="https://randevu.nvi.gov.tr/pages/applicationprices" target="_blank" rel="noopener">Nüfus ve Vatandaşlık İşleri, 2026 başvuru ücretleri</a> ve <a class="inline" href="https://www.tptgv.org.tr/SurucuBelgesi.aspx" target="_blank" rel="noopener">Türk Polis Teşkilatını Güçlendirme Vakfı, sürücü belgesi ücretleri</a>.</p>
       <div class="cta-box">
-        <p>Yakının ilk ehliyetini mi alacak? 50 soruluk denemeyle başlasın</p>
+        <p>Yakının ilk ehliyetini mi alacak? Sınava hazır gitsin</p>
         <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
         <a class="btn btn-outline" href="/ehliyet-yenileme/">Ehliyet Nasıl Yenilenir?</a>
       </div>
@@ -728,7 +728,7 @@ SAYFALAR = [
       <h2>Sınav sonucu ne zaman açıklanır?</h2>
       <p>E-sınav bilgisayarda yapılır; sonucunu salondan çıkınca, aynı gün alırsın. Direksiyon sınavının sonucunu komisyon sınav günü listeye yazar, kursun seninle paylaşır. Adım adım: <a class="inline" href="/ehliyet-sinav-sonucu/">ehliyet sınav sonucu öğrenme</a>.</p>
       <div class="cta-box">
-        <p>Randevudan önce kendini dene: 50 soru, 45 dakika</p>
+        <p>Randevu almadan önce hazır olduğundan emin ol</p>
         <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
         <a class="btn btn-outline" href="/ehliyet-sinav-konulari/">Sınav Konuları</a>
       </div>
@@ -804,7 +804,7 @@ SAYFALAR = [
       <p>Hayır. Yenilemede yazılı sınava ya da direksiyon sınavına girilmez, kursa gidilmez. Yeni bir sınıf eklemek istersen direksiyon eğitimi ve sınavı gerekir: <a class="inline" href="/ehliyet-siniflari/">ehliyet sınıfları</a>.</p>
       <p>Kaynaklar: <a class="inline" href="https://www.nvi.gov.tr/sss-surucu-belgeleri-hizmetleri" target="_blank" rel="noopener">Nüfus ve Vatandaşlık İşleri, sürücü belgesi soruları</a> ve <a class="inline" href="https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf" target="_blank" rel="noopener">Karayolları Trafik Yönetmeliği</a> madde 83 ve 87.</p>
       <div class="cta-box">
-        <p>Yakının ilk ehliyetini mi alacak? 50 soruluk denemeyle başlasın</p>
+        <p>Yakının ilk ehliyetini mi alacak? Sınava hazır gitsin</p>
         <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
         <a class="btn btn-outline" href="/ehliyet-nasil-alinir/">Ehliyet Nasıl Alınır?</a>
       </div>
@@ -850,7 +850,7 @@ SAYFALAR = [
       <h2 id="itiraz">E-sınav sonucuna itiraz</h2>
       <p>MEB'in e-sınav kılavuzuna göre itiraz, sonucun yayımlanmasından itibaren <b>5 takvim günü</b> içinde dilekçeyle MEB Ölçme, Değerlendirme ve Sınav Hizmetleri Genel Müdürlüğüne yapılır. Dilekçeye itiraz ücretinin dekontu eklenir. Faksla yapılan itiraz kabul edilmez. Güncel ücreti kursundan öğren.</p>
       <div class="cta-box">
-        <p>Yeniden mi gireceksin? 50 soruluk denemeyle eksiklerini gör</p>
+        <p>Yeniden mi gireceksin? Bu kez eksiğini bilerek gir</p>
         <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
         <a class="btn btn-outline" href="/ehliyet-sinav-sorulari/">Çıkmış Sorular</a>
       </div>
@@ -941,7 +941,7 @@ SAYFALAR = [
       <p>Otomobilini özel işlerin için kullanıyorsan bu karta ihtiyacın yok. Araç kullanma süreleri için: <a class="inline" href="/dersler/trafik-ve-cevre/arac-kullanma-sureleri/">araç kullanma süreleri</a>.</p>
       <p>Kaynaklar: <a class="inline" href="https://www.icisleri.gov.tr/cipli-kimlikte-yeni-donem-basladi" target="_blank" rel="noopener">İçişleri Bakanlığı duyurusu</a>, <a class="inline" href="https://staum.tobb.org.tr/" target="_blank" rel="noopener">TOBB Sayısal Takograf</a>, Karayolları Trafik Kanunu madde 44.</p>
       <div class="cta-box">
-        <p>Ehliyetin henüz yok mu? 50 soruluk denemeyle başla</p>
+        <p>Ehliyetin henüz yok mu? Yazılı sınavı ilk girişte geç</p>
         <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
         <a class="btn btn-outline" href="/ehliyet-nasil-alinir/">Ehliyet Nasıl Alınır?</a>
       </div>

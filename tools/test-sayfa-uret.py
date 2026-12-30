@@ -138,7 +138,7 @@ def sayfa(no, sorular, testler, kabuk, banner_css):
     stil, header, footer, ga = kabuk
     url = f"{BASE}/ehliyet-sinav-sorulari/test-{no}/"
     title = f"Ehliyet Sınav Soruları Test {no}: 50 Soru ve Cevapları ({YIL})"
-    desc = f"Ehliyet sınavı test {no}: {KONU[no]}. 50 soru, cevapları ve açıklamaları; ücretsiz, girişsiz çöz."
+    desc = f"Ehliyet sınavı test {no}: {KONU[no]}. 50 soru, cevapları ve açıklamaları. Kayıt olmadan çöz."
     assert len(desc) <= 165, (no, len(desc))
     h1 = f"Ehliyet Sınav Soruları: Test {no}"
     sema = {"@context": "https://schema.org", "@graph": [
@@ -186,9 +186,7 @@ def sayfa(no, sorular, testler, kabuk, banner_css):
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{BASE}/og-image.png">
 <meta name="twitter:image:alt" content="ehliyet.digital — ehliyet sınav soruları test {no}">
-<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/css/fonts.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/css/fonts.css"></noscript>
+<link rel="preload" href="/assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" type="application/rss+xml" title="ehliyet.digital RSS" href="/feed.xml">
 {stil.replace("</style>", CSS + "</style>")}
 <!-- schema.org — tools/test-sayfa-uret.py tarafından üretilir, elle düzenlenmez -->
@@ -205,10 +203,10 @@ def sayfa(no, sorular, testler, kabuk, banner_css):
         <a href="/">Ana Sayfa</a> <span class="sep">›</span> <a href="/ehliyet-sinav-sorulari/">Ehliyet Sınav Soruları</a> <span class="sep">›</span> <span>Test {no}</span>
       </nav>
       <h1>{h1}</h1>
-      <p>Gerçek e-sınavın dağılımında 50 soru: 12 İlk Yardım, 23 Trafik ve Çevre, 9 Araç Tekniği, 6 Trafik Adabı. Şıkka dokununca doğru cevap ve açıklaması açılır. Bu testi ehliyet.digital, MEB müfredatına göre hazırladı; sınavda çıkmış sorular için <a href="/ehliyet-sinav-sorulari/">çıkmış sorular</a> sayfasına bak.</p>
+      <p>Her cevabın nedenini anında öğren, aynı hatayı sınavda yapma. Bu testi ehliyet.digital, MEB müfredatına göre hazırladı; sınavda çıkmış sorular için <a href="/ehliyet-sinav-sorulari/">çıkmış sorular</a> sayfasına bak.</p>
       <div class="hero-actions">
         <a class="btn btn-primary btn-lg" href="#ilk-yardim">Teste Başla</a>
-        <a class="btn btn-outline btn-lg" href="/panel/sinav-{no}/kilavuz/" rel="nofollow">45 dakika süreyle çöz</a>
+        <a class="btn btn-outline btn-lg" href="/panel/sinav-{no}/kilavuz/" rel="nofollow">Gerçek sınav gibi çöz</a>
       </div>
       <nav class="test-nav" aria-label="Testler">
 {nav}
@@ -224,9 +222,9 @@ def sayfa(no, sorular, testler, kabuk, banner_css):
     <section class="cta">
       <div class="cta-inner">
         <h2>Test bitti mi?</h2>
-        <p>Sıradaki 50 soruyla devam et ya da gerçek sınav gibi süre tutarak kendini dene.</p>
+        <p>Hızını kesme, sıradaki testle bir eksiğini daha kapat.</p>
         <a class="btn btn-primary btn-lg" href="/ehliyet-sinav-sorulari/test-{sonraki}/">Test {sonraki}'{EK[sonraki]} geç</a>
-        <p style="margin-top:14px"><a href="/deneme-sinavi/#basla" style="font-size:14px;color:var(--muted)">Süreli deneme sınavına başla →</a></p>
+        <p style="margin-top:14px"><a href="/deneme-sinavi/#basla" style="font-size:14px;color:var(--muted)">Gerçek sınav simülasyonunu dene →</a></p>
       </div>
     </section>
   </main>
@@ -266,7 +264,7 @@ def main():
         if no >= 7:
             panel(no)
         print(f"  test-{no}: tamam")
-    blok = (f'{BAS}\n      <p class="grup-desc">Girişsiz, açıklamalı testler: '
+    blok = (f'{BAS}\n      <p class="grup-desc">Cevabının nedenini öğrenerek çöz: '
             + " · ".join(f'<a href="/ehliyet-sinav-sorulari/test-{t}/">Test {t} soruları ve cevapları</a>' for t in testler)
             + f"</p>\n      {SON}")
     assert BAS in p, "işaretçi yok"

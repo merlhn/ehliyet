@@ -5,16 +5,18 @@
  * kurar. Daha önce markup iki ayrı yerde tekrarlanıyordu ve her değişiklikte
  * ikisini elle senkron tutmak gerekiyordu.
  *
- * NOT: Ders Notları ve Hap Bilgiler menüde yer alır ama ürün içi deneyimleri
- * henüz tasarlanmadı; şimdilik "Yakında geliştirilecek" ekranına çıkarlar.
+ * Bilgisayarda solda, telefonda uygulama gibi altta durur (görünüm tasarim.css'te). Alt menüde kısa
+ * adlar yazar; Ayarlar ve Geri Bildirim orada yer kaplamaz, profil menüsündedir.
+ * Öğelerin yanındaki sayılar sitedeki üst menüyle aynıdır; içerik eklenince ikisi birlikte değişir.
  * Panelden public sayfalara (/dersler/, /hap-bilgiler/) bağlantı verilmez —
  * kullanıcıyı üründen çıkarır.
  */
 
 export const MENU_CSS = `
+.pk-menu{display:contents}.pk-kisa{display:none}
 .pk-yan{position:fixed;inset:0 auto 0 0;width:var(--pk-yan,186px);border-right:1px solid #ececec;
   display:flex;flex-direction:column;background:#fff;z-index:30;
-  font-family:'Inter',-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;letter-spacing:-.011em}
+  font-family:'Onest','Onest-fallback',sans-serif;letter-spacing:-.011em}
 .pk-marka{display:flex;align-items:center;gap:10px;height:60px;padding:0 18px;
   border-bottom:1px solid #ececec;flex-shrink:0;text-decoration:none;color:#08090a}
 .pk-marka img{width:26px;height:26px;object-fit:contain;flex-shrink:0}
@@ -71,9 +73,9 @@ const IKON = {
  *                                     false ise <button> (panelde görünüm değiştirir)
  */
 export function menuHTML({ aktif = '', baglantiOlarak = true } = {}) {
-  const oge = (ad, ikon, etiket) => baglantiOlarak
-    ? `<a class="pk-oge${aktif === ad ? ' aktif' : ''}" href="/panel/?g=${ad}">${ikon}${etiket}</a>`
-    : `<button class="pk-oge${aktif === ad ? ' aktif' : ''}" type="button" data-gorunum="${ad}">${ikon}${etiket}</button>`;
+  const oge = (ad, ikon, etiket, sayi, kisa = etiket) => { const ic = `${ikon}<span class="pk-uzun">${etiket}</span><span class="pk-kisa">${kisa}</span>${sayi ? `<i>${sayi}</i>` : ''}`; return baglantiOlarak
+    ? `<a class="pk-oge${aktif === ad ? ' aktif' : ''}" href="/panel/?g=${ad}">${ic}</a>`
+    : `<button class="pk-oge${aktif === ad ? ' aktif' : ''}" type="button" data-gorunum="${ad}">${ic}</button>`; };
 
   return `
   <aside class="pk-yan">
@@ -82,17 +84,19 @@ export function menuHTML({ aktif = '', baglantiOlarak = true } = {}) {
       <span>ehliyet.digital</span>
     </a>
 
+    <div class="pk-menu">
     <nav class="pk-ust">
       ${oge('anasayfa', IKON.ev, 'Ana Sayfa')}
-      ${oge('sinavlar', IKON.sinav, 'Deneme Sınavları')}
-      ${oge('dersler', IKON.kitap, 'Ders Notları')}
-      ${oge('hapbilgiler', IKON.simsek, 'Hap Bilgiler')}
+      ${oge('sinavlar', IKON.sinav, 'Deneme Sınavı', 10, 'Denemeler')}
+      ${oge('dersler', IKON.kitap, 'Ders Notları', 50, 'Dersler')}
+      ${oge('hapbilgiler', IKON.simsek, 'Hap Bilgiler', 80, 'Hap Bilgi')}
     </nav>
 
     <nav class="pk-alt">
       ${oge('ayarlar', IKON.ayar, 'Ayarlar')}
       <button class="pk-oge" type="button" data-pk-feedback>${IKON.mesaj}Geri Bildirim</button>
     </nav>
+    </div>
 
     <div class="pk-profil" data-pk-profil hidden>
       <span class="pk-profil-avatar" data-pk-avatar></span>
@@ -103,3 +107,7 @@ export function menuHTML({ aktif = '', baglantiOlarak = true } = {}) {
     </div>
   </aside>`;
 }
+
+/* iPhone, yazısı 16px'ten küçük alana dokununca sayfayı yakınlaştırır; bu ayar onu kapatır (parmakla
+   yakınlaştırma iPhone'da çalışmaya devam eder). Android'de parmakla yakınlaştırmayı da kapatacağı için yalnız iPhone/iPad. */
+try{if(/iP(hone|ad|od)/.test(navigator.userAgent)||("MacIntel"===navigator.platform&&navigator.maxTouchPoints>1)){const v=document.querySelector('meta[name="viewport"]');v&&!/maximum-scale/.test(v.content)&&(v.content+=", maximum-scale=1")}}catch{}

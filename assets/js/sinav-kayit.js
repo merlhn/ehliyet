@@ -58,6 +58,44 @@ window.huniYaz = function (adim) {
   } catch (_) {}
 };
 
+/* Tarayıcının kendi uyarı penceresi yerine sitenin penceresi (sınav sayfalarındaki .modal .box
+   görünümü). Onaylanınca true, vazgeçilince false döner; `vazgec` verilmezse yalnız bilgi verir.
+   Yeni pencere açılırsa (örneğin süre dolarsa) öncekinden vazgeçilmiş sayılır. */
+let onayKapat = null;
+window.onaySor = function ({ baslik, metin, onay, vazgec }) {
+  onayKapat?.(false);
+  return new Promise(bitti => {
+    const odak = document.activeElement, ort = document.createElement('div');
+    ort.className = 'modal show';
+    ort.setAttribute('role', 'dialog'); ort.setAttribute('aria-modal', 'true'); ort.setAttribute('aria-label', baslik);
+    ort.innerHTML = `<div class="box"><h2>${baslik}</h2><p>${metin}</p><div class="row">${vazgec ? `<button type="button" class="nav-btn">${vazgec}</button>` : ''}<button type="button" class="nav-btn next">${onay}</button></div></div>`;
+    const dugmeler = [...ort.querySelectorAll('button')], evet = dugmeler[dugmeler.length - 1];
+    // Pencere açıkken klavye sınava ulaşmasın (harfler şık işaretler, oklar soru değiştirir).
+    const tus = e => {
+      e.stopImmediatePropagation();
+      if (e.key === 'Escape') onayKapat(false);
+      if (e.key === 'Tab') { e.preventDefault(); (dugmeler.find(d => d !== document.activeElement) || evet).focus(); }
+    };
+    onayKapat = sonuc => {
+      onayKapat = null;
+      window.removeEventListener('keydown', tus, true);
+      ort.remove();
+      if (odak?.isConnected) odak.focus({ preventScroll: true });
+      bitti(sonuc);
+    };
+    window.addEventListener('keydown', tus, true);
+    ort.addEventListener('click', e => { if (e.target === ort) onayKapat(false); });
+    if (vazgec) dugmeler[0].onclick = () => onayKapat(false);
+    evet.onclick = () => onayKapat(true);
+    document.body.append(ort);
+    evet.focus();
+  });
+};
+/* Süren sınavdan çıkış onayı; sınav sürmüyorsa sormaz. */
+window.sinavdanCikOnay = async () => !window.SINAV_DEVAM_EDIYOR || finished
+  || onaySor({ baslik: 'Sınavdan çıkıyor musun?', metin: 'Cevapların 24 saat saklanır, kaldığın yerden devam edebilirsin.', onay: 'Çık', vazgec: 'Sınava dön' });
+window.sinavdanCik = async hedef => { if (await sinavdanCikOnay()) location.href = hedef; };
+
 function surenSakla() {
   if (!window.SINAV_DEVAM_EDIYOR || finished) return;
   try {
@@ -83,7 +121,7 @@ function surenYukle() {
   const not = document.createElement('div');
   not.id = 'surenNot'; not.className = 'suren-not'; not.setAttribute('role', 'status');
   not.innerHTML = `<span>Kaldığın yerden devam ediyorsun: ${answers.filter(a => a !== null).length} soru cevaplı.</span><button type="button">Baştan başla</button>`;
-  not.querySelector('button').onclick = () => { if (confirm('Cevapların silinecek ve sınav baştan başlayacak. Emin misin?')) restart(); };
+  not.querySelector('button').onclick = () => { onaySor({ baslik: 'Baştan başlansın mı?', metin: 'Cevapların silinir ve süre yeniden başlar.', onay: 'Baştan başla', vazgec: 'Vazgeç' }).then(e => { if (e) restart(); }); };
   app.before(not);
   return true;
 }

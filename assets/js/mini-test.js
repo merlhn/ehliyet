@@ -70,11 +70,11 @@ window.miniTestKur = function (kok) {
 
   function sonucCiz() {
     var oran = dogru / sorular.length;
-    var not = oran >= 0.8 ? 'Bu konuda iyisin. Şimdi gerçek sınav formatında 50 soruluk teste geç.'
+    var not = oran >= 0.8 ? 'Bu konuda iyisin. Bakalım bütün sınavda da böyle misin?'
       : oran >= 0.6 ? 'Fena değil, ama sınavda geçmek için %70 gerekir. Konu testiyle eksiklerini kapat.'
       : 'Bu konuya biraz daha çalışmalısın. Ders notunu tekrar et, ardından konu testini çöz.';
     kok.innerHTML = '<p class="mt-sonuc">' + sorular.length + ' sorudan ' + dogru + ' doğru</p><p class="mt-not">' + not + '</p>' +
-      '<div class="mt-alt">' + (PANEL ? '' : '<a class="mt-btn" href="/deneme-sinavi/#basla">50 soruluk Test 1\'i çöz</a>') +
+      '<div class="mt-alt">' + (PANEL ? '' : '<a class="mt-btn" href="/deneme-sinavi/#basla">Deneme sınavını çöz</a>') +
       '<a class="mt-btn' + (PANEL ? '' : ' mt-ikincil') + '" href="/panel/konu-denemesi/?k=' + KONU + '" rel="nofollow">' + AD[KONU] + ' konu testi</a>' +
       '<button type="button" class="mt-btn mt-ikincil" data-tekrar>Yeni 5 soru</button></div>';
     kok.querySelector('[data-tekrar]').addEventListener('click', function () { basla(havuz); });

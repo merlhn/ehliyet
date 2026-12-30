@@ -4,13 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{COURSE}} — Konu {{KONU_NO}}: {{KONU_AD}} | ehliyet.digital</title>
-<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="preload" href="/assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   :root{--fg:#08090a;--muted:#6a6f76;--line:#ececec}
   *{box-sizing:border-box}
-  body{margin:0;font-family:'Inter','Inter-fallback',-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.75;letter-spacing:-.011em}
+  body{margin:0;font-family:'Onest','Onest-fallback',sans-serif;color:var(--fg);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.75;letter-spacing:-.011em}
   a{color:inherit}
   header{display:flex;align-items:center;gap:26px;height:64px;padding:0 28px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(10px);z-index:20}
   .nav{display:flex;gap:24px}
@@ -18,7 +16,7 @@
   .nav a:hover{color:#08090a}
   main{max-width:960px;margin:0 auto;padding:52px 24px 96px}
   .ders-meta{margin:0 0 24px;font-size:15.5px;line-height:1.7;color:var(--muted)}
-  .ders-meta .k{display:inline-block;min-width:104px;font-family:'Geist Mono',monospace;font-size:13.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);vertical-align:top}
+  .ders-meta .k{display:inline-block;min-width:104px;font-family:inherit;font-size:13.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);vertical-align:top}
   .ders-meta b{color:#08090a;font-weight:600}
   .lead{font-size:14px;color:var(--muted);line-height:1.6;margin:0 0 8px}
   .kisa-cevap{margin:20px 0 28px;padding:18px 20px;border:1px solid var(--line);border-left:3px solid var(--fg);border-radius:12px;background:#fafafa}
@@ -35,9 +33,9 @@
   .quiz-card li{counter-increment:q;padding:18px 0;border-top:1px solid var(--line)}
   .quiz-card li:first-child{border-top:none;padding-top:0}
   .quiz-card .qq{font-weight:500;font-size:15px;line-height:1.5;margin:0 0 10px}
-  .quiz-card .qq::before{content:counter(q) ". ";font-family:'Geist Mono',monospace;color:var(--muted);font-size:13px;font-weight:400}
+  .quiz-card .qq::before{content:counter(q) ". ";font-family:inherit;color:var(--muted);font-size:13px;font-weight:400}
   .quiz-card .qo{font-size:14px;line-height:1.6;color:#444;padding:2px 0}
-  .quiz-card .qo .lbl{font-family:'Geist Mono',monospace;color:var(--muted);margin-right:6px}
+  .quiz-card .qo .lbl{font-family:inherit;color:var(--muted);margin-right:6px}
   .quiz-card .qo.correct{color:#0a7f3f;font-weight:500}
   .quiz-card:not(.revealed) .qo.correct{color:#444;font-weight:400}
   .quiz-card .reveal-btn{margin-top:20px;display:inline-flex;align-items:center;gap:8px;background:#08090a;color:#fff;border:1px solid #08090a;font-family:inherit;font-weight:500;font-size:14px;border-radius:999px;padding:9px 16px;cursor:pointer;letter-spacing:-.01em}

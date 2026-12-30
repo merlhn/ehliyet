@@ -23,7 +23,7 @@ MEB MTSK müfredatına uygun 50 ders notu, 80 hap bilgi, 500 soru (200 çıkmı�
 | Bireysel hap bilgi sayfaları | 80 | Her hap bilgi kendi URL'inde, bağlam + ilgili ders ile |
 | Rehber sayfalar | — | Trafik işaretleri, ehliyet sınıfları, ücretler, gerekli belgeler, direksiyon sınavı, yaş ve puan hesaplama |
 
-Sınav 1 [girişsiz denenebilir](https://ehliyet.digital/deneme-sinavi/); diğer sınavlar ve konu denemesi ücretsiz üyelik ister.
+Sınav 1 [kayıt olmadan denenebilir](https://ehliyet.digital/deneme-sinavi/); diğer sınavlar ve konu denemesi ücretsiz üyelik ister.
 
 ### Ders kategorileri
 
@@ -215,7 +215,8 @@ python3 -m http.server 8000
 │   ├── mini-test-ekle.py       Ders, hap, soru ve konu sayfalarına 5 soruluk mini test (sayfa üreticilerinden sonra, banner-ekle'den önce)
 │   ├── footer-ekle.py          Bütün sayfaların footer'ı; bağlantılar yalnızca burada değişir (banner-ekle ile birlikte, en sonda)
 │   ├── menu-ekle.py            Üst menüdeki "Deneme Sınavı" bağlantısı (footer-ekle'den sonra, banner-ekle'den önce)
-│   ├── banner-ekle.py          Header üstü deneme sınavı banner'ı (zincirin en sonunda çalışır)
+│   ├── banner-ekle.py          Header üstü deneme sınavı banner'ı (tasarim-ekle'den önce)
+│   ├── tasarim-ekle.py         Ortak tasarım dili (assets/css/tasarim.css), ikonlu ve sayılı üst menü (zincirin en sonunda çalışır)
 │   ├── atomik-ekle.py          Ders atomik özetleri
 │   ├── cevap-ac.py             Soru cevaplarını HTML'e taşı
 │   ├── html-kontrol.py         HTML hatalarını yayından önce yakalar

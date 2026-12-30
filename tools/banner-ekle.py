@@ -6,7 +6,7 @@ Banner Sınav 1'i başlatır (/deneme-sinavi/#basla) ve kaydırınca da üstte s
 
 İdempotent: önceki banner ve stili silinip yeniden eklenir. Üreticiler sayfaları
 banner'sız yazar ya da başka sayfanın header'ını kopyalar; bu yüzden zincirin EN
-SONUNDA çalışır:  üreticiler → feed-uret → schema-uret → footer-ekle → menu-ekle → banner-ekle
+SONUNDA çalışır:  üreticiler → feed-uret → schema-uret → footer-ekle → menu-ekle → banner-ekle → tasarim-ekle
 
 Kullanım (depo kökünden):  python3 tools/banner-ekle.py
 """

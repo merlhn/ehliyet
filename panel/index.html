@@ -17,13 +17,11 @@
 </script>
 <meta name="robots" content="noindex">
 <title>Panel — ehliyet.digital</title>
-<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="preload" href="/assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   :root{--fg:#08090a;--muted:#6a6f76;--line:#ececec;--pk-yan:186px}
   *{box-sizing:border-box}
-  body{margin:0;font-family:'Inter','Inter-fallback',-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  body{margin:0;font-family:'Onest','Onest-fallback',sans-serif;
     color:var(--fg);background:#fff;-webkit-font-smoothing:antialiased;letter-spacing:-.011em}
   a{color:inherit;text-decoration:none}
 
@@ -67,13 +65,17 @@
   .sec-basi{margin:0 0 6px;font-size:24px;font-weight:600;letter-spacing:-.025em}
   .sec-alt{margin:0 0 30px;color:var(--muted);font-size:15px;line-height:1.55}
 
-  .sinav-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:16px}
+  .sinav-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:900px){.sinav-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.sinav-grid{grid-template-columns:1fr}}
   .sinav-kart{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;
-    padding:22px;background:#fff;transition:.15s;min-height:250px}
+    padding:22px 20px;background:#fff;transition:.15s}
   a.sinav-kart:hover{border-color:#d4d4d4;box-shadow:0 10px 28px rgba(0,0,0,.06);transform:translateY(-2px)}
   .sinav-kart h3{margin:0 0 8px;font-size:18px;font-weight:600;letter-spacing:-.02em}
   .sinav-kart .aciklama{margin:0 0 18px;color:var(--muted);font-size:13.5px;line-height:1.5}
   .sinav-kart ul{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:9px}
+  .sinav-kart .son-puan{margin:0 0 18px;font-size:13.5px;color:var(--muted)}
+  .sinav-kart .son-puan b{font-weight:600}.son-puan .gecti{color:#2e7d32}.son-puan .kaldi{color:#a32d2d}
   .sinav-kart li{display:flex;align-items:center;gap:9px;font-size:13.5px;color:#3a3d42}
   .sinav-kart li svg{flex-shrink:0}
   .bosluk{flex:1}
@@ -133,36 +135,29 @@
 
   /* ---- Dar ekran ---- */
   /* ---- Ders notları ---- */
-  .ders-kartlar{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-  @media(max-width:960px){.ders-kartlar{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:560px){.ders-kartlar{grid-template-columns:1fr}}
-  .ders-kart{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;
-    padding:22px;background:#fff;transition:.15s;cursor:pointer;min-height:200px}
-  .ders-kart:hover{border-color:#d4d4d4;box-shadow:0 10px 28px rgba(0,0,0,.06);transform:translateY(-2px)}
-  .ders-kart h3{margin:0 0 8px;font-size:18px;font-weight:600;letter-spacing:-.02em}
-  .ders-kart .ders-aciklama{margin:0 0 16px;color:var(--muted);font-size:13.5px;line-height:1.5}
-  .ders-kart .ders-sayi{font-family:'Geist Mono',monospace;font-size:12px;color:var(--muted);
-    letter-spacing:.04em;margin-bottom:16px}
-  .ders-kart .bosluk{flex:1}
-  .ders-kart .kart-btn{display:inline-flex;align-items:center;justify-content:center;font-size:12px;
-    font-weight:500;padding:7px 13px;border-radius:999px;background:#08090a;color:#fff;border:1px solid #08090a;
-    align-self:flex-start}
+  .cat-blocks{display:flex;flex-direction:column}
+  .cat-block{display:flex;align-items:center;border-bottom:1px solid var(--line);transition:.15s}
+  .cat-block .cat-left{flex:1;min-width:0}
+  .cat-block h3{font-weight:600;line-height:1.15}
+  .cat-block p{color:var(--muted);line-height:1.55;margin:0}
+  .cat-block .cat-right{display:flex;align-items:center;gap:20px;flex-shrink:0}
+  .cat-block .cat-count{font-weight:500;color:var(--muted);white-space:nowrap}
+  .cat-block .cat-arrow{color:var(--muted)}
+  .cat-block:hover .cat-arrow{color:var(--fg)}
 
   .geri-btn{display:inline-flex;align-items:center;gap:6px;background:none;border:none;font:inherit;
     font-size:14px;font-weight:450;color:var(--muted);cursor:pointer;padding:0;margin-bottom:20px}
   .geri-btn:hover{color:var(--fg)}
 
-  .konu-liste{display:flex;flex-direction:column}
-  .konu-satir{display:flex;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid var(--line);
-    cursor:pointer;transition:.12s}
-  .konu-satir:first-child{border-top:1px solid var(--line)}
-  .konu-satir:hover{opacity:.7}
-  .konu-num{font-family:'Geist Mono',monospace;font-size:13px;color:var(--muted);flex-shrink:0;min-width:28px}
-  .konu-body{display:flex;flex-direction:column;gap:2px;flex:1}
-  .konu-baslik{font-weight:600;font-size:15.5px;letter-spacing:-.015em}
-  .konu-alt{color:var(--muted);font-size:13.5px}
-  .konu-ok{color:var(--muted);flex-shrink:0;transition:transform .15s}
-  .konu-satir:hover .konu-ok{transform:translateX(3px);color:var(--fg)}
+  .lesson-list{display:flex;flex-direction:column}
+  .lesson{display:flex;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);transition:.15s}
+  .lesson:first-child{border-top:1px solid var(--line)}
+  .lesson-num{font-size:13px;color:var(--muted);flex-shrink:0;min-width:28px}
+  .lesson-body{display:flex;flex-direction:column;gap:3px;flex:1}
+  .lesson-title{font-weight:600;font-size:16px;letter-spacing:-.015em}
+  .lesson-desc{color:var(--muted);font-size:14px;line-height:1.45}
+  .lesson-arrow{color:var(--muted);flex-shrink:0;width:20px;height:20px}
+  .lesson:hover .lesson-arrow{color:var(--fg)}
 
   .ders-icerik{max-width:800px}
   .ders-icerik h2{font-size:19px;font-weight:600;letter-spacing:-.025em;line-height:1.2;margin:38px 0 10px}
@@ -177,13 +172,14 @@
   .ders-hata button:hover{border-color:#c8c8c8}
 
   /* ---- Hap bilgiler panel ---- */
-  .hap-icerik .grup{margin-bottom:32px}
-  .hap-icerik .grup h2{font-size:17px;font-weight:600;letter-spacing:-.02em;margin:0 0 14px;color:var(--fg)}
-  .hap-icerik .hap-list{display:flex;flex-direction:column;gap:10px}
-  .hap-icerik .hap{display:flex;align-items:baseline;gap:14px;font-size:15px;line-height:1.65;color:#3a3d42}
-  .hap-icerik .hap-num{font-family:'Geist Mono',monospace;font-size:12px;color:var(--muted);flex-shrink:0;min-width:22px}
+  .hap-icerik{padding-top:22px}
+  .hap-icerik .grup{padding:0 0 32px}
+  .hap-icerik .grup h2{margin:0 0 18px}
+  .hap-icerik .hap-list{display:flex;flex-direction:column;gap:12px}
+  .hap-icerik .hap{display:flex;gap:16px;border:1px solid var(--line);align-items:flex-start;padding:18px 20px;font-size:15px;line-height:1.62}
+  .hap-icerik .hap-num{color:var(--muted);flex-shrink:0}
   .hap-icerik .hap-detay{display:none}
-  .hap-icerik .hap b{color:var(--fg);font-weight:600}
+  .hap-icerik .hap b{font-weight:600}
 
   /* ---- Skeleton loading ---- */
   @keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
@@ -231,14 +227,14 @@
   .sonuc-stat.kaldi b{color:#b3261e}
   .sonuc-bar-wrap{margin-bottom:8px}
   .sonuc-bar-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
-  .sonuc-bar-label span:last-child{color:var(--muted);font-family:'Geist Mono',monospace;font-size:12px}
+  .sonuc-bar-label span:last-child{color:var(--muted);font-family:inherit;font-size:12px}
   .sonuc-bar{height:6px;background:#f2f2f2;border-radius:3px;overflow:hidden}
   .sonuc-bar-fill{height:100%;border-radius:3px;transition:width .3s}
   .sonuc-bar-fill.iyi{background:#1a7f37}
   .sonuc-bar-fill.orta{background:#e8722a}
   .sonuc-bar-fill.zayif{background:#b3261e}
 
-  .oneri-baslik{margin:32px 0 14px;font-size:17px;font-weight:600;letter-spacing:-.02em}
+  .oneri-baslik{margin:40px 0 14px;font-size:21px;font-weight:600;letter-spacing:-.025em;line-height:1.25}
   .oneri-liste{display:flex;flex-direction:column;gap:10px}
   /* Yanlışlarım */
   .yanlis-not{margin:-6px 0 14px;font-size:13.5px;color:var(--muted)}
@@ -283,7 +279,7 @@
   .st-satir:last-child{border-bottom:none}
   .st-sinav{font-weight:600}
   .st-tarih{color:var(--muted)}
-  .st-puan{font-weight:600;font-family:'Geist Mono',monospace}
+  .st-puan{font-weight:600;font-family:inherit}
   .st-puan.gecti{color:#1a7f37}
   .st-puan.kaldi{color:#b3261e}
   .st-sonuc{font-weight:500;font-size:12.5px;padding:3px 10px;border-radius:6px;text-align:center;width:fit-content}
@@ -327,10 +323,10 @@
   .ders-icerik .quiz-card li{counter-increment:q;padding:16px 0;border-top:1px solid var(--line);margin:0}
   .ders-icerik .quiz-card li:first-child{border-top:none;padding-top:0}
   .ders-icerik .quiz-card .qq{font-weight:500;font-size:14.5px;line-height:1.5;margin:0 0 8px}
-  .ders-icerik .quiz-card .qq::before{content:counter(q) ". ";font-family:'Geist Mono',monospace;color:var(--muted);font-size:13px;font-weight:400}
+  .ders-icerik .quiz-card .qq::before{content:counter(q) ". ";font-family:inherit;color:var(--muted);font-size:13px;font-weight:400}
   .ders-icerik .quiz-card .qo{font-size:13.5px;line-height:1.6;color:#444;padding:4px 8px;border-radius:8px;cursor:pointer;transition:.12s;user-select:none}
   .ders-icerik .quiz-card .qo:hover{background:#f5f5f5}
-  .ders-icerik .quiz-card .qo .lbl{font-family:'Geist Mono',monospace;color:var(--muted);margin-right:6px}
+  .ders-icerik .quiz-card .qo .lbl{font-family:inherit;color:var(--muted);margin-right:6px}
   .ders-icerik .quiz-card .qo.picked{background:#08090a;color:#fff;border-radius:8px}
   .ders-icerik .quiz-card .qo.picked .lbl{color:#fff}
   .ders-icerik .quiz-card.revealed .qo{cursor:default}
@@ -355,8 +351,9 @@
     .yakinda-ekran{min-height:52vh}
   }
 </style>
+<link rel="stylesheet" href="/assets/css/tasarim.css?v=d5d5fb86">
 </head>
-<body>
+<body class="t-panel">
 
 <div id="kabuk" class="yukleniyor">Yükleniyor…</div>
 
@@ -371,6 +368,8 @@
 
       <div class="profil-menu" role="menu">
         <button type="button" data-profilim>Profilim</button>
+        <button type="button" class="yalniz-telefon" data-ayarlar>Ayarlar</button>
+        <button type="button" class="yalniz-telefon" data-feedback>Geri Bildirim</button>
         <div class="ayrac"></div>
         <button type="button" data-cikis>Çıkış yap</button>
       </div>
@@ -378,6 +377,12 @@
   </div>
 
   <main>
+    <!-- Bilgisayarda beyaz alanın tepesinde durur; telefonda alt sekmeler olduğu için gizlidir. -->
+    <div class="pk-tepe">
+      <a href="/panel/?g=sinavlar" data-tepe><span class="pk-tepe-yazi"><b>Sıradaki denemen hazır</b><small>Kaldığın yerden devam et</small></span><span class="pk-tepe-dugme">Deneme çöz →</span></a>
+      <button type="button" data-feedback><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Geri bildirim</button>
+    </div>
+
     <!-- Ana Sayfa -->
     <section class="icerik" data-gorunum-icerik="anasayfa">
       <div id="anasayfa-root"></div>
@@ -386,192 +391,108 @@
     <!-- Deneme sınavları -->
     <section class="icerik" data-gorunum-icerik="sinavlar" hidden>
       <h1 class="sec-basi">Deneme Sınavları</h1>
-      <p class="sec-alt">Gerçek MTSK e-sınav formatında, 50 soruluk tam deneme sınavları. Hepsi ücretsiz.</p>
+      <p class="sec-alt">Her denemede biraz daha hazır ol. Puanın yükseldikçe sınava daha rahat gir.</p>
 
       <div class="sinav-grid">
         <a class="sinav-kart" href="/panel/sinav-1/kilavuz/">
           <h3>Sınav 1</h3>
-          <p class="aciklama">Tüm bölümleri kapsayan tam deneme sınavı.</p>
-          <ul>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>50 soru</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>45 dakika süre</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>4 bölüm</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Çözümlü cevap anahtarı</li>
-          </ul>
+          <p class="aciklama">Nerede olduğunu gör, çalışmana buradan yön ver.</p>
           <div class="bosluk"></div>
           <span class="kart-btn">Sınavı Başlat</span>
         </a>
 
         <a class="sinav-kart" href="/panel/sinav-2/kilavuz/">
           <h3>Sınav 2</h3>
-          <p class="aciklama">Tüm bölümleri kapsayan tam deneme sınavı.</p>
-          <ul>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>50 soru</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>45 dakika süre</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>4 bölüm</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Çözümlü cevap anahtarı</li>
-          </ul>
+          <p class="aciklama">Trafik işaretlerini ve kavşakları görünce tereddüt etme.</p>
           <div class="bosluk"></div>
           <span class="kart-btn">Sınavı Başlat</span>
         </a>
 
         <a class="sinav-kart" href="/panel/sinav-3/kilavuz/">
           <h3>Sınav 3</h3>
-          <p class="aciklama">Tüm bölümleri kapsayan tam deneme sınavı.</p>
-          <ul>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>50 soru</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>45 dakika süre</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>4 bölüm</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Çözümlü cevap anahtarı</li>
-          </ul>
+          <p class="aciklama">İlk yardım ve araç tekniğinde kafa karıştıran şıklara hazırlan.</p>
           <div class="bosluk"></div>
           <span class="kart-btn">Sınavı Başlat</span>
         </a>
 
         <a class="sinav-kart" href="/panel/sinav-4/kilavuz/">
           <h3>Sınav 4</h3>
-          <p class="aciklama">Tüm bölümleri kapsayan tam deneme sınavı.</p>
-          <ul>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>50 soru</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>45 dakika süre</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>4 bölüm</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Çözümlü cevap anahtarı</li>
-          </ul>
+          <p class="aciklama">Görselli ve videolu sorulara şimdiden alış.</p>
           <div class="bosluk"></div>
           <span class="kart-btn">Sınavı Başlat</span>
         </a>
 
         <a class="sinav-kart" href="/panel/sinav-5/kilavuz/">
           <h3>Sınav 5</h3>
-          <p class="aciklama">Tüm bölümleri kapsayan tam deneme; her sorunun açıklaması var.</p>
-          <ul>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>50 soru</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>45 dakika süre</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>4 bölüm</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Çözümlü cevap anahtarı</li>
-          </ul>
+          <p class="aciklama">Hız sınırları ve takip mesafesinde puan kaçırma.</p>
           <div class="bosluk"></div>
           <span class="kart-btn">Sınavı Başlat</span>
         </a>
 
         <a class="sinav-kart" href="/panel/sinav-6/kilavuz/">
           <h3>Sınav 6</h3>
-          <p class="aciklama">Tüm bölümleri kapsayan tam deneme; her sorunun açıklaması var.</p>
-          <ul>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>50 soru</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>45 dakika süre</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>4 bölüm</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Çözümlü cevap anahtarı</li>
-          </ul>
+          <p class="aciklama">Geçiş üstünlüğünü ve otoyol kurallarını pekiştir.</p>
           <div class="bosluk"></div>
           <span class="kart-btn">Sınavı Başlat</span>
         </a>
 
         <a class="sinav-kart" href="/panel/sinav-7/kilavuz/">
           <h3>Sınav 7</h3>
-          <p class="aciklama">Tüm bölümleri kapsayan tam deneme; her sorunun açıklaması var.</p>
-          <ul>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>50 soru</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>45 dakika süre</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>4 bölüm</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Çözümlü cevap anahtarı</li>
-          </ul>
+          <p class="aciklama">Levhaları ve fren mesafesini karıştırmadığından emin ol.</p>
           <div class="bosluk"></div>
           <span class="kart-btn">Sınavı Başlat</span>
         </a>
 
         <a class="sinav-kart" href="/panel/sinav-8/kilavuz/">
           <h3>Sınav 8</h3>
-          <p class="aciklama">Tüm bölümleri kapsayan tam deneme; her sorunun açıklaması var.</p>
-          <ul>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>50 soru</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>45 dakika süre</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>4 bölüm</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Çözümlü cevap anahtarı</li>
-          </ul>
+          <p class="aciklama">Dar yolda kim geçer, tünelde ne yapılır? Kendini sına.</p>
           <div class="bosluk"></div>
           <span class="kart-btn">Sınavı Başlat</span>
         </a>
 
         <a class="sinav-kart" href="/panel/sinav-9/kilavuz/">
           <h3>Sınav 9</h3>
-          <p class="aciklama">Tüm bölümleri kapsayan tam deneme; her sorunun açıklaması var.</p>
-          <ul>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>50 soru</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>45 dakika süre</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>4 bölüm</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Çözümlü cevap anahtarı</li>
-          </ul>
+          <p class="aciklama">Alkol sınırı ve sürüş süreleri aklında mı, gör.</p>
           <div class="bosluk"></div>
           <span class="kart-btn">Sınavı Başlat</span>
         </a>
 
         <a class="sinav-kart" href="/panel/sinav-10/kilavuz/">
           <h3>Sınav 10</h3>
-          <p class="aciklama">Tüm bölümleri kapsayan tam deneme; her sorunun açıklaması var.</p>
-          <ul>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>50 soru</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>45 dakika süre</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>4 bölüm</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Çözümlü cevap anahtarı</li>
-          </ul>
+          <p class="aciklama">Sis, bisikletli güvenliği ve direksiyon sorularında rahatla.</p>
           <div class="bosluk"></div>
           <span class="kart-btn">Sınavı Başlat</span>
         </a>
       </div>
 
-      <h2 class="sec-basi" id="konu-denemeleri" style="margin-top:48px">Konu Denemeleri</h2>
-      <p class="sec-alt">Tek bir konuda eksiğin varsa o konudan 50 soruluk deneme çöz. Her denemede farklı sorular gelir.</p>
+      <h2 class="oneri-baslik" id="konu-denemeleri" style="margin-top:48px">Konu Denemeleri</h2>
+      <p class="sec-alt">En zorlandığın konuyu seç, eksiğin kalmayana kadar çöz. Her seferinde yeni sorular gelir.</p>
 
       <div class="sinav-grid">
         <a class="sinav-kart" href="/panel/konu-denemesi/?k=ilk-yardim">
           <h3>İlk Yardım</h3>
-          <p class="aciklama">On sınavdaki İlk Yardım sorularından rastgele 50 soru.</p>
-          <ul>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>50 soru</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>45 dakika süre</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Geçme: yüzde 70</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Çözümlü cevap anahtarı</li>
-          </ul>
+          <p class="aciklama">İlk Yardım'da eksiğin kalmasın.</p>
           <div class="bosluk"></div>
           <span class="kart-btn">Denemeyi Başlat</span>
         </a>
 
         <a class="sinav-kart" href="/panel/konu-denemesi/?k=trafik-ve-cevre">
           <h3>Trafik ve Çevre</h3>
-          <p class="aciklama">On sınavdaki Trafik ve Çevre sorularından rastgele 50 soru.</p>
-          <ul>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>50 soru</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>45 dakika süre</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Geçme: yüzde 70</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Çözümlü cevap anahtarı</li>
-          </ul>
+          <p class="aciklama">En çok soru gelen derste güçlen.</p>
           <div class="bosluk"></div>
           <span class="kart-btn">Denemeyi Başlat</span>
         </a>
 
         <a class="sinav-kart" href="/panel/konu-denemesi/?k=arac-teknigi">
           <h3>Araç Tekniği</h3>
-          <p class="aciklama">On sınavdaki Araç Tekniği sorularından rastgele 50 soru.</p>
-          <ul>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>50 soru</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>45 dakika süre</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Geçme: yüzde 70</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Çözümlü cevap anahtarı</li>
-          </ul>
+          <p class="aciklama">Motor sorularından puan kaçırma.</p>
           <div class="bosluk"></div>
           <span class="kart-btn">Denemeyi Başlat</span>
         </a>
 
         <a class="sinav-kart" href="/panel/konu-denemesi/?k=trafik-adabi">
           <h3>Trafik Adabı</h3>
-          <p class="aciklama">On sınavdaki Trafik Adabı sorularından rastgele 50 soru.</p>
-          <ul>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>50 soru</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>45 dakika süre</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Geçme: yüzde 70</li>
-            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Çözümlü cevap anahtarı</li>
-          </ul>
+          <p class="aciklama">Kolay puanları cebine koy.</p>
           <div class="bosluk"></div>
           <span class="kart-btn">Denemeyi Başlat</span>
         </a>
@@ -667,7 +588,7 @@
 
           <div class="alan">
             <label for="pf-tur">Almak istediğin ehliyet türü</label>
-            <select id="pf-tur" name="ehliyetTuru">
+            <div class="secim"><select id="pf-tur" name="ehliyetTuru">
               <option value="">Seçiniz</option>
               <option value="B">B — Otomobil ve kamyonet</option>
               <option value="A1">A1 — Motosiklet (125 cm³'e kadar)</option>
@@ -686,7 +607,7 @@
               <option value="DE">DE — Otobüs ve römork</option>
               <option value="F">F — Traktör</option>
               <option value="G">G — İş makinesi</option>
-            </select>
+            </select></div>
           </div>
         </div>
 
@@ -700,6 +621,7 @@
 </template>
 
 <script src="/assets/js/feedback.js" defer></script>
+<script src="/assets/js/secim.js"></script>
 <script src="/assets/js/sonraki-adim.js"></script>
 <script src="/assets/js/mini-test.js?v=2"></script>
 <script type="module">
@@ -735,7 +657,7 @@ function kabuguKur() {
   // ---- Ders notları verisi ve mantığı ----
   const DERS_KATEGORILER = {
     'arac-teknigi': {
-      ad: 'Araç Tekniği (Motor)', aciklama: 'Motor, fren, lastik, aydınlatma ve güvenlik sistemleri',
+      ad: 'Araç Tekniği (Motor)', aciklama: 'Motor, fren, lastik, aydınlatma ve güvenlik sistemleri. Aracın teknik yapısını sınav odaklı öğren.',
       konular: [
         { slug: 'motor-nedir', baslik: 'Motor Nedir?', alt: 'Motor tanımı, enerji türleri ve dört zamanın sırası' },
         { slug: 'otomatik-vites', baslik: 'Otomatik Vites', alt: 'Otomatik vites vitesleri ve kullanım kuralları' },
@@ -755,23 +677,30 @@ function kabuguKur() {
       ]
     },
     'trafik-ve-cevre': {
-      ad: 'Trafik ve Çevre Bilgisi', aciklama: 'Trafik kuralları, hız sınırları, kavşak geçişleri',
+      ad: 'Trafik ve Çevre Bilgisi', aciklama: 'Trafik kuralları, hız sınırları, kavşak geçişleri ve işaret levhaları. Sınavda en çok soru gelen ders.',
       konular: [
         { slug: 'temel-tanimlar', baslik: 'Temel Kavramlar', alt: 'Trafik, yol ve taşıt ile ilgili temel tanımlar' },
         { slug: 'kurum-ve-kuruluslar', baslik: 'Kurum ve Kuruluşlar', alt: 'Trafik düzeninden sorumlu resmi kurumlar' },
         { slug: 'genel-tanimlar', baslik: 'Genel Tanımlar', alt: 'Sürücü, yolcu, yaya ve araçla ilgili genel kavramlar' },
         { slug: 'araclarla-ilgili-tanimlar', baslik: 'Araçlarla İlgili Tanımlar', alt: 'Araç türleri ve sınıflandırmaları' },
-        { slug: 'oncelik-sirasi', baslik: 'Öncelik Sırası', alt: 'Trafik işaretlerine uymada öncelik sırası' },
+        { slug: 'oncelik-sirasi', baslik: 'Trafik İşaretlerine Uymada Öncelik Sırası', alt: 'Trafik polisi, ışık, levha ve yer işaretleri' },
         { slug: 'trafik-isiklari', baslik: 'Trafik Işıkları', alt: 'Araç ve yaya trafik ışıklarının anlamları' },
-        { slug: 'arac-kullanma-sureleri', baslik: 'Araç Kullanma Süreleri', alt: 'Sürücüler için dinlenme süreleri ve kısıtlamalar' },
+        { slug: 'arac-kullanma-sureleri', baslik: 'Araç Kullanma Süreleri ve Yasakları', alt: 'Sürücüler için dinlenme süreleri ve kısıtlamalar' },
         { slug: 'hiz-sinirlari', baslik: 'Hız Sınırları', alt: 'Yol türüne ve araç cinsine göre hız limitleri' },
-        { slug: 'karayolunun-kullanilmasi', baslik: 'Karayolunun Kullanılması', alt: 'Şerit kullanımı, sollama ve park kuralları' },
-        { slug: 'kavsaklarda-gecis-hakki', baslik: 'Kavşaklarda Geçiş Hakkı', alt: 'Kontrolsüz kavşaklarda geçiş öncelikleri' },
+        { slug: 'karayolunun-kullanilmasi', baslik: 'Karayolunun Kullanılması', alt: 'Şerit seçimi, şerit değiştirme ve yasak davranışlar' },
+        { slug: 'kavsaklarda-gecis-hakki', baslik: 'Kavşaklarda İlk Geçiş Hakkı', alt: 'Kontrolsüz kavşaklarda geçiş öncelikleri' },
         { slug: 'kontrollu-kavsaklar', baslik: 'Kontrollü Kavşaklar', alt: 'Işıklı ve trafik polisli kavşak kuralları' },
+        { slug: 'duraklama-ve-park-etme', baslik: 'Duraklama ve Park Etme Kuralları', alt: 'Duraklama ve park yasakları, mesafeler' },
+        { slug: 'gecme-kurallari-ve-takip-mesafesi', baslik: 'Geçme Kuralları ve Takip Mesafesi', alt: 'Sollama kuralları, yasak yerler ve takip mesafesi' },
+        { slug: 'gecis-ustunlugu', baslik: 'Geçiş Üstünlüğü', alt: 'Geçiş üstünlüğü olan araçlar ve sıralaması' },
+        { slug: 'surucu-belgesi-ve-ceza-puani', baslik: 'Sürücü Belgesi ve Ceza Puanı', alt: 'Belge şartları, sınıflar, ceza puanı ve men' },
+        { slug: 'trafik-kazasi-aninda-yapilacaklar', baslik: 'Trafik Kazası Anında Yapılacaklar', alt: 'Kaza yerinde güvenlik, tutanak ve asli kusur' },
+        { slug: 'arac-muayenesi', baslik: 'Araç Muayenesi', alt: 'Periyodik ve özel teknik muayene, ağır kusurlar' },
+        { slug: 'cevre-kirliligi', baslik: 'Trafik Kaynaklı Çevre Kirliliği', alt: 'Egzoz, gürültü, atıklar ve önleyici tedbirler' },
       ]
     },
     'ilk-yardim': {
-      ad: 'İlk Yardım', aciklama: 'Kanama, kırık, yanık müdahalesi ve taşıma teknikleri',
+      ad: 'İlk Yardım', aciklama: 'Kanama, kırık, yanık müdahalesi, Heimlich manevrası ve taşıma teknikleri. Pratik bilgiler ağırlıklı.',
       konular: [
         { slug: 'ilk-yardim-ve-acil-tedavi', baslik: 'İlk Yardım ve Acil Tedavi', alt: 'İlk yardımın tanımı, amaçları ve temel ilkeleri' },
         { slug: 'ilk-yardimin-abcsi', baslik: 'İlk Yardımın ABC\'si', alt: 'Havayolu, solunum ve dolaşım kontrolü' },
@@ -784,11 +713,11 @@ function kabuguKur() {
         { slug: 'kirik-cikik-burkulma', baslik: 'Kırık, Çıkık, Burkulma', alt: 'Kırık türleri ve tespit yöntemleri' },
         { slug: 'tasima-teknikleri', baslik: 'Taşıma Teknikleri', alt: 'Hasta ve yaralı taşıma yöntemleri' },
         { slug: 'yasam-bulgulari', baslik: 'Yaşam Bulguları', alt: 'Nabız, solunum, tansiyon ve vücut ısısı' },
-        { slug: 'solunum-yolu-tikanikligi', baslik: 'Solunum Yolu Tıkanıkları — Heimlich', alt: 'Heimlich manevrası ve sırt darbesi' },
+        { slug: 'solunum-yolu-tikanikligi', baslik: 'Solunum Yolu Tıkanıkları', alt: 'Heimlich manevrası ve sırt darbesi' },
       ]
     },
     'trafik-adabi': {
-      ad: 'Trafik Adabı', aciklama: 'Trafikte iletişim, öfke kontrolü ve sorumluluk',
+      ad: 'Trafik Adabı', aciklama: 'Trafikte iletişim, öfke kontrolü, sorumluluk bilinci ve temel değerler. En kısa ama kolay puan alınan ders.',
       konular: [
         { slug: 'temel-kavramlar', baslik: 'Trafik Adabı ve Temel Kavramlar', alt: 'Trafik adabının tanımı ve önemi' },
         { slug: 'trafikte-iletisim', baslik: 'Trafikte İletişim', alt: 'Sürücüler arası iletişim kuralları' },
@@ -858,17 +787,17 @@ function kabuguKur() {
       <div class="hizli-erisim">
         <div class="he-kart" data-he="sinavlar">
           <h3>Deneme Sınavı</h3>
-          <p>50 soru, 45 dakika. Gerçek sınav formatında kendini test et.</p>
+          <p>Bugün sınava girsen kaç alırdın? Hemen gör.</p>
           <span class="he-link">Sınava Git →</span>
         </div>
         <div class="he-kart" data-he="dersler">
           <h3>Ders Notları</h3>
-          <p>4 ders, 50 konu. Sınavda çıkan bilgilere odaklı.</p>
+          <p>Sınavda çıkanı çalış, vaktin boşa gitmesin.</p>
           <span class="he-link">Derslere Git →</span>
         </div>
         <div class="he-kart" data-he="hapbilgiler">
           <h3>Hap Bilgiler</h3>
-          <p>76 bilgi, ~15 dakika. Sınavdan önce son tekrar.</p>
+          <p>Sınava girmeden 15 dakikada son tekrar.</p>
           <span class="he-link">Bilgilere Git →</span>
         </div>
       </div>
@@ -936,6 +865,7 @@ function kabuguKur() {
       const { denemeleriGetir } = await import('/assets/js/firebase.js');
       const denemeler = await denemeleriGetir(user.uid, 20);
       _anasayfaCache = denemeler;
+      sonPuanlariYaz(denemeler);
       veriRoot.innerHTML = veriHTMLOlustur(denemeler);
       adimDoldur(denemeler);
       veriListenerEkle();
@@ -953,6 +883,42 @@ function kabuguKur() {
     }
   }
 
+  // Tepedeki çubuk sıradaki çözülmemiş sınavı açar (sonraki-adim.js ile aynı sıra: son çözülenden sonraki).
+  function tepeyiYaz(denemeler) {
+    const el = document.querySelector('[data-tepe]');
+    if (!el) return;
+    const no = d => Number((/^Sınav (\d+)$/.exec(d.sinav || '') || [])[1]) || 0;
+    const cozulen = new Set(denemeler.map(no)), son = denemeler.map(no).find(Boolean) || 0;
+    const n = Array.from({ length: 10 }, (_, i) => (son + i) % 10 + 1).find(i => !cozulen.has(i));
+    const [baslik, alt] = !son ? ['İlk denemen hazır', 'Sınava ne kadar hazır olduğunu gör']
+      : n ? [`Sırada Sınav ${n} var`, 'Kaldığın yerden devam et'] : ['Bütün denemeleri çözdün', 'Puanını yükseltmek için yeniden çöz'];
+    el.querySelector('b').textContent = baslik;
+    el.querySelector('small').textContent = alt;
+    el.href = n ? `/panel/sinav-${n}/kilavuz/` : '/panel/?g=sinavlar';
+  }
+
+  // Deneme kartlarına üyenin o denemedeki son puanını yazar.
+  function sonPuanlariYaz(denemeler) {
+    tepeyiYaz(denemeler);
+    document.querySelectorAll('[data-gorunum-icerik="sinavlar"] .sinav-kart').forEach(kart => {
+      const d = denemeler.find(x => x.sinav === kart.querySelector('h3').textContent.trim());
+      let p = kart.querySelector('.son-puan');
+      if (!d) { p?.remove(); return; }
+      if (!p) { p = document.createElement('p'); p.className = 'son-puan'; kart.querySelector('.aciklama').after(p); }
+      p.innerHTML = `Son puanın <b class="${d.gecti ? 'gecti' : 'kaldi'}">${Number(d.puan)}</b>`;
+    });
+  }
+
+  // Panel ana sayfa dışında bir bölümden açıldıysa sonuçlar henüz okunmamıştır.
+  window._sonPuanlariYukle = async (user) => {
+    if (_anasayfaCache) return;
+    try {
+      const { denemeleriGetir } = await import('/assets/js/firebase.js');
+      _anasayfaCache = await denemeleriGetir(user.uid, 20);
+      sonPuanlariYaz(_anasayfaCache);
+    } catch (e) { console.error('Son puanlar yüklenemedi:', e); }
+  };
+
   function adimDoldur(denemeler) {
     const yer = anasayfaRoot.querySelector('#sonraki-adim-yer');
     if (yer) window.sonrakiAdimPanel?.(yer, denemeler);
@@ -962,7 +928,6 @@ function kabuguKur() {
     if (!denemeler || denemeler.length === 0) {
       return `
         <div class="bos-durum">
-          <div class="bos-ikon">📝</div>
           <h3>Henüz sınav çözmedin</h3>
           <p>İlk deneme sınavını çöz, sonuçlarını ve gelişimini burada takip et.</p>
           <button class="kart-btn" type="button" data-he="sinavlar">Deneme Sınavına Başla</button>
@@ -1004,22 +969,22 @@ function kabuguKur() {
 
           let svg = '';
           // Y ekseni + grid
-          svg += `<line x1="${PL}" y1="${PT}" x2="${PL}" y2="${PT + iH}" stroke="#e0e0e0" stroke-width="1"/>`;
-          svg += `<line x1="${PL}" y1="${PT + iH}" x2="${PL + iW}" y2="${PT + iH}" stroke="#e0e0e0" stroke-width="1"/>`;
+          svg += `<line x1="${PL}" y1="${PT}" x2="${PL}" y2="${PT + iH}" stroke="#e9ecf0" stroke-width="1"/>`;
+          svg += `<line x1="${PL}" y1="${PT + iH}" x2="${PL + iW}" y2="${PT + iH}" stroke="#e9ecf0" stroke-width="1"/>`;
           for (const val of [0, 50, 100]) {
             const yy = yScale(val);
-            svg += `<line x1="${PL}" y1="${yy}" x2="${PL + iW}" y2="${yy}" stroke="#f2f2f2" stroke-width="1"/>`;
-            svg += `<text x="${PL - 6}" y="${yy + 4}" text-anchor="end" fill="#bbb" font-size="10" font-family="'Geist Mono',monospace">${val}</text>`;
+            svg += `<line x1="${PL}" y1="${yy}" x2="${PL + iW}" y2="${yy}" stroke="#e9ecf0" stroke-width="1"/>`;
+            svg += `<text x="${PL - 6}" y="${yy + 4}" text-anchor="end" fill="#69727f" font-size="10" font-family="Onest,sans-serif">${val}</text>`;
           }
           // Veri çizgisi
-          svg += `<path d="${line}" fill="none" stroke="#08090a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+          svg += `<path d="${line}" fill="none" stroke="#202123" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
           // Noktalar + etiketler
           for (const p of points) {
             const c = p.gecti ? '#1a7f37' : '#b3261e';
             const ty = p.y - 12;
             svg += `<circle cx="${p.x}" cy="${p.y}" r="4" fill="${c}" stroke="#fff" stroke-width="2"/>`;
-            svg += `<text x="${p.x}" y="${ty}" text-anchor="middle" fill="${c}" font-size="11" font-weight="600" font-family="'Geist Mono',monospace">${p.puan}</text>`;
-            svg += `<text x="${p.x}" y="${H - 6}" text-anchor="middle" fill="#999" font-size="9" font-family="Inter,sans-serif">${p.alt}</text>`;
+            svg += `<text x="${p.x}" y="${ty}" text-anchor="middle" fill="${c}" font-size="11" font-weight="600" font-family="Onest,sans-serif">${p.puan}</text>`;
+            svg += `<text x="${p.x}" y="${H - 6}" text-anchor="middle" fill="#69727f" font-size="9" font-family="Onest,sans-serif">${p.alt}</text>`;
           }
           html += `<div class="grafik-wrap"><svg class="puan-grafik" viewBox="0 0 ${W} ${H}">${svg}</svg></div>`;
         }
@@ -1060,7 +1025,7 @@ function kabuguKur() {
               const konular = BOLUM_ONERILEN[bol] || [];
               html += `<div class="oneri-grup">
                 <div class="oneri-kart" data-oneri-kat="${info.link}">
-                  <div class="oneri-ikon ${renk}">📚</div>
+                  <div class="oneri-ikon ${renk}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
                   <div class="oneri-body"><b>${bol} · %${pct}</b><span>${info.aciklama}</span></div>
                   <svg class="oneri-ok" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
                 </div>
@@ -1114,26 +1079,24 @@ function kabuguKur() {
     window.miniTestKur?.(s);
   }
 
+  const OK_SVG = '<svg class="cat-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>';
   const dersOnbellek = {};
   const derslerRoot = kabuk.querySelector('#dersler-root');
 
   function derslerAnasayfa() {
     const satirlar = Object.entries(DERS_KATEGORILER).map(([id, kat]) => `
-      <div class="ders-kart" data-kat="${id}">
-        <h3>${kat.ad}</h3>
-        <p class="ders-aciklama">${kat.aciklama}</p>
-        <span class="ders-sayi">${kat.konular.length} KONU</span>
-        <div class="bosluk"></div>
-        <span class="kart-btn">Konulara Git</span>
-      </div>`).join('');
+      <a class="cat-block" href="/panel/?g=dersler" data-kat="${id}">
+        <div class="cat-left"><h3>${kat.ad}</h3><p>${kat.aciklama}</p></div>
+        <div class="cat-right"><span class="cat-count">${kat.konular.length} Konu</span>${OK_SVG}</div>
+      </a>`).join('');
 
     derslerRoot.innerHTML = `
       <h1 class="sec-basi">Ders Notları</h1>
       <p class="sec-alt">Ehliyet sınavına hazırlık için tüm ders notları.</p>
-      <div class="ders-kartlar">${satirlar}</div>`;
+      <div class="cat-blocks">${satirlar}</div>`;
 
-    derslerRoot.querySelectorAll('.ders-kart').forEach(k => {
-      k.addEventListener('click', () => derslerKategori(k.dataset.kat));
+    derslerRoot.querySelectorAll('.cat-block').forEach(k => {
+      k.addEventListener('click', (e) => { e.preventDefault(); derslerKategori(k.dataset.kat); });
     });
     window.scrollTo({ top: 0 });
   }
@@ -1143,24 +1106,21 @@ function kabuguKur() {
     if (!kat) return;
 
     const satirlar = kat.konular.map((k, i) => `
-      <div class="konu-satir" data-slug="${k.slug}">
-        <span class="konu-num">${String(i + 1).padStart(2, '0')}</span>
-        <div class="konu-body">
-          <span class="konu-baslik">${k.baslik}</span>
-          <span class="konu-alt">${k.alt}</span>
-        </div>
-        <svg class="konu-ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-      </div>`).join('');
+      <a class="lesson" href="/panel/?g=dersler" data-slug="${k.slug}">
+        <span class="lesson-num">${String(i + 1).padStart(2, '0')}</span>
+        <div class="lesson-body"><span class="lesson-title">${k.baslik}</span><span class="lesson-desc">${k.alt}</span></div>
+        ${OK_SVG.replace('cat-arrow', 'lesson-arrow')}
+      </a>`).join('');
 
     derslerRoot.innerHTML = `
       <button class="geri-btn" data-geri="anasayfa">← Tüm Dersler</button>
       <h1 class="sec-basi">${kat.ad}</h1>
       <p class="sec-alt">${kat.aciklama}</p>
-      <div class="konu-liste">${satirlar}</div>`;
+      <div class="lesson-list">${satirlar}</div>`;
 
     derslerRoot.querySelector('[data-geri]').addEventListener('click', derslerAnasayfa);
-    derslerRoot.querySelectorAll('.konu-satir').forEach(s => {
-      s.addEventListener('click', () => derslerKonu(katId, s.dataset.slug));
+    derslerRoot.querySelectorAll('.lesson').forEach(s => {
+      s.addEventListener('click', (e) => { e.preventDefault(); derslerKonu(katId, s.dataset.slug); });
     });
     window.scrollTo({ top: 0 });
   }
@@ -1220,9 +1180,9 @@ function kabuguKur() {
 
   // ---- Hap Bilgiler ----
   const HAP_KATEGORILER = {
-    'arac-teknigi': { ad: 'Araç Tekniği', aciklama: 'İkaz ışıkları, arıza sebepleri ve bakım kuralları', sayi: 17 },
-    'trafik-ve-cevre': { ad: 'Trafik ve Çevre', aciklama: 'Hız sınırları, geçiş hakkı ve trafik işaretleri', sayi: 27 },
-    'ilk-yardim': { ad: 'İlk Yardım', aciklama: 'Kanama, kırık, yanık müdahalesi ve yaşam desteği', sayi: 21 },
+    'arac-teknigi': { ad: 'Araç Tekniği', aciklama: 'İkaz ışıkları, arıza sebepleri ve bakım kuralları', sayi: 18 },
+    'trafik-ve-cevre': { ad: 'Trafik ve Çevre', aciklama: 'Hız sınırları, geçiş hakkı ve trafik işaretleri', sayi: 28 },
+    'ilk-yardim': { ad: 'İlk Yardım', aciklama: 'Kanama, kırık, yanık müdahalesi ve yaşam desteği', sayi: 23 },
     'trafik-adabi': { ad: 'Trafik Adabı', aciklama: 'Trafikte iletişim, saygı ve sorumluluk', sayi: 11 }
   };
   const hapOnbellek = {};
@@ -1233,18 +1193,15 @@ function kabuguKur() {
     hapRoot.innerHTML = `
       <h1 class="sec-basi">Hap Bilgiler</h1>
       <p class="sec-alt">Ehliyet sınavında çıkan bilgiler, kısa ve öz.</p>
-      <div class="ders-kartlar">
+      <div class="cat-blocks">
         ${Object.entries(HAP_KATEGORILER).map(([id, k]) => `
-          <div class="ders-kart" data-hap-kat="${id}">
-            <h3>${k.ad}</h3>
-            <p class="ders-aciklama">${k.aciklama}</p>
-            <span class="ders-sayi">${k.sayi} BİLGİ</span>
-            <div class="bosluk"></div>
-            <span class="kart-btn">Bilgilere Git</span>
-          </div>`).join('')}
+          <a class="cat-block" href="/panel/?g=hapbilgiler" data-hap-kat="${id}">
+            <div class="cat-left"><h3>${k.ad}</h3><p>${k.aciklama}</p></div>
+            <div class="cat-right"><span class="cat-count">${k.sayi} Bilgi</span>${OK_SVG}</div>
+          </a>`).join('')}
       </div>`;
     hapRoot.querySelectorAll('[data-hap-kat]').forEach(k => {
-      k.addEventListener('click', () => hapIcerik(k.dataset.hapKat));
+      k.addEventListener('click', (e) => { e.preventDefault(); hapIcerik(k.dataset.hapKat); });
     });
   }
 
@@ -1309,7 +1266,7 @@ function kabuguKur() {
     if (ad === 'dersler') derslerAnasayfa();
     if (ad === 'hapbilgiler') hapAnasayfa();
   }
-  ogeler.forEach(o => o.addEventListener('click', () => goster(o.dataset.gorunum)));
+  ogeler.forEach(o => o.addEventListener('click', () => { goster(o.dataset.gorunum); window.scrollTo({ top: 0 }); }));
 
   // Alt sayfalardaki yan menü /panel/?g=<görünüm> ile geri döner.
   const istenen = new URLSearchParams(location.search).get('g');
@@ -1330,10 +1287,8 @@ function kabuguKur() {
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.classList.remove('acik'); });
 
-  kabuk.querySelector('[data-profilim]').addEventListener('click', () => {
-    menu.classList.remove('acik');
-    goster('profil');
-  });
+  kabuk.querySelector('[data-profilim]').addEventListener('click', () => { goster('profil'); window.scrollTo(0, 0); });
+  kabuk.querySelector('[data-ayarlar]').addEventListener('click', () => { goster('ayarlar'); window.scrollTo(0, 0); });
   kabuk.querySelector('[data-cikis]').addEventListener('click', async () => {
     const { cikisOnayiAc } = await import('/assets/js/cikis-onay.js');
     cikisOnayiAc(async () => {
@@ -1364,6 +1319,8 @@ function profilFormunuKur(user) {
   if (!form) return;
 
   const telefonAlan = form.querySelector('#pf-telefon');
+  const tur = form.querySelector('#pf-tur');
+  window.secimKur?.(tur);
   const durum = kabuk.querySelector('[data-profil-durum]');
   const btn = form.querySelector('.kaydet-btn');
 
@@ -1395,7 +1352,8 @@ function profilFormunuKur(user) {
     form.querySelector('#pf-ad').value = veri.ad || '';
     form.querySelector('#pf-soyad').value = veri.soyad || '';
     telefonAlan.value = telefonBicimle(veri.telefon || '');
-    form.querySelector('#pf-tur').value = veri.ehliyetTuru || '';
+    tur.value = veri.ehliyetTuru || '';
+    tur.dispatchEvent(new Event('change'));
   }).catch(err => {
     console.error('Profil okunamadı:', err);
     durum.textContent = 'Bilgiler yüklenemedi.';
@@ -1571,6 +1529,7 @@ kullaniciDinle(async (user) => {
   if (window._anasayfaGoster) {
     const aktif = document.querySelector('[data-gorunum-icerik="anasayfa"]:not([hidden])');
     if (aktif) window._anasayfaGoster();
+    else window._sonPuanlariYukle?.(user);
   }
 
   // Profil dokümanı formdan ÖNCE hazırlanmalı: ilk girişte doküman henüz yokken

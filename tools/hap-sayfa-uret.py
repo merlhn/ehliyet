@@ -388,14 +388,12 @@ def generate_page(d, hap, onceki, sonraki, ders, satirlar):
 <meta name="twitter:image" content="{DOMAIN}/og-image.png">
 <meta name="twitter:image:alt" content="ehliyet.digital — Ehliyet sınavına hazırlık platformu">
 
-<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/css/fonts.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/css/fonts.css"></noscript>
+<link rel="preload" href="/assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   :root{{--fg:#08090a;--muted:#6a6f76;--line:#ececec;--bg:#fff}}
   *{{box-sizing:border-box}}
   html{{scroll-behavior:smooth}}
-  body{{margin:0;font-family:'Inter','Inter-fallback',-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  body{{margin:0;font-family:'Onest','Onest-fallback',sans-serif;
     color:var(--fg);background:#fff;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh;letter-spacing:-.011em;line-height:1.75}}
   a{{color:inherit}}
 
@@ -413,12 +411,12 @@ def generate_page(d, hap, onceki, sonraki, ders, satirlar):
   .breadcrumb a:hover{{color:var(--fg);text-decoration:underline;text-underline-offset:3px}}
   .breadcrumb .sep{{color:var(--muted);font-size:11px}}
 
-  .eyebrow{{font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}}
+  .eyebrow{{font-family:inherit;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}}
   h1{{font-size:clamp(22px,4vw,32px);font-weight:600;letter-spacing:-.025em;line-height:1.35;margin:0 0 28px}}
 
   .hap{{display:flex;gap:16px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#fff;font-size:15px;line-height:1.62;margin:0 0 24px}}
   .hap b{{font-weight:600}}
-  .hap-num{{font-family:'Geist Mono',monospace;font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:6px 9px;flex-shrink:0}}
+  .hap-num{{font-family:inherit;font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:6px 9px;flex-shrink:0}}
 
   .baglam{{font-size:15px;line-height:1.7;color:#444;margin:0 0 32px}}
   h2.bolum,.detay h2{{font-size:19px;font-weight:600;letter-spacing:-.02em;margin:30px 0 10px;line-height:1.3}}
@@ -454,7 +452,7 @@ def generate_page(d, hap, onceki, sonraki, ders, satirlar):
   .foot-hakkinda{{display:flex;flex-direction:column;align-items:flex-start;gap:16px}}
   .foot-hakkinda p{{margin:0;font-size:14px;color:var(--muted);line-height:1.55;max-width:270px}}
   .foot-col{{display:flex;flex-direction:column;gap:10px}}
-  .foot-label{{display:block;margin:0 0 4px;font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}}
+  .foot-label{{display:block;margin:0 0 4px;font-family:inherit;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}}
   .foot-col a{{color:var(--fg);font-size:14px;text-decoration:none}}
   .foot-col a:hover{{text-decoration:underline;text-underline-offset:3px}}
   @media(max-width:860px){{.foot-wrap{{grid-template-columns:1fr 1fr;gap:30px}}.foot-hakkinda{{grid-column:1/-1}}}}

@@ -328,14 +328,12 @@ def generate_page(q, slug, exam_num, prev_slug=None, next_slug=None):
 <meta name="twitter:image" content="{DOMAIN}/og-image.png">
 <meta name="twitter:image:alt" content="ehliyet.digital — Ehliyet sınavına hazırlık platformu">
 
-<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/css/fonts.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/css/fonts.css"></noscript>
+<link rel="preload" href="/assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   :root{{--fg:#08090a;--muted:#6a6f76;--line:#ececec;--bg:#fff}}
   *{{box-sizing:border-box}}
   html{{scroll-behavior:smooth}}
-  body{{margin:0;font-family:'Inter','Inter-fallback',-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  body{{margin:0;font-family:'Onest','Onest-fallback',sans-serif;
     color:var(--fg);background:#fff;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh;letter-spacing:-.011em;line-height:1.75}}
   a{{color:inherit}}
 
@@ -360,7 +358,7 @@ def generate_page(q, slug, exam_num, prev_slug=None, next_slug=None):
   .soru-medya img,.soru-medya video{{display:block;max-width:100%;height:auto;max-height:520px;border:1px solid var(--line);border-radius:12px;background:#fafafa}}
   .soru-medya figcaption{{margin-top:8px;font-size:13.5px;color:var(--muted);line-height:1.5}}
   .sopt{{font-size:15px;line-height:1.55;color:#444;padding:6px 10px;border-radius:8px;transition:.12s}}
-  .sopt .sl{{font-family:'Geist Mono',monospace;color:var(--muted);margin-right:6px}}
+  .sopt .sl{{font-family:inherit;color:var(--muted);margin-right:6px}}
   .sopt.correct{{background:#effaf3;color:#0a7f3f;font-weight:500}}
   .sopt.correct .sl{{color:#0a7f3f}}
 
@@ -390,7 +388,7 @@ def generate_page(q, slug, exam_num, prev_slug=None, next_slug=None):
   .foot-hakkinda{{display:flex;flex-direction:column;align-items:flex-start;gap:16px}}
   .foot-hakkinda p{{margin:0;font-size:14px;color:var(--muted);line-height:1.55;max-width:270px}}
   .foot-col{{display:flex;flex-direction:column;gap:10px}}
-  .foot-label{{display:block;margin:0 0 4px;font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}}
+  .foot-label{{display:block;margin:0 0 4px;font-family:inherit;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}}
   .foot-col a{{color:var(--fg);font-size:14px;text-decoration:none}}
   .foot-col a:hover{{text-decoration:underline;text-underline-offset:3px}}
   @media(max-width:860px){{.foot-wrap{{grid-template-columns:1fr 1fr;gap:30px}}.foot-hakkinda{{grid-column:1/-1}}}}
@@ -449,7 +447,7 @@ def generate_page(q, slug, exam_num, prev_slug=None, next_slug=None):
       <p>Bu soru <b>{esc(section)}</b> konusuna aittir.
         <a href="{section_url}">{esc(section)} ders notlarına git &rarr;</a></p>
       <p><a href="{topic_url}">Tüm {esc(section)} soruları &rarr;</a></p>
-      <p class="deneme-cta"><a href="/deneme-sinavi/#basla">Gerçek sınav formatında kendini dene: 50 soruluk ücretsiz deneme sınavına başla &rarr;</a></p>
+      <p class="deneme-cta"><a href="/deneme-sinavi/#basla">Sınavda benzerleri çıkınca hazır ol: ücretsiz deneme sınavını çöz &rarr;</a></p>
     </div>
 
     <nav class="soru-nav" aria-label="Önceki / sonraki soru">

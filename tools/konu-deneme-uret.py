@@ -20,7 +20,7 @@ def degistir(metin, eski, yeni, adet=1):
 
 html = degistir(html, '<title>MTSK E-Sınav Denemesi — Sınav 1</title>', '<title>Konu Denemesi — ehliyet.digital</title>')
 html = degistir(html, '<div class="h-title">Sınav 1</div>', '<div class="h-title"></div>')
-html = degistir(html, ": '/panel/'\">‹ Çıkış</button>", ": '/panel/?g=sinavlar'\">‹ Çıkış</button>")
+html = html.replace("window.sinavdanCik ? sinavdanCik('/panel/') : location.href='/panel/'", "window.sinavdanCik ? sinavdanCik('/panel/?g=sinavlar') : location.href='/panel/?g=sinavlar'")
 
 # Soru dosyaları sırayla yüklenir; her biri window.QUESTIONS'ı ezdiği için arada toplanır.
 yukle = ''.join(
@@ -68,7 +68,6 @@ j = html.index('</p>\n', i) + len('</p>\n')
 html = html[:i] + html[j:]
 
 
-html = degistir(html, "  location.href='index.html';\n", "  location.href='/panel/?g=sinavlar';\n")
 html = degistir(html, "\nwindow.surenYukle?.() || window.sinavBasla?.();\nstartTimer();\nrender();\n", "\nif (KONU) { window.surenYukle?.() || window.sinavBasla?.(); startTimer(); render(); }\n")
 
 # "Tekrar Başla" yeni sorular getirir: sayfa yeniden yüklenir.

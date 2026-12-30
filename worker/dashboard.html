@@ -6,9 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Dashboard | ehliyet.digital</title>
 <style>
-:root{--ink:#08090a;--ink2:#52514e;--mut:#6f6e69;--cizgi:#e6e5e1;--zemin:#f6f6f4;--kart:#fcfcfb;--mavi:#2a78d6}
+@font-face{font-family:Onest;font-weight:100 900;font-display:swap;src:url(/assets/fonts/onest.woff2) format('woff2')}
+:root{--ink:#1c1d20;--ink2:#555d69;--mut:#69727f;--cizgi:#e9ecf0;--zemin:#fafafb;--kart:#fff;--mavi:#2a78d6}
 *{box-sizing:border-box}
-body{margin:0;background:var(--zemin);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:var(--zemin);color:var(--ink);font:15px/1.5 Onest,sans-serif}
 [hidden]{display:none!important}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,summary:focus-visible{outline:2px solid var(--mavi);outline-offset:2px}
@@ -44,26 +45,41 @@ h2{margin:0;font-size:16px}
 .ipucu{position:absolute;top:0;pointer-events:none;background:#fff;border:1px solid var(--cizgi);border-radius:8px;padding:7px 10px;font-size:12.5px;line-height:1.5;white-space:nowrap;box-shadow:0 4px 14px #0001}
 .ikili{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.ikili .grafik{margin-top:0;min-width:0}
 .dagilim{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:12px 32px}.dagilim .alan{height:340px}
-.ist{margin:0;align-self:center}.ist div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--cizgi);font-size:14px}.ist div:last-child{border:0}.kutu .ist dt{font-size:14px}.kutu .ist dd{margin:0;font-size:14px;letter-spacing:0;line-height:inherit;font-variant-numeric:tabular-nums}
+.ist{margin:0;align-self:center}.ist div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--cizgi);font-size:14px}.ist div:last-child{border:0}.kutu .ist dt{font-size:14px}.kutu .ist dd{margin:0;font-size:14px;letter-spacing:0;line-height:inherit}
 .alan .deger{fill:var(--ink);font-weight:600}
 .deneme td:nth-child(2){width:34%}.cub{display:flex;align-items:center;gap:10px}.cub i{height:14px;border-radius:4px;background:var(--mavi);min-width:0}.cub b{font-weight:600}
 .deneme th:nth-child(2),.deneme td:nth-child(2){text-align:left}.deneme td{white-space:nowrap}
 .isi{border-collapse:separate;border-spacing:3px}.isi th,.isi td{border:0;padding:8px 6px;text-align:center;white-space:nowrap;border-radius:6px}.isi th:first-child,.isi td:first-child{text-align:left;padding-left:2px}.isi td:nth-child(2){color:var(--ink2)}.isi .suruyor{outline:1.5px dashed #8a8984;outline-offset:-2px}.isi .yok{color:#a5a39c}
 summary{cursor:pointer;font-weight:600}
 .kaydir{overflow:auto;max-height:420px;margin-top:10px}
-table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--cizgi)}
 th{position:sticky;top:0;background:var(--kart);font-weight:600;color:var(--ink2)}
 th:first-child,td:first-child{text-align:left}
 #giris{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:20px}
 #giris button{border:0;border-radius:12px;background:var(--ink);color:#fff;padding:12px 24px}
 #giris p{margin:0;max-width:340px;color:var(--ink2)}
-.gosterge{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0;padding:0;list-style:none;font-size:13px;color:var(--ink2)}.gosterge li{display:flex;align-items:center;gap:6px}.gosterge b{color:var(--ink);font-variant-numeric:tabular-nums}.gosterge i{width:11px;height:11px;border-radius:3px;flex:none}.gosterge i.cizgi{width:16px;height:2px;border-radius:0}
-.huni{list-style:none;margin:14px 0 0;padding:0}.huni li{display:grid;grid-template-columns:190px minmax(0,1fr) 116px;align-items:center;gap:4px 16px}.huni .ad{font-size:14px}.huni .yol{height:34px;border-radius:6px;background:#efeeea}.huni .dolu{height:100%;border-radius:6px;background:var(--mavi)}.huni .say{font-variant-numeric:tabular-nums;font-size:14px;color:var(--ink2);text-align:right}.huni .say b{font-size:18px;color:var(--ink)}.huni .ara{padding:5px 0;font-size:13px;color:var(--ink2)}.huni .ara span{grid-column:2}.huni .ara b{color:var(--ink)}
+.gosterge{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0;padding:0;list-style:none;font-size:13px;color:var(--ink2)}.gosterge li{display:flex;align-items:center;gap:6px}.gosterge b{color:var(--ink)}.gosterge i{width:11px;height:11px;border-radius:3px;flex:none}.gosterge i.cizgi{width:16px;height:2px;border-radius:0}
+.huni{list-style:none;margin:14px 0 0;padding:0}.huni li{display:grid;grid-template-columns:190px minmax(0,1fr) 116px;align-items:center;gap:4px 16px}.huni .ad{font-size:14px}.huni .yol{height:34px;border-radius:6px;background:#f4f5f7}.huni .dolu{height:100%;border-radius:6px;background:var(--mavi)}.huni .say{;font-size:14px;color:var(--ink2);text-align:right}.huni .say b{font-size:18px;color:var(--ink)}.huni .ara{padding:5px 0;font-size:13px;color:var(--ink2)}.huni .ara span{grid-column:2}.huni .ara b{color:var(--ink)}
 .ikili .tam{grid-column:1/-1}
 @media(max-width:1180px){.kartlar,.kartlar.bes{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:860px){#pano{display:block}.yan{border-right:0;border-bottom:1px solid var(--cizgi);position:sticky;top:0;z-index:5}.yan>div{position:static;padding:8px 12px}.yan strong{display:none}.yan nav{display:flex;overflow-x:auto}.yan a{white-space:nowrap}}
 @media(max-width:700px){.cub i{display:none}.deneme th{white-space:nowrap}.deneme th,.deneme td{padding:7px 8px}main{padding:18px 16px 48px}.kartlar,.kartlar.bes{grid-template-columns:1fr 1fr}.ikili,.dagilim{grid-template-columns:minmax(0,1fr)}.huni li{grid-template-columns:minmax(0,1fr) auto}.huni .yol{grid-row:2;grid-column:1/-1;height:26px}.huni .ara span{grid-column:1/-1}.kutu dd{font-size:26px}h1{flex-basis:100%}header{gap:10px 8px}.secim button,.sade{padding:6px 10px;font-size:13.5px}}
+/* Sitenin ortak tasarım dili: üstte menü, gri zeminde beyaz panel (bkz. assets/css/tasarim.css). */
+#pano{display:block}
+.yan{position:sticky;top:0;z-index:5;border:0;background:var(--zemin)}
+.yan>div{position:static;display:flex;align-items:center;gap:16px;height:52px;padding:0 16px}
+.yan strong{padding:0;font-size:15px;font-weight:600}
+.yan nav{display:flex;gap:2px;overflow-x:auto}
+.yan a{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--mut);white-space:nowrap}
+.yan a:hover{background:#f4f5f7}.yan a[aria-current]{background:#eff1f4;font-weight:500}
+main{width:auto;max-width:none;margin:0 8px 8px;padding:32px max(20px,calc((100% - 1160px)/2)) 56px;background:#fff;border:1px solid var(--cizgi);border-radius:12px}
+h1{font-size:30px;font-weight:650;letter-spacing:-.03em}
+.secim{background:#f4f5f7;border-radius:9px}.secim button{padding:4px 12px;border-radius:7px;font-size:13.5px;font-weight:500}.secim [aria-pressed=true]{font-weight:500;box-shadow:0 0 0 1px var(--cizgi)}
+.sade{border-color:#cad0d9;border-radius:8px;padding:4px 12px;font-size:13.5px;font-weight:500}.sade:hover{background:var(--zemin)}
+.kutu{border-radius:10px}.kutu dd{font-size:28px}th{font-weight:500;color:var(--mut)}
+#giris button{background:#202123;border-radius:9px;font-weight:500}
+@media(max-width:700px){.yan>div{padding:0 8px}.yan strong{display:none}.yan a{height:40px}main{padding:22px 16px 40px}h1{font-size:24px}}
 </style>
 </head>
 <body>
@@ -251,7 +267,7 @@ function grafik(kap, gunler, seriler, cubuk, bosYazi, bicim = sayi, ek = () => '
   const sagMax = ustSinir(Math.max(1, ...degerler(sagSeri))), y2 = (v) => ust + H - v / sagMax * H;
   const max = ustSinir(Math.max(...dolu)), adim = W / gunler.length, x = (i) => sol + adim * (i + .5), y = (v) => ust + H - v / max * H;
   let s = '';
-  for (let i = 0; i <= 4; i++) { const v = max / 4 * i; s += `<line x1="${sol}" x2="${G - sag}" y1="${y(v)}" y2="${y(v)}" stroke="#e6e5e1"/><text x="${sol - 8}" y="${y(v) + 4}" text-anchor="end">${bicim(v)}</text>`; if (sagSeri.length) s += `<text x="${G - sag + 8}" y="${y(v) + 4}">${sagSeri[0].bicim(sagMax / 4 * i)}</text>`; }
+  for (let i = 0; i <= 4; i++) { const v = max / 4 * i; s += `<line x1="${sol}" x2="${G - sag}" y1="${y(v)}" y2="${y(v)}" stroke="#e9ecf0"/><text x="${sol - 8}" y="${y(v) + 4}" text-anchor="end">${bicim(v)}</text>`; if (sagSeri.length) s += `<text x="${G - sag + 8}" y="${y(v) + 4}">${sagSeri[0].bicim(sagMax / 4 * i)}</text>`; }
   const her = Math.max(1, Math.ceil(gunler.length / Math.max(2, Math.floor(W / 74))));
   gunler.forEach((g, i) => { if ((gunler.length - 1 - i) % her === 0) s += `<text x="${x(i)}" y="${Y - 5}" text-anchor="middle">${g.etiket ?? yaz(g.gun)}</text>`; });
   const yigin = gunler.map(() => 0), sutun = seriler.filter((r) => !r.cizgi);
@@ -360,7 +376,7 @@ function dagilimCiz() {
   const max = ustSinir(Math.max(...d.kutular)), adim = W / d.kutular.length, y = (v) => ust + H - v / max * H, yz = (v) => '%' + (v / d.n * 100).toLocaleString('tr-TR', { maximumFractionDigits: 1 });
   const ad = (i) => i === UST_KUTU ? `${i}+` : String(i);
   let s = '';
-  for (let i = 0; i <= 4; i++) { const v = max / 4 * i; s += `<line x1="${sol}" x2="${G - 4}" y1="${y(v)}" y2="${y(v)}" stroke="#e6e5e1"/><text x="${sol - 8}" y="${y(v) + 4}" text-anchor="end">${sayi(v)}</text>`; }
+  for (let i = 0; i <= 4; i++) { const v = max / 4 * i; s += `<line x1="${sol}" x2="${G - 4}" y1="${y(v)}" y2="${y(v)}" stroke="#e9ecf0"/><text x="${sol - 8}" y="${y(v) + 4}" text-anchor="end">${sayi(v)}</text>`; }
   d.kutular.forEach((v, i) => {
     const x = sol + adim * (i + .5), w = Math.min(44, adim - 4), h = v / max * H, k = Math.min(4, h), a = x - w / 2, t = y(v);
     if (v) s += `<path d="M${a} ${t + h}V${t + k}Q${a} ${t} ${a + k} ${t}H${a + w - k}Q${a + w} ${t} ${a + w} ${t + k}V${t + h}Z" fill="var(--mavi)"/>`;

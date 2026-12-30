@@ -42,7 +42,7 @@
     ort.setAttribute('aria-modal', 'true');
     ort.innerHTML = '<div class="ia-kutu"><h2>İlk denemen nasıl geçti?</h2><p>Yazdığın her yorumu okuyoruz ve siteyi buna göre geliştiriyoruz. Bir cümle bile yeter.</p>' +
       '<div class="ia-satir"><span class="ia-etiket">Bu deneme sınavı sana ne kadar faydalı oldu?</span><div class="ia-yildiz">' + yildiz + '</div></div>' +
-      '<div class="ia-satir"><label class="ia-etiket" for="iaYorum">Neyi beğendin, neyi değiştirelim?</label><textarea id="iaYorum" maxlength="1500" required aria-describedby="iaIpucu" placeholder="Örneğin: Sorular gerçek sınava benziyor mu? Zorlandığın ya da eksik bulduğun bir şey var mı?"></textarea><p class="ia-ipucu" id="iaIpucu" aria-live="polite"></p></div>' +
+      '<div class="ia-satir"><label class="ia-etiket" for="iaYorum">Neyi beğendin, neyi değiştirelim?</label><textarea id="iaYorum" maxlength="1500" required aria-describedby="iaIpucu" placeholder="Örneğin: Sorular gerçek sınava benziyor mu?"></textarea><p class="ia-ipucu" id="iaIpucu" aria-live="polite"></p></div>' +
       '<div class="ia-alt"><button type="button" class="ia-btn ia-ikincil" data-kapat>Şimdi değil</button><button type="button" class="ia-btn" data-gonder disabled>Gönder</button></div></div>';
     document.body.appendChild(ort);
     var gonder = ort.querySelector('[data-gonder]');

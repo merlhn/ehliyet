@@ -255,7 +255,7 @@ FOOTER_CSS_YENI = """  .foot-wrap{max-width:1100px;margin:0 auto;padding:44px 28
   .foot-hakkinda{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
   .foot-hakkinda p{margin:0;font-size:14px;color:var(--muted);line-height:1.55;max-width:270px}
   .foot-col{display:flex;flex-direction:column;gap:10px}
-  .foot-col h4{margin:0 0 4px;font-family:'Geist Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .foot-col h4{margin:0 0 4px;font-family:inherit;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
   .foot-col a{color:var(--fg);font-size:14px;text-decoration:none}
   .foot-col a:hover{text-decoration:underline;text-underline-offset:3px}
   @media(max-width:860px){.foot-wrap{grid-template-columns:1fr 1fr;gap:30px}.foot-hakkinda{grid-column:1/-1}}"""
@@ -307,7 +307,7 @@ FOOTER_HTML_YENI = """  <footer class="site-footer">
 ORTAK_CSS = """  :root{--fg:#08090a;--muted:#6a6f76;--line:#ececec;--bg:#fff}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:'Inter',-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  body{margin:0;font-family:'Onest','Onest-fallback',sans-serif;
     color:var(--fg);background:#fff;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh;letter-spacing:-.011em}
   a{color:inherit}
 
@@ -327,7 +327,7 @@ ORTAK_CSS = """  :root{--fg:#08090a;--muted:#6a6f76;--line:#ececec;--bg:#fff}
   .btn-lg{padding:13px 26px;font-size:15px}
 
   main{flex:1}
-  .eyebrow{font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+  .eyebrow{font-family:inherit;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
 
   /* Site footer */
   .site-footer{border-top:1px solid var(--line);background:#fafafa;margin-top:auto;padding:0}
@@ -389,9 +389,7 @@ def head(baslik, aciklama, yol, ekstra_css):
 <meta name="twitter:description" content="{aciklama}">
 <meta name="twitter:image" content="https://ehliyet.digital/og-image.png">
 
-<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/css/fonts.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/css/fonts.css"></noscript>
+<link rel="preload" href="/assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 {ORTAK_CSS}
 {ekstra_css}
@@ -426,16 +424,16 @@ LANDING_CSS = """
   .hero .tanitim{margin:0 auto;font-size:19px;line-height:1.55;color:#b7bcc3;max-width:620px}
   .hero .tanitim b{color:#fff;font-weight:600}
   .stats{display:flex;justify-content:center;align-items:baseline;gap:16px;flex-wrap:wrap;margin:32px 0 0}
-  .stat{font-family:'Geist Mono',monospace;font-size:13px;color:#8a9097;white-space:nowrap}
+  .stat{font-family:inherit;font-size:13px;color:#8a9097;white-space:nowrap}
   .stat b{font-size:20px;font-weight:500;color:#fff;margin-right:7px}
   .stat-ayrac{color:#3a3d42}
   .hero-cta{margin:30px 0 0;display:flex;flex-direction:column;align-items:center;gap:10px}
   .btn-acik{background:#fff;color:#08090a;border:1px solid #fff}
   .btn-acik:hover{background:#e6e8ea;border-color:#e6e8ea}
-  .hero-cta small{font-family:'Geist Mono',monospace;font-size:12px;color:#8a9097}
+  .hero-cta small{font-family:inherit;font-size:12px;color:#8a9097}
   .ornekler{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:48px 0 0;text-align:left}
   .ornek{background:#131417;border:1px solid #26282c;border-radius:14px;padding:18px 20px}
-  .ornek .kim{font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8a9097;margin:0 0 9px}
+  .ornek .kim{font-family:inherit;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8a9097;margin:0 0 9px}
   .ornek p{margin:0;font-size:14px;line-height:1.55;color:#e6e8ea}
 
   .section{max-width:1100px;margin:0 auto;padding:88px 28px}
@@ -448,7 +446,7 @@ LANDING_CSS = """
   .cat-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
   .cat-ico{width:44px;height:44px;flex-shrink:0;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--fg);background:#fafafa}
   .cat-card h3{margin:0;font-size:20px;font-weight:600;letter-spacing:-.02em}
-  .cat-count{font-family:'Geist Mono',monospace;font-size:12px;color:var(--muted);margin-top:2px}
+  .cat-count{font-family:inherit;font-size:12px;color:var(--muted);margin-top:2px}
   .cat-on{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:9px}
   .cat-on li{position:relative;padding-left:16px;font-size:14px;line-height:1.5;color:#3a3d42}
   .cat-on li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:2px;border-radius:2px;background:#d0d4da}
@@ -471,7 +469,7 @@ LANDING_CSS = """
   .tum h4{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:18px 0 8px}
   .tum ol{margin:0;padding-left:0;list-style:none}
   .tum li{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.6}
-  .tum li a.no{font-family:'Geist Mono',monospace;font-size:12px;color:var(--muted);text-decoration:none;flex-shrink:0;padding-top:3px;min-width:22px}
+  .tum li a.no{font-family:inherit;font-size:12px;color:var(--muted);text-decoration:none;flex-shrink:0;padding-top:3px;min-width:22px}
   .tum li a.no:hover{color:var(--fg)}
   .yazdir{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;color:var(--fg)}
   @media(max-width:640px){.tum{padding:0 20px 28px}}
@@ -528,17 +526,10 @@ def landing():
       <div class="hero-ic">
         <p class="eyebrow">Sınavdan önce son tekrar</p>
         <h1>Hap Bilgiler</h1>
-        <p class="tanitim">Uzun anlatım yok. Deneme sınavlarındaki soruları çözdüren <b>{toplam} bilgi</b>, dört ders altında tek tek damıtıldı — oku, aklında tut, sınavda uygula.</p>
-        <div class="stats">
-          <span class="stat"><b>{toplam}</b>hap bilgi</span>
-          <span class="stat-ayrac">·</span>
-          <span class="stat"><b>{len(DERSLER)}</b>ders</span>
-          <span class="stat-ayrac">·</span>
-          <span class="stat"><b>~15 dk</b>tekrar</span>
-        </div>
+        <p class="tanitim">Sınava girmeden 15 dakikada son tekrar. Soru çözdüren <b>{toplam} bilgi</b> burada: oku, aklında tut, salonda hatırla.</p>
         <div class="hero-cta">
           <a class="btn btn-acik btn-lg" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı Çöz →</a>
-          <small>Ücretsiz · 50 soru · 45 dakika</small>
+          <small>Öğrendiklerin aklında kaldı mı, hemen gör</small>
         </div>
         <div class="ornekler">
 {ornekler_html}
@@ -570,7 +561,7 @@ def landing():
     <section class="cta">
       <div class="cta-inner">
         <h2>Bilgileri sınavda test et</h2>
-        <p>Hap bilgileri okuduysan sıra denemede: gerçek e-sınav formatında 50 soruyla kendini ölç. Ücretsiz.</p>
+        <p>Hap bilgileri okuduysan sıra denemede. Gerçek sınav simülasyonunda ne kadarı aklında kalmış, ücretsiz gör.</p>
         <a class="btn btn-primary btn-lg" href="/deneme-sinavi/#basla">Deneme Sınavına Başla</a>
       </div>
     </section>
@@ -600,7 +591,7 @@ DERS_CSS = """
   .hap-list{display:flex;flex-direction:column;gap:12px}
   .hap{display:flex;gap:16px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#fff;font-size:15px;line-height:1.62}
   .hap b{font-weight:600}
-  .hap-num{font-family:'Geist Mono',monospace;font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:6px 9px;flex-shrink:0}
+  .hap-num{font-family:inherit;font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:6px 9px;flex-shrink:0}
   a.hap-num{text-decoration:none;transition:.12s}
   a.hap-num:hover{color:var(--fg);border-color:#c8c8c8;background:#fafafa}
   .hap-detay{margin-left:auto;align-self:center;flex-shrink:0;font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap}
@@ -654,7 +645,7 @@ def ders_sayfasi(d):
     <section class="cta">
       <div class="cta-inner">
         <h2>Bu bilgilerle kendini test et</h2>
-        <p>{d['ad']} soruları deneme sınavında seni bekliyor; girişsiz başlayabilirsin. Konuyu derinlemesine çalışmak istersen ders notları da hazır.</p>
+        <p>Öğrendiğini hemen dene, aklında kalsın. Takıldığın yer olursa ders notları yanında.</p>
         <div class="cta-actions">
           <a class="btn btn-primary btn-lg" href="/deneme-sinavi/#basla">Deneme Sınavını Çöz</a>
           <a class="btn btn-outline btn-lg" href="{d['ders_link']}">{d['ad']} Ders Notları</a>

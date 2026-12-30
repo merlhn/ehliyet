@@ -29,14 +29,12 @@
 <meta name="twitter:description" content="ehliyet.digital, ehliyet sınavına hazırlananlar için ücretsiz deneme sınavı ve ders notları sunan bağımsız bir platformdur.">
 <meta name="twitter:image" content="https://ehliyet.digital/og-image.png">
 <meta name="twitter:image:alt" content="ehliyet.digital — Ehliyet sınavına hazırlık platformu">
-<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/css/fonts.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/css/fonts.css"></noscript>
+<link rel="preload" href="/assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   :root{--fg:#08090a;--muted:#6a6f76;--line:#ececec;--bg:#fff}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:'Inter','Inter-fallback',-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  body{margin:0;font-family:'Onest','Onest-fallback',sans-serif;
     color:var(--fg);background:#fff;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh;letter-spacing:-.011em}
   a{color:inherit}
   header{display:flex;align-items:center;gap:26px;height:64px;padding:0 max(28px, calc((100% - 1100px) / 2));border-bottom:1px solid var(--line);
@@ -46,7 +44,7 @@
   .nav a:hover{color:var(--fg)}
   main{flex:1}
   .doc{max-width:760px;margin:0 auto;padding:72px 28px 96px}
-  .eyebrow{font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+  .eyebrow{font-family:inherit;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
   .doc h1{margin:0 0 18px;font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.03em;line-height:1.05}
   .lead{font-size:19px;color:var(--muted);line-height:1.6;margin:0 0 8px}
   .doc h2{margin:38px 0 12px;font-size:20px;font-weight:600;letter-spacing:-.02em}
@@ -181,6 +179,7 @@
 <!-- /schema.org -->
 <style id="footer-css">.site-footer{border-top:1px solid var(--line);background:#fafafa;margin-top:auto;padding:0}.ft{max-width:1100px;margin:0 auto;padding:36px 28px 24px;font-size:14px;line-height:1.45;color:var(--muted)}.ft a{color:var(--fg);text-decoration:none}.ft a:hover{text-decoration:underline;text-underline-offset:3px}.ft-ust{display:flex;align-items:center;gap:16px 24px;padding-bottom:28px}.ft-ust p{margin:4px 0 0}.ft-ust>div:first-child{margin-right:auto}.ft .ft-marka{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:600;letter-spacing:-.02em}.ft .ft-marka:hover{text-decoration:none}.ft-marka img{width:22px;height:22px;object-fit:contain;display:block}.ft-dugmeler{display:flex;gap:10px;flex-shrink:0}.ft .ft-dugme{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 15px;font-weight:500;white-space:nowrap}.ft .ft-dugme:hover{border-color:#c8c8c8;text-decoration:none}.ft-sutunlar{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:28px 24px;padding:28px 0;border-top:1px solid var(--line)}.ft-baslik{display:block;margin-bottom:6px;font-size:13px;font-weight:600;color:var(--muted)}.ft-sutun ul{list-style:none;margin:0;padding:0}.ft-sutun li{margin:0;padding:0}.ft-sutun a{display:inline-block;padding:4px 0}.ft-alt{display:flex;flex-wrap:wrap;gap:4px 22px;padding-top:18px;border-top:1px solid var(--line);font-size:13px}.ft-alt a{color:var(--muted);padding:4px 0}.ft-alt span{padding:4px 0}@media(min-width:861px){footer.site-footer{padding-bottom:0}}@media(max-width:860px){.ft{padding:30px 24px 16px}.ft-ust{flex-direction:column;align-items:flex-start;padding-bottom:24px}.ft-sutunlar{grid-template-columns:1fr 1fr;justify-content:stretch;padding:24px 0}.ft-sutun:last-child{grid-column:1/-1}.ft-sutun:last-child ul{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}}@media(max-width:400px){.ft-dugmeler{gap:8px}.ft .ft-dugme{padding:9px 12px;font-size:13.5px}}</style>
 <style id="ust-banner-css">.ust-banner{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:center;gap:12px;height:40px;padding:0 16px;box-sizing:border-box;flex-shrink:0;background:#08090a;color:#fff;font-size:11.9px;line-height:1.35;text-decoration:none;white-space:nowrap}.ust-banner:focus-visible{outline:2px solid #fff;outline-offset:-4px}.ust-banner:hover b{text-decoration:underline}.ust-banner-rozet{background:#16a34a;border-radius:999px;padding:2px 7px;font-size:9.8px;font-weight:600;letter-spacing:.02em}.ust-banner b{font-weight:600}html{scroll-padding-top:40px}@media(min-width:861px){header{top:40px}}@media(min-width:981px){body .toc{top:104px;max-height:calc(100vh - 104px)}}@media print{.ust-banner{display:none!important}}</style>
+<link rel="stylesheet" href="/assets/css/tasarim.css?v=d5d5fb86">
 </head>
 <body>
 <!-- ust-banner -->
@@ -188,13 +187,13 @@
 <!-- /ust-banner -->
 
   <header>
-    <a class="marka" href="/" aria-label="ehliyet.digital"><img src="/assets/img/marka/logo.png" alt="ehliyet.digital" width="26" height="26"></a>
+    <a class="marka" href="/" aria-label="ehliyet.digital"><img src="/assets/img/marka/logo.png" alt="ehliyet.digital" width="26" height="26"><span>ehliyet.digital</span></a>
     <nav class="nav" aria-label="Ana navigasyon">
-      <a href="/">Ana Sayfa</a>
-      <a href="/deneme-sinavi/">Deneme Sınavı</a>
-      <a href="/ehliyet-sinav-sorulari/">Soru Çöz</a>
-      <a href="/dersler/">Ders Notları</a>
-      <a href="/hap-bilgiler/">Hap Bilgiler</a>
+      <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Ana Sayfa</a>
+      <a href="/deneme-sinavi/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Deneme Sınavı<i>10</i></a>
+      <a href="/ehliyet-sinav-sorulari/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.2a2.9 2.9 0 0 1 5.6.9c0 1.9-2.8 2.5-2.8 2.5"/><path d="M12 16.6h.01"/></svg>Soru Çöz</a>
+      <a href="/dersler/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Ders Notları<i>50</i></a>
+      <a href="/hap-bilgiler/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Hap Bilgiler<i>80</i></a>
     </nav>
   </header>
 
@@ -211,10 +210,10 @@
       </div>
 
       <h2>Neler sunuyoruz?</h2>
-      <p>Gerçek MTSK e-sınav formatında <b>50 soruluk deneme sınavları</b>, anında sonuç ve her sorunun çözümlü cevabı. Ayrıca dört konu başlığında toplam <b>50 ders notu</b>:</p>
+      <p>Sınava hazır olup olmadığını gösteren <b>gerçek sınav simülasyonu</b> ve sınavda çıkana odaklı <b>50 ders notu</b>:</p>
       <ul>
         <li><b>İlk Yardım</b> — ilk müdahale, ABC, kanamalar, yaralanmalar ve temel yaşam desteği (12 ders)</li>
-        <li><b>Trafik ve Çevre</b> — işaretler, hız sınırları, geçiş hakkı ve kavşak kuralları (11 ders)</li>
+        <li><b>Trafik ve Çevre</b> — işaretler, hız sınırları, geçiş hakkı ve kavşak kuralları (18 ders)</li>
         <li><b>Araç Tekniği</b> — motor, fren, lastik, aydınlatma ve güvenlik sistemleri (15 ders)</li>
         <li><b>Trafik Adabı</b> — trafikte iletişim, temel değerler ve sorumluluk (5 ders)</li>
       </ul>
@@ -230,7 +229,7 @@
       <ul>
         <li><b>1. Ders notlarını oku</b> — 50 konunun her biri sade, anlaşılır bir dilde ve gerçek sınav sorularına yönelik hazırlandı. <a class="inline" href="/dersler/">Ders notlarına göz at →</a></li>
         <li><b>2. Hap bilgilerle tekrar et</b> — Her konunun özet bilgileri, sınavdan hemen önce hızlıca göz gezdirmen için ideal. <a class="inline" href="/hap-bilgiler/">Hap bilgilere göz at →</a></li>
-        <li><b>3. Deneme sınavıyla test et</b> — 50 soruluk tam deneme sınavları, gerçek e-sınav formatında. Süre tutulur, anında sonuç ve çözümlü cevaplar verilir. <a class="inline" href="/ehliyet-sinav-sorulari/">Soru çözmeye başla →</a></li>
+        <li><b>3. Deneme sınavıyla test et</b> — Gerçek sınav simülasyonunda nerede olduğunu gör, yanlışlarını sınavdan önce düzelt. <a class="inline" href="/ehliyet-sinav-sorulari/">Soru çözmeye başla →</a></li>
       </ul>
 
       <h2>İçerik kaynakları</h2>
@@ -247,9 +246,9 @@
       <p>ehliyet.digital, <b>Ömer İlhan</b> tarafından geliştirilmekte ve yönetilmektedir. Ders notları ve sınav soruları, MEB MTSK müfredatı ve resmî kaynaklar esas alınarak hazırlanır ve düzenli olarak güncellenir. İçerikle ilgili her türlü soru, düzeltme veya öneri için <a class="inline" href="/iletisim/">iletişim sayfasından</a> ulaşabilirsiniz.</p>
 
       <h2>Sıkça sorulan sorular</h2>
-      <p><b>Site tamamen ücretsiz mi?</b><br>Evet. Tüm ders notları, hap bilgiler ve deneme sınavları ücretsizdir. Reklam da yoktur. Deneme sınavına giriş yapmadan başlayabilirsin; sonucunu görmek ve kaydetmek için ücretsiz Google hesabınla giriş yaparsın.</p>
+      <p><b>Site tamamen ücretsiz mi?</b><br>Evet. Tüm ders notları, hap bilgiler ve deneme sınavları ücretsizdir. Reklam da yoktur. Deneme sınavına kayıt olmadan başlayabilirsin; sonucunu görmek için ücretsiz kaydolursun.</p>
       <p><b>Mobil cihazlarda çalışıyor mu?</b><br>Evet. Site tüm cihazlarda (telefon, tablet, bilgisayar) sorunsuz çalışacak şekilde tasarlandı.</p>
-      <p><b>Sorular gerçek sınavdan mı?</b><br>Sorular gerçek MTSK e-sınavlarında çıkmış sorulardan derlenerek hazırlanmıştır. Sınav formatı, süre ve puanlama sistemi birebir aynıdır.</p>
+      <p><b>Sorular gerçek sınavdan mı?</b><br>Sınav 1-4 gerçek MTSK e-sınavlarında çıkmış sorulardan derlendi. Sınav 5-10'daki soruları MEB müfredatına göre biz hazırladık. Süre ve puanlama hepsinde gerçek sınavla aynıdır.</p>
 
       <h2>Geri bildirim</h2>
       <p>İçerik sürekli geliştiriliyor. Eksik gördüğün, hatalı bulduğun ya da önerin olan bir şey varsa bize yazmaktan çekinme.</p>

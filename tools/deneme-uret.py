@@ -18,7 +18,7 @@ panel/sinav-1/index.html değiştiğinde tekrar çalıştırılır.
 import pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-kaynak = (ROOT / 'panel/sinav-1/index.html').read_text(encoding='utf-8')
+kaynak = (ROOT / 'panel/sinav-1/index.html').read_text(encoding='utf-8').replace('<body class="t-sinav">', '<body>')
 pillar = (ROOT / 'ehliyet-sinav-sorulari/index.html').read_text(encoding='utf-8')
 
 def kes(metin, bas, son, dahil=False):
@@ -41,7 +41,7 @@ sinav_css = degistir(sinav_css, "    header{height:auto;gap:8px 6px;padding:8px 
                                 "    .sinav-modal>header{height:auto;gap:8px 6px;padding:8px 12px}")
 # Sayfa geneli kurallar açılış sayfasının stilinden gelir.
 sinav_css = degistir(sinav_css,
-    "  body{margin:0;font-family:'Inter','Inter-fallback',-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fafafa;-webkit-font-smoothing:antialiased;letter-spacing:-.011em}\n", "")
+    "  body{margin:0;font-family:'Onest','Onest-fallback',sans-serif;color:var(--ink);background:#fafafa;-webkit-font-smoothing:antialiased;letter-spacing:-.011em}\n", "")
 sinav_css = degistir(sinav_css, "  *{box-sizing:border-box}\n", "")
 sinav_css = degistir(sinav_css, ".result h1{margin:0 0 6px;", ".result h2{margin:0 0 6px;")
 sinav_css = degistir(sinav_css, ".result h1{font-size:22px}", ".result h2{font-size:22px}")
@@ -73,7 +73,7 @@ acilis_css = """
   @media(max-width:900px){.sinav-grid{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:480px){.sinav-grid{grid-template-columns:1fr}}
   .sinav-kart{border:1px solid var(--line);border-radius:16px;padding:22px 20px;display:flex;flex-direction:column;gap:10px;background:#fff}
-  .sinav-kart .no{font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .sinav-kart .no{font-family:inherit;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
   .sinav-kart h3{margin:0;font-size:18px;font-weight:600;letter-spacing:-.02em}
   .sinav-kart p{margin:0 0 6px;font-size:13.5px;color:var(--muted);line-height:1.5;flex:1}
   .madde{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px 28px}
@@ -121,7 +121,6 @@ sinav_js = degistir(sinav_js, "const Q = window.QUESTIONS;", "let Q = [];")
 sinav_js = degistir(sinav_js, "<h1>Sınav Sonucu</h1>", "<h2>Sınav Sonucu</h2>")
 sinav_js = degistir(sinav_js, "let answers = new Array(Q.length).fill(null); // seçilen index veya null",
                               "let answers = []; // seçilen index veya null")
-sinav_js = degistir(sinav_js, "  location.href='index.html';\n", "  kapat();\n")
 # Girişsiz bitirilen sınavın sonucu (puan + inceleme modu) giriş yapılana kadar gizli.
 sinav_js = degistir(sinav_js, "let finished = false;",
                               "let finished = false;\nlet sonucKilitli = false; // girişsiz bitirildiyse sonuç girişe kadar gizli\nlet kaydedildi = false;\nlet sureDoldu = false;")
@@ -312,7 +311,7 @@ async function sinaviBaslat(){
   const btn = document.querySelector('[data-sinav]');
   btn.disabled = true; btn.textContent = 'Yükleniyor…';
   try { Q = await sinavYukle(); }
-  catch (e) { btn.disabled = false; btn.textContent = 'Deneme Sınavına Başla'; alert('Sınav yüklenemedi, lütfen tekrar dene.'); return; }
+  catch (e) { btn.disabled = false; btn.textContent = 'Deneme Sınavına Başla'; window.onaySor?.({ baslik: 'Sınav açılamadı', metin: 'Bağlantını kontrol edip tekrar dene.', onay: 'Tamam' }); return; }
   btn.disabled = false; btn.textContent = 'Deneme Sınavına Başla';
   kaydedildi = false; bekleyenSil();
   answers = new Array(Q.length).fill(null);
@@ -338,8 +337,8 @@ function kapat(){
   document.body.style.overflow = '';
   history.replaceState(null, '', location.pathname);
 }
-function cikisIste(){
-  if (window.SINAV_DEVAM_EDIYOR && !finished && !confirm('Sınavdan çıkmak istiyor musun? Cevapların 24 saat saklanır, kaldığın yerden devam edebilirsin.')) return;
+async function cikisIste(){
+  if (window.sinavdanCikOnay && !await sinavdanCikOnay()) return;
   if (window.__girisVar) { location.href = '/panel/'; return; } // giriş yapmış kullanıcı ürünün içine
   kapat();
 }
@@ -387,7 +386,7 @@ window.addEventListener('hashchange', () => { if (location.hash === '#basla' && 
 sinav_govde = kes(kaynak, '<body>\n', '\n<script src="/assets/js/questions-1.js"></script>')
 sinav_govde = degistir(sinav_govde, '<div class="sinav-overlay">', '<div class="sinav-overlay" id="sinavOverlay" role="dialog" aria-modal="true" aria-label="Deneme sınavı">')
 sinav_govde = degistir(sinav_govde,
-    """  <button class="exit-btn" onclick="location.href=(window.SINAV_DEVAM_EDIYOR && !confirm('Sınavdan çıkmak istiyor musun? Cevapların 24 saat saklanır, kaldığın yerden devam edebilirsin.')) ? location.href : '/panel/'">‹ Çıkış</button>""",
+    """  <button class="exit-btn" onclick="window.sinavdanCik ? sinavdanCik('/panel/') : location.href='/panel/'">‹ Çıkış</button>""",
     """  <button class="exit-btn" type="button" onclick="cikisIste()">‹ Çıkış</button>""")
 # Sonuç ekranında (giriş yapılmış) sağ üstte siteye ve panele dönüş; "Tekrar Başla" alttaki satırda kalır.
 sinav_govde = degistir(sinav_govde, '    <button class="finish-btn" id="finishBtn">Sınavı Bitir</button>\n',
@@ -403,8 +402,8 @@ ga = kes(pillar, "<!-- Google tag (gtag.js) — sayfa yüklendikten sonra yükle
 ga = "<!-- Google tag (gtag.js) — sayfa yüklendikten sonra yüklenir -->" + ga
 
 TITLE = "Ehliyet Deneme Sınavı Çöz 2026-2027: Ücretsiz 50 Soru"
-DESC = ("Ücretsiz ehliyet deneme sınavı: MEB e-sınav formatında 50 soru, 45 dakika. Girişsiz başla;"
-        " puanın ve çözümlü cevaplar ücretsiz üyelikle açılır.")
+DESC = ("Ücretsiz ehliyet deneme sınavı: gerçek sınavın simülasyonunu kayıt olmadan çöz,"
+        " hangi konuda eksiğin olduğunu sınavdan önce öğren.")
 assert len(DESC) <= 155, len(DESC)
 
 html = f"""<!DOCTYPE html>
@@ -436,9 +435,7 @@ html = f"""<!DOCTYPE html>
 <meta name="twitter:description" content="{DESC}">
 <meta name="twitter:image" content="https://ehliyet.digital/og-image.png">
 <meta name="twitter:image:alt" content="ehliyet.digital — Ehliyet deneme sınavı">
-<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/css/fonts.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/css/fonts.css"></noscript>
+<link rel="preload" href="/assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" type="application/rss+xml" title="ehliyet.digital RSS" href="/feed.xml">
 <style>{site_css}{acilis_css}
   /* ---- Sınav motoru (panel/sinav-1 ile ortak) ---- */{sinav_css}</style>
@@ -450,53 +447,47 @@ html = f"""<!DOCTYPE html>
         <a href="/">Ana Sayfa</a> <span class="sep">›</span> <a href="/ehliyet-sinav-sorulari/">Ehliyet Sınav Soruları</a> <span class="sep">›</span> <span>Deneme Sınavı</span>
       </nav>
       <h1>Ehliyet Deneme Sınavı</h1>
-      <p>MEB e-sınavıyla birebir aynı formatta ücretsiz deneme: <b>50 soru, 45 dakika</b>, dört bölüm. Giriş yapmadan hemen başla, süre tutulur. Sınav bitince ücretsiz üye ol; puanını ve her sorunun doğru cevabını gör. Sorular gerçek ehliyet sınavında çıkmış sorulardan derlendi.</p>
+      <p>Gerçek sınavı sınavdan önce yaşa. Hazır mısın, hangi konuda eksiğin var, bugün öğren. Bu denemedeki sorular gerçek ehliyet sınavında çıkmış sorulardan derlendi.</p>
       <div class="hero-actions">
         <button class="btn btn-primary btn-lg" type="button" data-sinav="1">Deneme Sınavına Başla</button>
         <a class="btn btn-outline btn-lg" href="#diger-denemeler">Diğer denemeler</a>
-      </div>
-      <div class="ozet" aria-label="Sınav özeti">
-        <div><b>50</b><span>soru</span></div>
-        <div><b>45</b><span>dakika</span></div>
-        <div><b>70</b><span>geçme puanı</span></div>
-        <div><b>4</b><span>bölüm</span></div>
       </div>
     </div>
 
     <div class="icerik">
       <section class="blok" id="diger-denemeler">
         <h2>Daha fazla deneme</h2>
-        <p>Bu sayfadaki deneme herkese açık. Dokuz tam deneme daha ve konu bazlı denemeler panelde; hepsi ücretsiz, Google ile ya da e-postana gelen kodla giriş yapman yeterli. Panelde sonuçların kaydedilir, puan gelişimini ve eksik konularını görürsün.</p>
+        <p>Çözdükçe puanının yükseldiğini gör. Ücretsiz kaydol, dokuz deneme ve konu denemeleriyle eksiklerini birer birer kapat.</p>
         <div class="sinav-grid">
-          <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 2</h3><p>Görselli trafik işareti ve kavşak soruları ağırlıklı.</p><a class="btn btn-outline" href="/panel/sinav-2/kilavuz/" data-panel="/panel/sinav-2/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
-          <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 3</h3><p>İlk yardım ve araç tekniği çeldiricileri yoğun.</p><a class="btn btn-outline" href="/panel/sinav-3/kilavuz/" data-panel="/panel/sinav-3/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
-          <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 4</h3><p>Video ve görsel sorularıyla en güncel e-sınav formatı.</p><a class="btn btn-outline" href="/panel/sinav-4/kilavuz/" data-panel="/panel/sinav-4/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
-          <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 5</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-5/kilavuz/" data-panel="/panel/sinav-5/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
-          <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 6</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-6/kilavuz/" data-panel="/panel/sinav-6/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
-          <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 7</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-7/kilavuz/" data-panel="/panel/sinav-7/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
-          <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 8</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-8/kilavuz/" data-panel="/panel/sinav-8/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
-          <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 9</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-9/kilavuz/" data-panel="/panel/sinav-9/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
-          <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 10</h3><p>Tüm konulardan 50 soru; her sorunun açıklaması sonuç ekranında.</p><a class="btn btn-outline" href="/panel/sinav-10/kilavuz/" data-panel="/panel/sinav-10/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
-          <div class="sinav-kart"><span class="no">Konu bazlı</span><h3>Konu denemeleri</h3><p>İlk Yardım, Trafik ve Çevre, Araç Tekniği, Trafik Adabı: seçtiğin konudan 50 soru tek denemede.</p><a class="btn btn-outline" href="/panel/?g=sinavlar" data-panel="/panel/?g=sinavlar" rel="nofollow">Çözmek için giriş yap!</a></div>
+          <div class="sinav-kart"><h3>Sınav 2</h3><p>Trafik işaretlerini ve kavşakları görünce tereddüt etme.</p><a class="btn btn-outline" href="/panel/sinav-2/kilavuz/" data-panel="/panel/sinav-2/kilavuz/" rel="nofollow">Ücretsiz çöz</a></div>
+          <div class="sinav-kart"><h3>Sınav 3</h3><p>İlk yardım ve araç tekniğinde kafa karıştıran şıklara hazırlan.</p><a class="btn btn-outline" href="/panel/sinav-3/kilavuz/" data-panel="/panel/sinav-3/kilavuz/" rel="nofollow">Ücretsiz çöz</a></div>
+          <div class="sinav-kart"><h3>Sınav 4</h3><p>Görselli ve videolu sorulara şimdiden alış.</p><a class="btn btn-outline" href="/panel/sinav-4/kilavuz/" data-panel="/panel/sinav-4/kilavuz/" rel="nofollow">Ücretsiz çöz</a></div>
+          <div class="sinav-kart"><h3>Sınav 5</h3><p>Hız sınırları ve takip mesafesinde puan kaçırma.</p><a class="btn btn-outline" href="/panel/sinav-5/kilavuz/" data-panel="/panel/sinav-5/kilavuz/" rel="nofollow">Ücretsiz çöz</a></div>
+          <div class="sinav-kart"><h3>Sınav 6</h3><p>Geçiş üstünlüğünü ve otoyol kurallarını pekiştir.</p><a class="btn btn-outline" href="/panel/sinav-6/kilavuz/" data-panel="/panel/sinav-6/kilavuz/" rel="nofollow">Ücretsiz çöz</a></div>
+          <div class="sinav-kart"><h3>Sınav 7</h3><p>Levhaları ve fren mesafesini karıştırmadığından emin ol.</p><a class="btn btn-outline" href="/panel/sinav-7/kilavuz/" data-panel="/panel/sinav-7/kilavuz/" rel="nofollow">Ücretsiz çöz</a></div>
+          <div class="sinav-kart"><h3>Sınav 8</h3><p>Dar yolda kim geçer, tünelde ne yapılır? Kendini sına.</p><a class="btn btn-outline" href="/panel/sinav-8/kilavuz/" data-panel="/panel/sinav-8/kilavuz/" rel="nofollow">Ücretsiz çöz</a></div>
+          <div class="sinav-kart"><h3>Sınav 9</h3><p>Alkol sınırı ve sürüş süreleri aklında mı, gör.</p><a class="btn btn-outline" href="/panel/sinav-9/kilavuz/" data-panel="/panel/sinav-9/kilavuz/" rel="nofollow">Ücretsiz çöz</a></div>
+          <div class="sinav-kart"><h3>Sınav 10</h3><p>Sis, bisikletli güvenliği ve direksiyon sorularında rahatla.</p><a class="btn btn-outline" href="/panel/sinav-10/kilavuz/" data-panel="/panel/sinav-10/kilavuz/" rel="nofollow">Ücretsiz çöz</a></div>
+          <div class="sinav-kart"><h3>Konu denemeleri</h3><p>En zorlandığın konuyu seç, yalnız ona çalış.</p><a class="btn btn-outline" href="/panel/?g=sinavlar" data-panel="/panel/?g=sinavlar" rel="nofollow">Ücretsiz çöz</a></div>
         </div>
       </section>
 
       <section class="blok">
-        <h2>Deneme sınavı nasıl çalışır?</h2>
-        <p>Arayüz, süre ve puanlama gerçek e-sınavla aynı. Sınav sırasında sorular arasında ileri geri gidebilir, soru haritasından istediğin soruya atlayabilirsin.</p>
+        <h2>Deneme sınavı sana ne kazandırır?</h2>
+        <p>Sınav ekranını önceden tanı, salonda yalnız sorulara odaklan.</p>
         <ul class="madde">
-          <li><b>Girişsiz başla.</b> Sayfayı aç, sınava başla. Sınav bitince sonucunu görmek için Google ile ya da e-postana gelen kodla ücretsiz giriş yaparsın; sonucun hesabına kaydedilir.</li>
-          <li><b>50 soru, 45 dakika.</b> Süre dolunca sınav otomatik biter, işaretlediklerin puanlanır.</li>
-          <li><b>Puanlama gerçek sınav gibi.</b> Her doğru 2 puan, yanlış doğruyu götürmez. Geçmek için 70 puan, yani en az 35 doğru.</li>
-          <li><b>Ayrıntılı sonuç.</b> Puan, doğru, yanlış ve boş sayısı; konu bazlı performans grafiği.</li>
-          <li><b>Çözümlü inceleme.</b> Sınav bitince her sorunun doğru cevabı ve senin işaretin yan yana gösterilir.</li>
-          <li><b>Ücretsiz ve reklamsız.</b> Ücret veya reklam yok; üyelik de ücretsiz.</li>
+          <li><b>Kayıt olmadan başla.</b> Hemen dene; bitirince ücretsiz kaydol, nerede olduğunu gör.</li>
+          <li><b>Gerçek sınav simülasyonu.</b> Süre baskısına şimdiden alış, sınav günü şaşırma.</li>
+          <li><b>Bugün girsen geçer miydin?</b> Cevabını sınav gününü beklemeden al.</li>
+          <li><b>Neye çalışacağını bil.</b> Seni en çok zorlayan konuyu gör, vaktini oraya ayır.</li>
+          <li><b>Yanlışını sınavdan önce düzelt.</b> Doğrusunu öğren, aynı soruda bir daha takılma.</li>
+          <li><b>Ücretsiz ve reklamsız.</b> Cebinden para çıkmadan, dikkatin dağılmadan hazırlan.</li>
         </ul>
       </section>
 
       <section class="blok">
         <h2>Gerçek ehliyet sınavıyla aynı soru dağılımı</h2>
-        <p>MEB e-sınavında 50 soru dört bölümden gelir. Denemelerdeki dağılım da aynıdır, böylece hangi bölümde eksiğin olduğunu gerçek sınavdaki ağırlığıyla görürsün.</p>
+        <p>Sınavda hangi dersten kaç soru çıkıyorsa denemede de o kadar çıkar. Aldığın puan, gerçek sınavda ne yapacağını gösterir.</p>
         <div class="dagilim">
           <div><b>12</b><span>İlk Yardım</span></div>
           <div><b>23</b><span>Trafik ve Çevre</span></div>
@@ -507,9 +498,9 @@ html = f"""<!DOCTYPE html>
 
       <section class="blok sss">
         <h2>Sık sorulan sorular</h2>
-        <details><summary>Deneme sınavı ücretsiz mi?</summary><p>Evet. Bu sayfadaki denemeye girişsiz başlarsın; sonucu görmek için ücretsiz üye olman yeterli. Sınav 2, 3, 4 ve konu denemeleri de ücretsiz, panelde. Reklam yok.</p></details>
-        <details><summary>Giriş yapmam gerekiyor mu?</summary><p>Sınava başlamak için hayır. Sınav bitince puanını ve çözümleri görmek için Google ile ya da e-postana gelen kodla ücretsiz giriş yaparsın; sonucun hesabına kaydedilir ve panelde puan gelişimini, konu bazlı eksiklerini takip edersin. Diğer denemeler de panelde.</p></details>
-        <details><summary>Sorular gerçek sınavdan mı?</summary><p>Sorular MEB MTSK e-sınavında çıkmış sorulardan derlendi. Dört denemede toplam 200 soru var. Aynı soruları tek tek cevaplarıyla incelemek için <a href="/ehliyet-sinav-sorulari/">ehliyet sınav soruları</a> sayfasına bakabilirsin.</p></details>
+        <details><summary>Deneme sınavı ücretsiz mi?</summary><p>Evet. On denemenin hepsi ve konu denemeleri ücretsiz. Reklam da yok.</p></details>
+        <details><summary>Kayıt olmam gerekiyor mu?</summary><p>Başlamak için hayır. Puanını ve çözümleri görmek, diğer denemeleri çözmek için ücretsiz kaydolursun. Böylece hangi konuda ilerlediğini de takip edersin.</p></details>
+        <details><summary>Sorular gerçek sınavdan mı?</summary><p>İlk dört denemedeki 200 soru MEB MTSK e-sınavında çıkmış sorulardan derlendi. Sınav 5-10'daki soruları MEB müfredatına göre biz hazırladık. Çıkmış soruları tek tek cevaplarıyla incelemek için <a href="/ehliyet-sinav-sorulari/">ehliyet sınav soruları</a> sayfasına bakabilirsin.</p></details>
         <details><summary>Kaç doğru ile geçilir?</summary><p>Gerçek sınavda ve bu denemede 50 soruda en az 35 doğru gerekir. Her doğru 2 puandır, geçme notu 70'tir. Yanlış cevaplar doğruları götürmez, bu yüzden boş bırakmak yerine işaretlemek daha mantıklıdır.</p></details>
         <details><summary>Süre ne kadar?</summary><p>45 dakika, gerçek e-sınavla aynı. Süre dolduğunda sınav otomatik olarak biter ve o ana kadar işaretlediklerin puanlanır.</p></details>
         <details><summary>Sınav bitince ne görürüm?</summary><p>Puanını, doğru, yanlış ve boş sayılarını, bölüm bazlı başarı yüzdelerini ve her sorunun doğru cevabını görürsün. Yanlış yaptığın soruların konusunu <a href="/dersler/">ders notlarından</a> veya <a href="/hap-bilgiler/">hap bilgilerden</a> hızlıca tekrar edebilirsin.</p></details>
@@ -530,7 +521,7 @@ html = f"""<!DOCTYPE html>
     <section class="cta">
       <div class="cta-inner">
         <h2>Hazırsan başlayalım</h2>
-        <p>50 soru, 45 dakika. Girişsiz başla, sınav bitince ücretsiz üye olup sonucunu gör.</p>
+        <p>Sınava hazır mısın? Kayıt olmadan başla, bugün öğren.</p>
         <button class="btn btn-primary btn-lg" type="button" data-sinav="1">Deneme Sınavına Başla</button>
       </div>
     </section>

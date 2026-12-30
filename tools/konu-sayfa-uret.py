@@ -171,16 +171,16 @@ EK_CSS = """
   .hap-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
   @media(max-width:760px){.hap-liste{grid-template-columns:1fr}}
   .hap-liste li{border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 44px;position:relative;font-size:14px;line-height:1.55;color:#333}
-  .hap-liste li span.no{position:absolute;left:14px;top:12px;font-family:'Geist Mono',monospace;font-size:12px;color:var(--muted)}
+  .hap-liste li span.no{position:absolute;left:14px;top:12px;font-family:inherit;font-size:12px;color:var(--muted)}
   .hap-liste li a{color:inherit;text-decoration:none}
   .hap-liste li a:hover{text-decoration:underline;text-underline-offset:3px}
   .konu-sorular{list-style:none;margin:0;padding:0;columns:2;column-gap:32px}
   @media(max-width:760px){.konu-sorular{columns:1}}
   .konu-sorular li{font-size:14px;line-height:1.5;margin:0 0 10px;break-inside:avoid;padding-left:22px;position:relative}
-  .konu-sorular li::before{content:attr(data-no);position:absolute;left:0;top:1px;font-family:'Geist Mono',monospace;font-size:12px;color:var(--muted)}
+  .konu-sorular li::before{content:attr(data-no);position:absolute;left:0;top:1px;font-family:inherit;font-size:12px;color:var(--muted)}
   .konu-sorular a{color:var(--fg);text-decoration:none}
   .konu-sorular a:hover{text-decoration:underline;text-underline-offset:3px}
-  .konu-sorular .sinav{font-family:'Geist Mono',monospace;font-size:11px;color:var(--muted);margin-left:6px;white-space:nowrap}
+  .konu-sorular .sinav{font-family:inherit;font-size:11px;color:var(--muted);margin-left:6px;white-space:nowrap}
   .ders-liste{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
   .ders-liste a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13.5px;color:var(--fg);text-decoration:none}
   .ders-liste a:hover{border-color:#c8c8c8;background:#fafafa}
@@ -201,8 +201,8 @@ def sayfa(konu, liste, stil, header, footer, ga):
     n = len(liste)
     url = f"{BASE}/ehliyet-sinav-sorulari/{slug}/"
     title = f"Ehliyet {ad} Çıkmış Sorular ve Cevapları 2026-2027"
-    desc = (f"{ad} çıkmış sorular: {n} soru ve cevabı, girişsiz. Sınavda bu konudan {konu['sinavda']} soru gelir. "
-            f"Cevaplarıyla çöz, istersen PDF olarak kaydet.")
+    desc = (f"{ad} çıkmış sorular: sınavda benzeri gelebilecek {n} soru ve cevabı. "
+            f"Kayıt olmadan çöz, eksiğini gör, istersen PDF olarak kaydet.")
     assert len(desc) <= 165, (slug, len(desc))
 
     haplar = hap_bilgiler(slug)
@@ -248,9 +248,7 @@ def sayfa(konu, liste, stil, header, footer, ga):
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{BASE}/og-image.png">
 <meta name="twitter:image:alt" content="ehliyet.digital — {ad} sınav soruları">
-<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/css/fonts.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/assets/css/fonts.css"></noscript>
+<link rel="preload" href="/assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" type="application/rss+xml" title="ehliyet.digital RSS" href="/feed.xml">
 {stil.replace("</style>", EK_CSS + "</style>")}
 </head>
@@ -315,10 +313,10 @@ def sayfa(konu, liste, stil, header, footer, ga):
 
     <section class="cta">
       <div class="cta-inner">
-        <h2>Gerçek sınav formatında kendini dene</h2>
-        <p>50 soru, 45 dakika, dört bölüm; {ad} soruları da içinde. Girişsiz başla; sınav bitince ücretsiz üye olup puanını ve her sorunun cevabını görürsün.</p>
+        <h2>Gerçek sınava hazır mısın?</h2>
+        <p>{ad} tamamsa sıra bütün sınavda. Kayıt olmadan ücretsiz dene, nerede olduğunu gör.</p>
         <a class="btn btn-primary btn-lg" href="/deneme-sinavi/#basla">Deneme Sınavına Başla</a>
-        <p style="margin-top:14px"><a href="/panel/konu-denemesi/?k={slug}" data-korumali rel="nofollow" style="font-size:14px;color:var(--muted)">Sadece {ad} sorularından deneme: ücretsiz giriş yap, panelde çöz →</a></p>
+        <p style="margin-top:14px"><a href="/panel/konu-denemesi/?k={slug}" data-korumali rel="nofollow" style="font-size:14px;color:var(--muted)">Yalnız {ad} çalış, eksiğini kapat →</a></p>
       </div>
     </section>
   </main>
@@ -341,7 +339,7 @@ def pillar_listesi(tum):
     blok = [PILLAR_BAS,
             '    <section class="soru-grup" id="tum-sorular" style="max-width:1100px;margin:0 auto;padding:32px 28px">',
             '      <h2>Tüm Ehliyet Sınav Soruları</h2>',
-            f'      <p class="grup-desc">Dört denemedeki {toplam} sorunun tamamı, konuya göre. Her bağlantıda sorunun cevabı ve açıklaması var.</p>']
+            f'      <p class="grup-desc">MEB e-sınavında çıkmış {toplam} farklı soru, konuya göre. Takıldığını aç, cevabını ve nedenini öğren.</p>']
     for k in KONULAR:
         liste = tum.get(k["ad"], [])
         blok.append('      <details class="soru-liste" open>')

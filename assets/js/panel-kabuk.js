@@ -19,10 +19,9 @@ body{margin-left:var(--pk-yan)}
  * `window.SINAV_DEVAM_EDIYOR` true iken tıklamalar onay ister.
  */
 function cikisOnayi(e) {
-  if (!window.SINAV_DEVAM_EDIYOR) return;
-  if (!confirm('Sınavdan çıkmak istiyor musun? Cevapların 24 saat saklanır, kaldığın yerden devam edebilirsin.')) {
-    e.preventDefault();
-  }
+  if (!window.SINAV_DEVAM_EDIYOR || !window.sinavdanCik || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  window.sinavdanCik(e.currentTarget.href);
 }
 
 function menuyuKur() {

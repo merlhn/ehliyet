@@ -37,7 +37,7 @@ Her ders notu şu yapıda **ayrı bir index.html** olur (temiz URL için):
 
 ## Şablon
 Hazır HTML şablonu: `$ROOT/.claude/agents/ders-notu-template.html`
-Bu şablonda `{{...}}` yer tutucuları vardır. **CSS ve JS'e asla dokunma** — tüm ders sayfaları birebir aynı tasarımı (Linear dil, beyaz zemin, siyah yazı, Inter font) paylaşmak zorundadır. Sadece yer tutucuları doldur:
+Bu şablonda `{{...}}` yer tutucuları vardır. **CSS ve JS'e asla dokunma** — tüm ders sayfaları birebir aynı tasarımı (Linear dil, beyaz zemin, siyah yazı, Onest font) paylaşmak zorundadır. Sadece yer tutucuları doldur:
 
 - `{{COURSE}}` — dersin görünen adı (ör. `İlk Yardım`)
 - `{{KONU_NO}}` — konu numarası (ör. `8`)
