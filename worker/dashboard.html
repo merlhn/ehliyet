@@ -23,7 +23,7 @@ main{width:100%;max-width:1160px;margin:0 auto;padding:24px 24px 56px;min-width:
 .yan a:focus-visible{outline:2px solid var(--mavi);outline-offset:2px}
 header{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin-bottom:20px}
 h1{margin:0;font-size:22px;letter-spacing:-.02em;margin-right:auto}
-h2{margin:0;font-size:16px}
+h2{margin:0;font-size:16px}h3{margin:0;font-size:14px}
 .secim{display:flex;padding:3px;border-radius:10px;background:#e9e8e4}
 .secim button{border:0;background:none;padding:6px 14px;border-radius:8px;font-size:14px}
 .secim [aria-pressed=true]{background:#fff;font-weight:600;box-shadow:0 1px 2px #0002}
@@ -82,7 +82,7 @@ th:first-child,td:first-child{text-align:left}
     <section class="kutu grafik"><div class="bas"><h2>WAU</h2><p class="not">O günle biten son 7 günde en az bir kez login olan üye sayısı</p></div><div class="alan" id="gWau"></div></section>
     <section class="kutu grafik"><div class="bas"><h2>MAU</h2><p class="not">O günle biten son 30 günde en az bir kez login olan üye sayısı</p></div><div class="alan" id="gMau"></div></section>
     <section class="kutu grafik"><div class="bas"><h2>Sign up</h2><p class="not">O gün üye olan kişi sayısı, geldiği akışa göre</p></div><ul class="gosterge" id="uyeGosterge"></ul><div class="alan" id="gUye"></div></section>
-    <section class="kutu grafik tam"><div class="bas"><h2>Conversion rate (visit to sign up)</h2><p class="not" id="crNot">O gün üye olanların, o gün gelen ziyaretçilere oranı</p></div><ul class="gosterge"><li><i style="background:#9dc1ee"></i>Günlük</li><li><i class="cizgi" style="background:var(--ink)"></i>Son 7 gün ortalaması</li></ul><div class="alan" id="gCr"></div></section>
+    <section class="kutu grafik tam"><div class="bas"><h2>Conversion rate (visit to sign up)</h2><p class="not" id="crNot">O gün üye olanların, o gün gelen ziyaretçilere oranı</p></div><ul class="gosterge"><li><i style="background:#9dc1ee"></i>Günlük</li><li><i class="cizgi" style="background:var(--ink)"></i>Son 7 gün ortalaması</li></ul><div class="alan" id="gCr"></div><div class="bas" style="margin-top:20px"><h3>Günlük trafik</h3><p class="not">O gün gelen ziyaretçi sayısı. Aynı tarayıcı 30 günde bir kez sayılır, giriş yapmış üyeler sayılmaz</p></div><div class="alan" id="gTrafik"></div></section>
   </div>
   <details class="kutu grafik"><summary>Gün gün tablo</summary><div class="kaydir"><table><thead><tr><th>Gün</th><th>Ziyaretçi</th><th>Conversion</th><th>7 gün ort.</th><th>Sign up</th><th>Sonuç ekranı</th><th>Giriş penceresi</th><th>Login (DAU)</th><th>WAU</th><th>MAU</th><th>Deneme</th></tr></thead><tbody id="tablo"></tbody></table></div></details>
   </div>
@@ -312,7 +312,7 @@ function dagilimHesapla(adetler) {
   const yuzdelik = (p) => a[Math.max(0, Math.ceil(p * n) - 1)], enAz = (k) => a.filter((x) => x >= k).length;
   const sik = new Map(); a.forEach((x) => sik.set(x, (sik.get(x) || 0) + 1));
   return { n, t, ort, medyan: n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2, mod: [...sik].sort((x, y) => y[1] - x[1] || x[0] - y[0])[0][0],
-    ss: Math.sqrt(a.reduce((x, y) => x + (y - ort) ** 2, 0) / n), p90: yuzdelik(.9), max: a[n - 1], bir: enAz(1), iki: enAz(2),
+    ss: Math.sqrt(a.reduce((x, y) => x + (y - ort) ** 2, 0) / n), p90: yuzdelik(.9), max: a[n - 1], bir: enAz(1), iki: enAz(2), dort: enAz(4),
     kutular: Array.from({ length: UST_KUTU + 1 }, (_, i) => i < UST_KUTU ? sik.get(i) || 0 : enAz(UST_KUTU)) };
 }
 let adetler = null, denemeGun = null, denemeler = null;
@@ -405,7 +405,7 @@ function dagilimCiz() {
   kap.onpointerleave = () => { ip.hidden = true; };
   const o = (v) => v.toLocaleString('tr-TR', { maximumFractionDigits: 2 });
   $('ist').innerHTML = [['Üye', sayi(d.n)], ['Toplam deneme', sayi(d.t)], ['Ortalama', o(d.ort)], ['Medyan', o(d.medyan)], ['En sık görülen', sayi(d.mod)], ['Standart sapma', o(d.ss)],
-    ['Üyelerin %90\'ı en çok', sayi(d.p90)], ['En yüksek', sayi(d.max)], ['En az 1 deneme', `${sayi(d.bir)} (${yz(d.bir)})`], ['2 ve üzeri deneme', `${sayi(d.iki)} (${yz(d.iki)})`],
+    ['Üyelerin %90\'ı en çok', sayi(d.p90)], ['En yüksek', sayi(d.max)], ['En az 1 deneme', `${sayi(d.bir)} (${yz(d.bir)})`], ['2 ve üzeri deneme', `${sayi(d.iki)} (${yz(d.iki)})`], ['4 ve üzeri deneme', `${sayi(d.dort)} (${yz(d.dort)})`],
   ].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
 }
 async function dagilimYukle() {
@@ -433,6 +433,7 @@ function ciz() {
   $('crNot').textContent = 'O gün üye olanların, o gün gelen ziyaretçilere oranı' + (zt ? `. ${zg.length} günde ${sayi(zt)} ziyaretçi, ${sayi(ut)} üye: ${yuzde(ut / zt * 100)}` : '');
   grafik($('gCr'), g, [{ a: 'cr', ad: 'Günlük', r: '#9dc1ee' }, { a: 'cr7', ad: 'Son 7 gün ortalaması', r: 'var(--ink)', cizgi: true }], true, 'Ziyaret kaydı yayından sonraki gün başlar.', yuzde,
     (x) => x.ziyaret === null ? '' : `<br>${sayi(x.ziyaret)} ziyaretçi, ${sayi(x.uye)} üye`);
+  grafik($('gTrafik'), g, [{ a: 'ziyaret', ad: 'Ziyaretçi', r: 'var(--mavi)', cizgi: true }], false, 'Ziyaret kaydı yayından sonraki gün başlar.', sayi, (x) => x.ziyaret === null ? '' : `<br>${sayi(x.uye)} üye`);
   if (denemeGun) {
     denemeCiz(n);
     g.forEach((x) => { x.deneme = denemeGun.get(x.gun) || 0; });
