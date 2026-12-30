@@ -215,7 +215,7 @@ def sayfa(no, sorular, testler, kabuk, banner_css):
 
     <div class="icerik">
 {chr(10).join(bolum_html)}
-      <p class="grup-desc" style="margin-top:20px">Trafik işareti görsellerinin kaynağı ve lisansı: <a href="/trafik-isaretleri/">Trafik İşaretleri</a>.</p>
+      <p class="grup-desc" style="margin-top:20px">Trafik işareti çizimleri: Gigillo83 ve มองโกเลีย๔๔, <a href="https://commons.wikimedia.org/wiki/Category:SVG_road_signs_in_Turkey" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr" rel="license noopener">CC BY-SA 4.0</a>. Her levhanın kaynağı: <a href="/trafik-isaretleri/">Trafik İşaretleri</a>.</p>
     </div>
     <div class="test-skor" id="testSkor" role="status" hidden></div>
 
