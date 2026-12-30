@@ -53,11 +53,13 @@ export const MENU_CSS = `
   .pk-oge{padding:9px 10px;font-size:12.5px;min-height:40px;width:auto}
   .pk-profil{display:none}
 }
+@media(max-width:350px){html body .pk-oge{font-size:11px}}
 `;
 
 const IKON = {
   ev: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>',
   sinav: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+  grafik: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>',
   kitap: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
   simsek: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
   kart: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>',
@@ -68,7 +70,7 @@ const IKON = {
 /**
  * Menü markup'ını üretir.
  * @param {object} opt
- * @param {string} opt.aktif           seçili görünüm: anasayfa | sinavlar | odeme | ayarlar
+ * @param {string} opt.aktif           seçili görünüm: anasayfa | sinavlar | sonuclar | dersler | hapbilgiler | ayarlar
  * @param {boolean} opt.baglantiOlarak true ise öğeler <a> (sayfa değiştirir),
  *                                     false ise <button> (panelde görünüm değiştirir)
  */
@@ -88,6 +90,7 @@ export function menuHTML({ aktif = '', baglantiOlarak = true } = {}) {
     <nav class="pk-ust">
       ${oge('anasayfa', IKON.ev, 'Ana Sayfa')}
       ${oge('sinavlar', IKON.sinav, 'Deneme Sınavı', 10, 'Denemeler')}
+      ${oge('sonuclar', IKON.grafik, 'Sınav Sonuçları', 0, 'Sonuçlar')}
       ${oge('dersler', IKON.kitap, 'Ders Notları', 50, 'Dersler')}
       ${oge('hapbilgiler', IKON.simsek, 'Hap Bilgiler', 80, 'Hap Bilgi')}
     </nav>

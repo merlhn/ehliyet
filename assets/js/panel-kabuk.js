@@ -6,7 +6,7 @@
  * alınca ana iş parçacığını ~130ms bloklayıp kare düşmesine yol açıyordu.
  * Menü hemen kurulur, oturum kontrolü sonra yürür.
  */
-import { MENU_CSS, menuHTML } from './panel-menu.js';
+import { MENU_CSS, menuHTML } from './panel-menu.js?v=2';
 
 const TEMEL_CSS = `
 :root{--pk-yan:186px}

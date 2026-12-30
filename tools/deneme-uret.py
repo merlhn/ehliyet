@@ -115,7 +115,7 @@ acilis_css = """
 
 # ---------- JS ----------
 sinav_js = kes(kaynak, '<script src="/assets/js/questions-1.js"></script>\n<script src="/assets/js/sinav-kayit.js"></script>\n<script src="/assets/js/sonraki-adim.js?v=2"></script>\n<script>\n',
-                        '\n</script>\n  <script type="module" src="/assets/js/panel-kabuk.js"></script>')
+                        '\n</script>\n  <script type="module" src="/assets/js/panel-kabuk.js?v=2"></script>')
 sinav_js = degistir(sinav_js, "const Q = window.QUESTIONS;", "let Q = [];")
 # Sayfanın tek <h1>'i açılıştaki "Ehliyet Deneme Sınavı"; sonuç ekranı başlığı <h2> olur.
 sinav_js = degistir(sinav_js, "<h1>Sınav Sonucu</h1>", "<h2>Sınav Sonucu</h2>")

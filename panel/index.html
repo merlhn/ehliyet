@@ -236,7 +236,7 @@
   .sonuc-bar-fill.zayif{background:#b3261e}
 
   .oneri-baslik{margin:40px 0 14px;font-size:21px;font-weight:600;letter-spacing:-.025em;line-height:1.25}
-  .oneri-liste{display:flex;flex-direction:column;gap:10px}
+
   /* Yanlışlarım */
   .yanlis-not{margin:-6px 0 14px;font-size:13.5px;color:var(--muted)}
   .yanlis-liste{display:flex;flex-direction:column;gap:10px}
@@ -251,21 +251,6 @@
   .yk-sec{font-size:14px;padding:7px 10px;border-radius:8px;margin:0 0 6px;border:1px solid var(--line)}
   .yk-sec.dogru{border-color:#16a34a;background:#f0fdf4;font-weight:600}
   .yanlis-daha{margin-top:10px;font:inherit;font-size:13.5px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer}
-  .oneri-kart{display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;cursor:pointer;transition:.12s}
-  .oneri-kart:hover{border-color:#d4d4d4;background:#fafafa}
-  .oneri-ikon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
-  .oneri-ikon.zayif{background:#fdf1f1;color:#b3261e}
-  .oneri-ikon.orta{background:#fff7ed;color:#e8722a}
-  .oneri-body{flex:1;min-width:0}
-  .oneri-body b{display:block;font-size:14px;margin-bottom:2px}
-  .oneri-body span{font-size:12.5px;color:var(--muted)}
-  .oneri-ok{color:var(--muted);flex-shrink:0}
-  .oneri-grup{margin-bottom:6px}
-  .oneri-konular{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 0 52px}
-  .oneri-konu{font-size:12.5px;font-weight:500;color:var(--fg);background:#f5f5f5;padding:5px 12px;
-    border-radius:8px;cursor:pointer;transition:.12s;text-decoration:none}
-  .oneri-konu:hover{background:#e8e8e8}
-
   /* Puan grafiği */
   .grafik-wrap{border:1px solid var(--line);border-radius:14px;padding:20px 16px 8px;margin-bottom:28px;overflow-x:auto}
   .puan-grafik{width:100%;height:auto;display:block}
@@ -274,7 +259,8 @@
 
   /* Sınav geçmişi tablosu */
   .sonuc-tablo{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:28px}
-  .st-baslik,.st-satir{display:grid;grid-template-columns:1.2fr 1fr .7fr .6fr .6fr .5fr .8fr;padding:12px 18px;gap:8px;align-items:center;font-size:13.5px}
+  .st-baslik,.st-satir{display:grid;grid-template-columns:1.35fr .7fr .55fr .8fr 1.05fr .9fr .95fr .7fr;padding:12px 18px;gap:8px;align-items:center;font-size:13.5px}
+  a.st-satir,a.dd-satir{transition:.12s}a.st-satir:hover,a.dd-satir:hover{background:#fafafb}
   .st-baslik{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;background:#fafafa;border-bottom:1px solid var(--line)}
   .st-satir{border-bottom:1px solid var(--line)}
   .st-satir:last-child{border-bottom:none}
@@ -286,8 +272,41 @@
   .st-sonuc{font-weight:500;font-size:12.5px;padding:3px 10px;border-radius:6px;text-align:center;width:fit-content}
   .st-sonuc.gecti{background:#eef7f0;color:#1a7f37}
   .st-sonuc.kaldi{background:#fdf1f1;color:#b3261e}
-  @media(max-width:640px){.st-baslik,.st-satir{grid-template-columns:1fr 1fr 1fr;font-size:12px;padding:10px 14px}
-    .st-baslik span:nth-child(n+4),.st-satir span:nth-child(n+4){display:none}}
+  .st-ders.yok{color:var(--muted)}
+  @media(max-width:760px){
+    .st-baslik{display:none}
+    .st-satir{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;padding:13px 14px}
+    .st-satir .st-tarih{grid-area:2 / 1;font-size:12.5px}
+    .st-satir .st-puan{grid-area:1 / 2;justify-self:end;font-size:17px}.st-satir .st-sonuc{grid-area:2 / 2;justify-self:end}
+    .st-satir .st-ders{display:flex;justify-content:space-between;gap:6px;font-size:12.5px;font-weight:500}
+    .st-satir .st-ders::before{content:attr(data-ad);font-weight:400;color:var(--muted)}
+    .st-satir .st-ders.yok{display:none}
+  }
+
+  @media(max-width:350px){.st-satir{column-gap:12px}.st-satir .st-ders{font-size:11.5px}}
+
+  /* Çalışılacak konular */
+  .ko-liste{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .ko-liste>.yanlis-not{margin:0;padding:14px 16px}
+  .ko-satir{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .ko-satir:last-child{border-bottom:0}.ko-satir:hover{background:#fafafb}
+  .ko-ad{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .ko-ad b{font-size:14.5px;font-weight:600}.ko-ad small{font-size:12.5px;color:var(--muted)}
+  .ko-git{flex-shrink:0;font-size:13px;font-weight:500;padding:5px 11px;border-radius:8px;background:#f4f5f7}
+  .ko-liste .yanlis-daha{margin:12px 16px}
+
+  /* Ders değerlendirme tablosu */
+  .dd-baslik,.dd-satir{display:grid;grid-template-columns:1fr 2fr .6fr .5fr .7fr;gap:14px;align-items:center;padding:12px 18px;font-size:13.5px;border-bottom:1px solid var(--line)}
+  .dd-baslik{font-size:12px;font-weight:600;color:var(--muted);background:#fafafa}
+  .dd-satir:last-child{border-bottom:0}.dd-satir b{font-weight:600}
+  .st-sonuc.iyi{background:#eef7f0;color:#1a7f37}.st-sonuc.orta{background:#fff7ed;color:#9a4710}.st-sonuc.zayif{background:#fdf1f1;color:#b3261e}
+  .sonuc-tekrar{margin-left:auto;align-self:center}
+  .grafik-bos{color:var(--muted);font-size:14px;padding:20px}
+  @media(max-width:760px){
+    .dd-baslik{display:none}
+    .dd-satir{grid-template-columns:1fr auto auto;gap:8px 12px;padding:13px 14px}
+    .dd-satir .sonuc-bar{grid-column:1 / -1;grid-row:2}.dd-satir>span:nth-of-type(2){display:none}
+  }
 
   /* ---- Ayarlar — tehlike kartı & silme modalı ---- */
   .tehlike-kart{border-color:#fecdd3}
@@ -500,6 +519,11 @@
       </div>
     </section>
 
+    <!-- Sınav sonuçları -->
+    <section class="icerik" data-gorunum-icerik="sonuclar" hidden>
+      <div id="sonuclar-root"></div>
+    </section>
+
     <!-- Ders notları -->
     <section class="icerik" data-gorunum-icerik="dersler" hidden>
       <div id="dersler-root"></div>
@@ -626,13 +650,13 @@
 <script src="/assets/js/sonraki-adim.js?v=2"></script>
 <script src="/assets/js/mini-test.js?v=2"></script>
 <script type="module">
-import { MENU_CSS, menuHTML } from '/assets/js/panel-menu.js';
+import { MENU_CSS, menuHTML } from '/assets/js/panel-menu.js?v=2';
 import { kullaniciDinle, profiliHazirla, cikisYap, oturumBekleniyorMu,
          profiliGetir, profiliKaydet } from '/assets/js/firebase.js';
 
 const kabuk = document.getElementById('kabuk');
 const BASLIKLAR = {
-  anasayfa: 'Ana Sayfa', sinavlar: 'Deneme Sınavları',
+  anasayfa: 'Ana Sayfa', sinavlar: 'Deneme Sınavları', sonuclar: 'Sınav Sonuçları',
   dersler: 'Ders Notları', hapbilgiler: 'Hap Bilgiler',
   ayarlar: 'Ayarlar', profil: 'Profilim',
 };
@@ -733,52 +757,188 @@ function kabuguKur() {
   const anasayfaRoot = kabuk.querySelector('#anasayfa-root');
   let anasayfaYuklendi = false;
 
-  const BOLUM_DERS_LINK = {
-    'İlk Yardım': { link: 'ilk-yardim', aciklama: 'Kanama, kırık, yanık ve temel yaşam desteği' },
-    'Trafik ve Çevre': { link: 'trafik-ve-cevre', aciklama: 'Hız sınırları, kavşak kuralları ve trafik işaretleri' },
-    'Araç Tekniği': { link: 'arac-teknigi', aciklama: 'Motor, fren, lastik ve güvenlik sistemleri' },
-    'Trafik Adabı': { link: 'trafik-adabi', aciklama: 'İletişim, öfke yönetimi ve sorumluluk' }
+  // ---- Sınav sonuçları: ana sayfa, Sınav Sonuçları ve Ders Notları aynı veriyi kullanır ----
+  const KONU_AD = { 'ilk-yardim':'İlk Yardım', 'trafik-ve-cevre':'Trafik ve Çevre', 'arac-teknigi':'Araç Tekniği', 'trafik-adabi':'Trafik Adabı' };
+  const DERS_ID = Object.fromEntries(Object.entries(KONU_AD).map(([id, ad]) => [ad, id]));
+  // assets/data/soru-konu.json'da * ile başlayan başlıkların ders notu yok; o dersten 10 soruluk tur önerilir.
+  const DERSSIZ = {
+    '*yasam-destegi': ['ilk-yardim', 'Temel Yaşam Desteği ve Kalp Masajı'],
+    '*acil-durumlar': ['ilk-yardim', 'Acil Bakım Gerektiren Durumlar'],
+    '*trafik-levhalari': ['trafik-ve-cevre', 'Trafik Levhaları ve Yer İşaretleri'],
+    '*guvenli-surus': ['trafik-ve-cevre', 'Güvenli Sürüş Kuralları'],
   };
+  const kac = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const kisalt = s => s.length > 140 ? s.slice(0, 139).trimEnd() + '…' : s;
+  const yuzde = v => Math.round(v.dogru / v.toplam * 100);
+  const renkAd = pct => pct >= 80 ? 'iyi' : pct >= 60 ? 'orta' : 'zayif';
+  const tarihYaz = (d, ay = 'short') => d.kaydedilmeAt?.toDate ? d.kaydedilmeAt.toDate().toLocaleDateString('tr-TR', { day:'numeric', month: ay }) : '';
 
-  // Ders bazında önerilen konular
-  const BOLUM_ONERILEN = {
-    'İlk Yardım': [
-      { slug: 'ilk-yardimin-abcsi', baslik: 'İlk Yardımın ABC\'si' },
-      { slug: 'kanamalar', baslik: 'Kanamalar' },
-      { slug: 'sok-koma-bayilma', baslik: 'Şok, Koma ve Bayılma' },
-      { slug: 'solunum-yolu-tikanikligi', baslik: 'Heimlich Manevrası' },
-    ],
-    'Trafik ve Çevre': [
-      { slug: 'hiz-sinirlari', baslik: 'Hız Sınırları' },
-      { slug: 'kavsaklarda-gecis-hakki', baslik: 'Kavşaklarda Geçiş Hakkı' },
-      { slug: 'trafik-isiklari', baslik: 'Trafik Işıkları' },
-      { slug: 'karayolunun-kullanilmasi', baslik: 'Karayolunun Kullanılması' },
-    ],
-    'Araç Tekniği': [
-      { slug: 'motor-nedir', baslik: 'Motor Nedir?' },
-      { slug: 'fren-sistemi', baslik: 'Fren Sistemi' },
-      { slug: 'aydinlatma-ve-ikaz-sistemi', baslik: 'Aydınlatma ve İkaz' },
-      { slug: 'aktif-pasif-guvenlik', baslik: 'Aktif ve Pasif Güvenlik' },
-    ],
-    'Trafik Adabı': [
-      { slug: 'temel-kavramlar', baslik: 'Temel Kavramlar' },
-      { slug: 'ofke-stres-dikkat', baslik: 'Öfke ve Stres Yönetimi' },
-      { slug: 'sorumluluk', baslik: 'Sorumluluk' },
-    ]
-  };
+  // Üyenin bütün denemeleri, yeniden eskiye. Bir kez okunur; hata olursa sonraki istek yeniden dener.
+  let denemeSozu = null;
+  function denemeleriAl() {
+    return denemeSozu ??= (async () => {
+      const { auth, denemeleriGetir } = await import('/assets/js/firebase.js');
+      await auth.authStateReady();
+      if (!auth.currentUser) throw new Error('Oturum yok');
+      const l = await denemeleriGetir(auth.currentUser.uid);
+      sonPuanlariYaz(l);
+      return l;
+    })().catch(e => { denemeSozu = null; throw e; });
+  }
+  const veriSozu = {};
+  const veriAl = ad => veriSozu[ad] ??= fetch(`/assets/data/${ad}.json`).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .catch(e => { delete veriSozu[ad]; throw e; });
 
-  let _anasayfaCache = null;
-  window._anasayfaInvalidate = () => { _anasayfaCache = null; };
+  const BOS_DURUM = `
+    <div class="bos-durum">
+      <h3>Henüz sınav çözmedin</h3>
+      <p>İlk deneme sınavını çöz, hangi derste ne durumda olduğunu burada gör.</p>
+      <button class="kart-btn" type="button" data-git="sinavlar">Deneme Sınavına Başla</button>
+    </div>`;
+  function hataYaz(kutu, tekrar) {
+    kutu.innerHTML = '<div class="ders-hata"><p>Sınav sonuçları yüklenemedi.</p><button type="button">Tekrar Dene</button></div>';
+    kutu.querySelector('button').addEventListener('click', tekrar);
+  }
+
+  function gecmisTablosu(l) {
+    return `<div class="sonuc-tablo"><div class="st-baslik" aria-hidden="true"><span>Sınav</span><span>Tarih</span><span>Puan</span>${Object.values(KONU_AD).map(a => `<span>${a}</span>`).join('')}<span>Sonuç</span></div>` +
+      l.map(d => `<a class="st-satir" href="/panel/?g=sonuclar&d=${encodeURIComponent(d.id)}" data-sonuc="${kac(d.id)}">
+        <span class="st-sinav">${kac(d.sinav || '—')}</span><span class="st-tarih">${tarihYaz(d) || '—'}</span>
+        <span class="st-puan ${d.gecti ? 'gecti' : 'kaldi'}">${Number(d.puan)}</span>
+        ${Object.values(KONU_AD).map(a => { const v = d.bolumler?.[a]; return `<span class="st-ders${v ? '' : ' yok'}" data-ad="${a}">${v ? `${v.dogru}/${v.toplam}` : '–'}</span>`; }).join('')}
+        <span class="st-sonuc ${d.gecti ? 'gecti' : 'kaldi'}">${d.gecti ? 'Geçti' : 'Kaldı'}</span></a>`).join('') + '</div>';
+  }
+
+  function puanGrafigi(l) {
+    const veri = l.slice(0, 20).reverse();
+    if (veri.length < 2) return '<div class="grafik-wrap grafik-bos">İkinci denemeni çözünce puanının nasıl değiştiğini burada görürsün.</div>';
+    const W = 700, H = 180, PL = 34, PR = 50, PT = 24, PB = 36, iW = W - PL - PR, iH = H - PT - PB;
+    const y = v => PT + iH - v / 100 * iH;
+    const nokta = veri.map((d, i) => ({ x: PL + i / (veri.length - 1) * iW, y: y(d.puan), puan: Number(d.puan), renk: d.gecti ? '#1a7f37' : '#b3261e', alt: tarihYaz(d) || kac(d.sinav) }));
+    let svg = `<line x1="${PL}" y1="${PT}" x2="${PL}" y2="${PT + iH}" stroke="#e9ecf0"/>`;
+    for (const v of [0, 50, 100]) svg += `<line x1="${PL}" y1="${y(v)}" x2="${PL + iW}" y2="${y(v)}" stroke="#e9ecf0"/><text x="${PL - 6}" y="${y(v) + 4}" text-anchor="end" fill="#69727f" font-size="10">${v}</text>`;
+    svg += `<path d="${nokta.map((p, i) => `${i ? 'L' : 'M'}${p.x},${p.y}`).join(' ')}" fill="none" stroke="#202123" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+    for (const p of nokta) svg += `<circle cx="${p.x}" cy="${p.y}" r="4" fill="${p.renk}" stroke="#fff" stroke-width="2"/><text x="${p.x}" y="${p.y - 12}" text-anchor="middle" fill="${p.renk}" font-size="11" font-weight="600">${p.puan}</text><text x="${p.x}" y="${H - 6}" text-anchor="middle" fill="#69727f" font-size="9">${p.alt}</text>`;
+    return `<div class="grafik-wrap"><svg class="puan-grafik" viewBox="0 0 ${W} ${H}" role="img" aria-label="Denemelerdeki puanların, eskiden yeniye: ${nokta.map(p => p.puan).join(', ')}">${svg}</svg></div>`;
+  }
+
+  // Ders bazında toplam doğru; zayıf ders üstte.
+  function dersToplami(l) {
+    const t = {};
+    for (const d of l) for (const [ad, v] of Object.entries(d.bolumler || {})) {
+      if (!DERS_ID[ad] || !v.toplam) continue;
+      t[ad] ??= { ad, dogru: 0, toplam: 0 };
+      t[ad].dogru += v.dogru; t[ad].toplam += v.toplam;
+    }
+    return Object.values(t).sort((a, b) => a.dogru / a.toplam - b.dogru / b.toplam);
+  }
+  const cubuk = v => `<div class="sonuc-bar"><div class="sonuc-bar-fill ${renkAd(yuzde(v))}" style="width:${yuzde(v)}%"></div></div>`;
+
+  // Hâlâ yanlış ya da boş duran sorular: her sorunun en son cevabı sayılır, tekrar çözülüp düzeltilen düşer.
+  function guncelYanlislar(l) {
+    const gorulen = new Set(), yanlis = [];
+    for (const d of l) {
+      if (!Array.isArray(d.yanlislar)) continue;
+      for (const a of d.yanlislar) if (!gorulen.has(a)) { gorulen.add(a); yanlis.push(a); }
+      const no = (/^Sınav (\d+)$/.exec(d.sinav || '') || [])[1];
+      if (no) for (let i = 1; i <= 50; i++) gorulen.add(no + '-' + i);
+    }
+    return yanlis;
+  }
+
+  // Yanlış soruların geçtiği konular, çok yanlıştan aza. Soru kaydı olmayan eski denemelerde ders düzeyinde önerilir.
+  async function konulariDoldur(kutu, yanlislar, dersler) {
+    let konular;
+    try {
+      const esleme = await veriAl('soru-konu'), kume = new Set(yanlislar);
+      konular = Object.entries(esleme).map(([k, l]) => ({ k, n: l.filter(a => kume.has(a)).length })).filter(x => x.n).sort((a, b) => b.n - a.n);
+    } catch (e) { console.error('Konular yüklenemedi:', e); kutu.innerHTML = '<p class="yanlis-not">Konular yüklenemedi. Sayfayı yenile.</p>'; return; }
+    const satir = (ad, alt, git, ek) => `<a class="ko-satir" ${ek}><span class="ko-ad"><b>${ad}</b><small>${alt}</small></span><span class="ko-git">${git}</span></a>`;
+    let html = konular.map(({ k, n }) => {
+      const alt = d => `${KONU_AD[d]} · ${n} yanlış ya da boş`;
+      if (DERSSIZ[k]) { const [d, ad] = DERSSIZ[k]; return satir(ad, alt(d), '10 soru çöz', `href="/panel/konu-denemesi/?k=${d}&n=10"`); }
+      const [d, slug] = k.split('/'), konu = DERS_KATEGORILER[d]?.konular.find(x => x.slug === slug);
+      return konu ? satir(konu.baslik, alt(d), 'Dersi oku', `href="/panel/?g=dersler" data-konu="${k}"`) : '';
+    }).filter(Boolean);
+    if (!html.length) html = dersler.filter(v => v.dogru / v.toplam < 0.8).map(v => satir(v.ad, `${v.toplam} soruda ${v.dogru} doğru`, 'Derse git', `href="/panel/?g=dersler" data-konu="${DERS_ID[v.ad]}"`));
+    const ILK = 6;
+    kutu.innerHTML = !html.length ? '<p class="yanlis-not">Şu an öne çıkan bir eksiğin yok. Böyle devam et.</p>'
+      : html.slice(0, ILK).join('') + (html.length > ILK ? `<button type="button" class="yanlis-daha">Tümünü göster (${html.length})</button>` : '');
+    kutu.querySelector('.yanlis-daha')?.addEventListener('click', () => { kutu.innerHTML = html.join(''); });
+  }
+
+  // ---- Sınav Sonuçları ----
+  const sonuclarRoot = kabuk.querySelector('#sonuclar-root');
+  async function sonuclarGoster(id) {
+    const istek = sonuclarRoot.dataset.istek = id || 'liste';
+    if (!sonuclarRoot.firstChild) sonuclarRoot.innerHTML = '<div class="skel skel-title"></div><div class="skel skel-sub"></div><div class="skel skel-table"></div>';
+    let l;
+    try { l = await denemeleriAl(); }
+    catch (e) { console.error('Sonuçlar yüklenemedi:', e); hataYaz(sonuclarRoot, () => { sonuclarRoot.textContent = ''; sonuclarGoster(id); }); return; }
+    if (sonuclarRoot.dataset.istek !== istek) return;
+    const d = id && l.find(x => x.id === id);
+    if (d) { sonucDetayi(d); return; }
+    const bas = '<h1 class="sec-basi">Sınav Sonuçları</h1><p class="sec-alt">Bir sınava dokun, yanlışlarını ve çalışman gereken konuları gör.</p>';
+    if (!l.length) { sonuclarRoot.innerHTML = '<h1 class="sec-basi">Sınav Sonuçları</h1>' + BOS_DURUM; return; }
+    sonuclarRoot.innerHTML = `${bas}${gecmisTablosu(l)}
+      <h2 class="oneri-baslik">Genel Olarak Çalışman Gereken Konular</h2>
+      <p class="yanlis-not">Bütün denemelerindeki yanlışlarına göre. Bir soruyu sonradan doğru yaptıysan burada sayılmaz.</p>
+      <div class="ko-liste"><p class="yanlis-not">Konular yükleniyor…</p></div>`;
+    konulariDoldur(sonuclarRoot.querySelector('.ko-liste'), guncelYanlislar(l), dersToplami(l));
+  }
+  function sonucDetayi(d) {
+    const no = (/^Sınav (\d+)$/.exec(d.sinav || '') || [])[1], ders = Object.keys(DERS_ID).find(a => (d.sinav || '').startsWith(a));
+    const tekrar = no ? `/panel/sinav-${no}/kilavuz/` : ders ? `/panel/konu-denemesi/?k=${DERS_ID[ders]}${/10 Soru$/.test(d.sinav) ? '&n=10' : ''}` : '';
+    const kayitli = Array.isArray(d.yanlislar), yanlislar = kayitli ? d.yanlislar : [], dersler = dersToplami([d]);
+    sonuclarRoot.innerHTML = `
+      <button class="geri-btn" type="button" data-git="sonuclar">← Tüm Sonuçlar</button>
+      <h1 class="sec-basi">${kac(d.sinav)}</h1>
+      <p class="sec-alt">${tarihYaz(d, 'long')}</p>
+      <div class="sonuc-kart">
+        <div class="sonuc-ust">
+          <div class="sonuc-stat ${d.gecti ? 'gecti' : 'kaldi'}"><b>${Number(d.puan)}</b><span>${d.gecti ? 'Puan, geçti' : 'Puan, kaldı'}</span></div>
+          <div class="sonuc-stat"><b>${Number(d.dogru)}</b><span>Doğru</span></div>
+          <div class="sonuc-stat"><b>${Number(d.yanlis)}</b><span>Yanlış</span></div>
+          <div class="sonuc-stat"><b>${Number(d.bos)}</b><span>Boş</span></div>
+          ${tekrar ? `<a class="kucuk-btn sonuc-tekrar" href="${tekrar}">Tekrar çöz</a>` : ''}
+        </div>
+        ${dersler.map(v => `<div class="sonuc-bar-wrap"><div class="sonuc-bar-label"><span>${v.ad}</span><span>${v.dogru}/${v.toplam} · %${yuzde(v)}</span></div>${cubuk(v)}</div>`).join('')}
+      </div>
+      ${!kayitli && d.yanlis + d.bos > 0 ? '<h2 class="oneri-baslik">Yanlışların</h2><p class="yanlis-not">Bu eski denemede soru soru kayıt tutulmamıştı. Sınavı tekrar çözersen yanlışlarını burada görürsün.</p>' : ''}
+      ${yanlislar.length ? `<h2 class="oneri-baslik">Yanlışların (${yanlislar.length})</h2>
+        <p class="yanlis-not">Yanlış yaptığın ya da boş bıraktığın sorular. Soruya dokun, doğru cevabı gör.</p>
+        <div class="yanlis-liste" data-yanlislar="${kac(yanlislar.join(','))}"><p class="yanlis-not">Sorular yükleniyor…</p></div>` : ''}
+      <h2 class="oneri-baslik">Bu Sınava Göre Çalışman Gereken Konular</h2>
+      <div class="ko-liste"><p class="yanlis-not">Konular yükleniyor…</p></div>`;
+    yanlislariDoldur(sonuclarRoot);
+    konulariDoldur(sonuclarRoot.querySelector('.ko-liste'), yanlislar, dersler);
+  }
+
+  // Ana sayfa, sonuçlar ve ders değerlendirmesindeki bağlantılar tek yerden dinlenir.
+  kabuk.querySelector('main').addEventListener('click', e => {
+    const b = e.target.closest('[data-git],[data-sonuc],[data-konu]');
+    if (!b || !kabuk.contains(b) || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (b.matches('.mini-test')) return;
+    e.preventDefault();
+    if (b.dataset.git) goster(b.dataset.git);
+    else if (b.dataset.sonuc) goster('sonuclar', b.dataset.sonuc);
+    else {
+      const [kat, slug] = b.dataset.konu.split('/');
+      goster('dersler');
+      slug ? derslerKonu(kat, slug) : derslerKategori(kat);
+    }
+    window.scrollTo({ top: 0 });
+  });
 
   const SKELETON_HTML = `
     <div class="skel skel-title"></div><div class="skel skel-sub"></div>
     <div class="skel-cards"><div class="skel skel-card"></div><div class="skel skel-card"></div><div class="skel skel-card"></div></div>
-    <div class="skel skel-section-title"></div><div class="skel skel-table"></div>
-    <div class="skel skel-chart"></div><div class="skel skel-section-title"></div><div class="skel skel-bars"></div>`;
+    <div class="skel skel-section-title"></div><div class="skel skel-chart"></div>
+    <div class="skel skel-section-title"></div><div class="skel skel-table"></div>`;
 
   const DATA_SKELETON = `
-    <div class="skel skel-section-title"></div><div class="skel skel-table"></div>
-    <div class="skel skel-chart"></div><div class="skel skel-section-title"></div><div class="skel skel-bars"></div>`;
+    <div class="skel skel-section-title"></div><div class="skel skel-chart"></div>
+    <div class="skel skel-section-title"></div><div class="skel skel-table"></div>`;
 
   function statikHTML(ad) {
     return `
@@ -786,17 +946,17 @@ function kabuguKur() {
       <p class="hos-alt">Ehliyet sınavına hazırlanmaya başla.</p>
       <div id="sonraki-adim-yer"></div>
       <div class="hizli-erisim">
-        <div class="he-kart" data-he="sinavlar">
+        <div class="he-kart" data-git="sinavlar">
           <h3>Deneme Sınavı</h3>
           <p>Bugün sınava girsen kaç alırdın? Hemen gör.</p>
           <span class="he-link">Sınava Git →</span>
         </div>
-        <div class="he-kart" data-he="dersler">
+        <div class="he-kart" data-git="dersler">
           <h3>Ders Notları</h3>
           <p>Sınavda çıkanı çalış, vaktin boşa gitmesin.</p>
           <span class="he-link">Derslere Git →</span>
         </div>
-        <div class="he-kart" data-he="hapbilgiler">
+        <div class="he-kart" data-git="hapbilgiler">
           <h3>Hap Bilgiler</h3>
           <p>Sınava girmeden 15 dakikada son tekrar.</p>
           <span class="he-link">Bilgilere Git →</span>
@@ -805,82 +965,25 @@ function kabuguKur() {
       <div id="anasayfa-veri"></div>`;
   }
 
-  function veriListenerEkle() {
-    anasayfaRoot.querySelectorAll('[data-he]').forEach(k => {
-      k.addEventListener('click', () => goster(k.dataset.he));
-    });
-    anasayfaRoot.querySelectorAll('[data-oneri-kat]').forEach(k => {
-      k.addEventListener('click', () => {
-        goster('dersler');
-        setTimeout(() => derslerKategori(k.dataset.oneriKat), 50);
-      });
-    });
-    anasayfaRoot.querySelectorAll('[data-oneri-konu]').forEach(k => {
-      k.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const [katId, slug] = k.dataset.oneriKonu.split('/');
-        goster('dersler');
-        setTimeout(() => derslerKonu(katId, slug), 50);
-      });
-    });
-    yanlislariDoldur();
-  }
-
   window._anasayfaGoster = anasayfaGoster;
   async function anasayfaGoster() {
     if (!anasayfaRoot) return;
-
     const user = (await import('/assets/js/firebase.js')).auth.currentUser;
-
-    // 1) Auth henüz çözülmedi → tam skeleton
-    if (!user) {
-      anasayfaRoot.innerHTML = SKELETON_HTML;
-      return;
-    }
-
+    // Oturum henüz çözülmediyse iskelet durur; çözülünce yeniden çağrılır.
+    if (!user) { anasayfaRoot.innerHTML = SKELETON_HTML; return; }
     const ad = user.displayName?.split(' ')[0] || user.email?.split('@')[0] || 'Merhaba';
-
-    // 2) Statik kısımları hemen render et
-    if (!anasayfaRoot.querySelector('.hos-geldin')) {
-      anasayfaRoot.innerHTML = statikHTML(ad);
-      veriListenerEkle();
-    }
-    // İsmi güncelle (auth sonrası "Merhaba" → gerçek isim)
-    const baslikEl = anasayfaRoot.querySelector('.hos-geldin');
-    if (baslikEl) baslikEl.textContent = `Hoş geldin, ${ad} 👋`;
-
-    const veriRoot = anasayfaRoot.querySelector('#anasayfa-veri');
-    if (!veriRoot) return;
-
-    // 3) Cache varsa hemen göster (stale-while-revalidate)
-    if (_anasayfaCache) {
-      veriRoot.innerHTML = veriHTMLOlustur(_anasayfaCache);
-      adimDoldur(_anasayfaCache);
-      veriListenerEkle();
-      return;
-    }
-
-    // 4) Cache yok → skeleton + fetch
-    veriRoot.innerHTML = DATA_SKELETON;
+    if (!anasayfaRoot.querySelector('.hos-geldin')) anasayfaRoot.innerHTML = statikHTML('');
+    anasayfaRoot.querySelector('.hos-geldin').textContent = `Hoş geldin, ${ad} 👋`;
+    const veri = anasayfaRoot.querySelector('#anasayfa-veri');
+    if (!veri.dataset.dolu) veri.innerHTML = DATA_SKELETON;
     try {
-      const { denemeleriGetir } = await import('/assets/js/firebase.js');
-      const denemeler = await denemeleriGetir(user.uid, 20);
-      _anasayfaCache = denemeler;
-      sonPuanlariYaz(denemeler);
-      veriRoot.innerHTML = veriHTMLOlustur(denemeler);
-      adimDoldur(denemeler);
-      veriListenerEkle();
+      const l = await denemeleriAl();
+      veri.innerHTML = veriHTMLOlustur(l);
+      veri.dataset.dolu = '1';
+      adimDoldur(l);
     } catch (e) {
       console.error('Sonuçlar yüklenemedi:', e);
-      veriRoot.innerHTML = `
-        <div class="ders-hata">
-          <p>Sınav sonuçları yüklenemedi.</p>
-          <button type="button" data-tekrar-anasayfa>Tekrar Dene</button>
-        </div>`;
-      veriRoot.querySelector('[data-tekrar-anasayfa]')?.addEventListener('click', () => {
-        _anasayfaCache = null;
-        anasayfaGoster();
-      });
+      hataYaz(veri, anasayfaGoster);
     }
   }
 
@@ -911,157 +1014,31 @@ function kabuguKur() {
   }
 
   // Panel ana sayfa dışında bir bölümden açıldıysa sonuçlar henüz okunmamıştır.
-  window._sonPuanlariYukle = async (user) => {
-    if (_anasayfaCache) return;
-    try {
-      const { denemeleriGetir } = await import('/assets/js/firebase.js');
-      _anasayfaCache = await denemeleriGetir(user.uid, 20);
-      sonPuanlariYaz(_anasayfaCache);
-    } catch (e) { console.error('Son puanlar yüklenemedi:', e); }
-  };
+  window._sonPuanlariYukle = () => denemeleriAl().catch(e => console.error('Son puanlar yüklenemedi:', e));
 
   function adimDoldur(denemeler) {
     const yer = anasayfaRoot.querySelector('#sonraki-adim-yer');
     if (yer) window.sonrakiAdimPanel?.(yer, denemeler);
   }
 
-  function veriHTMLOlustur(denemeler) {
-    if (!denemeler || denemeler.length === 0) {
-      return `
-        <div class="bos-durum">
-          <h3>Henüz sınav çözmedin</h3>
-          <p>İlk deneme sınavını çöz, sonuçlarını ve gelişimini burada takip et.</p>
-          <button class="kart-btn" type="button" data-he="sinavlar">Deneme Sınavına Başla</button>
-        </div>`;
-    }
-
-    let html = '';
-
-    // Tüm sınav sonuçları tablosu
-    html += `<h2 class="oneri-baslik">Sınav Geçmişin</h2>
-      <div class="sonuc-tablo">
-        <div class="st-baslik"><span>Sınav</span><span>Tarih</span><span>Puan</span><span>Doğru</span><span>Yanlış</span><span>Boş</span><span>Sonuç</span></div>`;
-    for (const d of denemeler) {
-      const tarih = d.kaydedilmeAt?.toDate ? d.kaydedilmeAt.toDate().toLocaleDateString('tr-TR', { day:'numeric', month:'short' }) : '—';
-      html += `<div class="st-satir">
-        <span class="st-sinav">${d.sinav || '—'}</span><span class="st-tarih">${tarih}</span>
-        <span class="st-puan ${d.gecti?'gecti':'kaldi'}">${d.puan}</span>
-        <span>${d.dogru}</span><span>${d.yanlis}</span><span>${d.bos}</span>
-        <span class="st-sonuc ${d.gecti?'gecti':'kaldi'}">${d.gecti?'Geçti':'Kaldı'}</span>
-      </div>`;
-    }
-    html += `</div>`;
-
-    // Puan line chart (eskiden yeniye)
-        const chartData = [...denemeler].reverse();
-        if (chartData.length >= 2) {
-          const yMin = 0;
-          const yMax = 100;
-          const W = 700, H = 180, PL = 34, PR = 50, PT = 24, PB = 36;
-          const iW = W - PL - PR, iH = H - PT - PB;
-          const yScale = v => PT + iH - ((v - yMin) / (yMax - yMin)) * iH;
-
-          const points = chartData.map((d, i) => {
-            const x = PL + (i / (chartData.length - 1)) * iW;
-            const tarih = d.kaydedilmeAt?.toDate ? d.kaydedilmeAt.toDate().toLocaleDateString('tr-TR', { day:'numeric', month:'short' }) : '';
-            return { x, y: yScale(d.puan), puan: d.puan, gecti: d.gecti, alt: tarih || (d.sinav || '') };
-          });
-          const line = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x},${p.y}`).join(' ');
-
-          let svg = '';
-          // Y ekseni + grid
-          svg += `<line x1="${PL}" y1="${PT}" x2="${PL}" y2="${PT + iH}" stroke="#e9ecf0" stroke-width="1"/>`;
-          svg += `<line x1="${PL}" y1="${PT + iH}" x2="${PL + iW}" y2="${PT + iH}" stroke="#e9ecf0" stroke-width="1"/>`;
-          for (const val of [0, 50, 100]) {
-            const yy = yScale(val);
-            svg += `<line x1="${PL}" y1="${yy}" x2="${PL + iW}" y2="${yy}" stroke="#e9ecf0" stroke-width="1"/>`;
-            svg += `<text x="${PL - 6}" y="${yy + 4}" text-anchor="end" fill="#69727f" font-size="10" font-family="Onest,sans-serif">${val}</text>`;
-          }
-          // Veri çizgisi
-          svg += `<path d="${line}" fill="none" stroke="#202123" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
-          // Noktalar + etiketler
-          for (const p of points) {
-            const c = p.gecti ? '#1a7f37' : '#b3261e';
-            const ty = p.y - 12;
-            svg += `<circle cx="${p.x}" cy="${p.y}" r="4" fill="${c}" stroke="#fff" stroke-width="2"/>`;
-            svg += `<text x="${p.x}" y="${ty}" text-anchor="middle" fill="${c}" font-size="11" font-weight="600" font-family="Onest,sans-serif">${p.puan}</text>`;
-            svg += `<text x="${p.x}" y="${H - 6}" text-anchor="middle" fill="#69727f" font-size="9" font-family="Onest,sans-serif">${p.alt}</text>`;
-          }
-          html += `<div class="grafik-wrap"><svg class="puan-grafik" viewBox="0 0 ${W} ${H}">${svg}</svg></div>`;
-        }
-
-        // Tüm sınavlardan birleşik performans
-        const toplam = {};
-        for (const d of denemeler) {
-          if (!d.bolumler) continue;
-          for (const [bol, v] of Object.entries(d.bolumler)) {
-            if (!toplam[bol]) toplam[bol] = { dogru:0, toplam:0 };
-            toplam[bol].dogru += v.dogru;
-            toplam[bol].toplam += v.toplam;
-          }
-        }
-        const siralanmis = Object.entries(toplam).sort((a,b) => (a[1].dogru/a[1].toplam) - (b[1].dogru/b[1].toplam));
-
-        if (siralanmis.length > 0) {
-          html += `<h2 class="oneri-baslik">Genel Performansın</h2><div class="sonuc-kart">`;
-          for (const [bol, v] of siralanmis) {
-            const pct = Math.round(v.dogru / v.toplam * 100);
-            const renk = pct >= 80 ? 'iyi' : pct >= 60 ? 'orta' : 'zayif';
-            html += `<div class="sonuc-bar-wrap">
-              <div class="sonuc-bar-label"><span>${bol}</span><span>${v.dogru}/${v.toplam} · %${pct}</span></div>
-              <div class="sonuc-bar"><div class="sonuc-bar-fill ${renk}" style="width:${pct}%"></div></div>
-            </div>`;
-          }
-          html += `</div>`;
-
-          // Çalışman gereken konular — ders + konu bazında
-          const zayiflar = siralanmis.filter(([,v]) => (v.dogru / v.toplam) < 0.8);
-          if (zayiflar.length > 0) {
-            html += `<h2 class="oneri-baslik">Çalışman Gereken Konular</h2><div class="oneri-liste">`;
-            for (const [bol, v] of zayiflar) {
-              const pct = Math.round(v.dogru / v.toplam * 100);
-              const renk = pct >= 60 ? 'orta' : 'zayif';
-              const info = BOLUM_DERS_LINK[bol];
-              if (!info) continue;
-              const konular = BOLUM_ONERILEN[bol] || [];
-              html += `<div class="oneri-grup">
-                <div class="oneri-kart" data-oneri-kat="${info.link}">
-                  <div class="oneri-ikon ${renk}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-                  <div class="oneri-body"><b>${bol} · %${pct}</b><span>${info.aciklama}</span></div>
-                  <svg class="oneri-ok" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
-                </div>
-                ${konular.length ? `<div class="oneri-konular">${konular.map(k =>
-                  `<a class="oneri-konu" data-oneri-konu="${info.link}/${k.slug}">${k.baslik} →</a>`
-                ).join('')}</div>` : ''}
-              </div>`;
-            }
-            html += `</div>`;
-          }
-        }
-
-    // Yanlışlarım: son denemelerde yanlış ya da boş bırakılan sorular (en yeniden eskiye, tekrarsız).
-    const yanlislar = [...new Set(denemeler.flatMap(d => Array.isArray(d.yanlislar) ? d.yanlislar : []))];
-    if (yanlislar.length) {
-      html += `<h2 class="oneri-baslik">Yanlışların (${yanlislar.length})</h2>
-        <p class="yanlis-not">Son denemelerinde yanlış yaptığın ya da boş bıraktığın sorular. Soruya dokun, doğru cevabı gör.</p>
-        <div class="yanlis-liste" data-yanlislar="${yanlislar.join(',')}"><p class="yanlis-not">Sorular yükleniyor…</p></div>`;
-    }
-    return html;
+  function veriHTMLOlustur(l) {
+    if (!l.length) return BOS_DURUM;
+    const ILK = 5;
+    return `<h2 class="oneri-baslik">Puan Grafiğin</h2>${puanGrafigi(l)}
+      <h2 class="oneri-baslik">Sınav Geçmişin</h2>${gecmisTablosu(l.slice(0, ILK))}
+      ${l.length > ILK ? `<button type="button" class="yanlis-daha" data-git="sonuclar">Tüm sonuçlar (${l.length})</button>` : ''}`;
   }
 
-  const KONU_AD = { 'ilk-yardim':'İlk Yardım', 'trafik-ve-cevre':'Trafik ve Çevre', 'arac-teknigi':'Araç Tekniği', 'trafik-adabi':'Trafik Adabı' };
-  let _soruVerisi = null;
-  async function yanlislariDoldur() {
-    const kutu = anasayfaRoot.querySelector('[data-yanlislar]');
+  async function yanlislariDoldur(kok) {
+    const kutu = kok.querySelector('[data-yanlislar]');
     if (!kutu) return;
-    try {
-      _soruVerisi ??= await fetch('/assets/data/sorular.json').then(r => r.json());
-    } catch (e) { kutu.innerHTML = '<p class="yanlis-not">Sorular yüklenemedi.</p>'; return; }
-    const kac = s => { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
-    const anahtarlar = kutu.dataset.yanlislar.split(',').filter(a => _soruVerisi[a]);
+    let sorular;
+    try { sorular = await veriAl('sorular'); }
+    catch (e) { kutu.innerHTML = '<p class="yanlis-not">Sorular yüklenemedi. Sayfayı yenile.</p>'; return; }
+    const anahtarlar = kutu.dataset.yanlislar.split(',').filter(a => sorular[a]);
     const kart = a => {
-      const q = _soruVerisi[a];
-      return `<details class="yanlis-kart"><summary><span class="yk-konu">${KONU_AD[q.k] || ''}</span><span>${kac(q.s.split('\n').pop().slice(0, 140))}</span></summary>
+      const q = sorular[a];
+      return `<details class="yanlis-kart"><summary><span class="yk-konu">${KONU_AD[q.k] || ''}</span><span>${kac(kisalt(q.s.split('\n').pop()))}</span></summary>
         <div class="yk-govde">${q.g ? `<img src="${q.g}" alt="Soru görseli" loading="lazy">` : ''}<p>${kac(q.s)}</p>
         ${q.o.map((o, i) => `<div class="yk-sec${i === q.c ? ' dogru' : ''}">${'ABCD'[i]}) ${kac(o)}</div>`).join('')}</div></details>`;
     };
@@ -1094,12 +1071,27 @@ function kabuguKur() {
     derslerRoot.innerHTML = `
       <h1 class="sec-basi">Ders Notları</h1>
       <p class="sec-alt">Ehliyet sınavına hazırlık için tüm ders notları.</p>
-      <div class="cat-blocks">${satirlar}</div>`;
+      <div class="cat-blocks">${satirlar}</div>
+      <h2 class="oneri-baslik">Genel Performansın</h2>
+      <div id="ders-deger"><div class="skel skel-bars"></div></div>`;
+    dersDegerDoldur();
 
     derslerRoot.querySelectorAll('.cat-block').forEach(k => {
       k.addEventListener('click', (e) => { e.preventDefault(); derslerKategori(k.dataset.kat); });
     });
     window.scrollTo({ top: 0 });
+  }
+
+  // Bütün denemelerin ders bazında toplamı: tablo ve çubuk grafik bir arada.
+  async function dersDegerDoldur() {
+    const kutu = derslerRoot.querySelector('#ders-deger');
+    let l;
+    try { l = await denemeleriAl(); }
+    catch (e) { console.error('Sonuçlar yüklenemedi:', e); hataYaz(kutu, () => { kutu.innerHTML = '<div class="skel skel-bars"></div>'; dersDegerDoldur(); }); return; }
+    const t = dersToplami(l), DURUM = { iyi: 'İyi', orta: 'Geliştir', zayif: 'Çok çalış' };
+    kutu.innerHTML = !t.length ? BOS_DURUM : `<div class="sonuc-tablo">
+      <div class="dd-baslik" aria-hidden="true"><span>Ders</span><span>Performans</span><span>Doğru</span><span>Başarı</span><span>Durum</span></div>
+      ${t.map(v => { const r = renkAd(yuzde(v)); return `<a class="dd-satir" href="/panel/?g=dersler" data-konu="${DERS_ID[v.ad]}"><b>${v.ad}</b>${cubuk(v)}<span>${v.dogru}/${v.toplam}</span><span>%${yuzde(v)}</span><span class="st-sonuc ${r}">${DURUM[r]}</span></a>`; }).join('')}</div>`;
   }
 
   function derslerKategori(katId) {
@@ -1256,22 +1248,23 @@ function kabuguKur() {
     }
   }
 
-  function goster(ad) {
+  function goster(ad, id) {
     bolumler.forEach(b => { b.hidden = b.dataset.gorunumIcerik !== ad; });
     ogeler.forEach(o => o.classList.toggle('aktif', o.dataset.gorunum === ad));
     baslik.textContent = BASLIKLAR[ad] || '';
     // URL'yi güncelle ki sayfa yenilenince aynı bölüm açılsın
-    const url = ad === 'anasayfa' ? '/panel/' : '/panel/?g=' + ad;
+    const url = ad === 'anasayfa' ? '/panel/' : '/panel/?g=' + ad + (id ? '&d=' + encodeURIComponent(id) : '');
     history.replaceState(null, '', url);
     if (ad === 'anasayfa') anasayfaGoster();
+    if (ad === 'sonuclar') sonuclarGoster(id);
     if (ad === 'dersler') derslerAnasayfa();
     if (ad === 'hapbilgiler') hapAnasayfa();
   }
   ogeler.forEach(o => o.addEventListener('click', () => { goster(o.dataset.gorunum); window.scrollTo({ top: 0 }); }));
 
   // Alt sayfalardaki yan menü /panel/?g=<görünüm> ile geri döner.
-  const istenen = new URLSearchParams(location.search).get('g');
-  goster((istenen && BASLIKLAR[istenen]) ? istenen : 'anasayfa');
+  const adres = new URLSearchParams(location.search), istenen = adres.get('g');
+  goster((istenen && BASLIKLAR[istenen]) ? istenen : 'anasayfa', istenen === 'sonuclar' ? adres.get('d') : null);
 
   // ---- Profil ----
   const btn = kabuk.querySelector('[data-profil]');
