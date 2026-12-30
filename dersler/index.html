@@ -163,6 +163,26 @@
   .marka{display:flex;align-items:center;flex-shrink:0;text-decoration:none}
   .marka img{width:26px;height:26px;object-fit:contain;display:block}
   @media(max-width:640px){.marka img{width:22px;height:22px}}
+  /* Ders notları özeti */
+  .dn{margin-top:48px}
+  .dn .sec-title{margin-bottom:12px}
+  .dn>p,.dn li,.dn .sss p{font-size:15px;line-height:1.6}
+  .dn>p{margin:0 0 16px;max-width:760px;color:var(--muted)}
+  .dn a{text-underline-offset:3px;text-decoration-color:#c9ccd1}
+  .dn-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;margin-top:22px}
+  .dn-ders h3{margin:0 0 10px;font-size:18px;font-weight:600}
+  .dn-ders h3 a{text-decoration:none}
+  .dn-ders h3 small{font-size:13px;font-weight:500;color:var(--muted);margin-left:4px}
+  .dn ul,.dn ol{margin:0;padding-left:20px}
+  .dn li{margin-bottom:8px}
+  .dn ol+p{margin-top:16px}
+  .sss{border:1px solid var(--line);border-radius:14px;margin:0 0 10px;padding:0 18px;max-width:860px}
+  .sss summary{cursor:pointer;list-style:none;padding:16px 0;font-size:16px;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+  .sss summary::-webkit-details-marker{display:none}
+  .sss summary::after{content:"+";color:var(--muted);font-weight:400}
+  .sss[open] summary::after{content:"−"}
+  .sss p{margin:0 0 16px}
+  @media(max-width:860px){.dn-grid{grid-template-columns:1fr}}
   .lesson-flat .lf-ozet{display:block;color:var(--muted);font-size:13.5px;line-height:1.5;margin-top:2px}
   .lf-ekstra{font-size:14px;margin:6px 0 0}
 </style>
@@ -262,8 +282,8 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-ic">
-        <h1>Ehliyet Sınavının<br>Tüm Konuları Tek Yerde</h1>
-        <p>Ehliyet sınavına hazırlanırken ihtiyacın olan <b>50 ders notunu</b> dört ana başlıkta topladık. Trafik kurallarından ilk yardıma, araç tekniğinden trafik adabına kadar tüm konular sınavda çıkan bilgilere odaklı ve anlaşılır bir dille yazıldı. Aşağıdan dersini seç, hemen çalışmaya başla.</p>
+        <h1>Ehliyet Ders Notları 2026-2027</h1>
+        <p>Ehliyet sınavında çıkan <b>50 konunun ders notu</b> burada. Vaktin varsa dersini seç ve konu konu çalış, sınava az kaldıysa <a href="#ozet">kısa özetle</a> başla.</p>
       </div>
     </section>
 
@@ -321,6 +341,56 @@
       </div>
       <!-- 50 dersin tam listesi (makine okunur, SEO) -->
       <div class="all-lessons">
+        <!-- ders-notu-ozeti -->
+        <section class="dn" id="ozet">
+          <h2 class="sec-title">Ehliyet sınavı ders notları özeti</h2>
+          <p>Vaktin azsa buradan başla. Dört dersin mutlaka bilmen gereken bilgileri aşağıda; takıldığın yerde konunun ders notunu aç.</p>
+          <div class="dn-grid">
+            <div class="dn-ders">
+              <h3><a href="/dersler/trafik-ve-cevre/">Trafik ve Çevre özeti</a> <small>23 soru</small></h3>
+              <ul>
+                <li><b>Kime uyulur:</b> Önce trafik görevlisi, sonra ışık, sonra levha, en son yer çizgisi. <a href="/dersler/trafik-ve-cevre/oncelik-sirasi/">Öncelik sırası</a></li>
+                <li><b>Yanıp sönen ışık:</b> Kırmızısı DUR levhasıyla, sarısı YOL VER levhasıyla aynı anlamdadır. <a href="/dersler/trafik-ve-cevre/trafik-isiklari/">Trafik ışıkları</a></li>
+                <li><b>Hız:</b> Otomobil yerleşim yeri içinde 50, devlet otoyolunda 130 km/s ile gider. Römork takılınca sınır 10 km/s düşer. <a href="/dersler/trafik-ve-cevre/hiz-sinirlari/">Hız sınırları</a></li>
+                <li><b>Duraklama:</b> Yangın musluğuna ve kavşağa 5 metre, levhalara yerleşim yeri içinde 15, dışında 100 metre kala duraklanmaz. <a href="/dersler/trafik-ve-cevre/duraklama-ve-park-etme/">Duraklama ve park</a></li>
+                <li><b>Geçiş üstünlüğü:</b> Ambulans, organ ve doku nakli aracı, itfaiye, güvenlik güçleri. Sıra budur. <a href="/dersler/trafik-ve-cevre/gecis-ustunlugu/">Geçiş üstünlüğü</a></li>
+                <li><b>Eşdeğer kavşak:</b> Işık ve levha yoksa aynı tür iki araçtan sağdaki önce geçer. <a href="/dersler/trafik-ve-cevre/kavsaklarda-gecis-hakki/">Kavşakta geçiş hakkı</a></li>
+              </ul>
+            </div>
+            <div class="dn-ders">
+              <h3><a href="/dersler/ilk-yardim/">İlk Yardım özeti</a> <small>12 soru</small></h3>
+              <ul>
+                <li><b>ABC:</b> A hava yolu, B solunum, C dolaşım. Solunum 10 saniye bak-dinle-hisset ile kontrol edilir. <a href="/dersler/ilk-yardim/ilk-yardimin-abcsi/">İlk yardımın ABC’si</a></li>
+                <li><b>Şok:</b> Sırtüstü yatırılır, ayaklar 30 cm kaldırılır, üzeri örtülür. Baş yaralanmasında bu pozisyon verilmez. <a href="/dersler/ilk-yardim/sok-koma-bayilma/">Şok, koma, bayılma</a></li>
+                <li><b>Koma:</b> Yarı yüzükoyun yan yatış pozisyonu verilir.</li>
+                <li><b>Kanama:</b> Önce doğrudan baskı uygulanır. Kanla dolan bez çıkarılmaz, üzerine yenisi eklenir. <a href="/dersler/ilk-yardim/kanamalar/">Kanamalar</a></li>
+                <li><b>Turnike:</b> Son çaredir. Uzvun tek kemikli bölümüne uygulanır, saati yazılır. <a href="/dersler/ilk-yardim/turnike/">Turnike</a></li>
+                <li><b>Kırık ve çıkık:</b> Düzeltilmez, bulunduğu gibi tespit edilir. <a href="/dersler/ilk-yardim/kirik-cikik-burkulma/">Kırık, çıkık, burkulma</a></li>
+              </ul>
+            </div>
+            <div class="dn-ders">
+              <h3><a href="/dersler/arac-teknigi/">Araç Tekniği (Motor) özeti</a> <small>9 soru</small></h3>
+              <ul>
+                <li><b>Hemen dur:</b> Yağ ya da şarj lambası sürüş sırasında yanarsa araç durdurulur, kontak kapatılır. <a href="/dersler/arac-teknigi/derhal-durulmasi-gereken-haller/">Derhal durulması gereken haller</a></li>
+                <li><b>Fren:</b> Ayak freni dört tekerleği, el freni yalnız arka tekerlekleri tutar. <a href="/dersler/arac-teknigi/fren-sistemi/">Fren sistemi</a></li>
+                <li><b>Farlar:</b> Kısa far 25 metreyi aydınlatır, panelde yeşil yanar. Uzun far 100 metreyi aydınlatır, mavi yanar. <a href="/dersler/arac-teknigi/aydinlatma-ve-ikaz-sistemi/">Aydınlatma ve ikaz</a></li>
+                <li><b>Hararet:</b> Termostat arızalanırsa motor hararet yapar. <a href="/dersler/arac-teknigi/sogutma-sistemi/">Soğutma sistemi</a></li>
+                <li><b>Güvenlik:</b> ABS ve ESP aktif, emniyet kemeri ve hava yastığı pasif sistemdir. <a href="/dersler/arac-teknigi/aktif-pasif-guvenlik/">Aktif ve pasif güvenlik</a></li>
+              </ul>
+            </div>
+            <div class="dn-ders">
+              <h3><a href="/dersler/trafik-adabi/">Trafik Adabı özeti</a> <small>6 soru</small></h3>
+              <ul>
+                <li><b>Feragat:</b> Kendi hakkından vazgeçip başkasına kolaylık sağlamaktır. <a href="/dersler/trafik-adabi/temel-degerler/">Temel değerler</a></li>
+                <li><b>Diğerkâmlık:</b> Başkalarının iyiliğini önce düşünmektir. Feragatle karıştırma: orada kendi hakkından vazgeçersin.</li>
+                <li><b>Korna:</b> Yalnız uyarı içindir, öfkeyle çalınmaz. <a href="/dersler/trafik-adabi/trafikte-iletisim/">Trafikte iletişim</a></li>
+                <li><b>Öfke:</b> Sürekli korna, sıkı takip ve ani şerit değiştirme öfkeli sürücünün davranışlarıdır. <a href="/dersler/trafik-adabi/ofke-stres-dikkat/">Öfke, stres ve dikkat</a></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <!-- /ders-notu-ozeti -->
+
         <!-- tum-dersler -->
         <h2 class="sec-title" style="margin-top:48px">Tüm Ders Notları (50 Konu)</h2>
 
@@ -391,6 +461,34 @@
           <li><a href="/dersler/trafik-adabi/sorumluluk/">Bireysel ve Toplumsal Sorumluluk</a><span class="lf-ozet">Trafik adabına sahip sürücü, kural ihlalinin sadece maddi ceza değil, can güvenliği tehlikesi olduğunun farkındadır ve…</span></li>
         </ol>
         <!-- /tum-dersler -->
+
+        <section class="dn" id="calisma-sirasi">
+          <h2 class="sec-title">Ders notlarına hangi sırayla çalışmalısın?</h2>
+          <ol>
+            <li><b>Trafik ve Çevre ile başla.</b> Soruların neredeyse yarısı buradan gelir. En çok vakti bu derse ayır.</li>
+            <li><b>İlk Yardım ile devam et.</b> 12 soruyla ikinci büyük ders. ABC, kanama ve şok konularını atlama.</li>
+            <li><b>Araç Tekniği’nde ikaz lambalarına odaklan.</b> Hangi lamba yanınca ne yapılacağını bilmek birçok soruyu çözdürür.</li>
+            <li><b>Trafik Adabı’nı sona bırak.</b> 5 kısa konu, bir oturuşta biter.</li>
+            <li><b>Kendini dene.</b> <a href="/hap-bilgiler/">Hap bilgilerle</a> tekrar et, sonra <a href="/deneme-sinavi/">deneme sınavını</a> çöz ve hangi derse dönmen gerektiğini gör.</li>
+          </ol>
+          <p>Hangi konudan kaç soru geldiğini ve en çok çıkan konuları <a href="/ehliyet-sinav-konulari/">ehliyet sınavı konuları</a> sayfasında bulabilirsin.</p>
+        </section>
+
+        <section class="dn" id="sorular">
+          <h2 class="sec-title">Ders notlarıyla ilgili sorular</h2>
+          <details class="sss">
+            <summary>Ehliyet ders notlarını PDF olarak alabilir miyim?</summary>
+            <p>Evet. <a href="/dersler/trafik-ve-cevre/">Trafik ve Çevre</a>, <a href="/dersler/ilk-yardim/">İlk Yardım</a>, <a href="/dersler/arac-teknigi/">Araç Tekniği</a> ve <a href="/dersler/trafik-adabi/">Trafik Adabı</a> sayfalarında bütün konuların özeti tek sayfada durur. “Bu sayfayı yazdır”a bas, açılan pencerede PDF olarak kaydet. İstersen kâğıda da basabilirsin.</p>
+          </details>
+          <details class="sss">
+            <summary>Sınavı geçmek için ders notları yeterli mi?</summary>
+            <p>Konuları öğrenmek için yeterli, ama sorunun nasıl geldiğini görmek için soru da çözmelisin. Bir dersi bitirince <a href="/ehliyet-sinav-sorulari/">çıkmış sorulardan</a> o derse ait olanları çöz. Geçmek için 50 sorudan 35 doğru gerekir.</p>
+          </details>
+          <details class="sss">
+            <summary>Ehliyet sınavında hangi derslerden soru çıkar?</summary>
+            <p>Dört dersten 50 soru çıkar: Trafik ve Çevre 23, İlk Yardım 12, Araç Tekniği 9 ve Trafik Adabı 6.</p>
+          </details>
+        </section>
       </div>
       </div><!-- /lessonBrowse -->
 
