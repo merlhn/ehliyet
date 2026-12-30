@@ -155,6 +155,7 @@ HARC_B_BAG = '<a class="inline" href="/ehliyet-harci/">B sınıfı ehliyet harc�
 SAYFALAR = [
     {
         "yol": "ehliyet-yas-hesaplama",
+        "guncelleme": "30.12.2026",
         "baslik": "Ehliyet Yaş Hesaplama 2026-2027: Kaç Yaşında Alınır?",
         "aciklama": "Doğum tarihini gir, hangi ehliyeti hangi gün alabileceğini hemen gör. 16, 18, 21 ve 24 yaşında alınabilen sınıflar ve doğum yılına göre 2027 tablosu.",
         "h1": "Ehliyet Yaş Hesaplama",
@@ -165,6 +166,9 @@ SAYFALAR = [
         <div class="arac-sonuc"><p id="yOzet"></p><div class="tbl-kap"><table class="tbl" id="yTablo"></table></div></div>
       </div>
 {YAS_JS}
+      <h2>Ehliyete kaç gün kaldı?</h2>
+      <p>Doğum tarihini yukarıdaki kutuya yaz; B sınıfı (otomobil) için 18 yaşını dolduracağın tarihi ve <b>kalan gün sayısını</b> görürsün. Tablo aynı hesabı motosiklet, kamyon ve otobüs dahil bütün sınıflar için yapar.</p>
+      <p>Hesap basittir: doğum gününe sınıfın yaş şartı eklenir. 15 Mart 2009'da doğan biri B sınıfı için 18 yaşını 15 Mart 2027'de, C sınıfı için 21 yaşını 15 Mart 2030'da doldurur.</p>
       <h2>Sınıflara göre ehliyet yaşı</h2>
       {tablo(["Sınıf", "Kullanabileceği araç", "Asgari yaş", "Ayrıca gereken belge"], [(sinif_hucre(s, p), a, y, d) for s, a, y, d, p in SINIFLAR])}
       <p>A sınıfı (tüm motosikletler) için iki yol var: en az iki yıldır A2 ehliyeti olanlar 20 yaşında, A2 ehliyeti olmayanlar 24 yaşında alabilir. Römorklu sınıflar (BE, C1E, CE, D1E, DE) ve ağır vasıtalar (C1, C, D1, D) için önce tabloda yazan sınıfın ehliyeti gerekir.</p>
@@ -235,6 +239,7 @@ SAYFALAR = [
     },
     {
         "yol": "ehliyet-siniflari",
+        "guncelleme": "30.12.2026",
         "baslik": "Ehliyet Sınıfları 2026: Hangi Ehliyet Hangi Aracı Kullanır?",
         "aciklama": "Ehliyet sınıfları ve kullanabildiği araçlar: M, A1, A2, A, B1, B, BE, C1, C, D1, D, F, G. Her sınıf için yaş şartı, harç ve hangi ehliyetin gerektiği.",
         "h1": "Ehliyet Sınıfları",
@@ -249,6 +254,12 @@ SAYFALAR = [
       <p>B sınıfı, azami yüklü ağırlığı 3.500 kg'ı geçmeyen otomobil ve kamyonetleri kapsar. Ağır römork çekmek için BE gerekir. B1 dört tekerlekli motosikletler içindir. Yalnızca otomatik araç kullanmak isteyenler için: <a class="inline" href="/ehliyet-siniflari/otomatik-ehliyet/">otomatik ehliyet</a>.</p>
       <h2>Ağır vasıta: C1, C, D1, D</h2>
       <p>Kamyon için C1 (3.500 – 7.500 kg) ya da <a class="inline" href="/ehliyet-siniflari/c-sinifi-ehliyet/">C sınıfı</a>, minibüs için D1, otobüs için D sınıfı gerekir. Bu sınıflar için önce B ehliyeti şarttır. Ticari amaçla kullanımda ayrıca mesleki yeterlilik belgesi istenir.</p>
+      <h2 id="e-sinifi">E sınıfı ehliyet nedir, yeni karşılığı ne?</h2>
+      <p>E sınıfı, eski tip ehliyetlerdeki otobüs, kamyon ve çekici sınıfıdır. <b>Bugün tek başına E sınıfı verilmez</b>; yerini C, CE, D ve DE sınıfları aldı. Yeni sınıflardaki E harfi römork anlamına gelir: CE, römorklu kamyon ya da tır demektir.</p>
+      <p>Eski E sınıfı ehliyetin yenilenince hangi sınıflara dönüşeceği alındığı tarihe bağlıdır:</p>
+      {tablo(["Eski sınıf", "Yeni ehliyete yazılan sınıflar"], [("<b>E</b> (28 Nisan 1997'den önce alınan)", "M, B1, B, BE, C1, C1E, C, CE, D1, D1E, D, DE, F"), ("<b>E</b> (28 Nisan 1997'den sonra alınan)", "M, B1, B, C1, C, D1, D, F"), ("A1", "M, A1"), ("A2", "M, A1, A2, A, B1"), ("B", "M, B1, B, D1, F"), ("C", "M, B1, B, D1, C1, C, F"), ("D", "M, B1, B, BE, C1, C1E, C, CE, D1, D1E, F"), ("F", "M, F"), ("G", "M, G"), ("H", "Engel durumuna göre A ya da B")])}
+      <p>1997'den sonra alınan E sınıfında römork yetkisi (CE, DE) kendiliğinden gelmez. Eski belgende römork takma yetkisi yazıyorsa yeni sınıfına E eklenir.</p>
+      <p>Eski tip ehliyetler Kasım 2025'ten beri geçersizdir. E sınıfını yenilemek 2026'da harçla birlikte <b>13.386,20 TL</b> tutar; sınav ya da kurs gerekmez. Adımlar: <a class="inline" href="/ehliyet-yenileme/">ehliyet yenileme</a>. Kaynak: <a class="inline" href="https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf" target="_blank" rel="noopener">Karayolları Trafik Yönetmeliği</a>, geçici madde 10.</p>
       <h2>Sınıfa göre harç (2026)</h2>
       {tablo(["Sınıf grubu", "Harç 2026", "Harç 2027"], [("A1, A2, A, F", *harc_satiri("A")), ("B", *harc_satiri("B")), ("B1, BE, C1, C1E, C, CE, D1, D1E, D, DE, G, M", *harc_satiri("C"))])}
       <p>Değerli kağıt ve vakıf bedeliyle birlikte tüm kalemler <a class="inline" href="/ehliyet-fiyatlari/">ehliyet fiyatları</a> sayfasında.</p>
@@ -261,6 +272,7 @@ SAYFALAR = [
     ("Kaç çeşit ehliyet var?", "Türkiye'de 17 sürücü belgesi sınıfı vardır: M, A1, A2, A, B1, B, BE, C1, C1E, C, CE, D1, D1E, D, DE, F ve G."),
     ("B sınıfı ehliyet hangi araçları kullanır?", "B sınıfı ehliyet, azami yüklü ağırlığı 3.500 kg'ı geçmeyen otomobil ve kamyonetleri kullanma yetkisi verir."),
     ("Motor ehliyeti hangi sınıf?", "Motosiklet için A1 (125 cc'ye kadar), A2 (35 kW'a kadar) ve A (tüm motosikletler) sınıfları vardır. Motorlu bisiklet (moped) için M sınıfı yeterlidir."),
+    ("E sınıfı ehliyet hangi araçları kullanır?", "Eski tip E sınıfı otobüs, kamyon ve çekici ehliyetidir ve artık verilmiyor. Yenilenince C, D ve alındığı tarihe göre CE, DE sınıflarına dönüşür."),
     ("Kamyon ehliyeti için önce B ehliyeti gerekir mi?", "Evet. C1, C, D1 ve D sınıfı ehliyet almak için önce B sınıfı ehliyet sahibi olmak gerekir."),
 )}""",
     },
@@ -494,12 +506,13 @@ SAYFALAR = [
     },
     {
         "yol": "direksiyon-sinavi-ucreti",
+        "guncelleme": "30.12.2026",
         "tarih": "2026-12-24",
         "baslik": "Direksiyon Sınavı Ücreti 2027: Ne Kadar, Kalınca Ne Ödenir?",
         "aciklama": "Direksiyon sınavı ücreti 2026'da 2.000 TL; 2027 tutarını MEB henüz açıklamadı. Sınavdan kalınca ödenenler, 2 saatlik ders şartı ve sınav hakkı sayısı.",
         "h1": "Direksiyon Sınavı Ücreti 2027",
         "kirinti": [("Ehliyet Fiyatları", "/ehliyet-fiyatlari/")],
-        "govde": f"""      <p class="lead">Direksiyon sınavı ücreti 2026'da <b>2.000 TL</b>'dir. <b>2027 ücretini MEB henüz açıklamadı</b> (24 Aralık 2026). Yönetmeliğe göre bu ücret her yıl aralık ayında belirlenir ve ocaktan itibaren uygulanır; açıklandığında bu sayfa güncellenir.</p>
+        "govde": f"""      <p class="lead">Direksiyon sınavı ücreti 2026'da <b>2.000 TL</b>'dir. <b>2027 ücretini MEB henüz açıklamadı</b> (30 Aralık 2026). Yönetmeliğe göre bu ücret her yıl aralık ayında belirlenir ve ocaktan itibaren uygulanır; açıklandığında bu sayfa güncellenir.</p>
       <h2>2027 direksiyon sınavı ücreti ne kadar olacak?</h2>
       {tablo(["Ücret", "2026", "2027"], [("Direksiyon sınavı", "2.000 TL", "Açıklanmadı"), ("Yazılı sınav (e-sınav)", "1.250 TL", "Açıklanmadı"), (HARC_B_BAG, "6.754,60 TL", "≈ 8.634 TL")])}
       <p>Haberlerde 2027 için 2.557 TL ile 3.500 TL arasında tutarlar geçiyor. Bunlar tahmindir. 2.557 TL, 2026 ücretine %27,83 yeniden değerleme oranı eklenince çıkan sayıdır; MEB sınav ücretini bu orana göre artırmak zorunda değildir.</p>
@@ -507,6 +520,10 @@ SAYFALAR = [
       <h2>Direksiyon sınavından kalınca ne kadar ödenir?</h2>
       <p>Her yeni giriş için iki ödeme yapılır: sınav ücreti ve kursta alınan <b>en az 2 saatlik direksiyon dersi</b>. Dersin fiyatını kurs ilan eder.</p>
       {tablo(["Kaçıncı giriş", "Sınav ücreti (2026)", "Ek ders"], [("1. giriş", "2.000 TL", "Yok"), ("2. giriş", "2.000 TL", "En az 2 saat"), ("3. giriş", "2.000 TL", "En az 2 saat"), ("4. giriş", "2.000 TL", "En az 2 saat"), ("<b>Dört giriş toplamı</b>", "<b>8.000 TL</b>", "En az 6 saat ders ücreti")])}
+      <h3>Direksiyon sınavı 2. hak ücreti ne kadar?</h3>
+      <p>İkinci giriş 2026'da <b>2.000 TL</b>'dir; ilk girişle aynı tutar yeniden yatırılır. Buna kurstan alacağın en az 2 saatlik dersin ücreti eklenir. Ödeme ilk sınavdaki gibi MEB'in banka hesabına yapılır.</p>
+      <h3>3. ve 4. hak ücreti ne kadar?</h3>
+      <p>Üçüncü ve dördüncü girişin her biri de <b>2.000 TL</b>'dir. Üçüncü girişte geçen aday 2026'da toplam <b>6.000 TL</b> sınav ücreti ve en az 4 saatlik ders ücreti ödemiş olur.</p>
       <h2>Dört hak da biterse ne olur?</h2>
       <p>Dördüncü sınavdan da kalan aday hemen baştan başlamaz. Son sınavın sonucundan itibaren <b>60 gün içinde</b> sınıfının direksiyon eğitimini yeniden alırsa (B sınıfında akan trafikte 14 saat) <b>dört hak daha</b> kazanır. Bunun için direksiyon dersi ücretini yeniden öder; isterse başka bir kursa geçebilir.</p>
       <p>İkinci dört hak da biterse kursa yeniden kayıt gerekir. Son sınavdan sonraki üç yıl içinde kayıt olan aday teorik eğitim ve e-sınavdan muaftır.</p>
@@ -521,7 +538,7 @@ SAYFALAR = [
         <a class="btn btn-outline" href="/direksiyon-sinavi/">Direksiyon Sınavı Rehberi</a>
       </div>
 {sss(
-    ("2027 direksiyon sınavı ücreti belli oldu mu?", "Hayır. 24 Aralık 2026 itibarıyla MEB 2027 tutarını açıklamadı. 2026 ücreti 2.000 TL'dir. Yeni ücret aralıkta belirlenir ve ocaktan itibaren uygulanır."),
+    ("2027 direksiyon sınavı ücreti belli oldu mu?", "Hayır. 30 Aralık 2026 itibarıyla MEB 2027 tutarını açıklamadı. 2026 ücreti 2.000 TL'dir. Yeni ücret aralıkta belirlenir ve ocaktan itibaren uygulanır."),
     ("Direksiyon sınavında kalınca ne kadar ödenir?", "2026'da her yeni giriş için 2.000 TL sınav ücreti ve kursta en az 2 saat direksiyon dersi ücreti ödenir. Dersin fiyatını kurs belirler."),
     ("Direksiyon sınavına kaç kez girilir?", "Dört hak vardır. Dördünde de kalan aday 60 gün içinde direksiyon eğitimini yeniden alırsa dört hak daha kazanır."),
     ("Direksiyon sınavı ücreti her sınıfta aynı mı?", "2026'da sınav ücreti 2.000 TL olarak uygulanır. Sınıfa göre değişen kalemler harç ve kurs ücretidir."),
@@ -724,7 +741,7 @@ SAYFALAR = [
     },
     {
         "yol": "ehliyet-yenileme",
-        "guncelleme": "28.12.2026",
+        "guncelleme": "30.12.2026",
         "icindekiler": True,
         "tarih": "2026-12-24",
         "baslik": "Ehliyet Yenileme 2026-2027: Ücret, Belgeler, Randevu",
@@ -738,7 +755,7 @@ SAYFALAR = [
       <p>Kayıp, eski tip ve sınıf ekleme için ayrı ayrı tutarlar ve 2027 tahmini: <a class="inline" href="/ehliyet-yenileme-ucreti/">ehliyet yenileme ücreti 2027</a>.</p>
       <h3>Eski tip ehliyeti yenileme ücreti</h3>
       <p>2016 öncesi verilen eski tip ehliyette sınıf harcı da ödenir. 2026 toplamları:</p>
-      {tablo(["Ehliyet sınıfı", "2026 toplam"], [("A1, A2, A, F", "4.354,90 TL"), ("B", "8.869,60 TL"), ("Diğer sınıflar (C, D, E gibi)", "13.386,20 TL")])}
+      {tablo(["Ehliyet sınıfı", "2026 toplam"], [("A1, A2, A, F", "4.354,90 TL"), ("B", "8.869,60 TL"), ('Diğer sınıflar (C, D, <a class="inline" href="/ehliyet-siniflari/#e-sinifi">E</a> gibi)', "13.386,20 TL")])}
       <p>Harçların 1 Ocak 2027'de %27,83 artması bekleniyor. Sınıflara göre tutarlar: <a class="inline" href="/ehliyet-harci/">ehliyet harcı 2027</a>.</p>
       <h2 id="nasil">Ehliyet nasıl yenilenir?</h2>
       <ol>
@@ -746,7 +763,7 @@ SAYFALAR = [
         <li><b>Ücreti yatır.</b> Değerli kağıt bedeli (ve varsa harç) vergi dairesi vezneleri, anlaşmalı bankalar ya da PTT'ye; vakıf payı anlaşmalı bankalara yatırılır (<a class="inline" href="/ehliyet-harci/#bankalar">banka listesi</a>).</li>
         <li><b>Randevu al.</b> <a class="inline" href="https://randevu.nvi.gov.tr" target="_blank" rel="noopener">randevu.nvi.gov.tr</a>, e-Devlet, NVİ Mobil ya da ALO 199 üzerinden alınır.</li>
         <li><b>Nüfus müdürlüğüne git.</b> Başvuruyu kendin yaparsın, vekaletle yapılamaz. Randevuna 60 dakikadan fazla gecikirsen başvurun alınmaz.</li>
-        <li><b>Geçici belgeyi iste.</b> Yeni ehliyetin gelene kadar araç kullanabilmen için 15 gün geçerli geçici belge verilebilir.</li>
+        <li><b>Geçici belgeyi iste.</b> Yeni ehliyetin gelene kadar araç kullanabilmen için 15 gün geçerli <a class="inline" href="#gecici-belge">geçici belge</a> verilebilir.</li>
       </ol>
       <p>Yeni ehliyet, başvuruda verdiğin adrese PTT ile gelir; gönderim için ayrıca ücret ödenmez.</p>
       <h2 id="randevu">Ehliyet randevusu nasıl alınır ve iptal edilir?</h2>
@@ -757,6 +774,15 @@ SAYFALAR = [
         <li>Randevu saatinden 30 dakika öncesinden 60 dakika sonrasına kadar sıra numarası al.</li>
       </ol>
       <p><b>Gidemeyeceksen</b> randevu saatinden önce iptal et. İptal etmezsen aynı belge için 15 gün yeni randevu alamazsın. İptal aynı kanallardan ya da telefonuna gelen SMS'teki bağlantıdan yapılır; iptal sayısında sınır yoktur.</p>
+      <h2 id="gecici-belge">Geçici ehliyet belgesi kaç gün geçerli?</h2>
+      <p>Geçici ehliyet belgesi <b>15 gün</b> geçerlidir. Resmî adı "Sürücü Belgesi Yerine Geçen Geçici Belge"dir; yeni ehliyetin gelene kadar araç kullanabilmeni sağlar.</p>
+      <ul>
+        <li><b>Kime verilir?</b> Ehliyetini yenileyen ya da kayıp ve yıpranma nedeniyle yenisini isteyen, başvurusu tamamlanmış kişilere.</li>
+        <li><b>Nasıl alınır?</b> Başvuru sırasında nüfus müdürlüğü görevlisinden istersin. Yönetmelik "verilebilir" dediği için kendiliğinden gelmesini bekleme.</li>
+        <li><b>Ne zaman biter?</b> Yeni ehliyet eline ulaştığı an, 15 gün dolmamış olsa da geçersiz olur.</li>
+        <li><b>15 gün doldu, ehliyet gelmediyse</b> süresi biten belgeyle yola çıkma. Kartın hangi aşamada olduğuna randevu.nvi.gov.tr, e-Devlet, NVİ Mobil ya da ALO 199'dan bak.</li>
+      </ul>
+      <p>Yönetmelikteki bu hüküm yenileme, kayıp ve yıpranma başvuruları içindir; ilk kez ehliyet alanlar için geçici belgeden söz edilmez. Sınavı yeni geçtiysen ehliyetin gelmeden araç kullanma.</p>
       <h2 id="belgeler">Ehliyet yenileme için gerekli belgeler</h2>
       <ul>
         <li>Kimlik belgesi</li>
@@ -776,7 +802,7 @@ SAYFALAR = [
       <p>Adımlar aynıdır, yalnızca eski ehliyet istenmez. Kayıp bildirimini e-Devlet'teki <a class="inline" href="https://www.turkiye.gov.tr/nvv-surucu-belgesi-kayip-bildirimi" target="_blank" rel="noopener">Sürücü Belgesi Kayıp Bildirimi</a> hizmetinden yapabilirsin. Ücret 2026'da yine 2.115 TL'dir.</p>
       <h2>Yenilemede sınav var mı?</h2>
       <p>Hayır. Yenilemede yazılı sınava ya da direksiyon sınavına girilmez, kursa gidilmez. Yeni bir sınıf eklemek istersen direksiyon eğitimi ve sınavı gerekir: <a class="inline" href="/ehliyet-siniflari/">ehliyet sınıfları</a>.</p>
-      <p>Kaynaklar: <a class="inline" href="https://www.nvi.gov.tr/sss-surucu-belgeleri-hizmetleri" target="_blank" rel="noopener">Nüfus ve Vatandaşlık İşleri, sürücü belgesi soruları</a> ve Karayolları Trafik Yönetmeliği madde 87.</p>
+      <p>Kaynaklar: <a class="inline" href="https://www.nvi.gov.tr/sss-surucu-belgeleri-hizmetleri" target="_blank" rel="noopener">Nüfus ve Vatandaşlık İşleri, sürücü belgesi soruları</a> ve <a class="inline" href="https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf" target="_blank" rel="noopener">Karayolları Trafik Yönetmeliği</a> madde 83 ve 87.</p>
       <div class="cta-box">
         <p>Yakının ilk ehliyetini mi alacak? 50 soruluk denemeyle başlasın</p>
         <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
@@ -787,6 +813,7 @@ SAYFALAR = [
     ("2027 ehliyet yenileme ücreti belli oldu mu?", "Hayır. 28 Aralık 2026 itibarıyla 2027 değerli kağıt bedeli de vakıf payı da açıklanmadı. Haberlerdeki tutarlar tahmindir."),
     ("Eski tip ehliyet hâlâ geçerli mi?", "Hayır. Eski tip ehliyetler Kasım 2025'ten beri geçersiz. Nüfus müdürlüğüne başvurup sınıf harcı, değerli kağıt bedeli ve vakıf payını ödeyerek yeni tip ehliyet alınabilir."),
     ("Ehliyet yenileme nereden yapılır?", "Randevu alınarak nüfus müdürlüğünden yapılır. Randevu randevu.nvi.gov.tr, e-Devlet, NVİ Mobil ya da ALO 199 üzerinden alınır."),
+    ("Geçici ehliyet belgesiyle araç kullanılır mı?", "Evet. Yenileme ya da kayıp başvurusunda verilen geçici belgeyle 15 gün araç kullanılabilir. Yeni ehliyet teslim edilince geçici belge geçersiz olur."),
     ("Ehliyet süresi dolmadan yenilenir mi?", "Kayıp, çalıntı, kimlik bilgisi değişikliği, kartın kırılması ya da sınıf eklenmesi gibi bir neden varsa süresi dolmadan da değiştirilebilir."),
 )}""",
     },
