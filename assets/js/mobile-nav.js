@@ -88,7 +88,7 @@ try{if(/(^|; )sahip=1/.test(document.cookie))localStorage.setItem("ehliyet-sahip
     b.innerHTML='<span>Oynayarak öğren</span><svg viewBox="0 0 128 70" aria-hidden="true"><path d="M22 44 2 38l8 6-10 5 22 1z" fill="#ff8a00"/><path d="M46 34 28 12h18l22 22z" fill="#fff" stroke="#08090a" stroke-width="5" stroke-linejoin="round"/><path d="M18 50V40c0-3 2-5 5-6l19-3 9-13c2-3 5-4 8-4h22c4 0 7 2 9 5l8 13 14 3c4 1 6 4 6 8v7c0 2-2 4-4 4H22c-2 0-4-2-4-4z" fill="#fff" stroke="#08090a" stroke-width="5" stroke-linejoin="round"/><path d="M56 30l7-10c1-1 2-2 4-2h9v12zM81 18h8c2 0 3 1 4 2l6 10H81z" fill="#08090a"/><circle cx="40" cy="56" r="10" fill="#08090a"/><circle cx="98" cy="56" r="10" fill="#08090a"/></svg>';   // uçan araba ikonu yazının üstünde durur
     b.addEventListener("click",function(){
       if(window.ehliyetOyun)return window.ehliyetOyun.ac();
-      var f=document.createElement("script");f.src="/assets/js/oyun.js?v=1";f.onload=function(){window.ehliyetOyun.ac()};document.head.appendChild(f);
+      var f=document.createElement("script");f.src="/assets/js/oyun.js?v=2";f.onload=function(){window.ehliyetOyun.ac()};document.head.appendChild(f);
     });
     document.body.appendChild(b);
     if(location.hash==="#oyun")b.click();   // paylaşılan bağlantı oyunu doğrudan açar

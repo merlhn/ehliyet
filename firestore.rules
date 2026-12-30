@@ -138,7 +138,7 @@ service cloud.firestore {
       allow read: if sahip();
     }
 
-    // ---- Kullanım kayıtları (login, sign_up_*, exam_started, exam1_*) ----
+    // ---- Kullanım kayıtları (login, sign_up_*, exam_started, exam1_*, game_*) ----
     // Üye yalnızca kendi adına, bugünün tarihiyle ve sunucu saatiyle kayıt ekler.
     // login kaydının adı gün + üye olduğundan günde ikinci kayıt yazılamaz.
     // sign_up_* kaydının adı üyeye bağlıdır: bir üye için tek kayıt olur.
@@ -171,6 +171,18 @@ service cloud.firestore {
         && request.resource.data.ad in ['exam1_started', 'exam1_finished', 'exam1_login_click', 'exam1_signed_up',
              'exam1_google_click', 'exam1_popup_closed', 'exam1_popup_blocked', 'exam1_google_error',
              'exam1_email_click', 'exam1_code_sent', 'exam1_code_wrong', 'exam1_code_error', 'exam1_signed_up_email']
+        && id.matches('^' + request.resource.data.ad + '_[a-f0-9]{24}$');
+      // Oyun sayaçları (Oynayarak öğren): kimliksiz. Yalnızca olay adı, gün ve sunucu saati; round bitişinde
+      // ayrıca o round'da verilen cevap sayısı. Kayıt adı rastgeledir, kişiye ya da cihaza bağlanmaz.
+      allow create: if request.resource.data.keys().hasOnly(['ad', 'gun', 't', 'soru'])
+        && request.resource.data.t == request.time
+        && request.resource.data.gun == bugunTR()
+        && ((request.resource.data.ad in ['game_click', 'game_round_started']
+              && !('soru' in request.resource.data))
+            || (request.resource.data.ad == 'game_round_finished'
+              && request.resource.data.soru is int
+              && request.resource.data.soru >= 0
+              && request.resource.data.soru <= 1000))
         && id.matches('^' + request.resource.data.ad + '_[a-f0-9]{24}$');
       allow delete: if sahibi(resource.data.uid)
         || (sahip() && resource.data.t < request.time - duration.value(180, 'd'));

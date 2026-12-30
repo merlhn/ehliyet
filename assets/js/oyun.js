@@ -117,6 +117,25 @@
     '<circle cx="98" cy="54" r="9" fill="#08090a"/><circle cx="98" cy="54" r="3.5" fill="#c9ccd1"/>' +
     '<rect x="112" y="38" width="7" height="5" rx="2" fill="#fff" stroke="#08090a" stroke-width="2"/></svg>';
 
+  /* Game analytics: kimliksiz dört sayaç (dashboard.ehliyet.digital > Game analytics). Her olay events koleksiyonuna
+     ad + gün + sunucu saatiyle tek kayıt yazar: game_click (oyun açıldı), game_round_started, game_round_finished
+     (soru = o round'da verilen cevap sayısı). Kişi ya da cihaz bilgisi yok; kayıt adı rastgeledir.
+     Site sahibinin tarayıcısı ve yerel ortam sayılmaz. SDK yüklenmesin diye Firestore REST (bkz. sinav-kayit.js). */
+  function olay(ad, soru) {
+    try {
+      if (location.hostname !== "ehliyet.digital" || localStorage.getItem("ehliyet-sahip")) return;
+      var no = [].map.call(crypto.getRandomValues(new Uint8Array(12)), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+      var kok = "projects/ehliyet-52d4d/databases/(default)/documents";
+      var alan = { ad: { stringValue: ad }, gun: { stringValue: new Date(Date.now() + 108e5).toISOString().slice(0, 10) } };
+      if (soru != null) alan.soru = { integerValue: String(soru) };
+      fetch("https://firestore.googleapis.com/v1/" + kok + ":commit", {
+        method: "POST", keepalive: true, headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({ writes: [{ update: { name: kok + "/events/" + ad + "_" + no, fields: alan },
+          updateTransforms: [{ fieldPath: "t", setToServerValue: "REQUEST_TIME" }], currentDocument: { exists: false } }] })
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
   function el(etiket, sinif, html) { var e = document.createElement(etiket); if (sinif) e.className = sinif; if (html != null) e.innerHTML = html; return e; }
   function kacis(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function karistir(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -206,7 +225,7 @@
   }
   function basla() {
     d = { skor: 0, deste: desteKur(), irtifa: .72, hedef: 1, soru: null, bitis: 0, sure: 0, acik: false };
-    d.hedef = .72; kok.className = "say"; rozet(); gok(0); cancelAnimationFrame(kare); kare = requestAnimationFrame(dongu);
+    olay("game_round_started"); d.hedef = .72; kok.className = "say"; rozet(); gok(0); cancelAnimationFrame(kare); kare = requestAnimationFrame(dongu);
     /* Süre başlamadan kısa bir hazırlık: 3, 2, 1. Oyun bu arada kapatılır ya da yeniden başlatılırsa sayım bırakılır. */
     var oyun = d, n = 3;
     (function say() {
@@ -241,7 +260,7 @@
     } else { b.classList.add("yanlis"); d.secilen = d.soru.c[+b.dataset.i]; dus("Yanlış cevap"); }
   }
   function dus(neden) {
-    d.dustu = true; d.acik = false; d.neden = neden; d.dusme = performance.now(); kok.className = "dustu"; titre([40, 60, 140]);
+    d.dustu = true; d.acik = false; d.neden = neden; d.dusme = performance.now(); kok.className = "dustu"; olay("game_round_finished", d.skor + (d.secilen ? 1 : 0)); titre([40, 60, 140]);
     var yeni = d.skor > rekor(); if (yeni) { try { localStorage.setItem(REKOR, d.skor); } catch (e) {} }
     setTimeout(function () { if (d && d.dustu) sonuc(yeni); }, 900);
   }
@@ -290,6 +309,7 @@
     var hazir = veri ? Promise.resolve() : fetch("/assets/data/oyun.json?v=1").then(function (r) { return r.json(); }).then(function (v) { veri = v; });
     return hazir.then(function () {
       if (!kok) kur();
+      olay("game_click");
       kok.hidden = false; kok.style.display = ""; document.documentElement.style.overflow = "hidden";
       giris(); var b = ic().querySelector(".oy-btn"); if (b) b.focus();
     });
