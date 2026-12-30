@@ -21,9 +21,18 @@ MEB MTSK müfredatına uygun 50 ders notu, 80 hap bilgi, 500 soru (200 çıkmı�
 | Özgün sorular | 300 | Sınav 5-10: kendi hazırladığımız, hepsi açıklamalı sorular; [cevaplı testler](https://ehliyet.digital/ehliyet-sinav-sorulari/) olarak herkese açık |
 | Bireysel soru sayfaları | 182 | Her soru kendi URL'inde, cevap + açıklama ile |
 | Bireysel hap bilgi sayfaları | 80 | Her hap bilgi kendi URL'inde, bağlam + ilgili ders ile |
+| Oynayarak öğren | 138 levha + 70 bilgi sorusu | Uçan arabalı bilgi yarışması: doğru cevap arabayı havada tutar, yanlış cevapta ya da süre dolunca araba düşer |
 | Rehber sayfalar | — | Trafik işaretleri, ehliyet sınıfları, 2026-2027 ücretleri ve harçları, sınav tarihleri ve sonucu, ehliyet yenileme, dijital ehliyet, gerekli belgeler, direksiyon sınavı, yaş ve puan hesaplama |
 
 Sınav 1 [kayıt olmadan denenebilir](https://ehliyet.digital/deneme-sinavi/); diğer sınavlar ve konu denemesi ücretsiz üyelik ister.
+
+### Oynayarak öğren
+
+Sayfaların sağ kenarındaki "Oynayarak öğren" düğmesi tam ekran bir oyun açar; [ehliyet.digital/#oyun](https://ehliyet.digital/#oyun) adresi de doğrudan oyunu başlatır. Kayıt gerekmez.
+
+- Sırayla bir bilgi sorusu ve bir trafik levhası gelir; her soruda 4 şık ve 5 saniye vardır
+- Doğru cevap arabayı uçurmaya devam eder; yanlış cevapta ya da süre dolduğunda araba düşer ve doğru cevap gösterilir
+- En iyi skor tarayıcıda saklanır; skor paylaşılabilir
 
 ### Üye paneli
 
@@ -165,8 +174,8 @@ Makine-okunur JSON formatında:
 - **Hosting:** Cloudflare Workers (site ve REST API)
 - **Yayın:** `main`'e gönderilen her değişiklik Cloudflare Workers Builds ile otomatik yayınlanır (`npx wrangler@4.142.0 deploy`)
 - **Giriş:** Firebase Auth ile Google, Apple ya da e-postaya gelen tek kullanımlık kod (`worker/giris.js`; `FIREBASE_ANAHTAR` gizli değişkenini ister). E-posta yalnızca bu kod için gönderilir
-- **Veritabanı:** Firestore: üye profili, sınav sonuçları, geri bildirimler, giriş ve üyelik kayıtları. Erişim kuralları `firestore.rules` dosyasında
-- **Analytics:** GA4, yalnızca sayfa görüntüleme (özel event yok); dashboard günlük trafiği GA4 Data API'den okur (`worker/trafik.js`)
+- **Veritabanı:** Firestore: üye profili, sınav sonuçları, geri bildirimler, giriş ve üyelik kayıtları, kimliksiz oyun sayaçları. Erişim kuralları `firestore.rules` dosyasında
+- **Analytics:** GA4, yalnızca sayfa görüntüleme (özel event yok); dashboard günlük trafiği GA4 Data API'den okur (`worker/trafik.js`). Oyun için dört kimliksiz sayaç (tıklama, round başlatma, round bitirme, cevaplanan soru) Firestore'a yazılır ve dashboard'un Game analytics bölümünde görünür
 
 ---
 
@@ -214,6 +223,9 @@ python3 -m http.server 8000
 ├── mcp/                        MCP sunucusu + veri dosyaları
 ├── assets/css/tasarim.css      Ortak tasarım dili
 ├── assets/data/soru-konu.json  500 sorunun ders konusu eşlemesi (çalışma önerileri buradan gelir)
+├── assets/data/oyun.json       Oyunun levhaları ve bilgi soruları (tools/oyun-uret.py yazar)
+├── assets/js/oyun.js           Oynayarak öğren oyunu
+├── assets/js/mobile-nav.js     Mobil menü ve "Oynayarak öğren" düğmesi
 ├── assets/js/questions-*.js    Soru bankaları (1-4 çıkmış, 5-10 kendi hazırladığımız)
 ├── assets/js/panel-menu.js     Panelin yan ve alt menüsü
 ├── assets/js/sinav-kayit.js    Süren sınavı 24 saat saklar
@@ -240,6 +252,7 @@ python3 -m http.server 8000
 │   ├── menu-ekle.py            Üst menüdeki "Deneme Sınavı" bağlantısı (footer-ekle'den sonra, banner-ekle'den önce)
 │   ├── banner-ekle.py          Header üstü deneme sınavı banner'ı (tasarim-ekle'den önce)
 │   ├── tasarim-ekle.py         Ortak tasarım dili (assets/css/tasarim.css), ikonlu ve sayılı üst menü (zincirin en sonunda çalışır)
+│   ├── oyun-uret.py            Oyunun soru ve levha verisi (assets/data/oyun.json)
 │   ├── atomik-ekle.py          Ders atomik özetleri
 │   ├── cevap-ac.py             Soru cevaplarını HTML'e taşı
 │   ├── html-kontrol.py         HTML hatalarını yayından önce yakalar
