@@ -293,7 +293,7 @@ SAYFALAR = [
         <li><b>Kurs ve sınav:</b> Sürücü kursunda eğitimi tamamlayıp e-sınavı ve direksiyon sınavını geçmek.</li>
       </ul>
       <h2>B sınıfı ehliyet fiyatı</h2>
-      {tablo(["Kalem", "2026", "2027"], [(HARC_BAG, "6.754,60 TL", "≈ 8.634 TL"), ("Değerli kağıt bedeli", "1.690 TL", "≈ 2.159 TL"), ("Vakıf hizmet bedeli", "425 TL", "Açıklanmadı"), ("Yazılı sınav (e-sınav)", "1.250 TL", "Açıklanmadı"), ("Direksiyon sınavı", "2.000 TL", "Açıklanmadı"), ("<b>Resmi toplam</b>", "<b>12.119,60 TL</b>", "<b>≈ 14.470 TL</b>"), ("Sürücü kursu", "18.000 – 30.000 TL", "İl komisyonu belirler")])}
+      {tablo(["Kalem", "2026", "2027"], [(HARC_BAG, "6.754,60 TL", "≈ 8.634 TL"), ("Değerli kağıt bedeli", "1.690 TL", "≈ 2.159 TL"), ("Vakıf hizmet bedeli", "425 TL", "Açıklanmadı"), ("Yazılı sınav (e-sınav)", "1.250 TL", "Açıklanmadı"), ("Direksiyon sınavı", "2.000 TL", "2.750 TL (MTSK Haber)"), ("<b>Resmi toplam</b>", "<b>12.119,60 TL</b>", "<b>≈ 15.220 TL</b>"), ("Sürücü kursu", "18.000 – 30.000 TL", "İl komisyonu belirler")])}
       <p>Kurs dahil toplam 2026'da yaklaşık 30.000 – 42.000 TL'dir. Hesaplayıcı ve sınavda kalınca ödenenler <a class="inline" href="/ehliyet-fiyatlari/">ehliyet fiyatları</a> sayfasında.</p>
       <h2>B sınıfı ehliyet sınavı</h2>
       <p>Önce MEB e-sınavına girersin: <b>50 soru, 45 dakika</b>, geçme notu 70. Sorular İlk Yardım (12), Trafik ve Çevre (23), Araç Tekniği (9) ve Trafik Adabı (6) derslerinden gelir. E-sınavı geçince direksiyon eğitimi ve <a class="inline" href="/direksiyon-sinavi/">direksiyon sınavı</a> gelir.</p>
@@ -320,7 +320,7 @@ SAYFALAR = [
         "govde": f"""      <p class="lead">Motor ehliyeti 2026'da kurs ücretiyle birlikte <b>A1 (125 cc) için yaklaşık 17.600 – 22.600 TL</b>, <b>A2 için 19.600 – 25.600 TL</b> tutar. Bunun 7.604,90 TL'si resmi ücrettir. B sınıfı ehliyeti olanlar yazılı sınava girmediği için 1.250 TL daha az öder.</p>
       <h2>Motor ehliyeti ne kadar? 2026 ve 2027</h2>
       <p>A1, A2 ve A sınıflarında resmi ücretler aynıdır; toplamı kurs ücreti değiştirir. İlk kez ehliyet alan biri için:</p>
-      {tablo(["Kalem", "2026", "2027"], [(HARC_BAG + " (A1, A2, A)", "2.239,90 TL", "≈ 2.863 TL"), ("Değerli kağıt bedeli", "1.690 TL", "≈ 2.159 TL"), ("Vakıf hizmet bedeli", "425 TL", "Açıklanmadı"), ("Yazılı sınav (e-sınav)", "1.250 TL", "Açıklanmadı"), ("Direksiyon sınavı", "2.000 TL", "Açıklanmadı"), ("<b>Resmi toplam</b>", "<b>7.604,90 TL</b>", "<b>≈ 8.697 TL</b>"), ("Kurs (A1)", "10.000 – 15.000 TL", "Şubatta yenilenir"), ("Kurs (A2)", "12.000 – 18.000 TL", "Şubatta yenilenir")])}
+      {tablo(["Kalem", "2026", "2027"], [(HARC_BAG + " (A1, A2, A)", "2.239,90 TL", "≈ 2.863 TL"), ("Değerli kağıt bedeli", "1.690 TL", "≈ 2.159 TL"), ("Vakıf hizmet bedeli", "425 TL", "Açıklanmadı"), ("Yazılı sınav (e-sınav)", "1.250 TL", "Açıklanmadı"), ("Direksiyon sınavı", "2.000 TL", "2.750 TL (MTSK Haber)"), ("<b>Resmi toplam</b>", "<b>7.604,90 TL</b>", "<b>≈ 9.447 TL</b>"), ("Kurs (A1)", "10.000 – 15.000 TL", "Şubatta yenilenir"), ("Kurs (A2)", "12.000 – 18.000 TL", "Şubatta yenilenir")])}
       <p>2027 harcı %27,83 yeniden değerleme oranıyla hesaplanmıştır. Açıklanmayan kalemler 2027 toplamına 2026 tutarıyla girer, bu yüzden gerçek toplam daha yüksek çıkabilir.</p>
       <h2>B ehliyeti olan motor ehliyetini kaça alır?</h2>
       <p>Sürücü belgesi olan biri başka bir sınıf için kursa yazıldığında <b>yalnızca direksiyon eğitimi alır ve direksiyon sınavına girer</b>. Teorik ders ve e-sınav yoktur. Yeni sınıf ehliyete eklenirse sınıf harcı yine ödenir:</p>
@@ -365,7 +365,7 @@ SAYFALAR = [
       <h2>A1 ehliyet şartları</h2>
       <ul><li><b>Yaş:</b> 16 yaşını doldurmak.</li><li><b>Öğrenim:</b> En az ilkokul mezunu olmak.</li><li><b>Sağlık:</b> "Sürücü olur" sağlık raporu.</li><li><b>Kurs ve sınav:</b> A1 kursu, e-sınav ve motosikletle direksiyon sınavı.</li></ul>
       <h2 id="fiyat">A1 ehliyet ne kadar? 2026 ve 2027</h2>
-      {tablo(["Kalem", "2026", "2027"], [(HARC_BAG, "2.239,90 TL", "≈ 2.863 TL"), ("Değerli kağıt bedeli", "1.690 TL", "≈ 2.159 TL"), ("Vakıf payı", "425 TL", "Açıklanmadı"), ("Yazılı sınav (e-sınav)", "1.250 TL", "Açıklanmadı"), ("Direksiyon sınavı", "2.000 TL", "Açıklanmadı"), ("<b>Resmi toplam</b>", "<b>7.604,90 TL</b>", "Açıklanınca belli olur"), ("Kurs ücreti", "10.000 – 15.000 TL", "1 Şubat'ta yenilenir"), ("<b>Kursla birlikte</b>", "<b>≈ 17.600 – 22.600 TL</b>", "—")])}
+      {tablo(["Kalem", "2026", "2027"], [(HARC_BAG, "2.239,90 TL", "≈ 2.863 TL"), ("Değerli kağıt bedeli", "1.690 TL", "≈ 2.159 TL"), ("Vakıf payı", "425 TL", "Açıklanmadı"), ("Yazılı sınav (e-sınav)", "1.250 TL", "Açıklanmadı"), ("Direksiyon sınavı", "2.000 TL", "2.750 TL (MTSK Haber)"), ("<b>Resmi toplam</b>", "<b>7.604,90 TL</b>", "Açıklanınca belli olur"), ("Kurs ücreti", "10.000 – 15.000 TL", "1 Şubat'ta yenilenir"), ("<b>Kursla birlikte</b>", "<b>≈ 17.600 – 22.600 TL</b>", "—")])}
       <p>Kurs ücretinin alt sınırını her ilde bir komisyon belirler: <a class="inline" href="/surucu-kursu-fiyatlari/">sürücü kursu fiyatları</a>.</p>
       <h2 id="b-ehliyeti">B ehliyeti olan A1 için ne öder?</h2>
       <p>En az 2 yıllık B ehliyetin varsa 125 cc motosiklet için ehliyetine yeni sınıf ekletmen gerekmez. Yazılı sınava girmez, direksiyon eğitiminin yarısını alır ve direksiyon sınavına girersin. Geçince yetkin sisteme işlenir; <b>harç, değerli kağıt bedeli ve vakıf payı ödenmez</b>.</p>
@@ -384,7 +384,7 @@ SAYFALAR = [
       <h2>A2 ehliyet şartları</h2>
       <ul><li><b>Yaş:</b> 18 yaşını doldurmak.</li><li><b>Öğrenim:</b> En az ilkokul mezunu olmak.</li><li><b>Sağlık:</b> "Sürücü olur" sağlık raporu.</li><li><b>Kurs ve sınav:</b> A2 kursu, e-sınav ve motosikletle direksiyon sınavı.</li></ul>
       <h2 id="fiyat">A2 ehliyet ne kadar? 2026 ve 2027</h2>
-      {tablo(["Kalem", "2026", "2027"], [(HARC_BAG, "2.239,90 TL", "≈ 2.863 TL"), ("Değerli kağıt bedeli", "1.690 TL", "≈ 2.159 TL"), ("Vakıf payı", "425 TL", "Açıklanmadı"), ("Yazılı sınav (e-sınav)", "1.250 TL", "Açıklanmadı"), ("Direksiyon sınavı", "2.000 TL", "Açıklanmadı"), ("<b>Resmi toplam</b>", "<b>7.604,90 TL</b>", "Açıklanınca belli olur"), ("Kurs ücreti", "12.000 – 18.000 TL", "1 Şubat'ta yenilenir"), ("<b>Kursla birlikte</b>", "<b>≈ 19.600 – 25.600 TL</b>", "—")])}
+      {tablo(["Kalem", "2026", "2027"], [(HARC_BAG, "2.239,90 TL", "≈ 2.863 TL"), ("Değerli kağıt bedeli", "1.690 TL", "≈ 2.159 TL"), ("Vakıf payı", "425 TL", "Açıklanmadı"), ("Yazılı sınav (e-sınav)", "1.250 TL", "Açıklanmadı"), ("Direksiyon sınavı", "2.000 TL", "2.750 TL (MTSK Haber)"), ("<b>Resmi toplam</b>", "<b>7.604,90 TL</b>", "Açıklanınca belli olur"), ("Kurs ücreti", "12.000 – 18.000 TL", "1 Şubat'ta yenilenir"), ("<b>Kursla birlikte</b>", "<b>≈ 19.600 – 25.600 TL</b>", "—")])}
       <p>Kurs ücretinin alt sınırını her ilde bir komisyon belirler: <a class="inline" href="/surucu-kursu-fiyatlari/">sürücü kursu fiyatları</a>.</p>
       <h2 id="b-ehliyeti">B ehliyeti olan A2 için ne öder?</h2>
       <p>B ehliyeti olan aday teorik ders almaz ve yazılı sınava girmez; yalnızca direksiyon eğitimi alıp direksiyon sınavına girer. 1.250 TL yazılı sınav ücreti düşer, resmi toplam 2026'da <b>6.354,90 TL</b> olur. Kurs ücreti de genelde daha düşüktür.</p>
@@ -509,13 +509,13 @@ SAYFALAR = [
         "guncelleme": "30.12.2026",
         "tarih": "2026-12-24",
         "baslik": "Direksiyon Sınavı Ücreti 2027: Ne Kadar, Kalınca Ne Ödenir?",
-        "aciklama": "Direksiyon sınavı ücreti 2026'da 2.000 TL; 2027 tutarını MEB henüz açıklamadı. Sınavdan kalınca ödenenler, 2 saatlik ders şartı ve sınav hakkı sayısı.",
+        "aciklama": "Direksiyon sınavı ücreti 1 Ocak 2027'den itibaren MTSK Haber'e göre 2.750 TL, 2026'da 2.000 TL. Kalınca ödenenler, ders şartı ve sınav hakkı sayısı.",
         "h1": "Direksiyon Sınavı Ücreti 2027",
         "kirinti": [("Ehliyet Fiyatları", "/ehliyet-fiyatlari/")],
-        "govde": f"""      <p class="lead">Direksiyon sınavı ücreti 2026'da <b>2.000 TL</b>'dir. <b>2027 ücretini MEB henüz açıklamadı</b> (30 Aralık 2026). Yönetmeliğe göre bu ücret her yıl aralık ayında belirlenir ve ocaktan itibaren uygulanır; açıklandığında bu sayfa güncellenir.</p>
+        "govde": f"""      <p class="lead">Direksiyon sınavı ücreti 2026'da <b>2.000 TL</b>'dir. Sektör yayını MTSK Haber'e göre <b>1 Ocak 2027'den itibaren 2.750 TL</b> olacak. Haber, MEB'in 17 Aralık 2026 tarihli kararına dayanıyor; kararın kendisini MEB'in sitesinde henüz göremedik (30 Aralık 2026). Resmî yazı yayımlanınca bu sayfa güncellenir.</p>
       <h2>2027 direksiyon sınavı ücreti ne kadar olacak?</h2>
-      {tablo(["Ücret", "2026", "2027"], [("Direksiyon sınavı", "2.000 TL", "Açıklanmadı"), ("Yazılı sınav (e-sınav)", "1.250 TL", "Açıklanmadı"), (HARC_B_BAG, "6.754,60 TL", "≈ 8.634 TL")])}
-      <p>Haberlerde 2027 için 2.557 TL ile 3.500 TL arasında tutarlar geçiyor. Bunlar tahmindir. 2.557 TL, 2026 ücretine %27,83 yeniden değerleme oranı eklenince çıkan sayıdır; MEB sınav ücretini bu orana göre artırmak zorunda değildir.</p>
+      {tablo(["Ücret", "2026", "2027"], [("Direksiyon sınavı", "2.000 TL", "2.750 TL (MTSK Haber)"), ("Yazılı sınav (e-sınav)", "1.250 TL", "Açıklanmadı"), (HARC_B_BAG, "6.754,60 TL", "≈ 8.634 TL")])}
+      <p>2.750 TL, 2026 ücretine göre %37,5 artış demektir. Habere göre yeni ücret sınava girdiğin tarihe bağlıdır: kursa 2026'da yazılmış olsan da 1 Ocak 2027'den sonra sınava giriyorsan 2.750 TL ödersin. Başka haberlerde geçen 2.557 TL ve 3.500 TL tahmindir.</p>
       <p>Bazı şehirlerde sürücü kursu derneklerinin açıkladığı daha yüksek "direksiyon sınavı ücretleri" kursun kendi fiyat listesidir. Yönetmeliğe göre MEB sınav ücreti dışında, direksiyon sınavı için adaydan başka bir ad altında ücret alınamaz.</p>
       <h2>Direksiyon sınavından kalınca ne kadar ödenir?</h2>
       <p>Her yeni giriş için iki ödeme yapılır: sınav ücreti ve kursta alınan <b>en az 2 saatlik direksiyon dersi</b>. Dersin fiyatını kurs ilan eder.</p>
@@ -538,7 +538,7 @@ SAYFALAR = [
         <a class="btn btn-outline" href="/direksiyon-sinavi/">Direksiyon Sınavı Rehberi</a>
       </div>
 {sss(
-    ("2027 direksiyon sınavı ücreti belli oldu mu?", "Hayır. 30 Aralık 2026 itibarıyla MEB 2027 tutarını açıklamadı. 2026 ücreti 2.000 TL'dir. Yeni ücret aralıkta belirlenir ve ocaktan itibaren uygulanır."),
+    ("2027 direksiyon sınavı ücreti belli oldu mu?", "MTSK Haber'e göre evet: 1 Ocak 2027'den itibaren 2.750 TL. MEB'in resmî yazısını 30 Aralık 2026 itibarıyla henüz göremedik. 2026 ücreti 2.000 TL'dir."),
     ("Direksiyon sınavında kalınca ne kadar ödenir?", "2026'da her yeni giriş için 2.000 TL sınav ücreti ve kursta en az 2 saat direksiyon dersi ücreti ödenir. Dersin fiyatını kurs belirler."),
     ("Direksiyon sınavına kaç kez girilir?", "Dört hak vardır. Dördünde de kalan aday 60 gün içinde direksiyon eğitimini yeniden alırsa dört hak daha kazanır."),
     ("Direksiyon sınavı ücreti her sınıfta aynı mı?", "2026'da sınav ücreti 2.000 TL olarak uygulanır. Sınıfa göre değişen kalemler harç ve kurs ücretidir."),
@@ -667,8 +667,8 @@ SAYFALAR = [
       <p>Kurs sütunu, İstanbul'da bir sürücü kursunun yayımladığı 2026 listesindendir: B'den C'ye, C'den CE'ye ve B'den D'ye geçiş. Kocaeli'de bir başka kursun 2026 listesinde C, D, D1 ve römorklu sınıfların hepsi peşin 23.000 TL'dir.</p>
       <p>Kurs ücreti ile ve kursa göre değişir. İlinin taban fiyatını il Millî Eğitim Müdürlüğünden ya da kurstan öğrenebilirsin: <a class="inline" href="/surucu-kursu-fiyatlari/">sürücü kursu fiyatları</a>. Kurslar römorklu sınıfları (CE, DE) çoğu zaman kısaca "E" diye anar.</p>
       <h2 id="2027">2027'de ne kadar olacak?</h2>
-      {tablo(["Kalem", "2026", "2027"], [(HARC_BAG, "11.271,20 TL", "≈ 14.408 TL (beklenen)"), ("Değerli kağıt + vakıf payı", "2.115 TL", "Açıklanmadı"), ("Direksiyon sınavı", "2.000 TL", "Açıklanmadı"), ("Kurs ücreti", "İle göre değişir", "1 Şubat 2027'de yenilenir")])}
-      <p>Harçların 1 Ocak 2027'de %27,83 artması bekleniyor; resmî tarife 28 Aralık 2026 itibarıyla yayımlanmadı. MEB de 2027 sınav ücretini henüz açıklamadı: <a class="inline" href="/direksiyon-sinavi-ucreti/">direksiyon sınavı ücreti 2027</a>.</p>
+      {tablo(["Kalem", "2026", "2027"], [(HARC_BAG, "11.271,20 TL", "≈ 14.408 TL (beklenen)"), ("Değerli kağıt + vakıf payı", "2.115 TL", "Açıklanmadı"), ("Direksiyon sınavı", "2.000 TL", "2.750 TL (MTSK Haber)"), ("Kurs ücreti", "İle göre değişir", "1 Şubat 2027'de yenilenir")])}
+      <p>Harçların 1 Ocak 2027'de %27,83 artması bekleniyor; resmî tarife 28 Aralık 2026 itibarıyla yayımlanmadı. Direksiyon sınavı ücreti MTSK Haber'e göre 1 Ocak 2027'den itibaren 2.750 TL: <a class="inline" href="/direksiyon-sinavi-ucreti/">direksiyon sınavı ücreti 2027</a>.</p>
       <h2 id="sartlar">Yaş ve ön şartlar</h2>
       {tablo(["Sınıf", "Yaş", "Önce gereken", "En az direksiyon dersi"], [("C1 (7.500 kg'a kadar kamyon)", "18", "B", "10 saat"), ("C (kamyon, çekici)", "21", "B", "20 saat"), ("CE (tır)", "21", "C", "6 saat"), ("D1 (minibüs)", "21", "B", "7 saat"), ("D (otobüs)", "24", "B", "14 saat")])}
       <p>Ders saatleri, MEB yönetmeliğinde her sınıf için akan trafikte verilmesi gereken en az süredir. Mevcut ehliyetine göre alacağın saati kurs, yönetmelikteki tabloya göre belirler.</p>
