@@ -22,7 +22,8 @@ service cloud.firestore {
     function sahip() {
       return girisYapmis()
         && request.auth.token.email == 'omerlhn@gmail.com'
-        && request.auth.token.email_verified == true;
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
     }
 
     function mailAdi(m) {
@@ -54,7 +55,7 @@ service cloud.firestore {
     match /users/{uid} {
       allow read: if sahibi(uid) || sahip();
 
-      // E-posta yalnızca oluşturmada ve Google'dan gelen değerle yazılabilir;
+      // E-posta yalnızca oluşturmada ve giriş yapılan adresle yazılabilir;
       // güncellemede beyaz listede yok, yani kullanıcı kendi kimliğini
       // değiştiremez. Profildeki e-posta ile giriş yapılan hesap hep aynı kalır.
       allow create: if sahibi(uid)
@@ -167,7 +168,9 @@ service cloud.firestore {
       allow create: if request.resource.data.keys().hasOnly(['ad', 'gun', 't'])
         && request.resource.data.t == request.time
         && request.resource.data.gun == bugunTR()
-        && request.resource.data.ad in ['exam1_started', 'exam1_finished', 'exam1_login_click', 'exam1_signed_up']
+        && request.resource.data.ad in ['exam1_started', 'exam1_finished', 'exam1_login_click', 'exam1_signed_up',
+             'exam1_google_click', 'exam1_popup_closed', 'exam1_popup_blocked', 'exam1_google_error',
+             'exam1_email_click', 'exam1_code_sent', 'exam1_code_wrong', 'exam1_code_error', 'exam1_signed_up_email']
         && id.matches('^' + request.resource.data.ad + '_[a-f0-9]{24}$');
       // E-posta ölçümü: gönderim, siteye geliş, WhatsApp'a gidiş ve durdurma. Kimliksiz;
       // yalnızca mailin adı, gün ve sunucu saati.

@@ -104,7 +104,7 @@ acilis_css = """
   .kilit-onizleme span{flex:1;padding:12px 6px;border-radius:12px;background:#f6f7f9;font-size:12.5px;color:var(--muted)}
   .kilit-onizleme b{display:block;font-size:22px;line-height:1.2;color:#08090a;filter:blur(3px)}
   .sonuc-kilit>.kilit-not{margin:12px 0 0;font-size:13px;color:var(--muted)}
-  .kilit-btn{display:flex;width:100%;min-height:48px;align-items:center;justify-content:center;gap:10px;background:#08090a;color:#fff;border:1px solid #08090a;border-radius:999px;padding:12px 22px;font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+  .kilit-btn{display:flex;width:100%;min-height:48px;align-items:center;justify-content:center;gap:10px;background:#08090a;color:#fff;border:1px solid #08090a;border-radius:999px;padding:12px;font:inherit;font-size:15px;font-weight:500;text-wrap:balance;cursor:pointer}
   .kilit-btn svg{flex-shrink:0;padding:3px;border-radius:50%;background:#fff;box-sizing:content-box}
   .kilit-btn:hover{background:#26282c}
   .kilit-izin{display:flex;align-items:flex-start;gap:9px;margin:14px 2px 0;text-align:left;font-size:13px;line-height:1.45;color:#444;cursor:pointer}
@@ -128,7 +128,7 @@ sinav_js = degistir(sinav_js, "  location.href='index.html';\n", "  kapat();\n")
 sinav_js = degistir(sinav_js, "let finished = false;",
                               "let finished = false;\nlet sonucKilitli = false; // girişsiz bitirildiyse sonuç girişe kadar gizli\nlet kaydedildi = false;\nlet sureDoldu = false;")
 sinav_js = degistir(sinav_js, "function render(){\n  window.surenSakla?.();\n  const q = Q[cur];",
-                              "function render(){\n  window.surenSakla?.();\n  basligiGuncelle();\n  if (finished && sonucKilitli) { app.innerHTML = kilitHTML(); altbar.innerHTML = ''; return; }\n  const q = Q[cur];")
+                              "function render(){\n  window.surenSakla?.();\n  basligiGuncelle();\n  if (finished && sonucKilitli) { app.innerHTML = kilitHTML(); altbar.innerHTML = ''; kodFormuKur(); return; }\n  const q = Q[cur];")
 sinav_js = degistir(sinav_js, "  finished=true; window.SINAV_DEVAM_EDIYOR=false;\n",
                               "  finished=true; window.SINAV_DEVAM_EDIYOR=false;\n  sonucKilitli = !window.__girisVar; sureDoldu = !!timeUp;\n  if (sonucKilitli) { bekleyenSakla(); window.huniYaz?.('finished'); }\n")
 sinav_js = degistir(sinav_js, "function restart(){\n  window.surenSil?.();\n",
@@ -198,15 +198,33 @@ function kilitHTML(){
   return `<div class="sonuc-kilit">
     <div class="kilit-ikon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
     <h2>Sonucun hazır</h2>
-    <p>${Q.length} sorunun ${cevaplanan} tanesini cevapladın. Geçip geçmediğini ve yanlışlarının doğru cevaplarını görmek için Google hesabınla devam et.</p>
+    <p>${Q.length} sorunun ${cevaplanan} tanesini cevapladın. <b>Kaydol, sonucunu gör ve hemen eksiklerini kapat.</b></p>
     <div class="kilit-onizleme" aria-hidden="true"><span><b>••</b>Puan</span><span><b>••</b>Doğru</span><span><b>••</b>Yanlış</span></div>
-    <button type="button" class="kilit-btn" onclick="sonucIcinGiris(this)"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Google ile sonucu gör</span></button>
-    <p class="kilit-not">Ücretsiz. Yeni şifre oluşturman gerekmez.</p>
-    <label class="kilit-izin"><input type="checkbox" id="mailIzin"><span>Çalışma hatırlatmaları ve duyurular e-postama gelsin. İstediğim zaman durdurabilirim.</span></label>
+    <button type="button" class="kilit-btn" onclick="sonucIcinGiris(this)"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Google ile kaydol, sonucu gör</span></button>
     <p class="kilit-hata" role="alert" hidden>Giriş tamamlanamadı. Sonucun duruyor, tekrar deneyebilirsin.</p>
+    <div id="kodForm"></div>
+    <p class="kilit-not">Ücretsiz. Şifre oluşturman gerekmez.</p>
+    <label class="kilit-izin"><input type="checkbox" id="mailIzin"><span>Çalışma hatırlatmaları ve duyurular e-postama gelsin. İstediğim zaman durdurabilirim.</span></label>
     <ul class="kilit-madde"><li>Puanın ve konu konu başarın</li><li>Her sorunun doğru cevabı</li><li>9 deneme sınavı daha</li></ul>
     <p class="kilit-not">Şimdi giriş yapmazsan sonucun bu tarayıcıda 24 saat saklanır.</p>
   </div>`;
+}
+// E-postaya kod göndererek giriş (assets/js/kod-giris.js). Yüklenemezse yalnızca Google kalır.
+let kodForm = null;
+function kodFormuKur(){
+  const kap = document.getElementById('kodForm');
+  kodForm = null;
+  import('/assets/js/kod-giris.js').then(m => {
+    if (!kap.isConnected) return;
+    kodForm = m.kodGirisKur(kap, {
+      akis: 'sonuc',
+      ara: 'ya da e-postanla kaydol',
+      onay: 'Kaydol ve sonucu gör',
+      izin: () => document.getElementById('mailIzin')?.checked,
+      tamam: sonucuAc,
+      olay: ad => window.huniYaz?.(ad)
+    });
+  }).catch(e => console.error('E-posta formu yüklenemedi:', e));
 }
 async function sonucuKaydet(user){
   if (kaydedildi) return 0;
@@ -272,7 +290,7 @@ async function bekleyeniAc(b){
 async function sonucIcinGiris(btn){
   const hata = btn.parentNode.querySelector('.kilit-hata');
   hata.hidden = true; btn.disabled = true;
-  window.huniYaz?.('login_click');
+  window.huniYaz?.('login_click'); window.huniYaz?.('google_click');
   try {
     const m = fb || await import('/assets/js/firebase.js');
     m.mailIzniSec?.(document.getElementById('mailIzin')?.checked);
@@ -281,6 +299,7 @@ async function sonucIcinGiris(btn){
       // Tarayıcı açılır pencereyi engellediyse aynı sekmede girilir. Cevaplar localStorage'da;
       // dönüşte bekleyeniAc kilidi, oturum gelince de sonucuAc sonucu açar.
       const engellendi = ['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment'].includes(e?.code);
+      if (engellendi) window.huniYaz?.('popup_blocked');
       if (!engellendi || !m.girisYonlendir || !bekleyenOku()) throw e;
       await m.girisYonlendir('sinav1');
       return;
@@ -288,7 +307,9 @@ async function sonucIcinGiris(btn){
     sonucuAc(m.auth.currentUser);
   } catch (e) {
     btn.disabled = false;
-    if (e?.code === 'auth/popup-closed-by-user' || e?.code === 'auth/cancelled-popup-request') return;
+    kodForm?.ipucu();
+    if (e?.code === 'auth/popup-closed-by-user' || e?.code === 'auth/cancelled-popup-request') { window.huniYaz?.('popup_closed'); return; }
+    window.huniYaz?.('google_error');
     console.error('Giriş başarısız:', e); hata.hidden = false;
   }
 }
@@ -450,7 +471,7 @@ html = f"""<!DOCTYPE html>
     <div class="icerik">
       <section class="blok" id="diger-denemeler">
         <h2>Daha fazla deneme</h2>
-        <p>Bu sayfadaki deneme herkese açık. Dokuz tam deneme daha ve konu bazlı denemeler panelde; hepsi ücretsiz, Google ile giriş yapman yeterli. Panelde sonuçların kaydedilir, puan gelişimini ve eksik konularını görürsün.</p>
+        <p>Bu sayfadaki deneme herkese açık. Dokuz tam deneme daha ve konu bazlı denemeler panelde; hepsi ücretsiz, Google ile ya da e-postana gelen kodla giriş yapman yeterli. Panelde sonuçların kaydedilir, puan gelişimini ve eksik konularını görürsün.</p>
         <div class="sinav-grid">
           <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 2</h3><p>Görselli trafik işareti ve kavşak soruları ağırlıklı.</p><a class="btn btn-outline" href="/panel/sinav-2/kilavuz/" data-panel="/panel/sinav-2/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
           <div class="sinav-kart"><span class="no">Ücretsiz üyelik</span><h3>Sınav 3</h3><p>İlk yardım ve araç tekniği çeldiricileri yoğun.</p><a class="btn btn-outline" href="/panel/sinav-3/kilavuz/" data-panel="/panel/sinav-3/kilavuz/" rel="nofollow">Çözmek için giriş yap!</a></div>
@@ -469,7 +490,7 @@ html = f"""<!DOCTYPE html>
         <h2>Deneme sınavı nasıl çalışır?</h2>
         <p>Arayüz, süre ve puanlama gerçek e-sınavla aynı. Sınav sırasında sorular arasında ileri geri gidebilir, soru haritasından istediğin soruya atlayabilirsin.</p>
         <ul class="madde">
-          <li><b>Girişsiz başla.</b> Sayfayı aç, sınava başla. Sınav bitince sonucunu görmek için Google ile ücretsiz giriş yaparsın; sonucun hesabına kaydedilir.</li>
+          <li><b>Girişsiz başla.</b> Sayfayı aç, sınava başla. Sınav bitince sonucunu görmek için Google ile ya da e-postana gelen kodla ücretsiz giriş yaparsın; sonucun hesabına kaydedilir.</li>
           <li><b>50 soru, 45 dakika.</b> Süre dolunca sınav otomatik biter, işaretlediklerin puanlanır.</li>
           <li><b>Puanlama gerçek sınav gibi.</b> Her doğru 2 puan, yanlış doğruyu götürmez. Geçmek için 70 puan, yani en az 35 doğru.</li>
           <li><b>Ayrıntılı sonuç.</b> Puan, doğru, yanlış ve boş sayısı; konu bazlı performans grafiği.</li>
@@ -492,7 +513,7 @@ html = f"""<!DOCTYPE html>
       <section class="blok sss">
         <h2>Sık sorulan sorular</h2>
         <details><summary>Deneme sınavı ücretsiz mi?</summary><p>Evet. Bu sayfadaki denemeye girişsiz başlarsın; sonucu görmek için ücretsiz üye olman yeterli. Sınav 2, 3, 4 ve konu denemeleri de ücretsiz, panelde. Reklam yok.</p></details>
-        <details><summary>Giriş yapmam gerekiyor mu?</summary><p>Sınava başlamak için hayır. Sınav bitince puanını ve çözümleri görmek için Google ile ücretsiz giriş yaparsın; sonucun hesabına kaydedilir ve panelde puan gelişimini, konu bazlı eksiklerini takip edersin. Diğer denemeler de panelde.</p></details>
+        <details><summary>Giriş yapmam gerekiyor mu?</summary><p>Sınava başlamak için hayır. Sınav bitince puanını ve çözümleri görmek için Google ile ya da e-postana gelen kodla ücretsiz giriş yaparsın; sonucun hesabına kaydedilir ve panelde puan gelişimini, konu bazlı eksiklerini takip edersin. Diğer denemeler de panelde.</p></details>
         <details><summary>Sorular gerçek sınavdan mı?</summary><p>Sorular MEB MTSK e-sınavında çıkmış sorulardan derlendi. Dört denemede toplam 200 soru var. Aynı soruları tek tek cevaplarıyla incelemek için <a href="/ehliyet-sinav-sorulari/">ehliyet sınav soruları</a> sayfasına bakabilirsin.</p></details>
         <details><summary>Kaç doğru ile geçilir?</summary><p>Gerçek sınavda ve bu denemede 50 soruda en az 35 doğru gerekir. Her doğru 2 puandır, geçme notu 70'tir. Yanlış cevaplar doğruları götürmez, bu yüzden boş bırakmak yerine işaretlemek daha mantıklıdır.</p></details>
         <details><summary>Süre ne kadar?</summary><p>45 dakika, gerçek e-sınavla aynı. Süre dolduğunda sınav otomatik olarak biter ve o ana kadar işaretlediklerin puanlanır.</p></details>

@@ -174,7 +174,7 @@
       <div class="callout">
         <ul>
           <li><b>Giriş isteğe bağlı</b> — ders notları, hap bilgiler ve deneme sınavı hesap açmadan kullanılır. Hesap yalnızca sonuçlarını kaydetmek istersen gerekir.</li>
-          <li><b>Hesap açarsan</b> — Google hesabından adın, e-posta adresin ve profil fotoğrafın alınır; bitirdiğin denemelerin sonuçları kaydedilir.</li>
+          <li><b>Hesap açarsan</b> — Google ile girersen adın, e-posta adresin ve profil fotoğrafın, e-posta koduyla girersen yalnızca e-posta adresin alınır; bitirdiğin denemelerin sonuçları kaydedilir.</li>
           <li><b>İstatistik</b> — Google Analytics ile sayfa ziyaretlerini ölçüyoruz. Reklam yok, verilerini satmıyoruz.</li>
           <li><b>Silme</b> — Panel › Ayarlar › Hesabı Sil ile profilini, sınav sonuçlarını ve hesabını kendin silebilirsin.</li>
         </ul>
@@ -185,12 +185,12 @@
 
       <h2>2. Hangi verileri işliyoruz?</h2>
       <ul>
-        <li><b>Hesap bilgileri</b> (Google ile giriş yaparsan): Google hesabındaki ad ve soyadın, e-posta adresin, profil fotoğrafının bağlantısı; hesabının oluşturulma ve son giriş tarihleri.</li>
+        <li><b>Hesap bilgileri</b> (giriş yaparsan): e-posta adresin; Google ile girersen Google hesabındaki ad ve soyadın ile profil fotoğrafının bağlantısı; hesabının oluşturulma ve son giriş tarihleri.</li>
         <li><b>Profilde kendi girdiğin bilgiler</b> (isteğe bağlı): telefon numaran, almak istediğin ehliyet türü ve gerçek sınavının tarihi.</li>
         <li><b>Sınav sonuçları</b> (girişliyken bitirdiğin denemeler): denemenin adı, doğru, yanlış ve boş sayın, puanın, geçip geçmediğin ve konu başlıklarına göre dağılım. Yanlış ya da boş bıraktığın soruların listesi de kaydedilir; hangi şıkkı işaretlediğin kaydedilmez.</li>
         <li><b>Üye kullanım kayıtları</b> (giriş yaptıysan): siteyi kullandığın günler, hangi ekrandan üye olduğun ve başladığın denemelerin adı ile zamanı.</li>
         <li><b>Ziyaretçi sayısı</b> (giriş yapmadıysan): siteye geldiğin gün ve saat, 30 günde bir kez. Seni tanıtan bir bilgi ya da numara eklenmez.</li>
-        <li><b>Açık deneme adımları</b> (giriş yapmadıysan): Sınav 1'e başladığın, sınavı bitirdiğin, giriş düğmesine bastığın ve üye olduğun gün ile saat. Bu adımlar rastgele bir numarayla kaydedilir; adın, hesabın ya da cevapların eklenmez.</li>
+        <li><b>Açık deneme adımları</b> (giriş yapmadıysan): Sınav 1'e başladığın, sınavı bitirdiğin, hangi giriş yöntemini seçtiğin, girişin tamamlanıp tamamlanmadığı ve üye olduğun gün ile saat. Bu adımlar rastgele bir numarayla kaydedilir; adın, hesabın ya da cevapların eklenmez.</li>
         <li><b>E-posta ölçümü</b>: gönderdiğimiz e-postanın türü ve gönderildiği gün; e-postadaki bağlantıyla siteye ya da WhatsApp topluluğuna gelindiği ve e-postaların durdurulduğu gün ile saat. Bunlara adın ya da adresin eklenmez. Girişliysen hangi e-postadan geldiğin üye kullanım kayıtlarına eklenir. E-postayı açıp açmadığın izlenmez.</li>
         <li><b>Geri bildirim</b>: formdan gönderdiğin mesaj ve puan; yazdıysan ya da girişliysen e-posta adresin; gönderdiğin sayfanın adresi; girişliysen hesap kimliğin.</li>
         <li><b>Kullanım istatistikleri</b>: Google Analytics'in topladığı sayfa görüntülemeleri, yaklaşık konum (ülke ve şehir düzeyinde), cihaz ve tarayıcı türü ve siteye nereden geldiğin.</li>
@@ -215,7 +215,8 @@
       <h2>4. Çerezler ve tarayıcı depolaması</h2>
       <ul>
         <li><b>Google Analytics çerezleri</b> (<code>_ga</code>, <code>_ga_*</code>): ziyaretleri saymak için kullanılır, en fazla 2 yıl saklanır.</li>
-        <li><b>Oturum bilgisi</b>: Google ile giriş yaptıysan Firebase oturumun ve <code>ehliyet-oturum</code> işareti tarayıcının yerel depolamasında tutulur. Girişin çalışması için gereklidir; çıkış yapınca silinir.</li>
+        <li><b>Giriş kodu işareti</b> (<code>ehliyet-kod</code>): kod istediğin e-posta adresi ve saati; sayfa yenilenirse kod ekranı kaybolmasın diye yalnızca tarayıcında tutulur, giriş yapınca silinir, 10 dakika sonra geçersiz olur.</li>
+        <li><b>Oturum bilgisi</b>: giriş yaptıysan Firebase oturumun ve <code>ehliyet-oturum</code> işareti tarayıcının yerel depolamasında tutulur. Girişin çalışması için gereklidir; çıkış yapınca silinir.</li>
         <li><b>Ziyaret işareti</b> (<code>ehliyet-ziyaret</code>): en son ne zaman sayıldığın; aynı tarayıcıyı 30 gün içinde yeniden saymamak için tutulur.</li>
         <li><b>E-posta işareti</b> (<code>ehliyet-mail</code>): en son hangi e-postadan ve ne zaman geldiğin; aynı ziyareti yeniden saymamak için tutulur.</li>
         <li><b>Açık deneme numarası</b> (<code>ehliyet-huni</code>): Sınav 1'in adımlarını eşleştiren rastgele numara; son adımdan 24 saat sonra geçersiz olur, üye olunca silinir.</li>
@@ -228,7 +229,7 @@
       <ul>
         <li><b>Google — Firebase Authentication ve Cloud Firestore</b>: hesap bilgileri, profil bilgileri, sınav sonuçları, üye kullanım kayıtları, ziyaretçi sayısı, açık deneme adımları, e-posta ölçümü ve geri bildirimler. Firestore veritabanı Avrupa'da (<code>eur3</code> bölgesi) tutulur; Firebase Authentication verileri Google'ın ABD dahil küresel altyapısında işlenebilir.</li>
         <li><b>Google Analytics</b>: kullanım istatistikleri; Google'ın ABD dahil sunucularında işlenir.</li>
-        <li><b>Cloudflare</b>: sitenin barındırılması, sunucu kayıtları ve üye e-postalarının gönderimi (adın, e-posta adresin, son deneme sonucun, sınav tarihin ve e-posta tercihin); Cloudflare'in küresel altyapısında işlenir.</li>
+        <li><b>Cloudflare</b>: sitenin barındırılması, sunucu kayıtları ve üye e-postalarının gönderimi (adın, e-posta adresin, son deneme sonucun, sınav tarihin ve e-posta tercihin); e-posta koduyla giriş (e-posta adresin, kod ve kötüye kullanımı önlemek için IP adresi başına istek sayısı); Cloudflare'in küresel altyapısında işlenir.</li>
       </ul>
       <p>Bu sağlayıcıların sunucuları Türkiye dışında olduğundan kişisel verilerin yurt dışına aktarılır (KVKK m. 9). Yasal bir zorunluluk olmadıkça verilerin resmî kurumlar dahil başka hiç kimseyle paylaşılmaz.</p>
       <p><b>WhatsApp topluluğu:</b> Katılmak isteğe bağlıdır. Site WhatsApp'a hesap bilgilerini göndermez. Gruba katılırsan telefon numaran ve WhatsApp profilin gruptaki üyelere görünür; orada yazdıkların WhatsApp'ın kendi koşullarına tabidir. Gruptan istediğin zaman çıkabilirsin.</p>
@@ -239,13 +240,14 @@
         <li><b>Üye kullanım kayıtları</b>: 6 ay; hesabını silersen hemen kaldırılır.</li>
         <li><b>Ziyaretçi sayısı, açık deneme adımları ve e-posta ölçümü</b>: 6 ay.</li>
         <li><b>E-posta tercihi ve gönderim kayıtları</b>: hesabını silene kadar.</li>
+        <li><b>Giriş kodları</b>: kod 10 dakika geçerlidir; istek sayıları yaklaşık 1 saat tutulur.</li>
         <li><b>Geri bildirimler</b>: hesap silmeyle otomatik silinmez; silinmesini istersen e-postayla yazman yeterli.</li>
         <li><b>Google Analytics verileri</b>: en fazla 14 ay.</li>
         <li><b>Sunucu kayıtları</b>: barındırma sağlayıcısının kısa süreli teknik saklama süresi kadar.</li>
       </ul>
 
       <h2>7. Hesabını ve verilerini silme</h2>
-      <p>Panelde <b>Ayarlar › Hesabı Sil</b> adımını izle. Onay için Google hesabını bir kez daha seçmen istenir; ardından profilin, tüm sınav sonuçların ve hesabın kalıcı olarak silinir. Bu işlem geri alınamaz. Hesabına erişemiyorsan ya da işlem tamamlanmazsa silme talebini e-postayla gönderebilirsin.</p>
+      <p>Panelde <b>Ayarlar › Hesabı Sil</b> adımını izle. Onay için Google hesabını bir kez daha seçmen ya da e-postana gelen kodu yazman istenir; ardından profilin, tüm sınav sonuçların ve hesabın kalıcı olarak silinir. Bu işlem geri alınamaz. Hesabına erişemiyorsan ya da işlem tamamlanmazsa silme talebini e-postayla gönderebilirsin.</p>
 
       <h2>8. KVKK kapsamındaki hakların</h2>
       <p>KVKK'nın 11. maddesi uyarınca:</p>

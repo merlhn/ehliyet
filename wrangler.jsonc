@@ -25,8 +25,15 @@
   // bir e-posta adresi yalnızca o üyeye açık (test), "0" kapalı.
   "vars": { "MAIL_ACIK": "1" },
   "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["merhaba@ehliyet.digital"] }],
-  "durable_objects": { "bindings": [{ "name": "UYE_MAIL", "class_name": "UyeMail" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["UyeMail"] }],
+  "durable_objects": { "bindings": [
+    { "name": "UYE_MAIL", "class_name": "UyeMail" },
+    // E-posta koduyla giriş (worker/giris.js). Gizli değişken: FIREBASE_ANAHTAR
+    { "name": "GIRIS_KOD", "class_name": "GirisKod" }
+  ] },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["UyeMail"] },
+    { "tag": "v2", "new_sqlite_classes": ["GirisKod"] }
+  ],
   "workers_dev": true,
   "preview_urls": false,
   "observability": { "enabled": true }

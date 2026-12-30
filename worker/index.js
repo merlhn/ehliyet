@@ -6,10 +6,12 @@ import deneme from '../api/mock-exam.js';
 import sorular from '../api/questions.js';
 import hapBilgiler from '../api/quick-facts.js';
 import dashboard from './dashboard.html';
+import { girisApi } from './giris.js';
 import { mailApi, mailCikis } from './mail.js';
 import { mailAdi, mailKaydi } from './mail-olcum.js';
 import yonlendirmeler from './yonlendirmeler.json';
 
+export { GirisKod } from './giris.js';
 export { UyeMail } from './mail.js';
 
 const ANA_HOST = 'ehliyet.digital';
@@ -98,6 +100,7 @@ async function yanitla(request, env, url, ctx) {
   if (yol.startsWith('/__/auth/')) {
     return fetch(new Request(FIREBASE + yol + url.search, request), { redirect: 'manual' });
   }
+  if (yol === '/api/giris') return girisApi(request, env, url);
   if (yol === '/api/mail') return mailApi(request, env);
   if (yol === '/mail-cikis/') return mailCikis(request, env, url);
   if (yol === '/api' || yol.startsWith('/api/')) {

@@ -156,7 +156,7 @@ Makine-okunur JSON formatında:
 - **Frontend:** Statik HTML/CSS/JS — build adımı yok; sayfalar `tools/` altındaki Python scriptleriyle üretilir
 - **Hosting:** Cloudflare Workers (site ve REST API)
 - **Yayın:** `main`'e gönderilen her değişiklik Cloudflare Workers Builds ile otomatik yayınlanır (`npx wrangler@4.142.0 deploy`)
-- **Auth:** Firebase (Google OAuth)
+- **Auth:** Firebase (Google OAuth, or a one-time email code issued by `worker/giris.js`; requires the `FIREBASE_ANAHTAR` secret)
 - **Veritabanı:** Firestore (yalnızca kullanıcı profili ve sınav sonuçları)
 - **Analytics:** GA4, yalnızca sayfa görüntüleme (özel event yok)
 

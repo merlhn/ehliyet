@@ -624,7 +624,8 @@
       <div class="sil-modal-bg" data-sil-modal hidden>
         <div class="sil-modal">
           <h3>Hesabını silmek istediğine emin misin?</h3>
-          <p>Profilin ve tüm sınav sonuçların kalıcı olarak silinecek. Bu işlem geri alınamaz. Onay için Google hesabını bir kez daha seçmen istenecek.</p>
+          <p>Profilin ve tüm sınav sonuçların kalıcı olarak silinecek. Bu işlem geri alınamaz. <span data-sil-nasil>Onay için Google hesabını bir kez daha seçmen istenecek.</span></p>
+          <div class="alan" data-sil-kod hidden style="margin:0 0 16px"><label for="silKod">E-postana gelen 6 haneli kod</label><input id="silKod" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7"></div>
           <div class="sil-modal-btns">
             <button class="sil-iptal" type="button" data-sil-iptal>Vazgeç</button>
             <button class="sil-onayla" type="button" data-sil-onayla>Evet, Hesabımı Sil</button>
@@ -660,7 +661,7 @@
           </div>
 
           <div class="alan genis">
-            <label for="pf-email">E-posta <span class="ipucu">— Google hesabından gelir, değiştirilemez</span></label>
+            <label for="pf-email">E-posta <span class="ipucu">— giriş yaptığın adres, değiştirilemez</span></label>
             <input id="pf-email" name="email" type="email" disabled>
           </div>
 
@@ -1526,6 +1527,9 @@ function kullaniciyiYaz(user) {
   const silDurum = kabuk.querySelector('[data-sil-durum]');
 
   if (silBtn && silModal) {
+    const googleVar = user.providerData.some((p) => p.providerId === 'google.com');
+    const silKod = kabuk.querySelector('[data-sil-kod]');
+    if (!googleVar) kabuk.querySelector('[data-sil-nasil]').textContent = 'Onay için e-postana 6 haneli bir kod göndereceğiz.';
     silBtn.addEventListener('click', () => { silModal.hidden = false; });
     silIptal.addEventListener('click', () => { silModal.hidden = true; silDurum.textContent = ''; });
     silModal.addEventListener('click', (e) => { if (e.target === silModal) { silModal.hidden = true; silDurum.textContent = ''; } });
@@ -1535,10 +1539,28 @@ function kullaniciyiYaz(user) {
       silOnayla.textContent = 'Siliniyor…';
       silDurum.textContent = '';
       try {
+        // Yalnızca e-posta koduyla giren üye: ilk tıklama kodu gönderir, ikincisi kodu doğrulayıp siler.
+        if (!googleVar) {
+          const { kodIste, kodlaGir } = await import('/assets/js/kod-giris.js');
+          if (silKod.hidden) {
+            await kodIste(user.email).catch((e) => { if (e.hata !== 'bekle') throw e; });
+            silKod.hidden = false; silKod.querySelector('input').focus();
+            silOnayla.disabled = false; silOnayla.textContent = 'Kodu Onayla ve Sil';
+            return;
+          }
+          await kodlaGir(user.email, silKod.querySelector('input').value);
+        }
         const { hesabiSil } = await import('/assets/js/firebase.js');
         await hesabiSil(user);
         location.replace('/');
       } catch (err) {
+        if (err.hata) {
+          const { kodHatasi } = await import('/assets/js/kod-giris.js');
+          silDurum.textContent = kodHatasi(err);
+          silOnayla.disabled = false;
+          silOnayla.textContent = silKod.hidden ? 'Evet, Hesabımı Sil' : 'Kodu Onayla ve Sil';
+          return;
+        }
         console.error('Hesap silinemedi:', err);
         if (err.code === 'auth/popup-closed-by-user' || err.code === 'auth/cancelled-popup-request') {
           silDurum.textContent = 'Onay penceresi kapatıldı; hesabın silinmedi.';
