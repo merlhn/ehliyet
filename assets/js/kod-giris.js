@@ -59,7 +59,7 @@ if (!document.getElementById('kod-giris-css')) {
 }
 
 /*
- * kap: formun yazılacağı öğe. akis: 'sonuc' | 'pencere' (üyeliğin geldiği ekran).
+ * kap: formun yazılacağı öğe. akis: 'sonuc' | 'kayit' | 'pencere' (üyeliğin geldiği ekran).
  * ara: Google düğmesiyle form arasındaki yazı. onay: kod adımındaki düğme.
  * tamam(user): giriş bitti. olay(ad): ölçüm adımı.
  */

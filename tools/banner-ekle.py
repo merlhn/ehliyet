@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tüm public sayfalara header'ın üstünde deneme sınavı banner'ı ekler.
 
-Banner Sınav 1'i başlatır (/deneme-sinavi/#basla). /deneme-sinavi/ ve /panel/
+Banner Sınav 1'i başlatır (/deneme-sinavi/#basla) ve kaydırınca da üstte sabit kalır. /deneme-sinavi/ ve /panel/
 (girişli alan) hariç tutulur.
 
 İdempotent: önceki banner ve stili silinip yeniden eklenir. Üreticiler sayfaları
@@ -15,23 +15,25 @@ import pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HARIC = (".git", ".claude", "node_modules", "panel", "tools", "mcp", "docs", "worker", "deneme-sinavi")
 
+# Banner 40px ve sabit; altındaki sabit header, ders sayfasının konu listesi (.toc) ve çapa
+# bağlantıları bu pay kadar aşağıda durur.
 CSS = ('<style id="ust-banner-css">'
-       '.ust-banner{display:flex;align-items:center;justify-content:center;gap:10px;min-height:40px;padding:8px 16px;box-sizing:border-box;'
-       'background:#08090a;color:#fff;font-size:13.5px;line-height:1.35;text-decoration:none;text-align:center}'
+       '.ust-banner{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:center;gap:12px;height:40px;padding:0 16px;box-sizing:border-box;flex-shrink:0;'
+       'background:#08090a;color:#fff;font-size:11.9px;line-height:1.35;text-decoration:none;white-space:nowrap}'
        '.ust-banner:focus-visible{outline:2px solid #fff;outline-offset:-4px}'
        '.ust-banner:hover b{text-decoration:underline}'
-       '.ust-banner-rozet{background:#16a34a;border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:600;letter-spacing:.02em;flex-shrink:0}'
-       '.ust-banner b{font-weight:600;white-space:nowrap}'
-       '.ust-banner-kisa{display:none}'
-       '@media(max-width:640px){.ust-banner{font-size:12.5px;gap:8px;padding:8px 12px}.ust-banner-uzun{display:none}.ust-banner-kisa{display:inline}}'
+       '.ust-banner-rozet{background:#16a34a;border-radius:999px;padding:2px 7px;font-size:9.8px;font-weight:600;letter-spacing:.02em}'
+       '.ust-banner b{font-weight:600}'
+       'html{scroll-padding-top:40px}'
+       '@media(min-width:861px){header{top:40px}}'
+       '@media(min-width:981px){body .toc{top:104px;max-height:calc(100vh - 104px)}}'
        '@media print{.ust-banner{display:none!important}}'
        '</style>')
 
 BANNER = ('<!-- ust-banner -->\n'
           '<a class="ust-banner" href="/deneme-sinavi/#basla">'
           '<span class="ust-banner-rozet">Ücretsiz</span>'
-          '<span class="ust-banner-uzun">Ehliyet deneme sınavı: 50 soru, 45 dakika, gerçek sınav formatı.</span>'
-          '<span class="ust-banner-kisa">50 soruluk deneme sınavı.</span>'
+          '<span>Ehliyet Sınavı Denemesi</span>'
           '<b>Hemen çöz →</b></a>\n'
           '<!-- /ust-banner -->\n')
 

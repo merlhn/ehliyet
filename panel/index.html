@@ -1494,9 +1494,10 @@ function kullaniciyiYaz(user) {
   const silDurum = kabuk.querySelector('[data-sil-durum]');
 
   if (silBtn && silModal) {
-    const googleVar = user.providerData.some((p) => p.providerId === 'google.com');
+    const saglayici = ['apple.com', 'google.com'].find((id) => user.providerData.some((p) => p.providerId === id));
+    const saglayiciAdi = saglayici === 'apple.com' ? 'Apple' : 'Google';
     const silKod = kabuk.querySelector('[data-sil-kod]');
-    if (!googleVar) kabuk.querySelector('[data-sil-nasil]').textContent = 'Onay için e-postana 6 haneli bir kod göndereceğiz.';
+    if (saglayici !== 'google.com') kabuk.querySelector('[data-sil-nasil]').textContent = saglayici ? 'Onay için Apple hesabınla bir kez daha giriş yapman istenecek.' : 'Onay için e-postana 6 haneli bir kod göndereceğiz.';
     silBtn.addEventListener('click', () => { silModal.hidden = false; });
     silIptal.addEventListener('click', () => { silModal.hidden = true; silDurum.textContent = ''; });
     silModal.addEventListener('click', (e) => { if (e.target === silModal) { silModal.hidden = true; silDurum.textContent = ''; } });
@@ -1507,7 +1508,7 @@ function kullaniciyiYaz(user) {
       silDurum.textContent = '';
       try {
         // Yalnızca e-posta koduyla giren üye: ilk tıklama kodu gönderir, ikincisi kodu doğrulayıp siler.
-        if (!googleVar) {
+        if (!saglayici) {
           const { kodIste, kodlaGir } = await import('/assets/js/kod-giris.js');
           if (silKod.hidden) {
             await kodIste(user.email).catch((e) => { if (e.hata !== 'bekle') throw e; });
@@ -1534,7 +1535,7 @@ function kullaniciyiYaz(user) {
         } else if (err.code === 'auth/popup-blocked') {
           silDurum.textContent = 'Tarayıcı onay penceresini engelledi. Açılır pencerelere izin verip tekrar dene.';
         } else if (err.code === 'auth/user-mismatch') {
-          silDurum.textContent = 'Farklı bir Google hesabı seçildi. Bu panele giriş yaptığın hesabı seç.';
+          silDurum.textContent = `Farklı bir ${saglayiciAdi} hesabı seçildi. Bu panele giriş yaptığın hesabı seç.`;
         } else if (err.code === 'auth/requires-recent-login') {
           silDurum.textContent = 'Güvenlik nedeniyle yeniden giriş yapmanız gerekiyor. Çıkış yapıp tekrar girin.';
         } else {

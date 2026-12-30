@@ -146,17 +146,20 @@ service cloud.firestore {
     match /events/{id} {
       allow read: if sahip() || sahibi(resource.data.uid);
       allow create: if sahibi(request.resource.data.uid)
-        && request.resource.data.keys().hasOnly(['ad', 'uid', 'gun', 't', 'sinav'])
+        && request.resource.data.keys().hasOnly(['ad', 'uid', 'gun', 't', 'sinav', 'yontem'])
         && request.resource.data.t == request.time
         && request.resource.data.gun == bugunTR()
         && ((request.resource.data.ad == 'login'
               && id == 'login_' + bugunTR() + '_' + request.auth.uid
+              && !('yontem' in request.resource.data)
               && !('sinav' in request.resource.data))
-            || (request.resource.data.ad in ['sign_up_exam_result', 'sign_up_login_modal']
+            || (request.resource.data.ad in ['sign_up_exam_result', 'sign_up_login_modal', 'sign_up_signup_modal']
               && id == 'signup_' + request.auth.uid
+              && request.resource.data.get('yontem', request.auth.token.firebase.sign_in_provider) == request.auth.token.firebase.sign_in_provider
               && !('sinav' in request.resource.data))
             || (request.resource.data.ad == 'exam_started'
               && id.matches('^exam_[a-z0-9-]{10,40}$')
+              && !('yontem' in request.resource.data)
               && request.resource.data.sinav is string
               && request.resource.data.sinav.size() <= 80));
       // Açık Sınav 1'in adımları: üye olmayan ziyaretçi, kimliksiz. Yalnızca adım adı,
