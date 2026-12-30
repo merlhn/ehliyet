@@ -114,7 +114,7 @@ acilis_css = """
 """
 
 # ---------- JS ----------
-sinav_js = kes(kaynak, '<script src="/assets/js/questions-1.js"></script>\n<script src="/assets/js/sinav-kayit.js"></script>\n<script src="/assets/js/sonraki-adim.js"></script>\n<script>\n',
+sinav_js = kes(kaynak, '<script src="/assets/js/questions-1.js"></script>\n<script src="/assets/js/sinav-kayit.js"></script>\n<script src="/assets/js/sonraki-adim.js?v=2"></script>\n<script>\n',
                         '\n</script>\n  <script type="module" src="/assets/js/panel-kabuk.js"></script>')
 sinav_js = degistir(sinav_js, "const Q = window.QUESTIONS;", "let Q = [];")
 # Sayfanın tek <h1>'i açılıştaki "Ehliyet Deneme Sınavı"; sonuç ekranı başlığı <h2> olur.
@@ -530,11 +530,11 @@ html = f"""<!DOCTYPE html>
 
 {sinav_govde}
 <script src="/assets/js/sinav-kayit.js"></script>
-<script src="/assets/js/sonraki-adim.js"></script>
+<script src="/assets/js/sonraki-adim.js?v=2"></script>
 <script>
 {sinav_js}
 </script>
-  <script src="/assets/js/feedback.js" defer></script>
+  <script src="/assets/js/feedback.js?v=2" defer></script>
   <script type="module" src="/assets/js/auth-ui.js"></script>
   <script src="/assets/js/mobile-nav.js" defer></script>
 {ga}</body>

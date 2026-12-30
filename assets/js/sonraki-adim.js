@@ -14,7 +14,7 @@
   let son = null;           // { sinav, dogru, toplam, bolumler } — önerinin dayandığı deneme
   let cozulenler = [];      // çözülmüş denemelerin adları
   let tarih;                // undefined: henüz bilinmiyor, null: sorulacak, metin: cevaplandı
-  let durum = '', duzenle = false;
+  let durum = '', duzenle = false, sonucta = false, cizilen = '';
 
   const sinavNo = ad => Number((/^Sınav (\d+)$/.exec(ad || '') || [])[1]) || 0;
   const bugun = () => new Date().toLocaleDateString('sv');
@@ -50,7 +50,8 @@
   }
 
   function tarihHTML() {
-    if (tarih === undefined) return '';
+    // Sonuç ekranında alan sonuçla birlikte açılır; kayıtlı tarih geç gelirse yerine o yazılır.
+    if (tarih === undefined && !sonucta) return '';
     if (tarih && !duzenle) {
       const gun = Math.round((new Date(tarih) - new Date(bugun())) / 864e5);
       const yazi = tarih === 'belirsiz' ? 'Sınav tarihin henüz belli değil.'
@@ -65,21 +66,31 @@
   }
   function kart() {
     const a = adim();
+    cizilen = tarihHTML();
     return `<div class="sonraki-adim" id="sonrakiAdim"><p class="sa-baslik">${a.baslik}</p><p class="sa-metin">${a.metin}</p>
-      <a class="sa-git" href="${a.href}" rel="nofollow">${a.dugme}</a>${tarihHTML()}</div>`;
+      <a class="sa-git" href="${a.href}" rel="nofollow">${a.dugme}</a>${cizilen}</div>`;
   }
-  function yenile() {
+  // Tarih alanı değişmediyse yerinde kalır: üye o sırada tarih seçiyor olabilir.
+  function yenile(tarihiDe) {
     const el = document.getElementById('sonrakiAdim');
-    if (el && son) el.outerHTML = kart();
+    if (!el || !son) return;
+    if (tarihiDe || tarihHTML() !== cizilen) { el.outerHTML = kart(); return; }
+    const a = adim(), git = el.querySelector('.sa-git');
+    el.querySelector('.sa-baslik').textContent = a.baslik;
+    el.querySelector('.sa-metin').textContent = a.metin;
+    git.textContent = a.dugme; git.href = a.href;
   }
   async function tarihiOku() {
+    if (tarih !== undefined) return;
     try {
       const m = await import('/assets/js/firebase.js');
+      await m.auth.authStateReady();
       const u = m.auth.currentUser;
       if (!u || !m.sinavTarihiKaydet) return;
       const p = await m.profiliGetir(u.uid) || {};
       const eski = p.sinavTarihiAt?.toMillis ? Date.now() - p.sinavTarihiAt.toMillis() > YENIDEN_SOR : false;
       const t = p.sinavTarihi;
+      if (tarih !== undefined) return; // okuma sürerken kaydedildi
       // Geçmiş tarih ve iki haftadan eski "belli değil" yeniden sorulur.
       tarih = !t || (t === 'belirsiz' ? eski : t < bugun()) ? null : t;
       yenile();
@@ -100,11 +111,12 @@
       console.error('Sınav tarihi kaydedilemedi:', e);
       durum = 'Kaydedilemedi, tekrar dene.';
     }
-    yenile();
+    yenile(true);
   }
 
   /* Sonuç ekranı: motorun Q, answers ve SINAV_ADI değişkenlerini okur. */
   window.sonrakiAdimHTML = function () {
+    sonucta = true;
     const bolumler = {};
     Q.forEach((q, i) => {
       const b = bolumler[q.section] ??= { toplam: 0, dogru: 0 };
@@ -132,10 +144,12 @@
     } catch (_) {}
     tarihiOku();
   });
+  // Üyenin tarihi sınav sürerken okunur, sonuç ekranı hazır bilgiyle açılır.
+  try { if (localStorage.getItem('ehliyet-oturum') === '1') tarihiOku(); } catch (_) {}
   document.addEventListener('click', e => {
     const b = e.target.closest('#sonrakiAdim [data-sa]');
     if (!b) return;
-    if (b.dataset.sa === 'degistir') { duzenle = true; yenile(); }
+    if (b.dataset.sa === 'degistir') { duzenle = true; yenile(true); }
     else tarihYaz(b.dataset.sa === 'belirsiz' ? 'belirsiz' : document.getElementById('saTarih').value);
   });
 
