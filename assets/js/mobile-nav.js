@@ -1,7 +1,16 @@
 !function(){var e=document.createElement("style");e.textContent="@media(max-width:720px){.link-arrow,.hap-detay,.grup-link,.cat-go{padding:8px 0;margin:-8px 0;min-height:44px;align-items:center}.hap-detay{display:inline-flex}.grup-link{display:inline-flex}}.menu-toggle{display:none;align-items:center;justify-content:center;width:36px;height:36px;border:none;background:none;cursor:pointer;color:#08090a;padding:0}@media(max-width:860px){.nav{display:none!important;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid #ececec;padding:12px 20px;flex-direction:column;gap:0;box-shadow:0 8px 24px rgba(0,0,0,.08);z-index:50}.nav.open{display:flex!important}.nav a{padding:12px 0;border-bottom:1px solid #f5f5f5;font-size:14px!important;white-space:normal}.nav a:last-child{border-bottom:none}.menu-toggle{display:flex}header{position:relative;gap:8px!important;padding-left:12px!important}}",document.head.appendChild(e);var t=document.querySelector("header"),n=t&&t.querySelector(".nav");if(t&&n){var o=document.createElement("button");o.className="menu-toggle",o.setAttribute("aria-label","Menü"),o.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>',t.insertBefore(o,t.firstElementChild);var i='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';o.addEventListener("click",function(e){e.stopPropagation();var t=n.classList.toggle("open");o.innerHTML=t?'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>':i}),n.addEventListener("click",function(e){"A"===e.target.tagName&&(n.classList.remove("open"),o.innerHTML=i)}),document.addEventListener("click",function(e){n.classList.contains("open")&&!t.contains(e.target)&&(n.classList.remove("open"),o.innerHTML=i)})}}();
 /* iPhone, yazısı 16px'ten küçük alana dokununca sayfayı yakınlaştırır; bu ayar onu kapatır (parmakla
    yakınlaştırma iPhone'da çalışmaya devam eder). Android'de parmakla yakınlaştırmayı da kapatacağı için yalnız iPhone/iPad. */
-try{if(/iP(hone|ad|od)/.test(navigator.userAgent)||("MacIntel"===navigator.platform&&navigator.maxTouchPoints>1)){const v=document.querySelector('meta[name="viewport"]');v&&!/maximum-scale/.test(v.content)&&(v.content+=", maximum-scale=1")}}catch{}
+try{if(/iP(hone|ad|od)/.test(navigator.userAgent)||("MacIntel"===navigator.platform&&navigator.maxTouchPoints>1)){const v=document.querySelector('meta[name="viewport"]');if(v&&!/maximum-scale/.test(v.content)){
+  const m=v.content+", maximum-scale=1",dik=matchMedia("(orientation:portrait)"),
+    /* viewport-fit=cover olmadan iPhone alttaki çizginin payını (safe-area-inset-bottom) 0 verir, sabit çubuklar dibe
+       yapışır. Yalnız dik tutuşta: yan tutuşta sayfa çentiğin altına girerdi. */
+    ayarla=()=>{v.content=m+(dik.matches?", viewport-fit=cover":"")},
+    /* Chrome payı 0 bildirebilir. Tarayıcının alt çubuğu gizlenip sayfa ekranın dibine inince (düğmesiz iPhone,
+       dik tutuş) payı biz veririz; yoksa ekranın yuvarlak köşeleri çubuğun uçlarını keser. */
+    pay=()=>{const dipte=dik.matches&&screen.height>=780&&screen.width<500&&screen.height-innerHeight<110;
+      document.documentElement.style.setProperty("--alt-pay",dipte?"max(34px,env(safe-area-inset-bottom))":"env(safe-area-inset-bottom)")};
+  ayarla();pay();dik.addEventListener("change",()=>{ayarla();pay()});addEventListener("resize",pay)}}}catch{}
 /* Giriş kodu olmayan sayfalarda (soru, hap bilgi) üyenin günlük login kaydı: günde bir kez firebase.js yüklenir. */
 try{const g=new Date(Date.now()+108e5).toISOString().slice(0,10);if("ehliyet.digital"===location.hostname&&"1"===localStorage.getItem("ehliyet-oturum")&&!(localStorage.getItem("ehliyet-login")||"").startsWith(g))import("/assets/js/firebase.js").catch(()=>{})}catch{}
 /* Ziyaretçi sayısı: ayrıntı ziyaret.js içinde. */
@@ -17,7 +26,7 @@ try{if("1"!==localStorage.getItem("ehliyet-oturum")&&Date.now()-Number(localStor
         s=document.createElement("style");
     s.textContent=""+
       ".alt-cubuk{position:fixed;left:0;right:0;bottom:0;z-index:39;display:flex;align-items:stretch;background:#08090a;color:#fff;"+
-      "padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 20px rgba(0,0,0,.18);transform:translateY(110%);transition:transform .22s ease;visibility:hidden}"+
+      "padding-bottom:var(--alt-pay,env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.18);transform:translateY(110%);transition:transform .22s ease;visibility:hidden}"+
       ".alt-cubuk.gorunur{transform:none;visibility:visible}"+
       ".alt-cubuk a{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 4px 10px 16px;color:#fff;text-decoration:none}"+
       ".alt-cubuk-yazi{min-width:0;display:flex;flex-direction:column;gap:2px;font-size:14px;font-weight:600;line-height:1.25;letter-spacing:-.01em}"+
@@ -26,8 +35,8 @@ try{if("1"!==localStorage.getItem("ehliyet-oturum")&&Date.now()-Number(localStor
       ".alt-cubuk .alt-cubuk-geri{flex-shrink:0;align-self:center;width:auto;height:42px;margin-left:8px;padding:0 4px 0 12px;border-left:1px solid #dfe3e8;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:500;line-height:1.1;white-space:nowrap}"+
       ".alt-cubuk .alt-cubuk-geri svg{width:19px;height:19px}"+
       ".alt-cubuk button{flex-shrink:0;width:44px;border:0;background:none;color:#b9bcc2;font-size:22px;line-height:1;cursor:pointer;font-family:inherit}"+
-      "body.alt-cubuk-acik .test-skor{bottom:calc(74px + env(safe-area-inset-bottom))}"+
-      "body.alt-cubuk-acik .site-footer{padding-bottom:calc(74px + env(safe-area-inset-bottom))}"+
+      "body.alt-cubuk-acik .test-skor{bottom:calc(74px + var(--alt-pay,env(safe-area-inset-bottom)))}"+
+      "body.alt-cubuk-acik .site-footer{padding-bottom:calc(74px + var(--alt-pay,env(safe-area-inset-bottom)))}"+
       "@media(min-width:861px){.alt-cubuk{justify-content:center}.alt-cubuk a{max-width:930px;padding:11px 0}.alt-cubuk .alt-cubuk-geri{flex-direction:row;gap:7px;margin-left:16px;padding:0 0 0 16px;font-size:14px}"+
       ".alt-cubuk .alt-cubuk-kapat{position:absolute;right:12px;top:0;bottom:0}}"+
       "@media(min-width:861px) and (max-width:1180px){.alt-cubuk a{margin-left:36px}.alt-cubuk .alt-cubuk-geri{margin-right:68px}}"+

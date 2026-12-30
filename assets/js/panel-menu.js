@@ -110,4 +110,13 @@ export function menuHTML({ aktif = '', baglantiOlarak = true } = {}) {
 
 /* iPhone, yazısı 16px'ten küçük alana dokununca sayfayı yakınlaştırır; bu ayar onu kapatır (parmakla
    yakınlaştırma iPhone'da çalışmaya devam eder). Android'de parmakla yakınlaştırmayı da kapatacağı için yalnız iPhone/iPad. */
-try{if(/iP(hone|ad|od)/.test(navigator.userAgent)||("MacIntel"===navigator.platform&&navigator.maxTouchPoints>1)){const v=document.querySelector('meta[name="viewport"]');v&&!/maximum-scale/.test(v.content)&&(v.content+=", maximum-scale=1")}}catch{}
+try{if(/iP(hone|ad|od)/.test(navigator.userAgent)||("MacIntel"===navigator.platform&&navigator.maxTouchPoints>1)){const v=document.querySelector('meta[name="viewport"]');if(v&&!/maximum-scale/.test(v.content)){
+  const m=v.content+", maximum-scale=1",dik=matchMedia("(orientation:portrait)"),
+    /* viewport-fit=cover olmadan iPhone alttaki çizginin payını (safe-area-inset-bottom) 0 verir, sabit çubuklar dibe
+       yapışır. Yalnız dik tutuşta: yan tutuşta sayfa çentiğin altına girerdi. */
+    ayarla=()=>{v.content=m+(dik.matches?", viewport-fit=cover":"")},
+    /* Chrome payı 0 bildirebilir. Tarayıcının alt çubuğu gizlenip sayfa ekranın dibine inince (düğmesiz iPhone,
+       dik tutuş) payı biz veririz; yoksa ekranın yuvarlak köşeleri çubuğun uçlarını keser. */
+    pay=()=>{const dipte=dik.matches&&screen.height>=780&&screen.width<500&&screen.height-innerHeight<110;
+      document.documentElement.style.setProperty("--alt-pay",dipte?"max(34px,env(safe-area-inset-bottom))":"env(safe-area-inset-bottom)")};
+  ayarla();pay();dik.addEventListener("change",()=>{ayarla();pay()});addEventListener("resize",pay)}}}catch{}

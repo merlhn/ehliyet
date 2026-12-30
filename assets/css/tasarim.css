@@ -336,7 +336,7 @@ body.t-panel .lesson-list{padding:0}
 @media(max-width:860px){
   .yalniz-telefon{display:block!important}
   /* Üstte logo ve profil, altta uygulama gibi sekmeler. */
-  body .pk-yan{position:fixed;inset:auto 0 0;top:auto;z-index:45;height:auto;padding:5px 6px calc(5px + env(safe-area-inset-bottom));gap:2px;overflow:visible;background:#fff;border-top:1px solid var(--line)}
+  body .pk-yan{position:fixed;inset:auto 0 0;top:auto;z-index:45;height:auto;padding:5px 6px calc(5px + var(--alt-pay,env(safe-area-inset-bottom)));gap:2px;overflow:visible;background:#fff;border-top:1px solid var(--line)}
   body .pk-marka{position:fixed;top:0;left:0;right:0;height:52px;padding:0 16px;background:var(--zemin)}
   body .pk-ust{display:contents}
   body .pk-alt{display:none}
@@ -350,7 +350,7 @@ body.t-panel .lesson-list{padding:0}
   .ust{position:fixed;top:0}
   .profil-ad{display:none}
   body.t-panel{padding-top:52px;box-sizing:border-box}
-  body.t-panel main{margin-bottom:70px}
+  body.t-panel main{margin-bottom:calc(70px + var(--alt-pay,env(safe-area-inset-bottom)))}
   body.t-panel .icerik{padding:24px 18px 40px}
 }
 
@@ -553,3 +553,6 @@ body .alan[hidden]{display:none}
 }
 /* Kart metninin son kelimesi alt satırda tek kalmasın. */
 body .sonraki-adim .sa-metin{text-wrap:balance}
+
+/* Sınav ekranının alt düğmeleri: iPhone'da ekranın dibinden pay (--alt-pay, mobile-nav.js ve panel-menu.js) */
+body .altbar{padding-bottom:calc(10px + var(--alt-pay,env(safe-area-inset-bottom)))}
