@@ -105,8 +105,8 @@ service cloud.firestore {
     }
 
     // ---- Geri bildirim ----
-    // Herkes (girişsiz ziyaretçi dahil) geri bildirim BIRAKABİLİR ama kimse
-    // okuyamaz; kayıtlar yalnızca Firebase konsolundan / Admin SDK ile okunur.
+    // Herkes (girişsiz ziyaretçi dahil) geri bildirim BIRAKABİLİR ama yalnızca
+    // site sahibi okuyabilir (dashboard).
     // Girişsiz yazıma izin vermek spam riski taşır; alan beyaz listesi ve boyut
     // sınırları bu yüzden sıkı tutuluyor. Sorun olursa create girişe bağlanır.
     //
@@ -129,7 +129,8 @@ service cloud.firestore {
         && request.resource.data.sayfa.size() <= 300
         && (request.resource.data.uid == null
             || (girisYapmis() && request.resource.data.uid == request.auth.uid));
-      allow read, update, delete: if false;
+      allow read: if sahip();
+      allow update, delete: if false;
     }
 
     // Dashboard, üye başına deneme sayısı için bütün sonuçları okur; yalnızca site sahibi.

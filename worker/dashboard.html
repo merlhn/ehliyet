@@ -31,6 +31,7 @@ h2{margin:0;font-size:16px}
 .sade{border:1px solid var(--cizgi);background:var(--kart);border-radius:10px;padding:7px 14px;font-size:14px}
 .kartlar{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
 .kartlar.bes{grid-template-columns:repeat(5,1fr)}
+.fb th,.fb td{text-align:left;vertical-align:top}.fb td:first-child,.fb td:nth-child(4){white-space:nowrap}.fb td:nth-child(3){min-width:220px;overflow-wrap:anywhere;white-space:pre-line}
 .kutu{background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:16px;min-width:0}
 .kutu dt{font-size:13px;color:var(--ink2)}
 .kutu dd{margin:4px 0 2px;font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
@@ -62,6 +63,7 @@ th:first-child,td:first-child{text-align:left}
 .gosterge{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0;padding:0;list-style:none;font-size:13px;color:var(--ink2)}.gosterge li{display:flex;align-items:center;gap:6px}.gosterge b{color:var(--ink)}.gosterge i{width:11px;height:11px;border-radius:3px;flex:none}.gosterge i.cizgi{width:16px;height:2px;border-radius:0}
 .huni{list-style:none;margin:14px 0 0;padding:0}.huni li{display:grid;grid-template-columns:190px minmax(0,1fr) 116px;align-items:center;gap:4px 16px}.huni .ad{font-size:14px}.huni .yol{height:34px;border-radius:6px;background:#f4f5f7}.huni .dolu{height:100%;border-radius:6px;background:var(--mavi)}.huni .say{;font-size:14px;color:var(--ink2);text-align:right}.huni .say b{font-size:18px;color:var(--ink)}.huni .ara{padding:5px 0;font-size:13px;color:var(--ink2)}.huni .ara span{grid-column:2}.huni .ara b{color:var(--ink)}
 .ikili .tam{grid-column:1/-1}
+.kartlar.iki{grid-template-columns:1fr 1fr;margin:12px 0 0}
 @media(max-width:1180px){.kartlar,.kartlar.bes{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:860px){#pano{display:block}.yan{border-right:0;border-bottom:1px solid var(--cizgi);position:sticky;top:0;z-index:5}.yan>div{position:static;padding:8px 12px}.yan strong{display:none}.yan nav{display:flex;overflow-x:auto}.yan a{white-space:nowrap}}
 @media(max-width:700px){.cub i{display:none}.deneme th{white-space:nowrap}.deneme th,.deneme td{padding:7px 8px}main{padding:18px 16px 48px}.kartlar,.kartlar.bes{grid-template-columns:1fr 1fr}.ikili,.dagilim{grid-template-columns:minmax(0,1fr)}.huni li{grid-template-columns:minmax(0,1fr) auto}.huni .yol{grid-row:2;grid-column:1/-1;height:26px}.huni .ara span{grid-column:1/-1}.kutu dd{font-size:26px}h1{flex-basis:100%}header{gap:10px 8px}.secim button,.sade{padding:6px 10px;font-size:13.5px}}
@@ -96,6 +98,8 @@ h1{font-size:30px;font-weight:650;letter-spacing:-.03em}
   <p id="durum" class="not" role="status"></p>
   <div data-gorunum="genel">
   <dl class="kartlar" id="kartlar" style="margin:0"></dl>
+  <dl class="kartlar iki" id="fKartlar"></dl>
+  <details class="kutu grafik"><summary id="fBaslik">Feedback tablosu</summary><div class="kaydir"><table class="fb"><thead><tr><th>Tarih</th><th>Puan</th><th>Yorum</th><th>Nereden</th><th>Sayfa</th><th>E-posta</th></tr></thead><tbody id="fTablo"></tbody></table></div></details>
   <div class="ikili">
     <section class="kutu grafik"><div class="bas"><h2>DAU (günlük login)</h2><p class="not">O gün en az bir kez login olan üye sayısı</p></div><div class="alan" id="gLogin"></div></section>
     <section class="kutu grafik"><div class="bas"><h2>WAU</h2><p class="not">O günle biten son 7 günde en az bir kez login olan üye sayısı</p></div><div class="alan" id="gWau"></div></section>
@@ -339,7 +343,7 @@ function dagilimHesapla(adetler) {
 }
 let adetler = null, denemeGun = null, denemeler = null;
 // Deneme adını üye tarayıcısı yazar; sayfaya kaçırılmadan basılmaz.
-const kacir = (s) => s.slice(0, 80).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const kacir = (s, n = 80) => s.slice(0, n).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 function denemeCiz(n) {
   const bugun = trGun(Date.now()), bas = ekle(bugun, 1 - n), once = ekle(bas, -n);
   const ozet = (l) => ({ n: l.length, uye: new Set(l.map((d) => d.u)).size, puan: l.length ? l.reduce((t, d) => t + d.puan, 0) / l.length : null, gecme: l.length ? l.filter((d) => d.gecti).length / l.length * 100 : null });
@@ -430,6 +434,30 @@ function dagilimCiz() {
     ['Üyelerin %90\'ı en çok', sayi(d.p90)], ['En yüksek', sayi(d.max)], ['En az 1 deneme', `${sayi(d.bir)} (${yz(d.bir)})`], ['2 ve üzeri deneme', `${sayi(d.iki)} (${yz(d.iki)})`], ['4 ve üzeri deneme', `${sayi(d.dort)} (${yz(d.dort)})`],
   ].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
 }
+// Feedback: puan 1-5 ya da boş; yazı isteğe bağlı. Metin ziyaretçiden gelir, kaçırılmadan basılmaz.
+let feedback = null;
+const ILK_DENEME = '[İlk deneme anketi]';
+async function feedbackYukle() {
+  try {
+    const [s, ben] = await Promise.all([F.getDocs(F.collection(F.getFirestore(), 'feedback')), sahipNo()]);
+    feedback = s.docs.map((d) => d.data()).filter((d) => d.olusturulmaAt?.toMillis && !ben.has(d.uid)).map((d) => {
+      const m = String(d.mesaj || ''), ilk = m.startsWith(ILK_DENEME), govde = ilk ? m.slice(ILK_DENEME.length).trim() : m;
+      const yorum = govde.replace(/^Faydalı: [\d-]\/5 \|(?: Sınav: [^|]* \|)? Yorum: /, ''); // 30 Aralık 2026 öncesi biçim
+      return { t: d.olusturulmaAt.toMillis(), puan: d.puan ?? null, yorum: ['-', '(yalnızca puan)'].includes(yorum) ? '' : yorum, ilk, sayfa: String(d.sayfa || ''), eposta: String(d.email || '') };
+    }).sort((a, b) => b.t - a.t);
+    feedbackCiz();
+  } catch (e) { console.error(e); $('fKartlar').innerHTML = '<div class="bos" style="height:60px">Feedback okunamadı. Yenile\'ye bas.</div>'; $('fTablo').innerHTML = ''; }
+}
+function feedbackCiz() {
+  if (!feedback) return;
+  const bas = ekle(trGun(Date.now()), 1 - n), l = feedback.filter((x) => trGun(x.t) >= bas);
+  const puanli = (d) => d.filter((x) => x.puan !== null), ort = (d) => puanli(d).length ? (puanli(d).reduce((t, x) => t + x.puan, 0) / puanli(d).length).toLocaleString('tr-TR', { maximumFractionDigits: 1 }) + '/5' : '–';
+  $('fKartlar').innerHTML = [[`Avg Feedback, ${n} gün`, ort(l), `${sayi(puanli(l).length)} puan. Bugüne kadar: ${ort(feedback)}`], [`Feedback Count, ${n} gün`, sayi(l.length), `${sayi(l.filter((x) => x.yorum).length)} yorumlu. Bugüne kadar: ${sayi(feedback.length)}`]]
+    .map(([a, b, c]) => `<div class="kutu"><dt>${a}</dt><dd>${b}</dd><small>${c}</small></div>`).join('');
+  $('fBaslik').textContent = `Feedback tablosu (${sayi(l.length)})`;
+  $('fTablo').innerHTML = l.map((x) => `<tr><td>${yaz(trGun(x.t))} ${new Date(x.t).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' })}</td><td>${x.puan === null ? '–' : `<b>${sayi(x.puan)}</b>`}</td><td>${kacir(x.yorum, 2000) || '–'}</td><td>${x.ilk ? 'İlk deneme' : 'Geri bildirim'}</td><td>${kacir(x.sayfa, 300)}</td><td>${kacir(x.eposta, 200) || '–'}</td></tr>`).join('')
+    || '<tr><td colspan="6">Bu dönemde feedback yok.</td></tr>';
+}
 async function dagilimYukle() {
   try {
     const v = await denemeAl();
@@ -478,8 +506,8 @@ async function yukle() {
     if (no === sira) $('durum').textContent = 'Veri okunamadı: ' + (e.code === 'permission-denied' ? 'bu hesabın yetkisi yok ya da kurallar yayında değil.' : 'bağlantını kontrol edip Yenile\'ye bas.');
   }
 }
-document.querySelectorAll('[data-gun]').forEach((b) => b.onclick = () => { n = +b.dataset.gun; yukle(); });
-$('yenile').onclick = () => { yukle(); dagilimYukle(); if (location.hash === '#retention') retYukle(); else ret = null; }; $('cikis').onclick = () => cikisYap();
+document.querySelectorAll('[data-gun]').forEach((b) => b.onclick = () => { n = +b.dataset.gun; yukle(); feedbackCiz(); });
+$('yenile').onclick = () => { yukle(); dagilimYukle(); feedbackYukle(); if (location.hash === '#retention') retYukle(); else ret = null; }; $('cikis').onclick = () => cikisYap();
 let bekle; addEventListener('resize', () => { clearTimeout(bekle); bekle = setTimeout(() => { ciz(); dagilimCiz(); retCiz(); }, 120); });
 
 /* ---- Giriş: tek hesap. Asıl koruma Firestore kurallarındadır. ---- */
@@ -488,7 +516,7 @@ $('girisBtn').onclick = async () => { red = false; try { await girisYap(); } cat
 kullaniciDinle((u) => {
   const tamam = u?.email === SAHIP && u.emailVerified;
   $('pano').hidden = !tamam; $('giris').hidden = tamam; $('girisBtn').hidden = tamam;
-  if (tamam) { sahipSoz = null; sahipCerezi(); gorunumSec(); yukle(); dagilimYukle(); eskileriSil().catch((e) => console.error('Eski kayıtlar silinemedi:', e)); return; }
+  if (tamam) { sahipSoz = null; sahipCerezi(); gorunumSec(); yukle(); dagilimYukle(); feedbackYukle(); eskileriSil().catch((e) => console.error('Eski kayıtlar silinemedi:', e)); return; }
   if (u) { red = true; cikisYap(); }
   $('mesaj').textContent = red ? 'Bu hesabın erişimi yok.' : 'Devam etmek için giriş yap.';
 });
