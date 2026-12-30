@@ -1,8 +1,7 @@
 User-agent: *
 Allow: /
 
-# Panel giriş yapan kullanıcıya özeldir, arama sonuçlarında yeri yok.
-Disallow: /panel/
+# /panel/ bilerek engellenmez: sayfalarında noindex var, Google onu ancak sayfayı açarsa görür.
 Disallow: /assets/data/kilavuz-govde.txt
 
 Sitemap: https://ehliyet.digital/sitemap.xml

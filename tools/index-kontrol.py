@@ -8,12 +8,12 @@ Kural: kullanici giris yaptiktan sonra gordugu hicbir sayfa arama
 sonuclarinda yer almaz. Uc katman birden saglanmali:
 
   1. sayfada  <meta name="robots" content="noindex">
-  2. robots.txt icinde dizini Disallow
+  2. robots.txt dizini ENGELLEMEMELI
   3. sitemap.xml icinde adresi bulunmamali
 
-Ucu de gerekli, ciddiye alinmali: robots.txt yalnizca taramayi engeller
-indekslemeyi degil — sayfaya disaridan link verilirse Google adresi
-yine listeleyebilir. Indekslemeyi durduran sey noindex etiketidir.
+Indekslemeyi durduran sey noindex etiketidir. robots.txt yalnizca taramayi
+engeller: engellenen sayfada Google noindex'i goremez ve adresi yine
+listeler. Aralik 2026'da 7 panel adresi bu yuzden dizine girdi.
 """
 import pathlib
 import re
@@ -67,10 +67,10 @@ for p in sorted(ROOT.rglob("index.html")):
     if f"<loc>https://ehliyet.digital{url_yolu}</loc>" in sitemap:
         ihlaller.append(f"{rel}: sitemap.xml icinde listelenmis")
 
-# 3. robots.txt her kapili dizini engellemeli
+# 3. robots.txt kapili dizini engellememeli, yoksa noindex gorulmez
 for d in KAPILI_DIZINLER:
-    if f"Disallow: /{d}/" not in robots:
-        ihlaller.append(f"robots.txt: /{d}/ icin Disallow satiri yok")
+    if re.search(rf"^Disallow:\s*/{d}\b", robots, re.M):
+        ihlaller.append(f"robots.txt: /{d}/ engelli, Google noindex etiketini goremez")
 
 print(f"giris gerektiren sayfa: {len(kapili_sayfalar)}")
 for rel in kapili_sayfalar:
