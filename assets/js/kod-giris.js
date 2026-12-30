@@ -61,9 +61,9 @@ if (!document.getElementById('kod-giris-css')) {
 /*
  * kap: formun yazılacağı öğe. akis: 'sonuc' | 'pencere' (üyeliğin geldiği ekran).
  * ara: Google düğmesiyle form arasındaki yazı. onay: kod adımındaki düğme.
- * izin(): duyuru onayı işaretli mi. tamam(user): giriş bitti. olay(ad): ölçüm adımı.
+ * tamam(user): giriş bitti. olay(ad): ölçüm adımı.
  */
-export function kodGirisKur(kap, { akis, izin, tamam, olay = () => {}, ara = 'ya da', onay = 'Onayla' }) {
+export function kodGirisKur(kap, { akis, tamam, olay = () => {}, ara = 'ya da', onay = 'Onayla' }) {
   let sayac = 0, ipucuAcik = false;
   const hataYaz = (m) => { const h = kap.querySelector('.kg-hata'); if (h) { h.textContent = m; h.hidden = !m; } };
   const b = oku();
@@ -124,10 +124,7 @@ export function kodGirisKur(kap, { akis, izin, tamam, olay = () => {}, ara = 'ya
       suruyor = true; hataYaz(''); dugme.disabled = true; dugme.textContent = 'Kontrol ediliyor…';
       try {
         const user = await kodlaGir(eposta, kod, (s) => {
-          try {
-            sessionStorage.setItem('ehliyet-kayit-akisi', akis);
-            izin?.() ? localStorage.setItem('ehliyet-mail-izni', '1') : localStorage.removeItem('ehliyet-mail-izni');
-          } catch {}
+          try { sessionStorage.setItem('ehliyet-kayit-akisi', akis); } catch {}
           if (s.yeni) olay('signed_up_email');
           yaz(null); clearInterval(sayac);
         });

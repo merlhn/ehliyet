@@ -69,7 +69,7 @@ th:first-child,td:first-child{text-align:left}
 <body>
 <section id="giris"><h1>ehliyet.digital dashboard</h1><p id="mesaj" role="status">Yükleniyor…</p><button id="girisBtn" hidden>Google ile giriş yap</button></section>
 <div id="pano" hidden>
-<aside class="yan"><div><strong>ehliyet.digital</strong><nav aria-label="Dashboard bölümleri"><a href="#genel" data-git="genel">Genel</a><a href="#funnels" data-git="funnels">Funnels</a><a href="#retention" data-git="retention">Retention</a><a href="#eposta" data-git="eposta">E-posta analytics</a><a href="#deneme" data-git="deneme">Deneme sınavı analytics</a></nav></div></aside>
+<aside class="yan"><div><strong>ehliyet.digital</strong><nav aria-label="Dashboard bölümleri"><a href="#genel" data-git="genel">Genel</a><a href="#funnels" data-git="funnels">Funnels</a><a href="#retention" data-git="retention">Retention</a><a href="#deneme" data-git="deneme">Deneme sınavı analytics</a></nav></div></aside>
 <main>
   <header><h1 id="baslik">Genel</h1>
     <div class="secim" role="group" aria-label="Dönem"><button data-gun="7">7 gün</button><button data-gun="30">30 gün</button><button data-gun="90">90 gün</button></div>
@@ -88,18 +88,11 @@ th:first-child,td:first-child{text-align:left}
   </div>
   <div data-gorunum="funnels" hidden>
   <section class="kutu grafik" style="margin-top:0"><div class="bas"><h2>Sınav 1 üyelik funnel'ı</h2><p class="not">Bu dönemde Sınav 1'e başlayan, üye olmayan ziyaretçiler. Aynı tarayıcı 24 saat içinde bir kez sayılır</p></div><div id="gHuni"></div></section>
-  <section class="kutu grafik"><div class="bas"><h2>E-posta funnel'ı</h2><p class="not">Bu dönemde gönderilen bütün mailler ve o mailden gelenler. Deneme: mailden geldikten sonraki 24 saat içinde biten</p></div><div id="gMailHuni"></div></section>
   </div>
   <div data-gorunum="retention" hidden>
   <section class="kutu grafik" style="margin-top:0"><div class="bas"><h2>Haftalık retention eğrisi</h2><p class="not">Üyelikten sonraki haftalarda en az bir kez login olan üyelerin oranı. Bütün grupların ortalaması; yalnızca biten haftalar</p></div><div class="alan" id="gRet" style="height:240px"><div class="bos">Yükleniyor…</div></div></section>
   <section class="kutu grafik"><div class="bas"><h2>Üyelik haftasına göre retention</h2><p class="not">Satır: üye olunan hafta (pazartesi-pazar). Sütun: üyelikten kaç hafta sonra. Kesik çerçeve: hafta henüz bitmedi. Çizgi (–): o hafta login kaydı tutulmuyordu</p></div>
     <div class="kaydir" style="max-height:none"><table class="isi"><thead id="rBas"></thead><tbody id="rTablo"></tbody></table></div></section>
-  </div>
-  <div data-gorunum="eposta" hidden>
-  <dl class="kartlar bes" id="eKartlar" style="margin:0"></dl>
-  <section class="kutu grafik"><div class="bas"><h2>E-postadan siteye gelenler</h2><p class="not" id="eNot">Maildeki bağlantıya tıklayıp siteyi açanlar. Aynı mailden aynı tarayıcı günde bir kez sayılır</p></div><ul class="gosterge" id="eGosterge"></ul><div class="alan" id="gMail"></div></section>
-  <section class="kutu grafik"><div class="bas"><h2>Mail bazında sonuçlar</h2><p class="not">Seçili dönem. Oran: siteye gelen / gönderilen. Login: gelen kişi girişliydi ya da 24 saat içinde giriş yaptı. Deneme: ardından 24 saat içinde deneme bitirdi</p></div>
-    <div class="kaydir" style="max-height:none"><table><thead><tr><th>Mail</th><th>Gönderilen</th><th>Siteye gelen</th><th>Oran</th><th>Login olan</th><th>Deneme bitiren</th><th>WhatsApp'a giden</th><th>Mailleri durduran</th></tr></thead><tbody id="eTablo"></tbody></table></div></section>
   </div>
   <div data-gorunum="deneme" hidden>
   <dl class="kartlar bes" id="dKartlar" style="margin:0"></dl>
@@ -140,7 +133,6 @@ async function veriAl(bas) {
     login: olay.docs.map((d) => d.data()).filter((d) => d.ad === 'login').map((d) => [d.gun, d.uid]),
     akis: olay.docs.map((d) => d.data()).filter((d) => d.ad.startsWith('sign_up_')).map((d) => [d.gun, d.ad === 'sign_up_exam_result' ? 'sonuc' : 'pencere']),
     huni: olay.docs.filter((d) => d.data().ad.startsWith('exam1_')).map((d) => [d.data().gun, d.data().ad.slice(6), d.id.split('_').pop()]),
-    mail: olay.docs.map((d) => d.data()).filter((d) => d.ad in MAIL_OLAY).map((d) => ({ ad: d.ad, mail: d.mail, gun: d.gun, uid: d.uid, t: d.t?.toMillis?.() ?? 0 })),
     uye: uye.docs.map((d) => trGun(d.data().olusturulmaAt.toMillis())),
     toplam: toplam.data().count,
     ilk: ilk.docs[0]?.data().gun || null,
@@ -187,34 +179,6 @@ async function eskileriSil() {
 }
 
 const HUNI = [['started', 'Sınava başladı'], ['finished', 'Sınavı bitirdi'], ['login_click', 'Giriş yöntemi seçti'], ['signed_up', 'Üye oldu']];
-/* ---- E-posta: kayıtlar worker/mail-olcum.js'te anlatılır ---- */
-const MAILLER = [['hosgeldin', 'Hoş geldin'], ['sonuc', 'Sınav sonucu'], ['topluluk', 'Topluluk daveti (2. gün)'], ['calisma', 'Çalışma önerisi (5. gün)'], ['genel', 'Site tanıtımı (8. gün)'], ['sinav', 'Sınava 2 gün kaldı']];
-const MAIL_OLAY = { mail_sent: 'gonderilen', mail_click: 'gelen', mail_login: 'login', mail_topluluk: 'wa', mail_stop: 'duran' };
-// denemeler: null ise sonuçlar henüz okunmamıştır, 'deneme' null kalır.
-function mailHesapla(kayit, denemeler, bugun, n) {
-  const ilk = kayit.reduce((a, k) => !a || k.gun < a ? k.gun : a, null), bas = ekle(bugun, 1 - n), once = ekle(bas, -n);
-  const bitirdi = (k) => denemeler.some((d) => d.u === k.uid && d.t >= k.t && d.t <= k.t + GUN);
-  const say = (l) => {
-    const s = { gonderilen: 0, gelen: 0, login: 0, wa: 0, duran: 0, deneme: denemeler ? 0 : null };
-    for (const k of l) { s[MAIL_OLAY[k.ad]]++; if (k.ad === 'mail_login' && denemeler && bitirdi(k)) s.deneme++; }
-    return s;
-  };
-  const donem = kayit.filter((k) => k.gun >= bas && k.gun <= bugun);
-  return { ilk, toplam: say(donem), once: ilk && ilk <= once ? say(kayit.filter((k) => k.gun >= once && k.gun < bas)) : null,
-    mail: MAILLER.map(([id, ad]) => ({ ad, ...say(donem.filter((k) => k.mail === id)) })),
-    gunler: Array.from({ length: n }, (_, i) => { const gun = ekle(bas, i), s = say(kayit.filter((k) => k.gun === gun)); return ilk && gun >= ilk ? { gun, ...s } : { gun, gelen: null, login: null, gonderilen: null }; }) };
-}
-const MAIL_SERI = [{ a: 'gelen', ad: 'Siteye gelen', r: 'var(--mavi)' }, { a: 'login', ad: 'Login olan', r: 'var(--ink)', cizgi: true }];
-function mailCiz(kayit, n) {
-  const m = mailHesapla(kayit, denemeler, trGun(Date.now()), n), t = m.toplam, o = m.once, s = (v) => v === null ? '–' : sayi(v);
-  const oran = (x) => x.gonderilen ? yuzde(Math.round(x.gelen / x.gonderilen * 100)) : '–', alt = (f) => o ? `önceki ${n} gün: ${f(o)}` : m.ilk ? `kayıt ${yaz(m.ilk, true)} tarihinde başladı` : 'henüz kayıt yok';
-  $('eKartlar').innerHTML = [['Gönderilen mail', (x) => s(x.gonderilen)], ['Siteye gelen', (x) => s(x.gelen)], ['Tıklama oranı', oran], ['Login olan', (x) => s(x.login)], ['Deneme bitiren', (x) => s(x.deneme)]]
-    .map(([ad, f]) => `<div class="kutu"><dt>${ad}, ${n} gün</dt><dd>${f(t)}</dd><small>${alt(f)}</small></div>`).join('');
-  $('eGosterge').innerHTML = MAIL_SERI.map((r) => `<li><i${r.cizgi ? ' class="cizgi"' : ''} style="background:${r.r}"></i>${r.ad} <b>${sayi(t[r.a])}</b></li>`).join('');
-  grafik($('gMail'), m.gunler, MAIL_SERI, true, 'Henüz e-posta kaydı yok. Yayından sonra giden mailler burada görünür.', sayi, (x) => x.gonderilen === null ? '' : `<br>Gönderilen: ${sayi(x.gonderilen)}`);
-  $('eTablo').innerHTML = [...m.mail, { ad: 'Toplam', ...t }].map((x) => `<tr${x.ad === 'Toplam' ? ' style="font-weight:600"' : ''}><td>${x.ad}</td><td>${s(x.gonderilen)}</td><td>${s(x.gelen)}</td><td>${oran(x)}</td><td>${s(x.login)}</td><td>${s(x.deneme)}</td><td>${s(x.wa)}</td><td>${s(x.duran)}</td></tr>`).join('');
-  huniCiz([t.gonderilen, t.gelen, t.login, t.deneme ?? 0], $('gMailHuni'), ['Mail gönderildi', 'Siteye geldi', 'Login oldu', 'Deneme bitirdi']);
-}
 /* ---- Hesap ---- */
 function hesapla(v, bugun, n) {
   const gunluk = new Map(), kayit = new Map();
@@ -372,7 +336,7 @@ async function retYukle() {
   catch (e) { console.error(e); $('gRet').innerHTML = '<div class="bos">Login kayıtları okunamadı. Yenile\'ye bas.</div>'; }
 }
 // Yan menü: görünüm adresteki # ile tutulur, yenileyince aynı bölüm açılır.
-const GORUNUM = { genel: 'Genel', funnels: 'Funnels', retention: 'Retention', eposta: 'E-posta analytics', deneme: 'Deneme sınavı analytics' };
+const GORUNUM = { genel: 'Genel', funnels: 'Funnels', retention: 'Retention', deneme: 'Deneme sınavı analytics' };
 function gorunumSec() {
   const ad = location.hash.slice(1) in GORUNUM ? location.hash.slice(1) : 'genel';
   document.querySelectorAll('[data-gorunum]').forEach((e) => { e.hidden = e.dataset.gorunum !== ad; });
@@ -430,7 +394,6 @@ function ciz() {
   grafik($('gLogin'), g, [{ a: 'dau', ad: 'DAU', r: 'var(--mavi)' }], true, 'Henüz login kaydı yok.');
   uyeCiz(g);
   huniCiz(h.huni);
-  mailCiz(son.mail, n);
   const zg = g.filter((x) => x.ziyaret !== null), zt = zg.reduce((a, x) => a + x.ziyaret, 0), ut = zg.reduce((a, x) => a + x.uye, 0);
   $('crNot').textContent = 'O gün üye olanların, o gün gelen ziyaretçilere oranı' + (zt ? `. ${zg.length} günde ${sayi(zt)} ziyaretçi, ${sayi(ut)} üye: ${yuzde(ut / zt * 100)}` : '') + '. Trafikte aynı tarayıcı 30 günde bir kez sayılır, giriş yapmış üyeler sayılmaz';
   grafik($('gCr'), g, [{ a: 'cr', ad: 'Conversion rate', r: '#9dc1ee' }, { a: 'cr7', ad: 'Son 7 gün ortalaması', r: 'var(--ink)', cizgi: true }, { a: 'ziyaret', ad: 'Ziyaretçi', r: '#d9591c', cizgi: true, sag: true, bicim: sayi }], true, 'Ziyaret kaydı yayından sonraki gün başlar.', yuzde,
@@ -453,7 +416,7 @@ async function yukle() {
   try {
     const bugun = trGun(Date.now()), v = await veriAl(ekle(bugun, -(Math.min(2 * n, SAKLA) + 30)));
     if (no !== sira) return;
-    son = { h: hesapla(v, bugun, n), mail: v.mail, toplam: v.toplam, n }; ciz();
+    son = { h: hesapla(v, bugun, n), toplam: v.toplam, n }; ciz();
     $('durum').textContent = `Güncelleme: ${new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}. ` + (v.ilk ? `Login kaydı ${yaz(v.ilk, true)} tarihinde başladı.` : 'Login kaydı henüz başlamadı.');
   } catch (e) {
     console.error(e);

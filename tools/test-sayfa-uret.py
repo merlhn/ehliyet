@@ -79,7 +79,6 @@ CSS = """
     .soru-grup.katlanir>.grup-desc{margin-top:8px}
     .soru-grup.kapali>:not(h2){display:none}
     .soru-grup.katlanir{padding:22px 0}
-    .test-skor{bottom:76px}  /* sağ alttaki topluluk butonunun üstünde */
   }
 """
 

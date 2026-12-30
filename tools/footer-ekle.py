@@ -75,8 +75,7 @@ def sutun(ad, baglar):
 FOOTER = ('<footer class="site-footer">\n    <div class="ft">\n      <div class="ft-ust">\n'
           '        <div><a class="ft-marka" href="/"><img src="/assets/img/marka/logo.png" alt="ehliyet.digital logosu" width="22" height="22" loading="lazy">ehliyet.digital</a>\n'
           '        <p>Ders notları, hap bilgiler ve deneme sınavlarıyla ehliyet sınavına hazırlan.</p></div>\n'
-          '        <div class="ft-dugmeler"><a class="ft-dugme" data-feedback href="mailto:omerlhn@gmail.com?subject=Ehliyet%20Deneme%20—%20Geri%20Bildirim">Geri bildirim</a>'
-          '<a class="ft-dugme" href="/topluluk" target="_blank" rel="nofollow noopener">WhatsApp topluluğu</a></div>\n      </div>\n'
+          '        <div class="ft-dugmeler"><a class="ft-dugme" data-feedback href="mailto:omerlhn@gmail.com?subject=Ehliyet%20Deneme%20—%20Geri%20Bildirim">Geri bildirim</a></div>\n      </div>\n'
           '      <div class="ft-sutunlar">\n' + "".join(sutun(a, b) for a, b in SUTUNLAR) + '      </div>\n'
           '      <div class="ft-alt"><span>© ehliyet.digital</span>' + "".join(f'<a href="{y}">{m}</a>' for y, m in ALT) + '</div>\n'
           '    </div>\n  </footer>')
@@ -97,7 +96,7 @@ if __name__ == "__main__":
             continue
         bas, son = ESKI_CSS.sub("", t).split("</head>", 1)
         bas = BOS_MEDYA.sub("", SITE_FOOTER.sub("", FOOT.sub("", bas)))
-        # Topluluk butonunun payı (banner-ekle: .site-footer padding-bottom) bu stili ezmeli.
+        # Banner stili (banner-ekle) her sayfada bu stilden sonra gelir.
         i = bas.find('<style id="ust-banner-css">')
         i = len(bas) if i < 0 else i
         yeni = bas[:i] + CSS + "\n" + bas[i:] + "</head>" + ESKI_FOOTER.sub(lambda m: FOOTER, son)

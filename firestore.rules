@@ -26,10 +26,6 @@ service cloud.firestore {
         && request.auth.token.firebase.sign_in_provider == 'google.com';
     }
 
-    function mailAdi(m) {
-      return m in ['hosgeldin', 'sonuc', 'topluluk', 'calisma', 'genel', 'sinav'];
-    }
-
     function ikiHane(n) {
       return n < 10 ? '0' + string(n) : string(n);
     }
@@ -141,7 +137,7 @@ service cloud.firestore {
       allow read: if sahip();
     }
 
-    // ---- Kullanım kayıtları (login, sign_up_*, exam_started, exam1_*, mail_*) ----
+    // ---- Kullanım kayıtları (login, sign_up_*, exam_started, exam1_*) ----
     // Üye yalnızca kendi adına, bugünün tarihiyle ve sunucu saatiyle kayıt ekler.
     // login kaydının adı gün + üye olduğundan günde ikinci kayıt yazılamaz.
     // sign_up_* kaydının adı üyeye bağlıdır: bir üye için tek kayıt olur.
@@ -172,22 +168,6 @@ service cloud.firestore {
              'exam1_google_click', 'exam1_popup_closed', 'exam1_popup_blocked', 'exam1_google_error',
              'exam1_email_click', 'exam1_code_sent', 'exam1_code_wrong', 'exam1_code_error', 'exam1_signed_up_email']
         && id.matches('^' + request.resource.data.ad + '_[a-f0-9]{24}$');
-      // E-posta ölçümü: gönderim, siteye geliş, WhatsApp'a gidiş ve durdurma. Kimliksiz;
-      // yalnızca mailin adı, gün ve sunucu saati.
-      allow create: if request.resource.data.keys().hasOnly(['ad', 'mail', 'gun', 't'])
-        && request.resource.data.t == request.time
-        && request.resource.data.gun == bugunTR()
-        && mailAdi(request.resource.data.mail)
-        && request.resource.data.ad in ['mail_sent', 'mail_click', 'mail_topluluk', 'mail_stop']
-        && id.matches('^' + request.resource.data.ad + '_[a-f0-9]{24}$');
-      // E-postadan gelen kişi girişliyse: üye, mail ve gün başına tek kayıt.
-      allow create: if sahibi(request.resource.data.uid)
-        && request.resource.data.keys().hasOnly(['ad', 'mail', 'uid', 'gun', 't'])
-        && request.resource.data.t == request.time
-        && request.resource.data.gun == bugunTR()
-        && request.resource.data.ad == 'mail_login'
-        && mailAdi(request.resource.data.mail)
-        && id == 'maillogin_' + bugunTR() + '_' + request.resource.data.mail + '_' + request.auth.uid;
       allow delete: if sahibi(resource.data.uid)
         || (sahip() && resource.data.t < request.time - duration.value(180, 'd'));
       allow update: if false;

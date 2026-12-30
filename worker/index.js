@@ -7,19 +7,14 @@ import sorular from '../api/questions.js';
 import hapBilgiler from '../api/quick-facts.js';
 import dashboard from './dashboard.html';
 import { girisApi } from './giris.js';
-import { mailApi, mailCikis } from './mail.js';
-import { mailAdi, mailKaydi } from './mail-olcum.js';
 import yonlendirmeler from './yonlendirmeler.json';
 
 export { GirisKod } from './giris.js';
-export { UyeMail } from './mail.js';
 
 const ANA_HOST = 'ehliyet.digital';
 const DASHBOARD_HOST = `dashboard.${ANA_HOST}`;
 const FIREBASE = 'https://ehliyet-52d4d.firebaseapp.com';
-// WhatsApp topluluğunun davet bağlantısı. Sitedeki bütün davetler /topluluk adresini
-// kullanır; bağlantı yenilenirse yalnızca burası değişir.
-const TOPLULUK = 'https://chat.whatsapp.com/FjMV7UVbsDRJBij6kJUTo8';
+const MAIL_KAPALI = '<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-postalar kapalı</title><body style="margin:0;padding:20vh 20px;text-align:center;font-family:system-ui,sans-serif;line-height:1.6;color:#08090a"><h1 style="font-size:22px">Artık e-posta göndermiyoruz</h1><p>Bir şey yapman gerekmiyor. Yalnızca giriş kodu istediğinde e-posta alırsın.</p><p><a href="/" style="color:#08090a">Siteye dön</a></p>';
 const API = {
   '/api/lesson-summary': dersOzeti,
   '/api/mock-exam': deneme,
@@ -87,7 +82,7 @@ async function aralikSun(request, env) {
   return new Response(veri.slice(bas, son + 1), { status: 206, headers: h });
 }
 
-async function yanitla(request, env, url, ctx) {
+async function yanitla(request, env, url) {
   const yol = url.pathname;
 
   // Site sahibinin ekranı. Sayfa boş bir kabuktur; veriyi Firestore yalnızca onun hesabına verir.
@@ -101,18 +96,18 @@ async function yanitla(request, env, url, ctx) {
     return fetch(new Request(FIREBASE + yol + url.search, request), { redirect: 'manual' });
   }
   if (yol === '/api/giris') return girisApi(request, env, url);
-  if (yol === '/api/mail') return mailApi(request, env);
-  if (yol === '/mail-cikis/') return mailCikis(request, env, url);
+  // Üye e-postaları kaldırıldı. Gönderilmiş maillerdeki "E-postaları durdur" bağlantısı ve tarayıcıda
+  // önbellekte kalan eski firebase.js (hesap silerken burayı çağırır) hata almasın.
+  if (yol === '/api/mail') return Response.json({ acik: false }, { headers: { 'Cache-Control': 'no-store' } });
+  if (yol === '/mail-cikis/') return new Response(MAIL_KAPALI, { headers: { 'Content-Type': 'text/html', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
   if (yol === '/api' || yol.startsWith('/api/')) {
     const isleyici = API[yol.replace(/\/$/, '')];
     return isleyici ? apiCalistir(isleyici, url) : new Response('Not found', { status: 404 });
   }
 
+  // Topluluk daveti kaldırıldı; gönderilmiş e-postalardaki bağlantı ana sayfaya gider.
   if (yol === '/topluluk' || yol === '/topluluk/') {
-    const mail = request.method === 'GET' && url.hostname === ANA_HOST && mailAdi(url);
-    if (mail) ctx.waitUntil(mailKaydi('mail_topluluk', mail));
-    // Geçici yönlendirme: tarayıcı eski bağlantıyı hatırlamasın.
-    return new Response(null, { status: 302, headers: { Location: TOPLULUK, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
+    return new Response(null, { status: 302, headers: { Location: `https://${ANA_HOST}/`, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
   }
 
   if (yol.endsWith('.mp4')) return aralikSun(request, env);
@@ -123,16 +118,11 @@ async function yanitla(request, env, url, ctx) {
   // Uzantısız ve / ile bitmeyen her yol /'li adrese gider; kopya adres oluşmaz.
   if (/^\/(?!__\/)[^.]*[^/.]$/.test(yol)) return kalici(url, yol + '/');
 
-  const yanit = await env.ASSETS.fetch(request);
-  // E-postadan gelen ziyaret: sayan betik yalnızca bu sayfalara eklenir.
-  if (mailAdi(url) && yanit.status === 200 && /^text\/html/i.test(yanit.headers.get('Content-Type') || '')) {
-    return new HTMLRewriter().on('head', { element: (e) => { e.prepend('<script src="/assets/js/mail-gelis.js" defer></script>', { html: true }); } }).transform(yanit);
-  }
-  return yanit;
+  return env.ASSETS.fetch(request);
 }
 
 export default {
-  async fetch(request, env, ctx) {
+  async fetch(request, env) {
     const url = new URL(request.url);
     if (url.hostname === `www.${ANA_HOST}` || ([ANA_HOST, DASHBOARD_HOST].includes(url.hostname) && url.protocol === 'http:')) {
       if (url.hostname !== DASHBOARD_HOST) url.hostname = ANA_HOST;
@@ -140,7 +130,7 @@ export default {
       return new Response(null, { status: 308, headers: { Location: url.toString() } });
     }
 
-    const kaynak = await yanitla(request, env, url, ctx);
+    const kaynak = await yanitla(request, env, url);
     const yanit = new Response(kaynak.body, kaynak);
     for (const [ad, deger] of Object.entries(GUVENLIK)) yanit.headers.set(ad, deger);
     // Google giriş sayfası gizli çerçevede açılır; orada X-Frame-Options girişi bozar.

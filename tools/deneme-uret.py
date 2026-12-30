@@ -107,8 +107,6 @@ acilis_css = """
   .kilit-btn{display:flex;width:100%;min-height:48px;align-items:center;justify-content:center;gap:10px;background:#08090a;color:#fff;border:1px solid #08090a;border-radius:999px;padding:12px;font:inherit;font-size:15px;font-weight:500;text-wrap:balance;cursor:pointer}
   .kilit-btn svg{flex-shrink:0;padding:3px;border-radius:50%;background:#fff;box-sizing:content-box}
   .kilit-btn:hover{background:#26282c}
-  .kilit-izin{display:flex;align-items:flex-start;gap:9px;margin:14px 2px 0;text-align:left;font-size:13px;line-height:1.45;color:#444;cursor:pointer}
-  .kilit-izin input{width:18px;height:18px;margin:0;flex-shrink:0;accent-color:#08090a}
   .kilit-btn:disabled{opacity:.6;cursor:default}
   .sonuc-kilit .kilit-hata{margin:12px 0 0;font-size:13.5px;color:#dc2626}
   .kilit-madde{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:13px;color:var(--muted)}
@@ -204,7 +202,6 @@ function kilitHTML(){
     <p class="kilit-hata" role="alert" hidden>Giriş tamamlanamadı. Sonucun duruyor, tekrar deneyebilirsin.</p>
     <div id="kodForm"></div>
     <p class="kilit-not">Ücretsiz. Şifre oluşturman gerekmez.</p>
-    <label class="kilit-izin"><input type="checkbox" id="mailIzin"><span>Çalışma hatırlatmaları ve duyurular e-postama gelsin. İstediğim zaman durdurabilirim.</span></label>
     <ul class="kilit-madde"><li>Puanın ve konu konu başarın</li><li>Her sorunun doğru cevabı</li><li>9 deneme sınavı daha</li></ul>
     <p class="kilit-not">Şimdi giriş yapmazsan sonucun bu tarayıcıda 24 saat saklanır.</p>
   </div>`;
@@ -220,7 +217,6 @@ function kodFormuKur(){
       akis: 'sonuc',
       ara: 'ya da e-postanla kaydol',
       onay: 'Kaydol ve sonucu gör',
-      izin: () => document.getElementById('mailIzin')?.checked,
       tamam: sonucuAc,
       olay: ad => window.huniYaz?.(ad)
     });
@@ -293,7 +289,6 @@ async function sonucIcinGiris(btn){
   window.huniYaz?.('login_click'); window.huniYaz?.('google_click');
   try {
     const m = fb || await import('/assets/js/firebase.js');
-    m.mailIzniSec?.(document.getElementById('mailIzin')?.checked);
     try { await m.girisYap('sonuc'); }
     catch (e) {
       // Tarayıcı açılır pencereyi engellediyse aynı sekmede girilir. Cevaplar localStorage'da;

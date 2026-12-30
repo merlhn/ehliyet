@@ -5,8 +5,8 @@ try{const g=new Date(Date.now()+108e5).toISOString().slice(0,10);if("ehliyet.dig
 try{if("1"!==localStorage.getItem("ehliyet-oturum")&&Date.now()-Number(localStorage.getItem("ehliyet-ziyaret")||0)>=2592e6)import("/assets/js/ziyaret.js").catch(()=>{})}catch{}
 
 /* Telefonda ekranın altında sabit "Deneme çöz" çubuğu. Sayfa biraz kaydırılınca çıkar (üstteki çağrı ekrandan
-   çıktıktan sonra), × ile o oturum boyunca kapanır. Üyeyi paneldeki denemelerine götürür. Topluluk butonu ve
-   test sayfasındaki skor rozeti çubuğun üstüne kayar. */
+   çıktıktan sonra), × ile o oturum boyunca kapanır. Üyeyi paneldeki denemelerine götürür. Test
+   sayfasındaki skor rozeti çubuğun üstüne kayar. */
 !function(){
   try{
     if(/^\/panel\//.test(location.pathname)||"1"===sessionStorage.getItem("ehliyet-alt-cubuk"))return;
@@ -22,10 +22,8 @@ try{if("1"!==localStorage.getItem("ehliyet-oturum")&&Date.now()-Number(localStor
       ".alt-cubuk-yazi small{font-size:12px;font-weight:400;color:#b9bcc2}"+
       ".alt-cubuk-dugme{flex-shrink:0;display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:#fff;color:#08090a;font-size:14px;font-weight:600;white-space:nowrap}"+
       ".alt-cubuk button{flex-shrink:0;width:44px;border:0;background:none;color:#b9bcc2;font-size:22px;line-height:1;cursor:pointer;font-family:inherit}"+
-      ".topluluk-buton{transition:bottom .22s ease}"+
-      "body.alt-cubuk-acik .topluluk-buton{bottom:calc(74px + env(safe-area-inset-bottom))}"+
-      "body.alt-cubuk-acik .test-skor{bottom:calc(134px + env(safe-area-inset-bottom))}"+
-      "body.alt-cubuk-acik .site-footer{padding-bottom:150px}"+
+      "body.alt-cubuk-acik .test-skor{bottom:calc(74px + env(safe-area-inset-bottom))}"+
+      "body.alt-cubuk-acik .site-footer{padding-bottom:calc(74px + env(safe-area-inset-bottom))}"+
       "}@media print{.alt-cubuk{display:none!important}}";
     document.head.appendChild(s);
     var c=document.createElement("div");
