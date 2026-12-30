@@ -199,6 +199,7 @@
 
   /* ---- Boş durum ---- */
   .bos-durum{text-align:center;padding:48px 20px;border:1px solid var(--line);border-radius:14px}
+  #ders-deger{display:flow-root;margin-bottom:28px}#ders-deger>*{margin-bottom:0}#ders-deger .bos-durum{padding:26px 20px}
   .bos-ikon{font-size:36px;margin-bottom:14px}
   .bos-durum h3{margin:0 0 6px;font-size:18px;font-weight:600}
   .bos-durum p{margin:0 0 18px;color:var(--muted);font-size:14px}
@@ -1071,9 +1072,9 @@ function kabuguKur() {
     derslerRoot.innerHTML = `
       <h1 class="sec-basi">Ders Notları</h1>
       <p class="sec-alt">Ehliyet sınavına hazırlık için tüm ders notları.</p>
-      <div class="cat-blocks">${satirlar}</div>
-      <h2 class="oneri-baslik">Genel Performansın</h2>
-      <div id="ders-deger"><div class="skel skel-bars"></div></div>`;
+      <h2 class="oneri-baslik">Ders Performansı</h2>
+      <div id="ders-deger"><div class="skel skel-bars"></div></div>
+      <div class="cat-blocks">${satirlar}</div>`;
     dersDegerDoldur();
 
     derslerRoot.querySelectorAll('.cat-block').forEach(k => {

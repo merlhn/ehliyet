@@ -30,7 +30,7 @@ Sınav 1 [kayıt olmadan denenebilir](https://ehliyet.digital/deneme-sinavi/); d
 - **Ana Sayfa:** sıradaki adım, puan grafiği ve son sınavların ders bazında sonuçları
 - **Deneme Sınavı:** 10 deneme ve derse göre konu denemesi
 - **Sınav Sonuçları:** her sınavın yanlışları ve çalışılması gereken konular; altta bütün sınavlara göre genel konu listesi
-- **Ders Notları:** 50 ders ve derslere göre genel performans
+- **Ders Notları:** ders performansı ve 50 ders
 - **Hap Bilgiler:** sınavdan önce hızlı tekrar
 
 ### Ders kategorileri
