@@ -157,27 +157,118 @@ const sahipNo = () => sahipSoz ??= Promise.all([F.getDocs(F.query(F.collection(F
   .then(([s, d]) => { const b = new Set(s.docs.map((x) => x.id)); if (d.exists()) b.add(DENEME_UYE); const belge = b.size; return Object.assign(b.add(DENEME_UYE).add(auth.currentUser?.uid), { belge }); }).catch((e) => { sahipSoz = null; throw e; });
 /* Sahibin tarayıcısı: ana sitedeki mobile-nav.js bu çerezi görünce funnel ve Google Analytics sayımını kapatır. */
 const sahipCerezi = () => { document.cookie = 'sahip=1; domain=ehliyet.digital; path=/; max-age=34560000; secure; samesite=lax'; };
-async function veriAl(bas) {
-  const db = F.getFirestore(), ev = F.collection(db, 'events'), us = F.collection(db, 'users');
-  const [olayHam, uyeHam, toplam, ilk, trafik, ben] = await Promise.all([
-    F.getDocs(F.query(ev, F.where('gun', '>=', bas))),
-    F.getDocs(F.query(us, F.where('olusturulmaAt', '>=', new Date(Date.parse(bas) - 108e5)))),
+/* ---- Okuma tasarrufu ----
+   1. Günlük özet: kapanan her gün (bugünden iki gün öncesine kadar) ozet/<gün> kaydında tek kayda iner. Özet yalnızca
+      sayı ve rastgele oyuncu numarası tutar; üye numarası tutmaz. Özetler bu tarayıcıda da saklanır (YEREL), böylece
+      her açılışta yalnızca yeni günün özeti okunur. Eksik özeti dashboard kendisi hesaplayıp yazar.
+   2. Sayım: oyun tıklaması, round başlatma, üye sayısı ve deneme sayısı kayıtlar okunmadan sunucuya saydırılır.
+   3. Bekletme: okunan veri BEKLET süresince sekmede saklanır; dönem değiştirmek ya da sayfayı yenilemek yeniden okumaz.
+      "Yenile" düğmesi bekletileni atar.
+   Son iki gün (dün ve bugün) her zaman ham kayıttan okunur. Login kayıtları son 30 gün için okunur (WAU ve MAU üye
+   kümesi ister). Kayıt adları türle başladığı için (login_, signup_, exam1_, game_*) sorgular ada göre daraltılır;
+   dashboard'da kullanılmayan kayıtlar (exam_started, eski mail_*) hiç okunmaz. */
+const OZET_S = 1, OZET_SAKLA = SAKLA + 40, BEKLET = 15 * 6e4, YEREL = 'dash-ozet-' + OZET_S, BEK = 'dash-bek-';
+const gunBas = (g) => new Date(Date.parse(g) - 108e5); // Türkiye gününün başladığı an
+async function bekletilen(ad, uygun, al, zorla) {
+  const kim = auth.currentUser?.uid;
+  try { const k = JSON.parse(sessionStorage.getItem(BEK + ad)); if (!zorla && k && k.kim === kim && Date.now() - k.t < BEKLET && uygun(k.v)) return k.v; } catch {}
+  const v = await al();
+  try { sessionStorage.setItem(BEK + ad, JSON.stringify({ t: Date.now(), kim, v })); } catch {}
+  return v;
+}
+const bekletileniAt = () => { try { Object.keys(sessionStorage).filter((k) => k.startsWith(BEK)).forEach((k) => sessionStorage.removeItem(k)); } catch {} };
+// Huni: her numaranın ilk günü ve ulaştığı en ileri adım.
+function huniSay(l) {
+  const no = new Map();
+  for (const [g, a, k] of l) { const i = HUNI.findIndex((x) => x[0] === a), e = no.get(k); if (i < 0) continue; if (!e) no.set(k, { g, i }); else { if (g < e.g) e.g = g; if (i > e.i) e.i = i; } }
+  return [...no.values()];
+}
+// Bir günün ham kayıtları: üyelik akışları, açık deneme adımları ve oyun sayaçları.
+async function gunHam(g, ben) {
+  const ev = F.collection(F.getFirestore(), 'events');
+  const q = (on) => F.query(ev, F.where('gun', '==', g), F.where(F.documentId(), '>=', on), F.where(F.documentId(), '<', on + '\uf8ff'));
+  const [uye, adim, oyuncu, biten, tik, bas] = await Promise.all([F.getDocs(q('signup_')), F.getDocs(q('exam1_')), F.getDocs(q('game_player_')), F.getDocs(q('game_round_finished_')),
+    F.getCountFromServer(q('game_click_')), F.getCountFromServer(q('game_round_started_'))]);
+  return {
+    akis: uye.docs.map((d) => d.data()).filter((d) => !ben.has(d.uid)).map((d) => ({ sign_up_exam_result: 'sonuc', sign_up_signup_modal: 'kayit' }[d.ad] ?? 'pencere') + '|' + (d.yontem || '')),
+    huni: adim.docs.map((d) => [d.data().ad.slice(6), d.id.split('_').pop()]),
+    oyun: { click: tik.data().count, round_started: bas.data().count, round_finished: biten.size, soru: biten.docs.reduce((t, d) => t + (d.data().soru || 0), 0), kim: oyuncu.docs.map((d) => d.data().kim) },
+  };
+}
+// Günlere göre üyelerin bitirdiği deneme sayısı. Az gün için sunucu sayar; ilk kurulumda kayıtlar bir kez okunur.
+async function denemeSay(gunler, ben) {
+  const db = F.getFirestore(), cg = F.collectionGroup(db, 'denemeler'), s = Object.fromEntries(gunler.map((g) => [g, 0]));
+  const ar = (k, a, b) => F.query(k, F.where('kaydedilmeAt', '>=', gunBas(a)), F.where('kaydedilmeAt', '<', gunBas(b)));
+  if (gunler.length > 6) {
+    const d = await F.getDocs(ar(cg, gunler[0], ekle(gunler.at(-1), 1)));
+    d.docs.forEach((x) => { const g = trGun(x.data().kaydedilmeAt.toMillis()); if (g in s && !ben.has(x.ref.parent.parent.id)) s[g]++; });
+    return s;
+  }
+  const sahipler = [...ben].filter(Boolean);
+  await Promise.all(gunler.map(async (g) => {
+    const [t, ...b] = await Promise.all([F.getCountFromServer(ar(cg, g, ekle(g, 1))), ...sahipler.map((u) => F.getCountFromServer(ar(F.collection(db, 'users', u, 'denemeler'), g, ekle(g, 1))))]);
+    s[g] = t.data().count - b.reduce((a, x) => a + x.data().count, 0);
+  }));
+  return s;
+}
+async function veriAl(bas, bugun) {
+  const db = F.getFirestore(), ev = F.collection(db, 'events'), us = F.collection(db, 'users'), oz = F.collection(db, 'ozet');
+  const son2 = ekle(bugun, -2), yakin = [ekle(bugun, -1), bugun], gunler = []; // son2: özetlenen son gün
+  for (let g = bas; g <= son2; g = ekle(g, 1)) gunler.push(g);
+  let yerel = {}; try { yerel = JSON.parse(localStorage.getItem(YEREL)) || {}; } catch {}
+  const ilkEksik = gunler.find((g) => !yerel[g]);
+  const [ozetHam, toplam, ilkHam, trafik, ben] = await Promise.all([
+    ilkEksik ? F.getDocs(F.query(oz, F.where('gun', '>=', ilkEksik), F.where('gun', '<=', son2))) : { docs: [] },
     F.getCountFromServer(us),
     F.getDocs(F.query(ev, F.orderBy('gun'), F.limit(1))),
     trafikAl(bas),
     sahipNo(),
   ]);
-  const olay = { docs: olayHam.docs.filter((d) => !ben.has(d.data().uid)) }, uye = { docs: uyeHam.docs.filter((d) => !ben.has(d.id)) };
-  return {
-    ...trafik,
-    login: olay.docs.map((d) => d.data()).filter((d) => d.ad === 'login').map((d) => [d.gun, d.uid]),
-    akis: olay.docs.map((d) => d.data()).filter((d) => d.ad.startsWith('sign_up_')).map((d) => [d.gun, { sign_up_exam_result: 'sonuc', sign_up_signup_modal: 'kayit' }[d.ad] ?? 'pencere', d.yontem]),
-    oyun: olay.docs.map((d) => d.data()).filter((d) => d.ad.startsWith('game_')).map((d) => [d.gun, d.ad.slice(5), d.soru || 0, d.kim]),
-    huni: olay.docs.filter((d) => d.data().ad.startsWith('exam1_')).map((d) => [d.data().gun, d.data().ad.slice(6), d.id.split('_').pop()]),
-    uye: uye.docs.map((d) => trGun(d.data().olusturulmaAt.toMillis())),
-    toplam: toplam.data().count - ben.belge,
-    ilk: ilk.docs[0]?.data().gun || null,
+  ozetHam.docs.forEach((d) => { const x = d.data(); if (x.s === OZET_S) yerel[d.id] = x.v; });
+  const ilk = ilkHam.docs[0]?.data().gun || null, eksik = gunler.filter((g) => !yerel[g]);
+  // Ham okunacak günler: son üç gün ve özeti eksik günlerin bir öncesi ile bir sonrası (huni numaraları iki güne yayılabilir).
+  const hamGun = [...new Set([son2, ...yakin, ...eksik.flatMap((g) => [ekle(g, -1), g, ekle(g, 1)])])].filter((g) => ilk && g >= ilk && g <= bugun).sort();
+  const [loginHam, uyeHam, ham, dSay] = await Promise.all([
+    F.getDocs(F.query(ev, F.where(F.documentId(), '>=', 'login_' + ekle(eksik[0] || yakin[0], -29)), F.where(F.documentId(), '<', 'login_' + ekle(bugun, 1)))),
+    F.getDocs(F.query(us, F.where('olusturulmaAt', '>=', gunBas(eksik[0] || yakin[0])))),
+    Promise.all(hamGun.map((g) => gunHam(g, ben))),
+    denemeSay([...eksik, ...yakin], ben),
+  ]);
+  const login = loginHam.docs.map((d) => [d.data().gun, d.data().uid]).filter(([, u]) => !ben.has(u)), gunluk = new Map(), uyeGun = {};
+  for (const [g, u] of login) (gunluk.get(g) || gunluk.set(g, new Set()).get(g)).add(u);
+  const aktif = (gun, p) => { const s = new Set(); for (let i = 0; i < p; i++) gunluk.get(ekle(gun, -i))?.forEach((u) => s.add(u)); return s.size; };
+  uyeHam.docs.filter((d) => !ben.has(d.id)).forEach((d) => { const g = trGun(d.data().olusturulmaAt.toMillis()); uyeGun[g] = (uyeGun[g] || 0) + 1; });
+  const H = Object.fromEntries(hamGun.map((g, i) => [g, ham[i]])), bos = { akis: [], huni: [], oyun: { click: 0, round_started: 0, round_finished: 0, soru: 0, kim: [] } };
+  const adimlar = (gs) => huniSay(gs.flatMap((g) => (H[g] || bos).huni.map(([a, k]) => [g, a, k])));
+  const gunVeri = (g) => ({ uye: uyeGun[g] || 0, akis: (H[g] || bos).akis, oyun: (H[g] || bos).oyun, deneme: dSay[g] || 0 });
+  const yeni = {};
+  for (const g of eksik) {
+    const h = HUNI.map(() => 0); adimlar([ekle(g, -1), g, ekle(g, 1)]).forEach((x) => { if (x.g === g) h[x.i]++; });
+    yeni[g] = { ...gunVeri(g), dau: aktif(g, 1), wau: aktif(g, 7), mau: aktif(g, 30), huni: h };
+  }
+  Object.assign(yerel, yeni);
+  const kes = ekle(bugun, -OZET_SAKLA); for (const g in yerel) if (g < kes) delete yerel[g];
+  try { localStorage.setItem(YEREL, JSON.stringify(yerel)); } catch {}
+  const yaz_ = Object.entries(yeni);
+  for (let i = 0; i < yaz_.length; i += 400) {
+    const b = F.writeBatch(db); yaz_.slice(i, i + 400).forEach(([g, v]) => b.set(F.doc(oz, g), { gun: g, s: OZET_S, v, t: F.serverTimestamp() }));
+    b.commit().catch((e) => console.error('Özet yazılamadı:', e));
+  }
+  return { t: Date.now(), bas, bugun, trafik, login, ozet: Object.fromEntries(gunler.map((g) => [g, yerel[g]])), yakin: Object.fromEntries(yakin.map((g) => [g, gunVeri(g)])),
+    huniYakin: adimlar([son2, ...yakin]).filter((x) => x.g !== son2), toplam: toplam.data().count - ben.belge, ilk };
+}
+// Okunan veriyi hesabın beklediği biçime açar.
+function hazirla(h) {
+  const v = { ziyaret: new Map(Object.entries(h.trafik.gunler)), zBas: h.trafik.zBas, zHata: h.trafik.zHata, login: h.login, toplam: h.toplam, ilk: h.ilk,
+    aktif: new Map(), akis: [], uye: [], huni: [...h.huniYakin], oyun: new Map(), deneme: new Map() };
+  const gun = (g, x) => {
+    for (const a of x.akis) { const [f, y] = a.split('|'); v.akis.push([g, f, y || undefined]); }
+    for (let i = 0; i < x.uye; i++) v.uye.push(g);
+    v.oyun.set(g, x.oyun); v.deneme.set(g, x.deneme);
   };
+  for (const [g, x] of Object.entries(h.ozet)) { gun(g, x); v.aktif.set(g, x); x.huni.forEach((n, i) => { for (let k = 0; k < n; k++) v.huni.push({ g, i }); }); }
+  for (const [g, x] of Object.entries(h.yakin)) gun(g, x);
+  return v;
 }
 // Günlük trafik: Google Analytics'teki aktif kullanıcı sayısı (worker/trafik.js). Okunamazsa kalan veriler yine gösterilir.
 const TRAFIK_HATA = { 'api-kapali': 'Google Analytics Data API henüz açılmamış.', 'analytics-yetki': 'Sunucunun Google Analytics\'i okuma izni yok.', yetki: 'Oturumun doğrulanamadı. Çıkış yapıp yeniden gir.' };
@@ -185,12 +276,12 @@ async function trafikAl(bas) {
   try {
     const y = await fetch('/api/trafik?bas=' + bas, { headers: { Authorization: 'Bearer ' + await auth.currentUser.getIdToken() } }), v = await y.json();
     if (!y.ok) throw new Error(v.hata);
-    const ziyaret = new Map(Object.entries(v.gunler)), ilk = [...ziyaret.keys()].sort()[0] || null;
+    const gunler = v.gunler, ilk = Object.keys(gunler).sort()[0] || null;
     // Analytics'in kurulduğu gün yarımdır; sayım ertesi günden başlar.
-    return { ziyaret, zBas: ilk && ilk > bas ? ekle(ilk, 1) : ilk, zHata: ilk ? null : 'Google Analytics bu dönem için veri vermedi.' };
+    return { gunler, zBas: ilk && ilk > bas ? ekle(ilk, 1) : ilk, zHata: ilk ? null : 'Google Analytics bu dönem için veri vermedi.' };
   } catch (e) {
     console.error('Trafik okunamadı:', e);
-    return { ziyaret: new Map(), zBas: null, zHata: TRAFIK_HATA[e.message] || 'Trafik Google Analytics\'ten okunamadı. Yenile\'ye bas.' };
+    return { gunler: {}, zBas: null, zHata: TRAFIK_HATA[e.message] || 'Trafik Google Analytics\'ten okunamadı. Yenile\'ye bas.' };
   }
 }
 // Bütün üyeler ve bitirdikleri denemeler. Üye kaydı olmayan sonuçlar sayılmaz.
@@ -211,14 +302,16 @@ async function retAl() {
   return { login: l, ilk: l.reduce((a, [g]) => !a || g < a ? g : a, null),
     uyeler: uye.docs.filter((d) => !ben.has(d.id)).map((d) => ({ u: d.id, gun: d.data().olusturulmaAt?.toMillis ? trGun(d.data().olusturulmaAt.toMillis()) : null })) };
 }
-// Kayıtlar 6 ay tutulur; eskiler dashboard her açıldığında silinir.
+// Kayıtlar ve özetler 6 ay tutulur; eskiler günde bir kez, dashboard açılınca silinir.
 async function eskileriSil() {
-  const db = F.getFirestore();
-  for (;;) {
-    const s = await F.getDocs(F.query(F.collection(db, 'events'), F.where('gun', '<', trGun(Date.now() - (SAKLA + 2) * GUN)), F.limit(400)));
+  const db = F.getFirestore(), bugun = trGun(Date.now());
+  try { if (localStorage.getItem('dash-temizlik') === bugun) return; } catch {}
+  for (const [ad, gun] of [['events', SAKLA + 2], ['ozet', OZET_SAKLA]]) for (;;) {
+    const s = await F.getDocs(F.query(F.collection(db, ad), F.where('gun', '<', trGun(Date.now() - gun * GUN)), F.limit(400)));
     if (s.empty) break;
     const b = F.writeBatch(db); s.docs.forEach((d) => b.delete(d.ref)); await b.commit();
   }
+  try { localStorage.setItem('dash-temizlik', bugun); } catch {}
 }
 
 const TIP_BAS = '2026-12-30';
@@ -234,7 +327,8 @@ function hesapla(v, bugun, n) {
     const uye = kayit.get(gun) || 0, sonuc = akis.sonuc.get(gun) || 0, pencere = akis.pencere.get(gun) || 0, kaydol = akis.kayit.get(gun) || 0, k = !!v.ilk && gun >= v.ilk;
     return { uye, sonuc: k ? sonuc : null, pencere: k ? pencere : null, kayit: k ? kaydol : null, belirsiz: Math.max(0, uye - sonuc - pencere - kaydol) };
   };
-  const aktif = (gun, p) => { const s = new Set(); for (let i = 0; i < p; i++) gunluk.get(ekle(gun, -i))?.forEach((u) => s.add(u)); return s.size; };
+  const AD = { 1: 'dau', 7: 'wau', 30: 'mau' }; // özetlenen günlerin sayıları hazırdır
+  const aktif = (gun, p) => { const o = v.aktif.get(gun); if (o) return o[AD[p]]; const s = new Set(); for (let i = 0; i < p; i++) gunluk.get(ekle(gun, -i))?.forEach((u) => s.add(u)); return s.size; };
   const var_ = (gun, p = 1) => !!v.ilk && ekle(gun, 1 - p) >= v.ilk; // dönemin tamamında kayıt tutulmuş mu
   // Conversion rate: Firebase'deki sign up / Analytics'teki aktif kullanıcı. 7 günlük değer günlük oranların
   // değil, 7 günün toplam üye / toplam kullanıcı oranıdır. Analytics gün içinde geriden gelir; bugünün oranı hesaplanmaz.
@@ -245,10 +339,7 @@ function hesapla(v, bugun, n) {
   const dizi = (son) => Array.from({ length: n }, (_, i) => satir(ekle(son, i - n + 1)));
   const simdi = dizi(bugun), once = dizi(ekle(bugun, -n)), top = (d, a) => d.reduce((t, x) => t + (x[a] || 0), 0);
   const tutulan = v.ilk ? Math.round((Date.parse(bugun) - Date.parse(v.ilk)) / GUN) + 1 : 0;
-  // Huni: her numaranın ilk günü ve ulaştığı en ileri adım.
-  const no = new Map();
-  for (const [g, a, k] of v.huni) { const i = HUNI.findIndex((x) => x[0] === a), e = no.get(k); if (i < 0) continue; if (!e) no.set(k, { g, i }); else { if (g < e.g) e.g = g; if (i > e.i) e.i = i; } }
-  const donem = [...no.values()].filter((x) => x.g >= simdi[0].gun && x.g <= bugun);
+  const donem = v.huni.filter((x) => x.g >= simdi[0].gun && x.g <= bugun);
   // Yöntem 30 Aralık 2026'dan beri kayıtlı. Apple ve kodla giriş o gün açıldı, yani yöntemi yazmayan eski kayıtların hepsi Google.
   const bos = () => ({ 'google.com': 0, 'apple.com': 0, custom: 0 }), yontem = { sonuc: bos(), pencere: bos(), kayit: bos(), belirsiz: { ...bos(), yok: 0 } };
   for (const [g, a, y] of v.akis) if (g >= simdi[0].gun && g <= bugun) yontem[a][y in yontem[a] ? y : 'google.com']++;
@@ -352,7 +443,7 @@ function dagilimHesapla(adetler) {
     ss: Math.sqrt(a.reduce((x, y) => x + (y - ort) ** 2, 0) / n), p90: yuzdelik(.9), max: a[n - 1], bir: enAz(1), iki: enAz(2), dort: enAz(4),
     kutular: Array.from({ length: UST_KUTU + 1 }, (_, i) => i < UST_KUTU ? sik.get(i) || 0 : enAz(UST_KUTU)) };
 }
-let adetler = null, denemeGun = null, denemeler = null;
+let adetler = null, denemeler = null;
 // Deneme adını üye tarayıcısı yazar; sayfaya kaçırılmadan basılmaz.
 const kacir = (s, n = 80) => s.slice(0, n).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 function denemeCiz(n) {
@@ -402,19 +493,26 @@ function retCiz() {
     return `<td title="${s.n} üyeden ${c.k}${c.suruyor ? ' (hafta sürüyor)' : ''}"${c.suruyor ? ' class="suruyor"' : ''} style="background:rgba(42,120,214,${(.06 + o * .94).toFixed(2)});color:${o > .55 ? '#fff' : 'var(--ink)'}">${yuzde(Math.round(o * 100))}</td>`;
   }).join('') + '</tr>').join('');
 }
-async function retYukle() {
-  try { ret = retHesapla(await retAl(), trGun(Date.now())); retCiz(); }
+async function retYukle(zorla) {
+  try { ret = retHesapla(await bekletilen('ret', () => true, retAl, zorla), trGun(Date.now())); retCiz(); }
   catch (e) { console.error(e); $('gRet').innerHTML = '<div class="bos">Login kayıtları okunamadı. Yenile\'ye bas.</div>'; }
 }
 // Yan menü: görünüm adresteki # ile tutulur, yenileyince aynı bölüm açılır.
 const GORUNUM = { genel: 'Genel', funnels: 'Funnels', retention: 'Retention', deneme: 'Deneme sınavı analytics', oyun: 'Game analytics' };
+// Bölümün verisi bölüm açılınca okunur.
+function bolumYukle(ad = location.hash.slice(1) in GORUNUM ? location.hash.slice(1) : 'genel') {
+  if (!auth.currentUser) return;
+  if (ad === 'retention' && !ret) retYukle();
+  if (ad === 'deneme' && !adetler) dagilimYukle();
+  if (ad === 'genel' && !feedback) feedbackYukle();
+}
 function gorunumSec() {
   const ad = location.hash.slice(1) in GORUNUM ? location.hash.slice(1) : 'genel';
   document.querySelectorAll('[data-gorunum]').forEach((e) => { e.hidden = e.dataset.gorunum !== ad; });
   document.querySelectorAll('[data-git]').forEach((e) => e.dataset.git === ad ? e.setAttribute('aria-current', 'page') : e.removeAttribute('aria-current'));
   $('baslik').textContent = GORUNUM[ad]; scrollTo(0, 0);
   document.querySelector('.secim').hidden = ad === 'retention'; // retention bütün haftaları gösterir
-  if (ad === 'retention' && !ret) retYukle();
+  bolumYukle(ad);
   ciz(); dagilimCiz(); retCiz(); // gizliyken genişlik 0 olduğundan grafikler yeniden çizilir
 }
 addEventListener('hashchange', gorunumSec);
@@ -448,14 +546,15 @@ function dagilimCiz() {
 // Feedback: puan 1-5 ya da boş; yazı isteğe bağlı. Metin ziyaretçiden gelir, kaçırılmadan basılmaz.
 let feedback = null;
 const ILK_DENEME = '[İlk deneme anketi]';
-async function feedbackYukle() {
+async function feedbackYukle(zorla) {
   try {
+    feedback = await bekletilen('feedback', () => true, async () => {
     const [s, ben] = await Promise.all([F.getDocs(F.collection(F.getFirestore(), 'feedback')), sahipNo()]);
-    feedback = s.docs.map((d) => d.data()).filter((d) => d.olusturulmaAt?.toMillis && !ben.has(d.uid)).map((d) => {
+    return s.docs.map((d) => d.data()).filter((d) => d.olusturulmaAt?.toMillis && !ben.has(d.uid)).map((d) => {
       const m = String(d.mesaj || ''), ilk = m.startsWith(ILK_DENEME), govde = ilk ? m.slice(ILK_DENEME.length).trim() : m;
       const yorum = govde.replace(/^Faydalı: [\d-]\/5 \|(?: Sınav: [^|]* \|)? Yorum: /, ''); // 30 Aralık 2026 öncesi biçim
       return { t: d.olusturulmaAt.toMillis(), puan: d.puan ?? null, yorum: ['-', '(yalnızca puan)'].includes(yorum) ? '' : yorum, ilk, sayfa: String(d.sayfa || ''), eposta: String(d.email || '') };
-    }).sort((a, b) => b.t - a.t);
+    }).sort((a, b) => b.t - a.t); }, zorla);
     feedbackCiz();
   } catch (e) { console.error(e); $('fKartlar').innerHTML = '<div class="bos" style="height:60px">Feedback okunamadı. Yenile\'ye bas.</div>'; $('fTablo').innerHTML = ''; }
 }
@@ -469,14 +568,15 @@ function feedbackCiz() {
   $('fTablo').innerHTML = l.map((x) => `<tr><td>${yaz(trGun(x.t))} ${new Date(x.t).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' })}</td><td>${x.puan === null ? '–' : `<b>${sayi(x.puan)}</b>`}</td><td>${kacir(x.yorum, 2000) || '–'}</td><td>${x.ilk ? 'İlk deneme' : 'Geri bildirim'}</td><td>${kacir(x.sayfa, 300)}</td><td>${kacir(x.eposta, 200) || '–'}</td></tr>`).join('')
     || '<tr><td colspan="6">Bu dönemde feedback yok.</td></tr>';
 }
-async function dagilimYukle() {
+// Deneme bölümü açılınca okunur.
+async function dagilimYukle(zorla) {
   try {
-    const v = await denemeAl();
-    const m = new Map(v.uyeler.map((u) => [u, 0])); denemeGun = new Map(); denemeler = v.denemeler;
-    denemeler.forEach((d) => { m.set(d.u, m.get(d.u) + 1); if (d.gun) denemeGun.set(d.gun, (denemeGun.get(d.gun) || 0) + 1); });
+    const v = await bekletilen('deneme', () => true, denemeAl, zorla);
+    const m = new Map(v.uyeler.map((u) => [u, 0])); denemeler = v.denemeler;
+    denemeler.forEach((d) => { m.set(d.u, m.get(d.u) + 1); });
     adetler = [...m.values()]; dagilimCiz(); ciz();
   }
-  catch (e) { console.error(e); for (const k of ['gDagilim', 'gDeneme', 'dKartlar']) $(k).innerHTML = '<div class="bos">Denemeler okunamadı. Yenile\'ye bas.</div>'; }
+  catch (e) { console.error(e); for (const k of ['gDagilim', 'dKartlar']) $(k).innerHTML = '<div class="bos">Denemeler okunamadı. Yenile\'ye bas.</div>'; }
 }
 let son = null;
 /* Game analytics: dört sayaç. Kartlar seçilen dönemin toplamı; grafik ve tablo gün gün. Oran hesaplanmaz.
@@ -490,10 +590,10 @@ function oyunGrafik() {
 }
 function oyunCiz(kayit, bugun, n) {
   const bos = () => ({ player: 0, click: 0, round_started: 0, round_finished: 0, soru: 0 }), gun = new Map(), top = bos(), bas = ekle(bugun, 1 - n), kim = new Set();
-  for (const [g, ad, soru, k] of kayit) {
-    if (g < bas || !(ad in top)) continue;
-    const x = gun.get(g) || gun.set(g, bos()).get(g);
-    x[ad]++; top[ad]++; if (ad === 'player') kim.add(k); if (ad === 'round_finished') { x.soru += soru; top.soru += soru; }
+  for (const [g, o] of kayit) {
+    if (g < bas || g > bugun) continue;
+    const x = { player: o.kim.length, click: o.click, round_started: o.round_started, round_finished: o.round_finished, soru: o.soru };
+    gun.set(g, x); for (const k in x) top[k] += x[k]; o.kim.forEach((k) => kim.add(k));
   }
   top.player = kim.size;
   const b = gun.get(bugun) || bos();
@@ -519,33 +619,32 @@ function ciz() {
   $('crNot').textContent = 'O gün üye olanların, o gün siteye gelenlere oranı' + (zt ? `. ${zg.length} günün ortalaması ${yuzde(ut / zt * 100)}` : '') + '. Trafik: Google Analytics, günlük aktif kullanıcı. Bugünün trafiği gecikmeli geldiği için oranı yarın hesaplanır';
   grafik($('gCr'), g, [{ a: 'ziyaret', ad: 'Ziyaretçi', r: '#9dc1ee', sag: true, bicim: sayi }, { a: 'cr', ad: 'Conversion rate', r: '#d9591c', cizgi: true }, { a: 'cr7', ad: 'Son 7 gün ortalaması', r: 'var(--ink)', cizgi: true }], true, son.zHata || 'Trafik verisi yok.', yuzde,
     (x) => x.ziyaret === null ? '' : `<br>Üye: ${sayi(x.uye)}`);
-  if (denemeGun) {
-    denemeCiz(n);
-    g.forEach((x) => { x.deneme = denemeGun.get(x.gun) || 0; });
-    const top = g.reduce((a, x) => a + x.deneme, 0);
-    $('denemeNot').textContent = `O gün üyelerin bitirdiği deneme sayısı. Son ${n} günde ${sayi(top)}, günde ortalama ${(top / n).toLocaleString('tr-TR', { maximumFractionDigits: 1 })}`;
-    grafik($('gDeneme'), g, [{ a: 'deneme', ad: 'Deneme', r: 'var(--mavi)' }], true, '');
-  } else g.forEach((x) => { x.deneme = null; });
+  g.forEach((x) => { x.deneme = son.deneme.get(x.gun) ?? null; });
+  const dTop = g.reduce((a, x) => a + (x.deneme || 0), 0);
+  $('denemeNot').textContent = `O gün üyelerin bitirdiği deneme sayısı. Son ${n} günde ${sayi(dTop)}, günde ortalama ${(dTop / n).toLocaleString('tr-TR', { maximumFractionDigits: 1 })}`;
+  grafik($('gDeneme'), g, [{ a: 'deneme', ad: 'Deneme', r: 'var(--mavi)' }], true, '');
+  if (denemeler) denemeCiz(n);
   const t = (v) => v === null ? '–' : sayi(v);
   $('tablo').innerHTML = [...g].reverse().map((x) => `<tr><td>${yaz(x.gun, true)}</td><td>${t(x.ziyaret)}</td><td>${x.cr === null ? '–' : yuzde(x.cr)}</td><td>${x.cr7 === null ? '–' : yuzde(x.cr7)}</td><td>${t(x.uye)}</td><td>${t(x.sonuc)}</td><td>${t(x.pencere)}</td><td>${t(x.kayit)}</td><td>${t(x.belirsiz)}</td><td>${t(x.dau)}</td><td>${t(x.wau)}</td><td>${t(x.mau)}</td><td>${t(x.deneme)}</td></tr>`).join('');
 }
 let n = 30, sira = 0;
-async function yukle() {
+async function yukle(zorla) {
   const no = ++sira;
   document.querySelectorAll('[data-gun]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.gun === n)));
   $('durum').textContent = 'Yükleniyor…';
   try {
-    const bugun = trGun(Date.now()), v = await veriAl(ekle(bugun, -(Math.min(2 * n, SAKLA) + 30)));
+    const bugun = trGun(Date.now()), bas = ekle(bugun, -(Math.min(2 * n, SAKLA) + 30));
+    const ham = await bekletilen('veri', (k) => k.bugun === bugun && k.bas <= bas, () => veriAl(bas, bugun), zorla), v = hazirla(ham);
     if (no !== sira) return;
-    son = { h: hesapla(v, bugun, n), toplam: v.toplam, n, zHata: v.zHata, oyun: v.oyun, bugun }; ciz();
-    $('durum').textContent = `Güncelleme: ${new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}. ` + (v.ilk ? `Login kaydı ${yaz(v.ilk, true)} tarihinde başladı.` : 'Login kaydı henüz başlamadı.');
+    son = { h: hesapla(v, bugun, n), toplam: v.toplam, n, zHata: v.zHata, oyun: v.oyun, deneme: v.deneme, bugun }; ciz();
+    $('durum').textContent = `Güncelleme: ${new Date(ham.t).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}. ` + (v.ilk ? `Login kaydı ${yaz(v.ilk, true)} tarihinde başladı.` : 'Login kaydı henüz başlamadı.');
   } catch (e) {
     console.error(e);
     if (no === sira) $('durum').textContent = 'Veri okunamadı: ' + (e.code === 'permission-denied' ? 'bu hesabın yetkisi yok ya da kurallar yayında değil.' : 'bağlantını kontrol edip Yenile\'ye bas.');
   }
 }
 document.querySelectorAll('[data-gun]').forEach((b) => b.onclick = () => { n = +b.dataset.gun; yukle(); feedbackCiz(); });
-$('yenile').onclick = () => { yukle(); dagilimYukle(); feedbackYukle(); if (location.hash === '#retention') retYukle(); else ret = null; }; $('cikis').onclick = () => cikisYap();
+$('yenile').onclick = () => { bekletileniAt(); adetler = denemeler = feedback = ret = null; yukle(true); bolumYukle(); }; $('cikis').onclick = () => { bekletileniAt(); cikisYap(); };
 let bekle; addEventListener('resize', () => { clearTimeout(bekle); bekle = setTimeout(() => { ciz(); dagilimCiz(); retCiz(); }, 120); });
 
 /* ---- Giriş: tek hesap. Asıl koruma Firestore kurallarındadır. ---- */
@@ -554,7 +653,7 @@ $('girisBtn').onclick = async () => { red = false; try { await girisYap(); } cat
 kullaniciDinle((u) => {
   const tamam = u?.email === SAHIP && u.emailVerified;
   $('pano').hidden = !tamam; $('giris').hidden = tamam; $('girisBtn').hidden = tamam;
-  if (tamam) { sahipSoz = null; sahipCerezi(); gorunumSec(); yukle(); dagilimYukle(); feedbackYukle(); eskileriSil().catch((e) => console.error('Eski kayıtlar silinemedi:', e)); return; }
+  if (tamam) { sahipSoz = null; sahipCerezi(); gorunumSec(); yukle(); eskileriSil().catch((e) => console.error('Eski kayıtlar silinemedi:', e)); return; }
   if (u) { red = true; cikisYap(); }
   $('mesaj').textContent = red ? 'Bu hesabın erişimi yok.' : 'Devam etmek için giriş yap.';
 });

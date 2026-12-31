@@ -198,6 +198,12 @@ service cloud.firestore {
       allow update: if false;
     }
 
+    // ---- Günlük özet (dashboard) ----
+    // Kapanan günlerin sayıları; dashboard hesaplayıp yazar ve buradan okur. Üye numarası içermez.
+    match /ozet/{gun} {
+      allow read, write: if sahip();
+    }
+
     // Geri kalan her şey kapalı.
     match /{document=**} {
       allow read, write: if false;
