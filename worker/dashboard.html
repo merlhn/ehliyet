@@ -214,8 +214,8 @@ async function retAl() {
 // Kayıtlar 6 ay tutulur; eskiler dashboard her açıldığında silinir.
 async function eskileriSil() {
   const db = F.getFirestore();
-  for (const ad of ['events', 'visits']) /* visits: 30 Aralık 2026'da kaldırılan ziyaret sayacı */ for (;;) {
-    const s = await F.getDocs(F.query(F.collection(db, ad), F.where('gun', '<', trGun(Date.now() - (SAKLA + 2) * GUN)), F.limit(400)));
+  for (;;) {
+    const s = await F.getDocs(F.query(F.collection(db, 'events'), F.where('gun', '<', trGun(Date.now() - (SAKLA + 2) * GUN)), F.limit(400)));
     if (s.empty) break;
     const b = F.writeBatch(db); s.docs.forEach((d) => b.delete(d.ref)); await b.commit();
   }
