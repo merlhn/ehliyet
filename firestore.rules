@@ -174,16 +174,25 @@ service cloud.firestore {
         && id.matches('^' + request.resource.data.ad + '_[a-f0-9]{24}$');
       // Oyun sayaçları (Oynayarak öğren): kimliksiz. Yalnızca olay adı, gün ve sunucu saati; round bitişinde
       // ayrıca o round'da verilen cevap sayısı. Kayıt adı rastgeledir, kişiye ya da cihaza bağlanmaz.
-      allow create: if request.resource.data.keys().hasOnly(['ad', 'gun', 't', 'soru'])
+      allow create: if request.resource.data.keys().hasOnly(['ad', 'gun', 't', 'soru', 'kim'])
         && request.resource.data.t == request.time
         && request.resource.data.gun == bugunTR()
         && ((request.resource.data.ad in ['game_click', 'game_round_started']
-              && !('soru' in request.resource.data))
+              && !('soru' in request.resource.data)
+              && !('kim' in request.resource.data)
+              && id.matches('^' + request.resource.data.ad + '_[a-f0-9]{24}$'))
             || (request.resource.data.ad == 'game_round_finished'
               && request.resource.data.soru is int
               && request.resource.data.soru >= 0
-              && request.resource.data.soru <= 1000))
-        && id.matches('^' + request.resource.data.ad + '_[a-f0-9]{24}$');
+              && request.resource.data.soru <= 1000
+              && !('kim' in request.resource.data)
+              && id.matches('^game_round_finished_[a-f0-9]{24}$'))
+            // Tekil oyuncu: tarayıcının rastgele numarası kayıt adında; bir tarayıcı günde tek kayıt yazar.
+            || (request.resource.data.ad == 'game_player'
+              && !('soru' in request.resource.data)
+              && request.resource.data.kim is string
+              && request.resource.data.kim.matches('^[a-f0-9]{24}$')
+              && id == 'game_player_' + bugunTR() + '_' + request.resource.data.kim));
       allow delete: if sahibi(resource.data.uid)
         || (sahip() && resource.data.t < request.time - duration.value(180, 'd'));
       allow update: if false;

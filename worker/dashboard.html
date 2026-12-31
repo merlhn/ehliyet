@@ -32,7 +32,7 @@ h2{margin:0;font-size:16px}
 .kartlar{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
 .kartlar.bes{grid-template-columns:repeat(5,1fr)}
 .secenek{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.secenek label{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink);border:1px solid var(--cizgi);border-radius:999px;padding:6px 12px 6px 9px;cursor:pointer;user-select:none}.secenek input{margin:0;accent-color:var(--ink)}.secenek i{width:16px;height:3px;border-radius:2px;flex:none}.secenek label:has(input:not(:checked)){color:var(--mut)}.secenek label:has(input:not(:checked)) i{opacity:.3}
-.kartlar.dort{grid-template-columns:repeat(4,1fr)}@media(max-width:700px){.kartlar.dort{grid-template-columns:1fr 1fr}}
+.kartlar.dort{grid-template-columns:repeat(5,1fr)}@media(max-width:900px){.kartlar.dort{grid-template-columns:1fr 1fr}}
 .fb th,.fb td{text-align:left;vertical-align:top}.fb td:first-child,.fb td:nth-child(4){white-space:nowrap}.fb td:nth-child(3){min-width:220px;overflow-wrap:anywhere;white-space:pre-line}
 .kutu{background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:16px;min-width:0}
 .kutu dt{font-size:13px;color:var(--ink2)}
@@ -131,8 +131,8 @@ h1{font-size:30px;font-weight:650;letter-spacing:-.03em}
   <section class="kutu grafik"><div class="bas"><h2>Günlük</h2><p class="not">Grafikte görmek istediğin metrikleri seç</p></div>
     <div class="secenek" id="oSec" role="group" aria-label="Grafikteki metrikler"></div>
     <div class="alan" id="gOyun" style="height:260px"></div></section>
-  <section class="kutu grafik"><div class="bas"><h2>Gün gün</h2><p class="not">"Oynayarak öğren" oyunu. Tıklama: oyunun açılması. Round başlatma: Başla ya da Tekrar oyna. Round bitirme: arabanın düşmesi. Cevaplanan soru: biten round'larda verilen cevaplar. Kimliksiz sayılır; senin tarayıcın sayılmaz</p></div>
-    <div class="kaydir" style="max-height:none"><table><thead><tr><th>Gün</th><th>Tıklama</th><th>Round başlatma</th><th>Round bitirme</th><th>Cevaplanan soru</th></tr></thead><tbody id="oTablo"></tbody></table></div></section>
+  <section class="kutu grafik"><div class="bas"><h2>Gün gün</h2><p class="not">"Oynayarak öğren" oyunu. Tekil oyuncu: o gün oyunu açan farklı tarayıcı sayısı; karttaki dönem toplamında aynı tarayıcı bir kez sayılır (31 Aralık 2026'dan itibaren). Tıklama: oyunun açılması. Round başlatma: Başla ya da Tekrar oyna. Round bitirme: arabanın düşmesi. Cevaplanan soru: biten round'larda verilen cevaplar. Ad ya da hesap bilgisi tutulmaz; senin tarayıcın sayılmaz</p></div>
+    <div class="kaydir" style="max-height:none"><table><thead><tr><th>Gün</th><th>Tekil oyuncu</th><th>Tıklama</th><th>Round başlatma</th><th>Round bitirme</th><th>Cevaplanan soru</th></tr></thead><tbody id="oTablo"></tbody></table></div></section>
   </div>
 </main>
 </div>
@@ -172,7 +172,7 @@ async function veriAl(bas) {
     ...trafik,
     login: olay.docs.map((d) => d.data()).filter((d) => d.ad === 'login').map((d) => [d.gun, d.uid]),
     akis: olay.docs.map((d) => d.data()).filter((d) => d.ad.startsWith('sign_up_')).map((d) => [d.gun, { sign_up_exam_result: 'sonuc', sign_up_signup_modal: 'kayit' }[d.ad] ?? 'pencere', d.yontem]),
-    oyun: olay.docs.map((d) => d.data()).filter((d) => d.ad.startsWith('game_')).map((d) => [d.gun, d.ad.slice(5), d.soru || 0]),
+    oyun: olay.docs.map((d) => d.data()).filter((d) => d.ad.startsWith('game_')).map((d) => [d.gun, d.ad.slice(5), d.soru || 0, d.kim]),
     huni: olay.docs.filter((d) => d.data().ad.startsWith('exam1_')).map((d) => [d.data().gun, d.data().ad.slice(6), d.id.split('_').pop()]),
     uye: uye.docs.map((d) => trGun(d.data().olusturulmaAt.toMillis())),
     toplam: toplam.data().count - ben.belge,
@@ -481,29 +481,30 @@ async function dagilimYukle() {
 let son = null;
 /* Game analytics: dört sayaç. Kartlar seçilen dönemin toplamı; grafik ve tablo gün gün. Oran hesaplanmaz.
    Grafikteki çizgiler kutucuklarla açılıp kapanır; seçim tarayıcıda saklanır. */
-const OYUN = [['click', 'Tıklama', 'var(--mavi)'], ['round_started', 'Round başlatma', '#d9591c'], ['round_finished', 'Round bitirme', '#2f8a53'], ['soru', 'Cevaplanan soru', '#7a4fd0']];
-let oyunSecili = (() => { try { const k = JSON.parse(localStorage.getItem('dash-oyun')); if (Array.isArray(k)) return new Set(k); } catch {} return new Set(OYUN.map((x) => x[0])); })(), oyunGun = [];
+const OYUN = [['player', 'Tekil oyuncu', '#c2255c'], ['click', 'Tıklama', 'var(--mavi)'], ['round_started', 'Round başlatma', '#d9591c'], ['round_finished', 'Round bitirme', '#2f8a53'], ['soru', 'Cevaplanan soru', '#7a4fd0']];
+let oyunSecili = (() => { try { const k = JSON.parse(localStorage.getItem('dash-oyun-2')); if (Array.isArray(k)) return new Set(k); } catch {} return new Set(OYUN.map((x) => x[0])); })(), oyunGun = [];
 function oyunGrafik() {
   const seri = OYUN.filter((x) => oyunSecili.has(x[0])).map(([a, ad, r]) => ({ a, ad, r, cizgi: true }));
   if (!seri.length) { $('gOyun').innerHTML = '<div class="bos">Grafikte görmek için en az bir metrik seç.</div>'; return; }
   grafik($('gOyun'), oyunGun, seri, false, '');
 }
 function oyunCiz(kayit, bugun, n) {
-  const bos = () => ({ click: 0, round_started: 0, round_finished: 0, soru: 0 }), gun = new Map(), top = bos(), bas = ekle(bugun, 1 - n);
-  for (const [g, ad, soru] of kayit) {
+  const bos = () => ({ player: 0, click: 0, round_started: 0, round_finished: 0, soru: 0 }), gun = new Map(), top = bos(), bas = ekle(bugun, 1 - n), kim = new Set();
+  for (const [g, ad, soru, k] of kayit) {
     if (g < bas || !(ad in top)) continue;
     const x = gun.get(g) || gun.set(g, bos()).get(g);
-    x[ad]++; top[ad]++; if (ad === 'round_finished') { x.soru += soru; top.soru += soru; }
+    x[ad]++; top[ad]++; if (ad === 'player') kim.add(k); if (ad === 'round_finished') { x.soru += soru; top.soru += soru; }
   }
+  top.player = kim.size;
   const b = gun.get(bugun) || bos();
   $('oKartlar').innerHTML = OYUN.map(([k, a]) => `<div class="kutu"><dt>${a}, ${n} gün</dt><dd>${sayi(top[k])}</dd><small>bugün: ${sayi(b[k])}</small></div>`).join('');
   oyunGun = Array.from({ length: n }, (_, i) => { const g = ekle(bugun, i + 1 - n); return { gun: g, ...(gun.get(g) || bos()) }; });
   if (!$('oSec').children.length) {
     $('oSec').innerHTML = OYUN.map(([k, a, r]) => `<label><input type="checkbox" value="${k}"${oyunSecili.has(k) ? ' checked' : ''}><i style="background:${r}"></i>${a}</label>`).join('');
-    $('oSec').onchange = (e) => { e.target.checked ? oyunSecili.add(e.target.value) : oyunSecili.delete(e.target.value); try { localStorage.setItem('dash-oyun', JSON.stringify([...oyunSecili])); } catch {} oyunGrafik(); };
+    $('oSec').onchange = (e) => { e.target.checked ? oyunSecili.add(e.target.value) : oyunSecili.delete(e.target.value); try { localStorage.setItem('dash-oyun-2', JSON.stringify([...oyunSecili])); } catch {} oyunGrafik(); };
   }
   oyunGrafik();
-  $('oTablo').innerHTML = [...oyunGun].reverse().map((x) => `<tr><td>${yaz(x.gun, true)}</td><td>${sayi(x.click)}</td><td>${sayi(x.round_started)}</td><td>${sayi(x.round_finished)}</td><td>${sayi(x.soru)}</td></tr>`).join('');
+  $('oTablo').innerHTML = [...oyunGun].reverse().map((x) => `<tr><td>${yaz(x.gun, true)}</td><td>${sayi(x.player)}</td><td>${sayi(x.click)}</td><td>${sayi(x.round_started)}</td><td>${sayi(x.round_finished)}</td><td>${sayi(x.soru)}</td></tr>`).join('');
 }
 function ciz() {
   if (!son) return;

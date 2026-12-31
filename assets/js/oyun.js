@@ -117,22 +117,33 @@
     '<circle cx="98" cy="54" r="9" fill="#08090a"/><circle cx="98" cy="54" r="3.5" fill="#c9ccd1"/>' +
     '<rect x="112" y="38" width="7" height="5" rx="2" fill="#fff" stroke="#08090a" stroke-width="2"/></svg>';
 
-  /* Game analytics: kimliksiz dört sayaç (dashboard.ehliyet.digital > Game analytics). Her olay events koleksiyonuna
-     ad + gün + sunucu saatiyle tek kayıt yazar: game_click (oyun açıldı), game_round_started, game_round_finished
-     (soru = o round'da verilen cevap sayısı). Kişi ya da cihaz bilgisi yok; kayıt adı rastgeledir.
-     Site sahibinin tarayıcısı ve yerel ortam sayılmaz. SDK yüklenmesin diye Firestore REST (bkz. sinav-kayit.js). */
-  function olay(ad, soru) {
+  /* Game analytics (dashboard.ehliyet.digital > Game analytics). Her olay events koleksiyonuna ad + gün + sunucu
+     saatiyle tek kayıt yazar: game_click (oyun açıldı), game_round_started, game_round_finished (soru = o round'da
+     verilen cevap sayısı); bunların kayıt adı rastgeledir. game_player tekil oyuncuyu sayar: tarayıcıda saklanan
+     rastgele numara (ehliyet-oyuncu) kayıt adına girer, böylece bir tarayıcı günde bir kez sayılır. Ad, hesap ya da
+     cihaz bilgisi yok. Site sahibinin tarayıcısı ve yerel ortam sayılmaz. SDK yüklenmesin diye Firestore REST. */
+  function rastgele() { return [].map.call(crypto.getRandomValues(new Uint8Array(12)), function (b) { return ("0" + b.toString(16)).slice(-2); }).join(""); }
+  function olay(ad, soru, kim) {
     try {
       if (location.hostname !== "ehliyet.digital" || localStorage.getItem("ehliyet-sahip")) return;
-      var no = [].map.call(crypto.getRandomValues(new Uint8Array(12)), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
-      var kok = "projects/ehliyet-52d4d/databases/(default)/documents";
-      var alan = { ad: { stringValue: ad }, gun: { stringValue: new Date(Date.now() + 108e5).toISOString().slice(0, 10) } };
+      var kok = "projects/ehliyet-52d4d/databases/(default)/documents", gun = new Date(Date.now() + 108e5).toISOString().slice(0, 10);
+      var alan = { ad: { stringValue: ad }, gun: { stringValue: gun } };
       if (soru != null) alan.soru = { integerValue: String(soru) };
-      fetch("https://firestore.googleapis.com/v1/" + kok + ":commit", {
+      if (kim) alan.kim = { stringValue: kim };
+      return fetch("https://firestore.googleapis.com/v1/" + kok + ":commit", {
         method: "POST", keepalive: true, headers: { "Content-Type": "text/plain" },
-        body: JSON.stringify({ writes: [{ update: { name: kok + "/events/" + ad + "_" + no, fields: alan },
+        body: JSON.stringify({ writes: [{ update: { name: kok + "/events/" + ad + "_" + (kim ? gun + "_" + kim : rastgele()), fields: alan },
           updateTransforms: [{ fieldPath: "t", setToServerValue: "REQUEST_TIME" }], currentDocument: { exists: false } }] })
       }).catch(function () {});
+    } catch (e) {}
+  }
+  function oyuncu() {
+    try {
+      var gun = new Date(Date.now() + 108e5).toISOString().slice(0, 10), no = localStorage.getItem("ehliyet-oyuncu");
+      if (localStorage.getItem("ehliyet-oyuncu-gun") === gun) return;
+      if (!/^[a-f0-9]{24}$/.test(no)) { no = rastgele(); localStorage.setItem("ehliyet-oyuncu", no); }
+      var s = olay("game_player", null, no);
+      if (s) s.then(function (y) { if (y && (y.ok || y.status === 409)) localStorage.setItem("ehliyet-oyuncu-gun", gun); });
     } catch (e) {}
   }
 
@@ -309,7 +320,7 @@
     var hazir = veri ? Promise.resolve() : fetch("/assets/data/oyun.json?v=1").then(function (r) { return r.json(); }).then(function (v) { veri = v; });
     return hazir.then(function () {
       if (!kok) kur();
-      olay("game_click");
+      olay("game_click"); oyuncu();
       kok.hidden = false; kok.style.display = ""; document.documentElement.style.overflow = "hidden";
       giris(); var b = ic().querySelector(".oy-btn"); if (b) b.focus();
     });
