@@ -254,6 +254,16 @@ SAYFALAR = [
       <p>B sınıfı, azami yüklü ağırlığı 3.500 kg'ı geçmeyen otomobil ve kamyonetleri kapsar. Ağır römork çekmek için BE gerekir. B1 dört tekerlekli motosikletler içindir. Yalnızca otomatik araç kullanmak isteyenler için: <a class="inline" href="/ehliyet-siniflari/otomatik-ehliyet/">otomatik ehliyet</a>.</p>
       <h2>Ağır vasıta: C1, C, D1, D</h2>
       <p>Kamyon için C1 (3.500 – 7.500 kg) ya da <a class="inline" href="/ehliyet-siniflari/c-sinifi-ehliyet/">C sınıfı</a>, minibüs için D1, otobüs için D sınıfı gerekir. Bu sınıflar için önce B ehliyeti şarttır. Ticari amaçla kullanımda ayrıca mesleki yeterlilik belgesi istenir.</p>
+      <h2 id="romork">Römorklu sınıflar: BE, C1E, CE, D1E, DE</h2>
+      <p>Sınıf adının sonundaki E harfi römork demektir. Bu sınıflar tek başına alınmaz; önce römorksuz sınıfın ehliyeti gerekir.</p>
+      {tablo(["Sınıf", "Ne çeker?", "Önce gereken"], [("BE", "B sınıfı araca takılan, azami yüklü ağırlığı 3.500 kg'ı geçmeyen römork", "B"), ("C1E", "C1 sınıfı araca takılan 750 kg üstü römork; katar ağırlığı en çok 12.000 kg", "C1"), ("CE", "C sınıfı araca takılan 750 kg üstü römork ya da yarı römork (tır)", "C"), ("D1E", "Minibüse takılan 750 kg üstü römork", "D1"), ("DE", "Otobüse takılan 750 kg üstü römork", "D")])}
+      <h2 id="f-g">Traktör ve iş makinesi: F ve G</h2>
+      <p><b>F sınıfı</b> lastik tekerlekli traktör, <b>G sınıfı</b> iş makinesi türündeki motorlu araçlar içindir. İkisinde de yaş şartı 18'dir ve önceden başka bir ehliyet istenmez. B sınıfı ehliyet traktörü de kapsar; iş makinesi için ayrıca G sınıfı gerekir.</p>
+      <h2 id="gecerlilik">Ehliyet sınıfları kaç yıl geçerli?</h2>
+      {tablo(["Ehliyet sınıfı", "Geçerlilik süresi"], [("M, A1, A2, A, B1, B, BE, F, G", "10 yıl"), ("C1, C1E, C, CE, D1, D1E, D, DE", "5 yıl")])}
+      <p>Süre dolunca ehliyet sınavsız yenilenir: <a class="inline" href="/ehliyet-yenileme/">ehliyet yenileme</a>. Süresi dolmuş ehliyetle araç kullanmanın cezası: <a class="inline" href="/ehliyet-cezalari/#sure">ehliyet cezaları</a>.</p>
+      <h2 id="sinif-ekleme">Ehliyete yeni sınıf ekleme</h2>
+      <p>Ehliyetin varsa yeni sınıf için yazılı sınava girmezsin; yalnızca direksiyon eğitimi alır ve direksiyon sınavına girersin. Ders saatleri, belgeler ve ücret: <a class="inline" href="/ehliyet-sinifi-yukseltme/">ehliyet sınıfı yükseltme</a>.</p>
       <h2 id="e-sinifi">E sınıfı ehliyet nedir, yeni karşılığı ne?</h2>
       <p>E sınıfı, eski tip ehliyetlerdeki otobüs, kamyon ve çekici sınıfıdır. <b>Bugün tek başına E sınıfı verilmez</b>; yerini C, CE, D ve DE sınıfları aldı. Yeni sınıflardaki E harfi römork anlamına gelir: CE, römorklu kamyon ya da tır demektir.</p>
       <p>Eski E sınıfı ehliyetin yenilenince hangi sınıflara dönüşeceği alındığı tarihe bağlıdır:</p>
@@ -433,7 +443,7 @@ SAYFALAR = [
       {tablo(["Kalem", "2026"], [("Harç", "Ödenmez"), ("Değerli kağıt + vakıf payı", "2.115 TL"), ("Direksiyon sınavı", "2.000 TL"), ("<b>Resmî toplam</b>", "<b>4.115 TL</b>"), ("Direksiyon dersi", "Kursa göre değişir")])}
       <p>Aynı sınıfın manueline geçerken harç alınmaz. Ders ücretini kursundan yazılı iste.</p>
       <h2 id="ceza">Otomatik ehliyetle manuel araç kullanırsam ne olur?</h2>
-      <p>Yetkin olmayan bir aracı kullanmış olursun. Ehliyet sınıfına uymayan araç kullanmanın cezası 2026'da <b>11.629 TL</b> ve 20 ceza puanıdır; aracı veren sahibine de aynı ceza yazılır. Emniyet'in ceza rehberinde otomatik kısıtı için ayrı bir satır yoktur; sürücü kursları bu maddenin uygulandığını belirtiyor.</p>
+      <p>Yetkin olmayan bir aracı kullanmış olursun. Ehliyet sınıfına uymayan araç kullanmanın cezası 2027'de <b>14.865 TL</b> ve 20 ceza puanıdır; aracı veren sahibine de aynı ceza yazılır. Emniyet'in ceza rehberinde otomatik kısıtı için ayrı bir satır yoktur; sürücü kursları bu maddenin uygulandığını belirtiyor.</p>
       <h2 id="hangisi">Hangisini seçmeli?</h2>
       <ul>
         <li><b>Manuel:</b> İkisini de kullanabilmek istiyorsan, işte farklı araçlar kullanacaksan ya da ailenin aracı manuelse.</li>
@@ -487,7 +497,7 @@ SAYFALAR = [
       </ul>
       <p>Kurs, adli sicil ve yaş şartını kayıt sırasında kontrol eder. Yaş şartları için <a class="inline" href="/ehliyet-yas-hesaplama/">ehliyet yaş hesaplama</a> aracına bak.</p>
       <h2>2. Ehliyet başvurusu için gerekli belgeler</h2>
-      <p>E-sınavı ve direksiyon sınavını geçince Nüfus Müdürlüğünden randevu alıp ehliyet başvurusu yaparsın. Başvuruda:</p>
+      <p>E-sınavı ve direksiyon sınavını geçince Nüfus Müdürlüğünden <a class="inline" href="/ehliyet-randevusu/">randevu alıp</a> ehliyet başvurusu yaparsın. Başvuruda:</p>
       <ul>
         <li><b>Kimlik kartı</b></li>
         <li><b>Sürücü sertifikası:</b> Sınavları geçince MEB sisteminde oluşur, ayrıca kağıt istenmez.</li>
@@ -498,6 +508,11 @@ SAYFALAR = [
       <p>Ücretlerin tamamı <a class="inline" href="/ehliyet-fiyatlari/">ehliyet fiyatları</a> sayfasında. Belge, başvurudan sonra adrese gönderilir.</p>
       <h2>Yenileme ve kayıp için gerekli belgeler</h2>
       <p>Yeni tip ehliyetin süresi dolduğunda, kaybolduğunda ya da yıprandığında yine Nüfus Müdürlüğünden randevu alınır. Kimlik kartı, değerli kağıt ve vakıf bedeli ödemesi gerekir; harç alınmaz. Süresi dolan belgede güncel sağlık raporu da istenir.</p>
+      <h2 id="saglik-raporu">Sağlık raporu nereden alınır, kaç yıl geçerli?</h2>
+      <p>Sürücü sağlık raporu, Sağlık Bakanlığının yetkilendirdiği sağlık kuruluşlarından alınır; çoğu aday aile hekimine gider. Raporda ya da ilgili mevzuatta başka bir tarih yazmıyorsa rapor <b>2 yıl</b> geçerlidir. Kursa kayıtta aldığın rapor bu süre içinde ehliyet başvurusunda da kullanılır.</p>
+      <h2 id="sinif-ekleme">Sınıf ekleme için gerekli belgeler</h2>
+      <p>Ehliyetine yeni sınıf eklerken kimlik, mevcut ehliyet, sağlık raporu, biyometrik fotoğraf ve kan grubu beyanı istenir; sertifika ve ödemeler sistemden kontrol edilir. Adımlar ve ücret: <a class="inline" href="/ehliyet-sinifi-yukseltme/">ehliyet sınıfı yükseltme</a>.</p>
+      <p>Kaynak: <a class="inline" href="https://www.nvi.gov.tr/sss-surucu-belgeleri-hizmetleri" target="_blank" rel="noopener">Nüfus ve Vatandaşlık İşleri Genel Müdürlüğü, sürücü belgesi hizmetleri soruları</a>.</p>
       <div class="cta-box">
         <p>Belgeler hazırsa sıra sınavda</p>
         <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
@@ -589,7 +604,7 @@ SAYFALAR = [
       <h2 id="diger">Yenilemede başka masraf var mı?</h2>
       <p>Sürücü sağlık raporu ve biyometrik fotoğraf gerekir; ikisinin de fiyatı alındığı yere göre değişir. Yeni ehliyet adresine PTT ile gelir, gönderim için ayrıca ücret ödenmez. Yenilemede sınav ya da kurs yoktur.</p>
       <h2 id="ceza">Süresi dolan ehliyeti yenilemezsem ne olur?</h2>
-      <p>Süresi dolmuş ehliyetle araç kullanana 2026'da <b>4.712 TL</b> para cezası kesilir ve ehliyet geri alınır. Bu tutar yenileme ücretinin iki katından fazladır.</p>
+      <p>Süresi dolmuş ehliyetle araç kullanana 2027'de <b>6.023 TL</b> para cezası kesilir ve ehliyet geri alınır. Bu tutar yenileme ücretinin iki katından fazladır.</p>
       <p>Adımlar, gerekli belgeler ve randevu: <a class="inline" href="/ehliyet-yenileme/">ehliyet yenileme</a>. İlk kez ehliyet alanların ödediği tüm kalemler: <a class="inline" href="/ehliyet-fiyatlari/">ehliyet fiyatları</a>.</p>
       <p>Kaynaklar: <a class="inline" href="https://randevu.nvi.gov.tr/pages/applicationprices" target="_blank" rel="noopener">Nüfus ve Vatandaşlık İşleri, 2027 başvuru ücretleri</a> ve <a class="inline" href="https://www.tptgv.org.tr/SurucuBelgesi.aspx" target="_blank" rel="noopener">Türk Polis Teşkilatını Güçlendirme Vakfı, sürücü belgesi ücretleri</a>.</p>
       <div class="cta-box">
@@ -781,7 +796,7 @@ SAYFALAR = [
         <li>Başvuru yapacağın ilçe nüfus müdürlüğünü, günü ve saati seç.</li>
         <li>Randevu saatinden 30 dakika öncesinden 60 dakika sonrasına kadar sıra numarası al.</li>
       </ol>
-      <p><b>Gidemeyeceksen</b> randevu saatinden önce iptal et. İptal etmezsen aynı belge için 15 gün yeni randevu alamazsın. İptal aynı kanallardan ya da telefonuna gelen SMS'teki bağlantıdan yapılır; iptal sayısında sınır yoktur.</p>
+      <p><b>Gidemeyeceksen</b> randevu saatinden önce iptal et. İptal etmezsen aynı belge için 15 gün yeni randevu alamazsın. İptal aynı kanallardan ya da telefonuna gelen SMS'teki bağlantıdan yapılır; iptal sayısında sınır yoktur. Hafta sonu randevusu ve randevu bulamayanlar için: <a class="inline" href="/ehliyet-randevusu/">ehliyet randevusu</a>.</p>
       <h2 id="gecici-belge">Geçici ehliyet belgesi kaç gün geçerli?</h2>
       <p>Geçici ehliyet belgesi <b>15 gün</b> geçerlidir. Resmî adı "Sürücü Belgesi Yerine Geçen Geçici Belge"dir; yeni ehliyetin gelene kadar araç kullanabilmeni sağlar.</p>
       <ul>
@@ -805,11 +820,13 @@ SAYFALAR = [
       <p>1 Ocak 2016'da verilen ilk yeni tip B sınıfı ehliyetlerin süresi 1 Ocak 2026'da doldu. 2017'de alınan B sınıfı ehliyetlerin süresi de 2027'de dolar. Son geçerlilik tarihi ehliyetin ön yüzünde, 4b numaralı satırda yazar.</p>
       <p><b>65 yaş üstü için yeni kural var mı?</b> Haberlerde 65 yaşını geçenlerin ehliyetini 3 yılda bir yenileyeceği yazıyor. Bu, Meclis'e sunulmuş bir kanun teklifidir. 24 Aralık 2026 itibarıyla yürürlüğe girdiğini gösteren resmî bir metin bulamadık.</p>
       <h2 id="ceza">Süresi dolmuş ehliyetle araç kullanmanın cezası</h2>
-      <p>Süresi biten ehliyetle araç kullanana 2026'da <b>4.712 TL</b> para cezası kesilir ve ehliyet geri alınır. Eski tip ehliyetle araç kullananlar için de aynı kanun maddesi uygulanır.</p>
+      <p>Süresi biten ehliyetle araç kullanana 2027'de <b>6.023 TL</b> para cezası kesilir ve ehliyet geri alınır (2026'da 4.712 TL idi). Eski tip ehliyetle araç kullananın ehliyeti de geri alınır. Resmî kaynak: <a class="inline" href="https://www.trafik.gov.tr/kurumlar/trafik.gov.tr/trafik-para-cezasi/2027/2027-Yili-Trafik-Idari-Para-Ceza-Rehberi.pdf" target="_blank" rel="noopener">Emniyet Genel Müdürlüğü, 2027 Yılı Trafik İdari Para Ceza Rehberi</a> (madde 39/3). Öteki tutarlar: <a class="inline" href="/ehliyet-cezalari/">ehliyet cezaları</a>.</p>
       <h2 id="kayip">Kayıp ya da çalınan ehliyet nasıl yenilenir?</h2>
       <p>Adımlar aynıdır, yalnızca eski ehliyet istenmez. Kayıp bildirimini e-Devlet'teki <a class="inline" href="https://www.turkiye.gov.tr/nvv-surucu-belgesi-kayip-bildirimi" target="_blank" rel="noopener">Sürücü Belgesi Kayıp Bildirimi</a> hizmetinden yapabilirsin. Ücret 2027'de yine 2.660 TL'dir.</p>
+      <h2 id="yipranma">Yıpranan ehliyet ve kimlik bilgisi değişikliği</h2>
+      <p>Ehliyetin süresi dolmadan da değiştirilebilir: kart kırıldıysa, yıprandıysa, üzerinde tahrifat varsa ya da adın, soyadın gibi kimlik bilgilerin değiştiyse. Adımlar ve belgeler yenilemeyle aynıdır; ücret 2027'de yine 2.660 TL'dir ve harç ödenmez. Ad ya da soyadı değişikliğinden sonra ehliyetin yenilenmesi gerekir.</p>
       <h2>Yenilemede sınav var mı?</h2>
-      <p>Hayır. Yenilemede yazılı sınava ya da direksiyon sınavına girilmez, kursa gidilmez. Yeni bir sınıf eklemek istersen direksiyon eğitimi ve sınavı gerekir: <a class="inline" href="/ehliyet-siniflari/">ehliyet sınıfları</a>.</p>
+      <p>Hayır. Yenilemede yazılı sınava ya da direksiyon sınavına girilmez, kursa gidilmez. Yeni bir sınıf eklemek istersen direksiyon eğitimi ve sınavı gerekir: <a class="inline" href="/ehliyet-sinifi-yukseltme/">ehliyet sınıfı yükseltme</a>.</p>
       <p>Kaynaklar: <a class="inline" href="https://www.nvi.gov.tr/sss-surucu-belgeleri-hizmetleri" target="_blank" rel="noopener">Nüfus ve Vatandaşlık İşleri, sürücü belgesi soruları</a> ve <a class="inline" href="https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.8182.pdf" target="_blank" rel="noopener">Karayolları Trafik Yönetmeliği</a> madde 83 ve 87.</p>
       <div class="cta-box">
         <p>Yakının ilk ehliyetini mi alacak? Sınava hazır gitsin</p>
@@ -848,7 +865,7 @@ SAYFALAR = [
       <p>Geçtiysen sürücü sertifikan e-Devlet'teki <a class="inline" href="https://www.turkiye.gov.tr/milli-egitim-motorlu-tasit-surucu-sertifikasi-sorgulama" target="_blank" rel="noopener">Motorlu Taşıt Sürücü Sertifikası Sorgulama</a> hizmetinde görünür. Hangi hatalarla kalındığı <a class="inline" href="/direksiyon-sinavi/">direksiyon sınavı rehberinde</a>.</p>
       <h2 id="gectim">Sınavı geçtim, şimdi ne yapacağım?</h2>
       {tablo(["Geçtiğin sınav", "Sonraki adım"], [("Yazılı sınav", "Direksiyon eğitimi; 90 gün içinde tamamlanmalı"), ("Direksiyon sınavı", "Harcı yatır, sağlık raporu ve fotoğrafla nüfus müdürlüğünden ehliyet başvurusu yap")])}
-      <p>Sertifika tek başına araç kullanma hakkı vermez; ehliyetini almadan trafiğe çıkma. Yalnız sertifikayla araç kullanmanın cezası 2026'da 11.629 TL'dir (<a class="inline" href="/ehliyet-nasil-alinir/#ehliyetsiz">ehliyetsiz araç kullanma cezaları</a>). 9 Temmuz 2022 ve sonrasında alınan sertifikalarda süre sınırı yoktur. Başvuruda istenenler: <a class="inline" href="/ehliyet-icin-gerekli-belgeler/">ehliyet için gerekli belgeler</a>.</p>
+      <p>Sertifika tek başına araç kullanma hakkı vermez; ehliyetini almadan trafiğe çıkma. Yalnız sertifikayla araç kullanmanın cezası 2027'de 14.865 TL'dir (<a class="inline" href="/ehliyet-cezalari/">ehliyet cezaları</a>). 9 Temmuz 2022 ve sonrasında alınan sertifikalarda süre sınırı yoktur; sorgulama ve ehliyete çevirme adımları: <a class="inline" href="/surucu-sertifikasi/">sürücü sertifikası</a>. Başvuruda istenenler: <a class="inline" href="/ehliyet-icin-gerekli-belgeler/">ehliyet için gerekli belgeler</a>.</p>
       <h2 id="kaldim">Sınavdan kaldım, ne olacak?</h2>
       <ul>
         <li><b>Yazılı sınav:</b> En erken 15 gün sonra yeni randevu alırsın. 45 gün içinde başvurmazsan bir hakkın daha yanar.</li>
@@ -958,6 +975,272 @@ SAYFALAR = [
     ("Ehliyet kimliğe yüklenince ehliyet kartı taşımak gerekir mi?", "Türkiye'de gerekmez; ehliyet yüklü çipli kimlik kartını yanında bulundurman yeterlidir. Yurt dışında ehliyet kartını yanına al."),
     ("e-Devlet'ten dijital ehliyet alınır mı?", "Hayır. e-Devlet'te ehliyet bilgilerin görünür ve randevu alınır, ancak ehliyet yerine geçen bir dijital belge verilmez."),
     ("Otomobil kullananlar takograf kartı almak zorunda mı?", "Hayır. Kart, sayısal takograf bulunan ticari araçları kullanan şoförler içindir."),
+)}""",
+    },
+    {
+        "yol": "ehliyet-randevusu",
+        "guncelleme": "02.01.2027",
+        "icindekiler": True,
+        "tarih": "2027-01-02",
+        "baslik": "Ehliyet Randevusu Nasıl Alınır? İptal, Sorgulama, Hafta Sonu",
+        "aciklama": "Ehliyet randevusu randevu.nvi.gov.tr, e-Devlet, NVİ Mobil ya da ALO 199'dan alınır. Randevu iptali, gecikme süresi, hafta sonu randevusu ve gereken belgeler.",
+        "h1": "Ehliyet Randevusu Nasıl Alınır?",
+        "kirinti": [],
+        "govde": f"""      <p class="lead">Ehliyet başvurusu nüfus müdürlüğüne <b>randevuyla</b> yapılır. İlk ehliyet, yenileme, kayıp ve sınıf ekleme aynı randevu sisteminden yürür; randevuyu internetten birkaç dakikada alır, istediğin ilçeyi seçersin.</p>
+      {tablo(["Soru", "Kısa cevap"], [("Randevu nereden alınır?", "randevu.nvi.gov.tr, e-Devlet, NVİ Mobil, Nüfusmatik ya da ALO 199"), ("Hangi müdürlüğe gidilir?", "Yetkili 983 ilçe nüfus müdürlüğünden istediğine"), ("Ne zaman orada olmalı?", "Randevu saatinden 30 dakika önce ile 60 dakika sonra arasında"), ("Başkası benim yerime gidebilir mi?", "Hayır, başvuruyu kendin yaparsın")])}
+      <h2 id="islemler">Hangi işlemler için randevu gerekir?</h2>
+      {tablo(["İşlem", "Ayrıntı"], [("İlk ehliyet başvurusu (sınavları geçtikten sonra)", '<a class="inline" href="/ehliyet-icin-gerekli-belgeler/">Gerekli belgeler</a>'), ("Süresi dolan ehliyeti yenileme", '<a class="inline" href="/ehliyet-yenileme/">Ehliyet yenileme</a>'), ("Kayıp, çalıntı ya da yıpranmış ehliyet", '<a class="inline" href="/ehliyet-yenileme/#kayip">Kayıp ehliyet</a>'), ("Ehliyete yeni sınıf ekleme", '<a class="inline" href="/ehliyet-sinifi-yukseltme/">Sınıf yükseltme</a>'), ("Ehliyeti kimlik kartına yükleme", '<a class="inline" href="/dijital-ehliyet/#kimlik">Dijital ehliyet</a>')])}
+      <h2 id="nasil">Adım adım ehliyet randevusu alma</h2>
+      <ol>
+        <li><b>Önce ödemeleri yap.</b> Harç, değerli kağıt bedeli ve vakıf payı sistemden kontrol edilir; dekont götürmen gerekmez. Tutarlar: <a class="inline" href="/ehliyet-harci/">ehliyet harcı</a>.</li>
+        <li><b>Randevu ekranını aç.</b> <a class="inline" href="https://randevu.nvi.gov.tr" target="_blank" rel="noopener">randevu.nvi.gov.tr</a> adresinde <b>Sürücü Belgesi</b> seçeneğine gir. e-Devlet, NVİ Mobil, Nüfusmatik ve ALO 199 aynı işi görür.</li>
+        <li><b>İlçeyi, günü ve saati seç.</b> Başvurunu, sertifikanı aldığın ile bakılmaksızın yetkili herhangi bir nüfus müdürlüğüne yapabilirsin.</li>
+        <li><b>Randevu günü sıra numarası al.</b> Müdürlükte sıramatikten ya da dijital sıramatikten numara alırsın.</li>
+      </ol>
+      <h2 id="saat">Randevuya kaçta gitmeli, geç kalınırsa ne olur?</h2>
+      <p>Sıra numarasını randevu saatinden <b>30 dakika öncesinden 60 dakika sonrasına</b> kadar alabilirsin. Randevu saatini 60 dakikadan fazla geçirirsen başvurun alınmaz; yeni randevu alman gerekir.</p>
+      <h2 id="hafta-sonu">Hafta sonu ehliyet randevusu alınır mı?</h2>
+      <p>Nüfus müdürlükleri olağan düzende hafta içi çalışır. Yoğun dönemlerde bazı müdürlükler cumartesi ve pazar günleri de randevu açar. Bunu anlamanın yolu randevu ekranına bakmaktır: seçtiğin ilçede hafta sonu için saat görünüyorsa o müdürlük o gün açıktır. Görünmüyorsa yakın ilçeleri dene ya da ALO 199'a sor.</p>
+      <h2 id="iptal">Ehliyet randevusu nasıl iptal edilir ya da değiştirilir?</h2>
+      <p>Gidemeyeceksen randevuyu <b>saatinden önce</b> iptal et. İptal, randevuyu aldığın kanallardan ya da telefonuna gelen SMS'teki bağlantıdan yapılır; iptal sayısında sınır yoktur. İptal etmeden gitmezsen aynı belge için 15 gün yeni randevu alamazsın.</p>
+      <p>Günü ya da saati değiştirmek için ayrı bir işlem yoktur: mevcut randevuyu iptal edip yenisini alırsın.</p>
+      <h2 id="belgeler">Randevuya giderken yanına ne almalısın?</h2>
+      <ul>
+        <li>Kimlik belgesi</li>
+        <li>Sürücü sağlık raporu</li>
+        <li>1 adet biyometrik fotoğraf (son 6 ay içinde çekilmiş)</li>
+        <li>Kan grubunu gösteren belge ya da beyanın</li>
+        <li>Varsa mevcut ehliyetin (yenileme ve sınıf eklemede)</li>
+      </ul>
+      <p>Sürücü sertifikası, öğrenim belgesi, ödemeler ve adli sicil kaydı sistemden kontrol edilir. İlk başvuru için tam liste: <a class="inline" href="/ehliyet-icin-gerekli-belgeler/">ehliyet için gerekli belgeler</a>.</p>
+      <h2 id="bulamiyorum">Randevu bulamıyorum, ne yapabilirim?</h2>
+      <ul>
+        <li><b>Başka ilçeye bak.</b> Başvuru yetkili her müdürlüğe yapılabildiği için yakın ilçelerin takvimini de kontrol et.</li>
+        <li><b>Ekrana farklı saatlerde yeniden bak.</b> İptal edilen randevular yeniden seçilebilir olur.</li>
+        <li><b>ALO 199'u ara.</b> Çağrı merkezi de randevu verir.</li>
+      </ul>
+      <h2 id="takip">Başvurudan sonra ehliyet nasıl gelir?</h2>
+      <p>Başvurunda sorun yoksa ehliyetin üretilir ve başvuruda verdiğin adrese PTT ile teslim edilir; gönderim için ücret ödenmez. Hangi aşamada olduğunu randevu.nvi.gov.tr, e-Devlet, NVİ Mobil ya da ALO 199'dan takip edersin.</p>
+      <p>Kaynak: <a class="inline" href="https://www.nvi.gov.tr/sss-surucu-belgeleri-hizmetleri" target="_blank" rel="noopener">Nüfus ve Vatandaşlık İşleri Genel Müdürlüğü, sürücü belgesi hizmetleri soruları</a>.</p>
+      <div class="cta-box">
+        <p>Randevudan önce sınavı geçmen mi gerekiyor?</p>
+        <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
+        <a class="btn btn-outline" href="/ehliyet-nasil-alinir/">Ehliyet Nasıl Alınır?</a>
+      </div>
+{sss(
+    ("Ehliyet randevusu nereden alınır?", "Ehliyet randevusu randevu.nvi.gov.tr adresinden, e-Devlet'ten, NVİ Mobil uygulamasından, Nüfusmatik'ten ya da ALO 199 çağrı merkezinden alınır."),
+    ("Ehliyet randevusu iptal edilir mi?", "Evet. Randevu, saatinden önce aynı kanallardan ya da SMS'teki bağlantıdan iptal edilir. İptal etmeden gitmeyenler aynı belge için 15 gün yeni randevu alamaz."),
+    ("Ehliyet randevusuna geç kalırsam ne olur?", "Randevu saatinden 60 dakika sonrasına kadar sıra numarası alabilirsin. 60 dakikayı geçirenlerin başvurusu alınmaz."),
+    ("Ehliyet randevusuna başkası gidebilir mi?", "Hayır. Sürücü belgesi başvurusunu kişinin kendisi yapar; vekaletle başvuru alınmaz."),
+    ("Ehliyet randevusu başka ilden alınır mı?", "Evet. Başvuru, sürücü sertifikasının alındığı yere bakılmaksızın yetkili herhangi bir nüfus müdürlüğüne yapılabilir."),
+)}""",
+    },
+    {
+        "yol": "surucu-sertifikasi",
+        "guncelleme": "02.01.2027",
+        "tarih": "2027-01-02",
+        "baslik": "Sürücü Sertifikası: Sorgulama, Geçerlilik Süresi, Ehliyete Çevirme",
+        "aciklama": "Sürücü sertifikası e-Devlet'ten sorgulanır; 9 Temmuz 2022'den sonra alınanlarda süre sınırı yoktur. Sertifikayla araç kullanılmaz. Ehliyete nasıl çevrilir?",
+        "h1": "Sürücü Sertifikası Nedir, Nasıl Sorgulanır?",
+        "kirinti": [],
+        "govde": f"""      <p class="lead">Sürücü sertifikası, yazılı sınavı ve direksiyon sınavını geçtiğini gösteren belgedir. <b>Ehliyet değildir</b>: sertifikanı nüfus müdürlüğünde ehliyete çevirmeden araç kullanamazsın.</p>
+      {tablo(["Soru", "Kısa cevap"], [("Nereden sorgulanır?", "e-Devlet, Motorlu Taşıt Sürücü Sertifikası Sorgulama"), ("Kaç yıl geçerli?", "9 Temmuz 2022 ve sonrasında alınanlarda süre sınırı yok"), ("Sertifikayla araç kullanılır mı?", "Hayır; 2027'de cezası 14.865 TL"), ("Ehliyete nerede çevrilir?", "Randevuyla, yetkili herhangi bir nüfus müdürlüğünde")])}
+      <h2 id="nedir">Sürücü sertifikası nedir?</h2>
+      <p>Resmî adı Motorlu Taşıt Sürücüsü Sertifikası'dır. Sınavları geçince Millî Eğitim Bakanlığının sisteminde elektronik olarak düzenlenir ve e-Devlet'te görünür. Bilgileri nüfus müdürlüğüne de elektronik olarak iletilir; bu yüzden başvuruda kağıt sertifika istenmez.</p>
+      <h2 id="sorgulama">Sürücü sertifikası nasıl sorgulanır?</h2>
+      <ol>
+        <li>e-Devlet'te <a class="inline" href="https://www.turkiye.gov.tr/milli-egitim-motorlu-tasit-surucu-sertifikasi-sorgulama" target="_blank" rel="noopener">Motorlu Taşıt Sürücü Sertifikası Sorgulama</a> hizmetini aç.</li>
+        <li>Kimliğini doğrula; sertifikan sınıfıyla birlikte listelenir.</li>
+      </ol>
+      <p>Sertifika, direksiyon sınavının sonucu sisteme işlendikten sonra görünür. Sonucun nasıl öğrenildiği: <a class="inline" href="/ehliyet-sinav-sonucu/">ehliyet sınav sonucu</a>.</p>
+      <h2 id="sure">Sürücü sertifikası kaç yıl geçerli?</h2>
+      <p><b>9 Temmuz 2022 ve sonrasında alınan sertifikalarda süre sınırı yoktur.</b> Sertifikanı aldıktan yıllar sonra da ehliyete çevirebilirsin. Bazı sitelerde yazan "2 yıl" bilgisi eski kuraldır.</p>
+      <p>Eski kurala göre süresi dolmuş bir sertifikan varsa durum farklıdır: bu sertifikayla araç kullanan ehliyetsiz sayılır. Ne yapman gerektiğini kursundan ya da ilçe millî eğitim müdürlüğünden öğren.</p>
+      <h2 id="arac">Sertifikayla araç kullanılır mı?</h2>
+      <p>Hayır. Sertifika, ehliyete çevrilmedikçe karayolunda araç kullanma yetkisi vermez. Sertifikasını ehliyete çevirmeden araç kullanana 2027'de <b>14.865 TL</b> ceza kesilir; aynı ceza aracı kullandıran araç sahibine de yazılır. Öteki tutarlar: <a class="inline" href="/ehliyet-cezalari/">ehliyet cezaları</a>.</p>
+      <h2 id="cevirme">Sertifika ehliyete nasıl çevrilir?</h2>
+      <ol>
+        <li><b>Ödemeleri yap.</b> Sınıf harcı, değerli kağıt bedeli ve vakıf payı: <a class="inline" href="/ehliyet-harci/">ehliyet harcı</a>.</li>
+        <li><b>Randevu al.</b> <a class="inline" href="/ehliyet-randevusu/">Ehliyet randevusu</a> internetten alınır; istediğin ilçeyi seçebilirsin.</li>
+        <li><b>Nüfus müdürlüğüne git.</b> Kimlik, sağlık raporu ve biyometrik fotoğraf yeter: <a class="inline" href="/ehliyet-icin-gerekli-belgeler/">gerekli belgeler</a>.</li>
+        <li><b>Ehliyetini bekle.</b> Kart adresine PTT ile gelir. İlk ehliyette geçici belge verilmez; kart gelmeden araç kullanma.</li>
+      </ol>
+      <p>Kaynaklar: <a class="inline" href="https://www.nvi.gov.tr/sss-surucu-belgeleri-hizmetleri" target="_blank" rel="noopener">Nüfus ve Vatandaşlık İşleri Genel Müdürlüğü, sürücü belgesi hizmetleri soruları</a>; ceza tutarı <a class="inline" href="https://www.trafik.gov.tr/kurumlar/trafik.gov.tr/trafik-para-cezasi/2027/2027-Yili-Trafik-Idari-Para-Ceza-Rehberi.pdf" target="_blank" rel="noopener">Emniyet Genel Müdürlüğü, 2027 Yılı Trafik İdari Para Ceza Rehberi</a> (madde 42/11).</p>
+      <div class="cta-box">
+        <p>Sertifikaya giden yol yazılı sınavdan geçer</p>
+        <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
+        <a class="btn btn-outline" href="/direksiyon-sinavi/">Direksiyon Sınavı Rehberi</a>
+      </div>
+{sss(
+    ("Sürücü sertifikası kaç yıl geçerli?", "9 Temmuz 2022 ve sonrasında alınan sürücü sertifikalarında süre sınırı yoktur. Sertifika, ehliyete çevrilmedikçe araç kullanma yetkisi vermez."),
+    ("Sürücü sertifikasıyla araç kullanılır mı?", "Hayır. Sertifikasını ehliyete çevirmeden araç kullanana 2027'de 14.865 TL ceza kesilir; aynı ceza araç sahibine de yazılır."),
+    ("Sürücü sertifikası nereden sorgulanır?", "e-Devlet'teki Motorlu Taşıt Sürücü Sertifikası Sorgulama hizmetinden sorgulanır."),
+    ("Sertifika başka ilde ehliyete çevrilir mi?", "Evet. Başvuru, sertifikanın alındığı yere bakılmaksızın yetkili herhangi bir nüfus müdürlüğüne yapılabilir."),
+)}""",
+    },
+    {
+        "yol": "ehliyet-cezalari",
+        "guncelleme": "02.01.2027",
+        "icindekiler": True,
+        "tarih": "2027-01-02",
+        "baslik": "Ehliyet Cezaları 2027: Ehliyetsiz Araç Kullanma, Alkol, Ceza Puanı",
+        "aciklama": "2027'de ehliyetsiz araç kullanma cezası 51.132 TL. Süresi dolmuş ehliyet, sertifikayla araç kullanma, alkol sınırı ve 100 ceza puanında ehliyetin geri alınması.",
+        "h1": "Ehliyet Cezaları 2027",
+        "kirinti": [],
+        "govde": f"""      <p class="lead">2027'de ehliyetsiz araç kullanmanın cezası <b>51.132 TL</b>'dir ve aynı ceza aracı kullandıran kişiye de yazılır. Bu sayfada ehliyetle ilgili bütün cezalar, alkol sınırı ve ehliyetin hangi durumda geri alındığı tek yerde.</p>
+      <h2 id="tutarlar">2027 ehliyet cezaları tablosu</h2>
+      {tablo(["İhlal", "2027 cezası", "Ayrıca"], [("Ehliyetsiz araç kullanmak", "<b>51.132 TL</b>", "Aracı kullandırana da 51.132 TL"), ("Ehliyeti geri alınmışken araç kullanmak", "255.660 TL", "Aracı kullandırana 51.132 TL"), ("Ehliyeti iptal edilmişken araç kullanmak", "255.660 TL", "Aracı kullandırana 51.132 TL"), ("Sertifikayı ehliyete çevirmeden araç kullanmak", "14.865 TL", "Araç sahibine de aynı ceza"), ("Ehliyet sınıfının yetmediği aracı kullanmak", "14.865 TL", "20 ceza puanı; araç sahibine de aynı ceza"), ("Süresi dolmuş ehliyetle araç kullanmak", "6.023 TL", "Ehliyet geri alınır"), ("Ehliyeti yanında bulundurmamak", "3.475 TL", "5 ceza puanı")])}
+      <p>Resmî kaynak: <a class="inline" href="https://www.trafik.gov.tr/kurumlar/trafik.gov.tr/trafik-para-cezasi/2027/2027-Yili-Trafik-Idari-Para-Ceza-Rehberi.pdf" target="_blank" rel="noopener">Emniyet Genel Müdürlüğü, 2027 Yılı Trafik İdari Para Ceza Rehberi</a> (Karayolları Trafik Kanunu madde 36, 39, 42 ve 44). Rehberde her cezanın %25 indirimli tutarı da yazar; indirim, cezayı yasal süresi içinde ödeyenlere uygulanır.</p>
+      <h2 id="ehliyetsiz">Ehliyetsiz araç kullanma cezası</h2>
+      <p>Hiç ehliyeti olmayan kişinin motorlu araç kullanmasının cezası 2027'de 51.132 TL'dir. Araç başkasınınsa, kullanılmasına izin veren kişiye de plaka üzerinden 51.132 TL yazılır.</p>
+      <p>Ehliyeti <b>geri alınmış ya da iptal edilmiş</b> olduğu hâlde araç kullananın cezası çok daha ağırdır: 255.660 TL.</p>
+      <h2 id="sertifika">Sertifikayla ya da yanlış sınıfla araç kullanma</h2>
+      <p>Sınavları geçip sertifikasını almış olmak araç kullanma hakkı vermez. Sertifikasını ehliyete çevirmeden trafiğe çıkana 14.865 TL ceza kesilir (<a class="inline" href="/surucu-sertifikasi/">sürücü sertifikası</a>). Ehliyetinin kapsamadığı bir aracı kullanmanın cezası da aynıdır; örneğin B sınıfı ehliyetle kamyon kullanmak. Hangi sınıf hangi aracı kapsar: <a class="inline" href="/ehliyet-siniflari/">ehliyet sınıfları</a>.</p>
+      <h2 id="sure">Süresi dolmuş ehliyetle araç kullanma</h2>
+      <p>Geçerlilik süresi biten ehliyetle araç kullanana 6.023 TL ceza kesilir ve ehliyet geri alınır. Eski tip ehliyetle araç kullananın ehliyeti de geri alınır. Yenileme adımları: <a class="inline" href="/ehliyet-yenileme/">ehliyet yenileme</a>.</p>
+      <h2 id="yaninda">Ehliyeti yanında taşımama cezası</h2>
+      <p>Araç kullanırken ehliyetini yanında bulundurmamanın cezası 3.475 TL'dir. Ehliyetin <a class="inline" href="/dijital-ehliyet/#kimlik">kimlik kartına yüklüyse</a> kimliğini göstermen yeterlidir; bu durumda ceza yazılmaz.</p>
+      <h2 id="alkol">Alkol sınırı ve alkollü araç kullanma cezası</h2>
+      {tablo(["Araç", "Yasal sınır"], [("Hususi otomobil", "0,50 promil"), ("Diğer bütün araçlar (ticari araç, kamyon, otobüs, motosiklet)", "0,20 promil")])}
+      <p>Sınırın üzerinde alkollü araç kullananın ehliyeti geri alınır:</p>
+      {tablo(["Kaçıncı kez?", "2027 cezası", "Ehliyet"], [("İlk", "31.957 TL", "6 ay geri alınır"), ("İkinci (son 5 yıl içinde)", "63.915 TL", "2 yıl geri alınır"), ("Üçüncü ve sonrası", "191.745 TL", "5 yıl geri alınır")])}
+      <ul>
+        <li><b>1,00 promilin üzerinde</b> alkollü olan sürücü hakkında ayrıca Türk Ceza Kanunu'na göre işlem yapılır.</li>
+        <li><b>Ölçüm yaptırmayan</b> sürücüye 191.745 TL ceza kesilir ve ehliyeti 5 yıl geri alınır.</li>
+        <li><b>Uyuşturucu ya da uyarıcı madde</b> alarak araç kullananın cezası 191.745 TL'dir ve ehliyeti iptal edilir.</li>
+      </ul>
+      <h2 id="puan">100 ceza puanında ehliyet geri alınır</h2>
+      <p>Her trafik cezasıyla birlikte ceza puanı da yazılır. Geriye doğru bir yıl içinde 100 ceza puanını dolduran sürücünün ehliyeti geri alınır:</p>
+      {tablo(["Kaçıncı kez?", "Sonuç", "Ehliyetin geri verilmesi için"], [("Birinci", "2 ay geri alınır", "Trafik ve çevre bilgisi eğitimi"), ("İkinci", "4 ay geri alınır", "Psikoteknik değerlendirme ve psikiyatri muayenesi"), ("Üçüncü", "Ehliyet iptal edilir", "—")])}
+      <p>Bu rakamlar yazılı sınavda da sorulur: <a class="inline" href="/dersler/trafik-ve-cevre/surucu-belgesi-ve-ceza-puani/">sürücü belgesi ve ceza puanı ders notu</a>.</p>
+      <h2 id="iade">Geri alınan ehliyet nasıl geri alınır?</h2>
+      <p>Ehliyet, geri alma süresi dolunca iade edilir; bunun için Trafik Kanunu'na göre kesilmiş bütün cezaların ödenmiş olması gerekir. Alkol nedeniyle 2 yıl geri alınan ehliyet için sürücü davranışlarını geliştirme eğitimi, 5 yıl geri alınan ehliyet için psikoteknik değerlendirme ve psikiyatri muayenesi istenir.</p>
+      <p>Ehliyeti iptal edilen kişi yeniden sürücü kursuna gidip sınavları geçmek zorundadır.</p>
+      <div class="cta-box">
+        <p>Ceza puanı ve alkol sınırı sınavda çıkar</p>
+        <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
+        <a class="btn btn-outline" href="/hap-bilgiler/">Hap Bilgiler</a>
+      </div>
+{sss(
+    ("2027'de ehliyetsiz araç kullanma cezası ne kadar?", "2027'de ehliyetsiz araç kullanmanın cezası 51.132 TL'dir. Aracın kullanılmasına izin veren kişiye de plaka üzerinden 51.132 TL ceza yazılır."),
+    ("Süresi dolmuş ehliyetle araç kullanmanın cezası ne kadar?", "2027'de 6.023 TL'dir ve ehliyet geri alınır."),
+    ("Ehliyeti yanında taşımamanın cezası ne kadar?", "2027'de 3.475 TL'dir. Ehliyet kimlik kartına yüklüyse kimliği göstermek yeterlidir."),
+    ("Alkol sınırı kaç promil?", "Hususi otomobil sürücüleri için 0,50 promil, diğer bütün araçların sürücüleri için 0,20 promildir."),
+    ("Alkollü araç kullanınca ehliyet kaç ay alınır?", "İlk seferde 6 ay, son beş yıl içindeki ikinci seferde 2 yıl, üçüncü ve sonraki seferlerde 5 yıl geri alınır."),
+    ("Kaç ceza puanında ehliyet alınır?", "Geriye doğru bir yıl içinde 100 ceza puanını dolduran sürücünün ehliyeti ilk seferde 2 ay, ikinci seferde 4 ay geri alınır; üçüncü seferde iptal edilir."),
+)}""",
+    },
+    {
+        "yol": "uluslararasi-ehliyet",
+        "guncelleme": "02.01.2027",
+        "tarih": "2027-01-02",
+        "baslik": "Uluslararası Ehliyet 2027: Nereden Alınır, Ücreti Ne Kadar?",
+        "aciklama": "Uluslararası sürücü belgesini Türkiye Turing ve Otomobil Kurumu verir. 2027'de ilk alış 10.372,11 TL, süresi 1 yıl. Gerekli belgeler ve online başvuru.",
+        "h1": "Uluslararası Ehliyet Nasıl Alınır?",
+        "kirinti": [],
+        "govde": f"""      <p class="lead">Uluslararası ehliyeti (uluslararası sürücü belgesi) Türkiye'de yalnızca <b>Türkiye Turing ve Otomobil Kurumu</b> verir. 2027'de ilk alış <b>10.372,11 TL</b> tutar, belge 1 yıl geçerlidir ve sınav gerekmez: Türk ehliyetin yeter.</p>
+      {tablo(["Soru", "Kısa cevap"], [("Kim verir?", "Türkiye Turing ve Otomobil Kurumu"), ("Ücreti ne kadar?", "İlk alış 10.372,11 TL, yenileme 6.057,81 TL"), ("Kaç yıl geçerli?", "1 yıl"), ("Şart ne?", "Türk ehliyetinin en az 1 yıl daha geçerli olması"), ("Sınav var mı?", "Hayır")])}
+      <h2 id="gerekli-mi">Uluslararası ehliyet almak zorunda mıyım?</h2>
+      <p>Her zaman değil. 2016'dan beri verilen yeni tip Türk ehliyetiyle Karayolu Trafiği Konvansiyonu'na üye 93 ülkede araç kullanabilirsin; süre gittiğin ülkenin kuralına bağlıdır. Konvansiyona üye olmayan ülkelerde uluslararası ehliyet gerekir.</p>
+      <p>Üye ülkelerde bile araç kiralama şirketleri ve yerel polis, Türk ehliyetinin yanında uluslararası ehliyet isteyebiliyor. Turing, yola çıkmadan önce gideceğin ülkenin ve kiralama şirketinin kuralına bakmanı öneriyor.</p>
+      <h2 id="ucret">Uluslararası ehliyet ücreti 2027</h2>
+      {tablo(["İşlem", "Belge bedeli", "Harç", "KDV", "Toplam"], [("İlk alış", "3.849,76 TL", "5.752,40 TL", "769,95 TL", "<b>10.372,11 TL</b>"), ("Yenileme (eski belge iade edilirse)", "3.849,76 TL", "1.438,10 TL", "769,95 TL", "<b>6.057,81 TL</b>")])}
+      <p>Online başvuruda bu tutara 400 TL işlem bedeli eklenir. Resmî kaynak: <a class="inline" href="https://www.turing.org.tr/uluslararasi-surucu-belgesi/" target="_blank" rel="noopener">Türkiye Turing ve Otomobil Kurumu, Uluslararası Sürücü Belgesi</a>. Harç tutarı <a class="inline" href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-18.pdf" target="_blank" rel="noopener">Harçlar Kanunu Genel Tebliği (Seri No: 100)</a> ile belirlenmiştir.</p>
+      <h2 id="belgeler">Gerekli belgeler</h2>
+      <p>Turing bürolarına giderek yapılan başvuruda:</p>
+      <ul>
+        <li>Ehliyetinin aslı</li>
+        <li>T.C. kimlik numaran (ehliyetinde yazmıyorsa kimliğin)</li>
+        <li>2 adet fotoğraf</li>
+      </ul>
+      <h2 id="online">Online başvuru nasıl yapılır?</h2>
+      <p>Türk ehliyeti olanlar Turing'in sitesindeki online müracaat formunu doldurabilir. Formda istenenler:</p>
+      <ul>
+        <li>Ehliyetin ön ve arka yüzünün okunaklı kopyası</li>
+        <li>e-Devlet'ten alınmış barkodlu <b>Sürücü Ceza Bilgisi</b> belgesi</li>
+        <li>e-Devlet'ten alınmış barkodlu <b>Yerleşim Yeri</b> belgesi</li>
+        <li>Son 6 ayda çekilmiş, açık renk düz zeminli 35 x 45 mm fotoğraf</li>
+        <li>Ödeme dekontu, telefon, e-posta ve teslimat adresi</li>
+      </ul>
+      <p>Belge, başvuru onaylandıktan sonraki ilk iş günü PTT'ye verilir; Türkiye içinde teslimat genellikle 1–3 iş günü sürer. Gönderim yalnızca Türkiye ve KKTC adreslerine yapılır, yani belgeyi yurt dışına çıkmadan önce almalısın.</p>
+      <h2 id="sartlar">Geçerlilik ve kullanım şartları</h2>
+      <ul>
+        <li>Belge düzenlendiği tarihten itibaren <b>1 yıl</b> geçerlidir.</li>
+        <li>Başvuruda Türk ehliyetinin en az 1 yıl daha geçerli olması gerekir. Süresi yaklaşıyorsa önce <a class="inline" href="/ehliyet-yenileme/">ehliyetini yenile</a>.</li>
+        <li>Türkiye'de geçerli değildir; yurt dışında Türk ehliyetinle birlikte taşınır.</li>
+        <li>Gittiğin ülkede geçici olarak bulunuyor olman gerekir; o ülkeye yerleşenler yerel ehliyete geçer.</li>
+        <li>Turing'e göre belge Vietnam'da kabul edilmiyor.</li>
+      </ul>
+      <h2 id="sahte">Sahte "uluslararası ehliyet" sitelerine dikkat</h2>
+      <p>İnternette dolar karşılığı "uluslararası ehliyet" satan siteler var. Türkiye'de bu belgeyi düzenleme yetkisi yalnızca Turing'dedir; başka bir siteden alınan belge resmî belge değildir. Turing, Uluslararası Otomobil Federasyonu'nun sahte belge uyarısını kendi sayfasında yayımlıyor.</p>
+      <div class="cta-box">
+        <p>Önce Türk ehliyetini al</p>
+        <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
+        <a class="btn btn-outline" href="/ehliyet-nasil-alinir/">Ehliyet Nasıl Alınır?</a>
+      </div>
+{sss(
+    ("Uluslararası ehliyet nereden alınır?", "Türkiye'de uluslararası sürücü belgesini yalnızca Türkiye Turing ve Otomobil Kurumu verir. Başvuru Turing bürolarına ya da kurumun online formuyla yapılır."),
+    ("Uluslararası ehliyet ücreti 2027'de ne kadar?", "İlk alış 10.372,11 TL, eski belgenin iade edildiği yenileme 6.057,81 TL'dir. Online başvuruda 400 TL işlem bedeli eklenir."),
+    ("Uluslararası ehliyet kaç yıl geçerli?", "Düzenlendiği tarihten itibaren 1 yıl geçerlidir."),
+    ("Uluslararası ehliyet için sınav var mı?", "Hayır. Geçerli bir Türk ehliyeti yeterlidir; ehliyetin en az 1 yıl daha geçerli olması gerekir."),
+    ("Türk ehliyetiyle yurt dışında araç kullanılır mı?", "Yeni tip Türk ehliyetiyle Karayolu Trafiği Konvansiyonu'na üye 93 ülkede araç kullanılabilir. Üye olmayan ülkelerde uluslararası ehliyet gerekir."),
+)}""",
+    },
+    {
+        "yol": "ehliyet-sinifi-yukseltme",
+        "guncelleme": "02.01.2027",
+        "icindekiler": True,
+        "tarih": "2027-01-02",
+        "baslik": "Ehliyet Sınıfı Yükseltme: Sınıf Ekleme Şartları ve Ücreti",
+        "aciklama": "Ehliyetine yeni sınıf eklerken yazılı sınava girmezsin; yalnız direksiyon eğitimi ve sınavı var. B'den C'ye, D'ye geçişte ders saatleri, belgeler, ücret.",
+        "h1": "Ehliyet Sınıfı Yükseltme",
+        "kirinti": [("Ehliyet Sınıfları", "/ehliyet-siniflari/")],
+        "govde": f"""      <p class="lead">Ehliyetin varsa yeni bir sınıf eklemek ilk ehliyetten kolaydır: <b>yazılı sınava girmezsin</b>, teorik ders almazsın. Yalnızca direksiyon eğitimi alır, direksiyon sınavına girer, sonra yeni sınıfı ehliyetine işletirsin.</p>
+      <h2 id="sartlar">Hangi sınıf için hangi ehliyet gerekir?</h2>
+      {tablo(["Almak istediğin sınıf", "Araç", "Asgari yaş", "Önce gereken ehliyet"], [(s, a, y, d) for s, a, y, d, p in SINIFLAR if d != "—"])}
+      <p>Motosiklet sınıfları (A1, A2), traktör (F) ve iş makinesi (G) için önceden ehliyet şartı yoktur; B ehliyeti olan bu sınıfları da sonradan ekleyebilir. Bütün sınıflar: <a class="inline" href="/ehliyet-siniflari/">ehliyet sınıfları</a>.</p>
+      <h2 id="sinav">Sınıf yükseltmede sınav var mı?</h2>
+      <p>Yazılı sınav (e-sınav) yok, <b>direksiyon sınavı var</b>. Sürücü kursu yönetmeliğine göre ehliyeti olan aday, almak istediği sınıf için belirlenen saat kadar direksiyon eğitimi alır ve o sınıfın aracıyla direksiyon sınavına girer. Sınavın nasıl yapıldığı: <a class="inline" href="/direksiyon-sinavi/">direksiyon sınavı</a>.</p>
+      <h2 id="saat">Kaç saat direksiyon dersi alınır?</h2>
+      <p>Ders saati, elindeki ehliyete ve almak istediğin sınıfa göre değişir. En sık yapılan geçişler:</p>
+      {tablo(["Elindeki ehliyet", "Eklenecek sınıf", "Direksiyon dersi"], [("B", "A1, A2 ya da A (motosiklet)", "12 saat"), ("B", "BE (römork)", "6 saat"), ("B", "C1 (7.500 kg'a kadar kamyon)", "10 saat"), ("B", "C (kamyon, çekici)", "20 saat"), ("B", "D1 (minibüs)", "7 saat"), ("B", "D (otobüs)", "14 saat"), ("C", "CE (römorklu kamyon, tır)", "6 saat"), ("C", "D (otobüs)", "7 saat"), ("A2", "A (tüm motosikletler)", "6 saat")])}
+      <p>Öteki geçişlerin saatleri yönetmeliğin 39. maddesindeki tablodadır; kursun sana geçerli olan saati söyler. Kaynak: <a class="inline" href="https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.18408.pdf" target="_blank" rel="noopener">Millî Eğitim Bakanlığı Özel Motorlu Taşıt Sürücüleri Kursu Yönetmeliği</a>, madde 39.</p>
+      <h2 id="adimlar">Adım adım sınıf ekleme</h2>
+      <ol>
+        <li><b>Sürücü kursuna kaydol.</b> Mevcut ehliyetinle kayıt olursun; yaş ve önceki ehliyet şartını kurs kontrol eder.</li>
+        <li><b>Direksiyon eğitimini tamamla.</b></li>
+        <li><b>Direksiyon sınavını geç.</b> Yeni sınıfın sertifikası sistemde oluşur.</li>
+        <li><b>Ödemeleri yap.</b> Yeni sınıfın harcı, değerli kağıt bedeli ve vakıf payı.</li>
+        <li><b>Nüfus müdürlüğüne başvur.</b> <a class="inline" href="/ehliyet-randevusu/">Randevu al</a>, belgelerle git; yeni ehliyetin adresine gelir.</li>
+      </ol>
+      <h2 id="belgeler">Sınıf ekleme için gerekli belgeler</h2>
+      <ul>
+        <li>Kimlik belgesi</li>
+        <li>Mevcut ehliyet (kayıp ya da çalıntı değilse)</li>
+        <li>Sürücü sağlık raporu</li>
+        <li>1 adet biyometrik fotoğraf (son 6 ay içinde çekilmiş)</li>
+        <li>Kan grubunu gösteren belge ya da beyan</li>
+      </ul>
+      <p>Yeni sınıfın sertifikası, öğrenim belgesi, ödemeler ve adli sicil kaydı sistemden kontrol edilir. Kaynak: <a class="inline" href="https://www.nvi.gov.tr/sss-surucu-belgeleri-hizmetleri" target="_blank" rel="noopener">Nüfus ve Vatandaşlık İşleri Genel Müdürlüğü, sürücü belgesi hizmetleri soruları</a>.</p>
+      <h2 id="ucret">Sınıf yükseltme ücreti 2027</h2>
+      <p>Nüfus müdürlüğüne ödenen tutar, eklenen sınıfın harcı ile değerli kağıt bedeli ve vakıf payının toplamıdır:</p>
+      {tablo(["Eklenen sınıf", "Harç + değerli kağıt + vakıf payı (2027)"], [("A1, A2, A, F", "5.523,20 TL"), ("B", "11.294,40 TL"), ("B1, BE, C1, C1E, C, CE, D1, D1E, D, DE, G, M", "17.067,90 TL")])}
+      <p>Resmî kaynak: <a class="inline" href="https://randevu.nvi.gov.tr/pages/applicationprices" target="_blank" rel="noopener">Nüfus ve Vatandaşlık İşleri, 2027 başvuru ücretleri</a>. Buna kursun direksiyon eğitimi ücreti ve <a class="inline" href="/direksiyon-sinavi-ucreti/">direksiyon sınavı ücreti</a> eklenir; yazılı sınav ücreti ödenmez. Ağır vasıta için toplam maliyet: <a class="inline" href="/agir-vasita-ehliyet-fiyatlari/">ağır vasıta ehliyet fiyatları</a>.</p>
+      <h2 id="otomatik">Otomatik ehliyeti manuele çevirme</h2>
+      <p>Ehliyetinde yalnızca otomatik vitesli araç kullanabileceğin yazıyorsa, aynı sınıfın manuel sertifikası için direksiyon eğitiminin yarısını alıp sınava girersin. Bu değişiklikte <b>harç ödenmez</b>; yalnızca değerli kağıt bedeli ve vakıf payı (2027'de 2.660 TL) alınır. Ayrıntı: <a class="inline" href="/ehliyet-siniflari/otomatik-ehliyet/">otomatik ehliyet</a>.</p>
+      <h2 id="motor">B ehliyetiyle 125 cc motosiklet</h2>
+      <p>En az iki yıllık B ehliyeti olanlar, A1 direksiyon eğitiminin yarısını alıp sınavı geçerse 125 cc'ye kadar motosikleti, ehliyetine sınıf ekletmeden kullanabilir. Şartlar ve ücret: <a class="inline" href="/ehliyet-siniflari/motor-ehliyeti/">motor ehliyeti</a>.</p>
+      <div class="cta-box">
+        <p>Yakının ilk ehliyetini mi alacak? Sınava hazır gitsin</p>
+        <a class="btn btn-primary" href="/deneme-sinavi/#basla">Ücretsiz Deneme Sınavı</a>
+        <a class="btn btn-outline" href="/ehliyet-siniflari/">Ehliyet Sınıfları</a>
+      </div>
+{sss(
+    ("Ehliyet sınıfı yükseltirken yazılı sınava girilir mi?", "Hayır. Ehliyeti olan aday teorik ders almaz ve yazılı sınava girmez; yalnızca direksiyon eğitimi alır ve direksiyon sınavına girer."),
+    ("B ehliyetinden C ehliyetine geçiş için kaç saat ders alınır?", "B sınıfı ehliyeti olan aday, C sınıfı için en az 20 saat direksiyon eğitimi alır. C sınıfı için ayrıca 21 yaşını doldurmuş olmak gerekir."),
+    ("B ehliyeti olan motosiklet ehliyeti için kaç saat ders alır?", "B sınıfı ehliyeti olan aday A1, A2 ya da A sınıfı için 12 saat direksiyon eğitimi alır."),
+    ("Sınıf yükseltmede harç ödenir mi?", "Evet. Eklenen sınıfın harcı, değerli kağıt bedeli ve vakıf payı ödenir. 2027'de toplam, sınıfa göre 5.523,20 TL ile 17.067,90 TL arasındadır."),
+    ("Otomatik ehliyeti manuele çevirirken harç ödenir mi?", "Hayır. Aynı sınıfın manuel sertifikasını getirenlerden harç alınmaz; yalnızca değerli kağıt bedeli ve vakıf payı alınır."),
 )}""",
     },
 ]
