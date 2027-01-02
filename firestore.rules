@@ -133,6 +133,48 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // İçerik sayfalarındaki yıldız puanı (assets/js/yorum.js): kimliksiz. Yalnızca sayfa yolu, puan, gün ve
+    // sunucu saati. Ortalamayı sayfa kendisi hesapladığı için herkes okuyabilir.
+    match /puanlar/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['sayfa', 'puan', 'gun', 't'])
+        && request.resource.data.t == request.time
+        && request.resource.data.gun == bugunTR()
+        && request.resource.data.puan is int
+        && request.resource.data.puan >= 1
+        && request.resource.data.puan <= 5
+        && request.resource.data.sayfa is string
+        && request.resource.data.sayfa.matches('^/[a-z0-9/-]{1,120}/$')
+        && id.matches('^[a-f0-9]{24}$');
+      allow update: if false;
+      allow delete: if sahip();
+    }
+
+    // İçerik sayfalarındaki yorum ve sorular. Ad, tarayıcıda gizlenmiş hâliyle gelir (Ay*** To***); tam ad
+    // hiç kaydedilmez. Yorum 'bekliyor' olarak yazılır; site sahibi dashboard'dan yayınlar ('yayinda') ve
+    // yanıtlar. Ziyaretçi yalnızca yayındaki yorumları okuyabilir.
+    match /yorumlar/{id} {
+      allow read: if resource.data.durum == 'yayinda' || sahip();
+      allow create: if request.resource.data.keys().hasOnly(['sayfa', 'ad', 'metin', 'puan', 'durum', 'gun', 't'])
+        && request.resource.data.t == request.time
+        && request.resource.data.gun == bugunTR()
+        && request.resource.data.durum == 'bekliyor'
+        && request.resource.data.sayfa is string
+        && request.resource.data.sayfa.matches('^/[a-z0-9/-]{1,120}/$')
+        && request.resource.data.ad is string
+        && request.resource.data.ad.size() <= 40
+        && request.resource.data.ad.matches('^[^ *]{1,2}[*]{3}( [^ *]{1,2}[*]{3}){0,3}$')
+        && request.resource.data.metin is string
+        && request.resource.data.metin.size() >= 3
+        && request.resource.data.metin.size() <= 1500
+        && (request.resource.data.puan == null
+            || (request.resource.data.puan is int
+                && request.resource.data.puan >= 1
+                && request.resource.data.puan <= 5))
+        && id.matches('^[a-f0-9]{24}$');
+      allow update, delete: if sahip();
+    }
+
     // Dashboard, üye başına deneme sayısı için bütün sonuçları okur; yalnızca site sahibi.
     match /{ust=**}/denemeler/{denemeId} {
       allow read: if sahip();

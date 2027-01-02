@@ -28,6 +28,7 @@ h2{margin:0;font-size:16px}
 .secim{display:flex;padding:3px;border-radius:10px;background:#e9e8e4}
 .secim button{border:0;background:none;padding:6px 14px;border-radius:8px;font-size:14px}
 .secim [aria-pressed=true]{background:#fff;font-weight:600;box-shadow:0 1px 2px #0002}
+.yorum{padding:16px 0;border-top:1px solid var(--cizgi)}.yorum:first-child{border-top:0}
 .sade{border:1px solid var(--cizgi);background:var(--kart);border-radius:10px;padding:7px 14px;font-size:14px}
 .kartlar{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
 .kartlar.bes{grid-template-columns:repeat(5,1fr)}
@@ -92,7 +93,7 @@ h1{font-size:30px;font-weight:650;letter-spacing:-.03em}
 <body>
 <section id="giris"><h1>ehliyet.digital dashboard</h1><p id="mesaj" role="status">Yükleniyor…</p><button id="girisBtn" hidden>Google ile giriş yap</button></section>
 <div id="pano" hidden>
-<aside class="yan"><div><strong>ehliyet.digital</strong><nav aria-label="Dashboard bölümleri"><a href="#genel" data-git="genel">Genel</a><a href="#funnels" data-git="funnels">Funnels</a><a href="#retention" data-git="retention">Retention</a><a href="#deneme" data-git="deneme">Deneme sınavı analytics</a><a href="#oyun" data-git="oyun">Game analytics</a></nav></div></aside>
+<aside class="yan"><div><strong>ehliyet.digital</strong><nav aria-label="Dashboard bölümleri"><a href="#genel" data-git="genel">Genel</a><a href="#funnels" data-git="funnels">Funnels</a><a href="#retention" data-git="retention">Retention</a><a href="#deneme" data-git="deneme">Deneme sınavı analytics</a><a href="#oyun" data-git="oyun">Game analytics</a><a href="#yorum" data-git="yorum">Yorumlar</a></nav></div></aside>
 <main>
   <header><h1 id="baslik">Genel</h1>
     <div class="secim" role="group" aria-label="Dönem"><button data-gun="7">7 gün</button><button data-gun="30">30 gün</button><button data-gun="90">90 gün</button></div>
@@ -133,6 +134,12 @@ h1{font-size:30px;font-weight:650;letter-spacing:-.03em}
     <div class="alan" id="gOyun" style="height:260px"></div></section>
   <section class="kutu grafik"><div class="bas"><h2>Gün gün</h2><p class="not">"Oynayarak öğren" oyunu. Tekil oyuncu: o gün oyunu açan farklı tarayıcı sayısı; karttaki dönem toplamında aynı tarayıcı bir kez sayılır (31 Aralık 2026'dan itibaren). Tıklama: oyunun açılması. Round başlatma: Başla ya da Tekrar oyna. Round bitirme: arabanın düşmesi. Cevaplanan soru: biten round'larda verilen cevaplar. Ad ya da hesap bilgisi tutulmaz; senin tarayıcın sayılmaz</p></div>
     <div class="kaydir" style="max-height:none"><table><thead><tr><th>Gün</th><th>Tekil oyuncu</th><th>Tıklama</th><th>Round başlatma</th><th>Round bitirme</th><th>Cevaplanan soru</th></tr></thead><tbody id="oTablo"></tbody></table></div></section>
+  </div>
+  <div data-gorunum="yorum" hidden>
+  <section class="kutu grafik" style="margin-top:0"><div class="bas"><h2 id="yBaslik">Yorumlar</h2><p class="not">İçerik sayfalarından gelen yorum ve sorular, yeniden eskiye. Yorum sen yayınlayana kadar sitede görünmez. Ad, gönderen tarayıcıda gizlenmiş hâliyle gelir; tam ad kaydedilmez. Yanıt yazıp kaydedersen yorumun altında "ehliyet.digital" adıyla görünür</p></div>
+    <div id="yListe"><div class="bos">Yükleniyor…</div></div></section>
+  <section class="kutu grafik"><div class="bas"><h2>Sayfa puanları</h2><p class="not">"Bu yazı ne kadar işine yaradı?" sorusuna verilen yıldızlar. Bugüne kadarki bütün puanlar, çok puanlanandan aza; dönem seçiminden etkilenmez</p></div>
+    <div class="kaydir" style="max-height:none"><table><thead><tr><th>Sayfa</th><th>Puan sayısı</th><th>Ortalama</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody id="pTablo"></tbody></table></div></section>
   </div>
 </main>
 </div>
@@ -498,24 +505,62 @@ async function retYukle(zorla) {
   catch (e) { console.error(e); $('gRet').innerHTML = '<div class="bos">Login kayıtları okunamadı. Yenile\'ye bas.</div>'; }
 }
 // Yan menü: görünüm adresteki # ile tutulur, yenileyince aynı bölüm açılır.
-const GORUNUM = { genel: 'Genel', funnels: 'Funnels', retention: 'Retention', deneme: 'Deneme sınavı analytics', oyun: 'Game analytics' };
+const GORUNUM = { genel: 'Genel', funnels: 'Funnels', retention: 'Retention', deneme: 'Deneme sınavı analytics', oyun: 'Game analytics', yorum: 'Yorumlar' };
 // Bölümün verisi bölüm açılınca okunur.
 function bolumYukle(ad = location.hash.slice(1) in GORUNUM ? location.hash.slice(1) : 'genel') {
   if (!auth.currentUser) return;
   if (ad === 'retention' && !ret) retYukle();
   if (ad === 'deneme' && !adetler) dagilimYukle();
   if (ad === 'genel' && !feedback) feedbackYukle();
+  if (ad === 'yorum' && !yorumlar) yorumYukle();
 }
 function gorunumSec() {
   const ad = location.hash.slice(1) in GORUNUM ? location.hash.slice(1) : 'genel';
   document.querySelectorAll('[data-gorunum]').forEach((e) => { e.hidden = e.dataset.gorunum !== ad; });
   document.querySelectorAll('[data-git]').forEach((e) => e.dataset.git === ad ? e.setAttribute('aria-current', 'page') : e.removeAttribute('aria-current'));
   $('baslik').textContent = GORUNUM[ad]; scrollTo(0, 0);
-  document.querySelector('.secim').hidden = ad === 'retention'; // retention bütün haftaları gösterir
+  document.querySelector('.secim').hidden = ad === 'retention' || ad === 'yorum'; // retention bütün haftaları gösterir
   bolumYukle(ad);
   ciz(); dagilimCiz(); retCiz(); // gizliyken genişlik 0 olduğundan grafikler yeniden çizilir
 }
 addEventListener('hashchange', gorunumSec);
+// Yorumlar bölümü: bekletilmez, açılınca okunur. Yayınla, gizle, sil ve yanıtla doğrudan veritabanına yazar.
+let yorumlar = null;
+const YDURUM = { bekliyor: 'Onay bekliyor', yayinda: 'Yayında', gizli: 'Gizli' };
+async function yorumYukle() {
+  try {
+    const db = F.getFirestore(), [y, p] = await Promise.all([F.getDocs(F.collection(db, 'yorumlar')), F.getDocs(F.collection(db, 'puanlar'))]);
+    yorumlar = y.docs.map((d) => ({ id: d.id, ...d.data(), t: d.data().t?.toMillis() || 0 })).sort((a, b) => b.t - a.t);
+    const m = new Map();
+    p.docs.forEach((d) => { const v = d.data(), s = m.get(v.sayfa) || [0, 0, 0, 0, 0]; if (v.puan >= 1 && v.puan <= 5) s[v.puan - 1]++; m.set(v.sayfa, s); });
+    const top = (s) => s.reduce((a, b) => a + b, 0);
+    $('pTablo').innerHTML = [...m].sort((a, b) => top(b[1]) - top(a[1])).map(([sayfa, s]) => `<tr><td>${kacir(String(sayfa), 200)}</td><td>${sayi(top(s))}</td><td><b>${(s.reduce((a, b, i) => a + b * (i + 1), 0) / top(s)).toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</b></td>${s.map((x) => `<td>${sayi(x)}</td>`).join('')}</tr>`).join('') || '<tr><td colspan="8">Henüz puan yok.</td></tr>';
+    yorumCiz();
+  } catch (e) { console.error(e); $('yListe').innerHTML = '<div class="bos">Yorumlar okunamadı. Yenile\'ye bas.</div>'; }
+}
+function yorumCiz() {
+  if (!yorumlar) return;
+  const bekleyen = yorumlar.filter((x) => x.durum === 'bekliyor').length;
+  $('yBaslik').textContent = `Yorumlar (${sayi(yorumlar.length)}${bekleyen ? `, ${sayi(bekleyen)} onay bekliyor` : ''})`;
+  $('yListe').innerHTML = yorumlar.map((x) => `<div class="yorum" data-id="${kacir(x.id, 40)}">
+    <p class="not" style="margin:0 0 6px"><b style="color:var(--fg)">${kacir(String(x.ad || ''), 60)}</b> · ${x.t ? `${yaz(trGun(x.t))} ${new Date(x.t).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' })}` : '–'} · ${x.puan ? `${sayi(x.puan)}/5` : 'puansız'} · <a href="https://ehliyet.digital${kacir(String(x.sayfa || ''), 200)}" target="_blank" rel="noopener">${kacir(String(x.sayfa || ''), 200)}</a> · <b style="color:var(--fg)">${YDURUM[x.durum] || kacir(String(x.durum), 20)}</b></p>
+    <p style="margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere">${kacir(String(x.metin || ''), 1500)}</p>
+    <textarea aria-label="Yanıt" maxlength="3000" placeholder="Yanıt yaz (isteğe bağlı)" style="width:100%;box-sizing:border-box;min-height:64px;font:inherit;font-size:14px;padding:8px 10px;border:1px solid #cad0d9;border-radius:8px;resize:vertical">${kacir(String(x.yanit || ''), 3000)}</textarea>
+    <p style="margin:8px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="sade" data-is="yanit">Yanıtı kaydet</button>${x.durum === 'yayinda' ? '<button class="sade" data-is="gizli">Yayından kaldır</button>' : '<button class="sade" data-is="yayinda">Yayınla</button>'}<button class="sade" data-is="sil">Sil</button></p></div>`).join('')
+    || '<div class="bos" style="height:60px">Henüz yorum yok.</div>';
+}
+$('yListe').addEventListener('click', async (e) => {
+  const dugme = e.target.closest('[data-is]'), kap = dugme?.closest('[data-id]'); if (!kap) return;
+  const is = dugme.dataset.is, x = yorumlar.find((y) => y.id === kap.dataset.id), belge = F.doc(F.getFirestore(), 'yorumlar', x.id);
+  if (is === 'sil' && dugme.dataset.emin !== '1') { dugme.dataset.emin = '1'; dugme.textContent = 'Silinsin mi? Tekrar bas'; return; }
+  dugme.disabled = true;
+  try {
+    if (is === 'sil') { await F.deleteDoc(belge); yorumlar = yorumlar.filter((y) => y !== x); }
+    else if (is === 'yanit') { const yanit = kap.querySelector('textarea').value.trim(); await F.updateDoc(belge, yanit ? { yanit, yanitT: F.serverTimestamp() } : { yanit: F.deleteField(), yanitT: F.deleteField() }); x.yanit = yanit; }
+    else { await F.updateDoc(belge, { durum: is }); x.durum = is; }
+    yorumCiz();
+  } catch (h) { console.error(h); dugme.disabled = false; dugme.textContent = 'Olmadı, tekrar dene'; }
+});
 function dagilimCiz() {
   const kap = $('gDagilim');
   if (!adetler || !kap.clientWidth) return;
@@ -644,7 +689,7 @@ async function yukle(zorla) {
   }
 }
 document.querySelectorAll('[data-gun]').forEach((b) => b.onclick = () => { n = +b.dataset.gun; yukle(); feedbackCiz(); });
-$('yenile').onclick = () => { bekletileniAt(); adetler = denemeler = feedback = ret = null; yukle(true); bolumYukle(); }; $('cikis').onclick = () => { bekletileniAt(); cikisYap(); };
+$('yenile').onclick = () => { bekletileniAt(); adetler = denemeler = feedback = ret = yorumlar = null; yukle(true); bolumYukle(); }; $('cikis').onclick = () => { bekletileniAt(); cikisYap(); };
 let bekle; addEventListener('resize', () => { clearTimeout(bekle); bekle = setTimeout(() => { ciz(); dagilimCiz(); retCiz(); }, 120); });
 
 /* ---- Giriş: tek hesap. Asıl koruma Firestore kurallarındadır. ---- */
