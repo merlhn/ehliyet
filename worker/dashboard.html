@@ -100,7 +100,7 @@ h1{font-size:30px;font-weight:650;letter-spacing:-.03em}
     <button class="sade" id="yenile">Yenile</button><button class="sade" id="cikis">Çıkış</button></header>
   <p id="durum" class="not" role="status"></p>
   <div data-gorunum="genel">
-  <dl class="kartlar" id="kartlar" style="margin:0"></dl>
+  <dl class="kartlar bes" id="kartlar" style="margin:0"></dl>
   <dl class="kartlar iki" id="fKartlar"></dl>
   <details class="kutu grafik"><summary id="fBaslik">Feedback tablosu</summary><div class="kaydir"><table class="fb"><thead><tr><th>Tarih</th><th>Puan</th><th>Yorum</th><th>Nereden</th><th>Sayfa</th><th>E-posta</th></tr></thead><tbody id="fTablo"></tbody></table></div></details>
   <div class="ikili">
@@ -109,7 +109,7 @@ h1{font-size:30px;font-weight:650;letter-spacing:-.03em}
     <section class="kutu grafik tam"><div class="bas"><h2>Sign up</h2><p class="not">O gün üye olan kişi sayısı; geldiği akışa ve sign up tipine göre</p></div><div class="akisler"><table class="akis" id="uyeTablo"></table><div id="tip"></div></div><p class="not" id="uyeNot" hidden>Kayıtlı değil: hangi akıştan geldiği bilinmeyen üyelik. Akış 26 Aralık 2026'dan beri kaydediliyor</p><div class="alan" id="gUye"></div></section>
     <section class="kutu grafik tam"><div class="bas"><h2>Conversion rate (visit to sign up)</h2><p class="not" id="crNot">O gün üye olanların, o gün gelen ziyaretçilere oranı</p></div><ul class="gosterge"><li><i style="background:#9dc1ee"></i>Günlük trafik, ziyaretçi (sağ eksen)</li><li><i class="cizgi" style="background:#d9591c"></i>Günlük conversion rate (sol eksen)</li><li><i class="cizgi" style="background:var(--ink)"></i>Son 7 gün ortalama conversion rate (sol eksen)</li></ul><div class="alan" id="gCr"></div></section>
   </div>
-  <details class="kutu grafik"><summary>Gün gün tablo</summary><div class="kaydir"><table><thead><tr><th>Gün</th><th>Ziyaretçi</th><th>Conversion</th><th>7 gün ort.</th><th>Sign up</th><th>Sonuç ekranı</th><th>Giriş</th><th>Kaydol</th><th>Kayıtlı değil</th><th>Login (DAU)</th><th>WAU</th><th>MAU</th><th>Deneme</th></tr></thead><tbody id="tablo"></tbody></table></div></details>
+  <details class="kutu grafik"><summary>Gün gün tablo</summary><div class="kaydir"><table><thead><tr><th>Gün</th><th>Ziyaretçi</th><th>Conversion</th><th>7 gün ort.</th><th>Sign up</th><th>Sonuç ekranı</th><th>Giriş</th><th>Kaydol</th><th>Kayıtlı değil</th><th>Login (DAU)</th><th>WAU</th><th>Deneme</th></tr></thead><tbody id="tablo"></tbody></table></div></details>
   </div>
   <div data-gorunum="funnels" hidden>
   <section class="kutu grafik" style="margin-top:0"><div class="bas"><h2>Sınav 1 üyelik funnel'ı</h2><p class="not">Bu dönemde Sınav 1'e başlayan, üye olmayan ziyaretçiler. Aynı tarayıcı 24 saat içinde bir kez sayılır</p></div><div id="gHuni"></div></section>
@@ -171,7 +171,7 @@ const sahipCerezi = () => { document.cookie = 'sahip=1; domain=ehliyet.digital; 
    2. Sayım: oyun tıklaması, round başlatma, üye sayısı ve deneme sayısı kayıtlar okunmadan sunucuya saydırılır.
    3. Bekletme: okunan veri BEKLET süresince sekmede saklanır; dönem değiştirmek ya da sayfayı yenilemek yeniden okumaz.
       "Yenile" düğmesi bekletileni atar.
-   Son iki gün (dün ve bugün) her zaman ham kayıttan okunur. Login kayıtları son 30 gün için okunur (WAU ve MAU üye
+   Son iki gün (dün ve bugün) her zaman ham kayıttan okunur. Login kayıtları son 7 gün için okunur (WAU üye
    kümesi ister). Kayıt adları türle başladığı için (login_, signup_, exam1_, game_*) sorgular ada göre daraltılır;
    dashboard'da kullanılmayan kayıtlar (exam_started, eski mail_*) hiç okunmaz. */
 const OZET_S = 1, OZET_SAKLA = SAKLA + 40, BEKLET = 15 * 6e4, YEREL = 'dash-ozet-' + OZET_S, BEK = 'dash-bek-';
@@ -236,7 +236,7 @@ async function veriAl(bas, bugun) {
   // Ham okunacak günler: son üç gün ve özeti eksik günlerin bir öncesi ile bir sonrası (huni numaraları iki güne yayılabilir).
   const hamGun = [...new Set([son2, ...yakin, ...eksik.flatMap((g) => [ekle(g, -1), g, ekle(g, 1)])])].filter((g) => ilk && g >= ilk && g <= bugun).sort();
   const [loginHam, uyeHam, ham, dSay] = await Promise.all([
-    F.getDocs(F.query(ev, F.where(F.documentId(), '>=', 'login_' + ekle(eksik[0] || yakin[0], -29)), F.where(F.documentId(), '<', 'login_' + ekle(bugun, 1)))),
+    F.getDocs(F.query(ev, F.where(F.documentId(), '>=', 'login_' + ekle(eksik[0] || yakin[0], -6)), F.where(F.documentId(), '<', 'login_' + ekle(bugun, 1)))),
     F.getDocs(F.query(us, F.where('olusturulmaAt', '>=', gunBas(eksik[0] || yakin[0])))),
     Promise.all(hamGun.map((g) => gunHam(g, ben))),
     denemeSay([...eksik, ...yakin], ben),
@@ -251,7 +251,7 @@ async function veriAl(bas, bugun) {
   const yeni = {};
   for (const g of eksik) {
     const h = HUNI.map(() => 0); adimlar([ekle(g, -1), g, ekle(g, 1)]).forEach((x) => { if (x.g === g) h[x.i]++; });
-    yeni[g] = { ...gunVeri(g), dau: aktif(g, 1), wau: aktif(g, 7), mau: aktif(g, 30), huni: h };
+    yeni[g] = { ...gunVeri(g), dau: aktif(g, 1), wau: aktif(g, 7), huni: h };
   }
   Object.assign(yerel, yeni);
   const kes = ekle(bugun, -OZET_SAKLA); for (const g in yerel) if (g < kes) delete yerel[g];
@@ -334,7 +334,7 @@ function hesapla(v, bugun, n) {
     const uye = kayit.get(gun) || 0, sonuc = akis.sonuc.get(gun) || 0, pencere = akis.pencere.get(gun) || 0, kaydol = akis.kayit.get(gun) || 0, k = !!v.ilk && gun >= v.ilk;
     return { uye, sonuc: k ? sonuc : null, pencere: k ? pencere : null, kayit: k ? kaydol : null, belirsiz: Math.max(0, uye - sonuc - pencere - kaydol) };
   };
-  const AD = { 1: 'dau', 7: 'wau', 30: 'mau' }; // özetlenen günlerin sayıları hazırdır
+  const AD = { 1: 'dau', 7: 'wau' }; // özetlenen günlerin sayıları hazırdır
   const aktif = (gun, p) => { const o = v.aktif.get(gun); if (o) return o[AD[p]]; const s = new Set(); for (let i = 0; i < p; i++) gunluk.get(ekle(gun, -i))?.forEach((u) => s.add(u)); return s.size; };
   const var_ = (gun, p = 1) => !!v.ilk && ekle(gun, 1 - p) >= v.ilk; // dönemin tamamında kayıt tutulmuş mu
   // Conversion rate: Firebase'deki sign up / Analytics'teki aktif kullanıcı. 7 günlük değer günlük oranların
@@ -342,7 +342,7 @@ function hesapla(v, bugun, n) {
   const zBas = v.zBas;
   const pay = (gun, p) => { let u = 0, z = 0; for (let i = 0; i < p; i++) { u += kayit.get(ekle(gun, -i)) || 0; z += v.ziyaret.get(ekle(gun, -i)) || 0; } return z ? u / z * 100 : null; };
   const oran = (gun) => ({ ziyaret: zBas && gun >= zBas ? v.ziyaret.get(gun) || 0 : null, cr: zBas && gun >= zBas && gun < bugun ? pay(gun, 1) : null, cr7: zBas && ekle(gun, -6) >= zBas && gun < bugun ? pay(gun, 7) : null });
-  const satir = (gun) => ({ gun, ...akisSay(gun), ...oran(gun), dau: var_(gun) ? aktif(gun, 1) : null, wau: var_(gun, 7) ? aktif(gun, 7) : null, mau: var_(gun, 30) ? aktif(gun, 30) : null });
+  const satir = (gun) => ({ gun, ...akisSay(gun), ...oran(gun), dau: var_(gun) ? aktif(gun, 1) : null, wau: var_(gun, 7) ? aktif(gun, 7) : null });
   const dizi = (son) => Array.from({ length: n }, (_, i) => satir(ekle(son, i - n + 1)));
   const simdi = dizi(bugun), once = dizi(ekle(bugun, -n)), top = (d, a) => d.reduce((t, x) => t + (x[a] || 0), 0);
   const tutulan = v.ilk ? Math.round((Date.parse(bugun) - Date.parse(v.ilk)) / GUN) + 1 : 0;
@@ -356,7 +356,7 @@ function hesapla(v, bugun, n) {
   for (const [g, , y] of v.akis) if (g >= TIP_BAS && g >= simdi[0].gun && g <= bugun) tip[y in tip ? y : 'google.com']++;
   for (const x of simdi) if (x.gun >= TIP_BAS) tip[x.gun === TIP_BAS ? 'google.com' : 'yok'] += x.belirsiz;
   return { gunler: simdi, tutulan, yontem, tip, huni: HUNI.map((_, i) => donem.filter((x) => x.i >= i).length),
-    dau: aktif(bugun, 1), dun: var_(ekle(bugun, -1)) ? aktif(ekle(bugun, -1), 1) : null, wau: aktif(bugun, 7), mau: aktif(bugun, 30),
+    dau: aktif(bugun, 1), dun: var_(ekle(bugun, -1)) ? aktif(ekle(bugun, -1), 1) : null, wau: aktif(bugun, 7),
     uye: top(simdi, 'uye'), uyeOnce: top(once, 'uye'), login: top(simdi, 'dau'), loginOnce: once.every((x) => x.dau !== null) ? top(once, 'dau') : null };
 }
 
@@ -366,7 +366,7 @@ function kartlar(h, toplam, n) {
   const eksik = (p, ad) => !h.tutulan ? 'henüz kayıt yok' : h.tutulan < p ? `${h.tutulan}/${p} günlük veri` : ad;
   $('kartlar').innerHTML = [
     ['DAU, bugün', h.dau, h.dun === null ? eksik(1, 'şu ana kadar') : `dün: ${sayi(h.dun)}`],
-    ['WAU', h.wau, eksik(7, 'son 7 gün')], ['MAU', h.mau, eksik(30, 'son 30 gün')],
+    ['WAU', h.wau, eksik(7, 'son 7 gün')],
     [`Sign up, ${n} gün`, h.uye, fark(h.uye, h.uyeOnce, n)], [`Login, ${n} gün`, h.login, h.tutulan ? fark(h.login, h.loginOnce, n) : 'henüz kayıt yok'],
     ['Toplam üye', toplam, 'bugüne kadar'],
   ].map(([a, b, c]) => `<div class="kutu"><dt>${a}</dt><dd>${sayi(b)}</dd><small>${c}</small></div>`).join('');
@@ -670,7 +670,7 @@ function ciz() {
   grafik($('gDeneme'), g, [{ a: 'deneme', ad: 'Deneme', r: 'var(--mavi)' }], true, '');
   if (denemeler) denemeCiz(n);
   const t = (v) => v === null ? '–' : sayi(v);
-  $('tablo').innerHTML = [...g].reverse().map((x) => `<tr><td>${yaz(x.gun, true)}</td><td>${t(x.ziyaret)}</td><td>${x.cr === null ? '–' : yuzde(x.cr)}</td><td>${x.cr7 === null ? '–' : yuzde(x.cr7)}</td><td>${t(x.uye)}</td><td>${t(x.sonuc)}</td><td>${t(x.pencere)}</td><td>${t(x.kayit)}</td><td>${t(x.belirsiz)}</td><td>${t(x.dau)}</td><td>${t(x.wau)}</td><td>${t(x.mau)}</td><td>${t(x.deneme)}</td></tr>`).join('');
+  $('tablo').innerHTML = [...g].reverse().map((x) => `<tr><td>${yaz(x.gun, true)}</td><td>${t(x.ziyaret)}</td><td>${x.cr === null ? '–' : yuzde(x.cr)}</td><td>${x.cr7 === null ? '–' : yuzde(x.cr7)}</td><td>${t(x.uye)}</td><td>${t(x.sonuc)}</td><td>${t(x.pencere)}</td><td>${t(x.kayit)}</td><td>${t(x.belirsiz)}</td><td>${t(x.dau)}</td><td>${t(x.wau)}</td><td>${t(x.deneme)}</td></tr>`).join('');
 }
 let n = 30, sira = 0;
 async function yukle(zorla) {
