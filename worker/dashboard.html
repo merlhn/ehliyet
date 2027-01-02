@@ -30,6 +30,8 @@ h2{margin:0;font-size:16px}
 .secim [aria-pressed=true]{background:#fff;font-weight:600;box-shadow:0 1px 2px #0002}
 .yorum{padding:16px 0;border-top:1px solid var(--cizgi)}.yorum:first-child{border-top:0}
 .sade{border:1px solid var(--cizgi);background:var(--kart);border-radius:10px;padding:7px 14px;font-size:14px}
+.sform{display:grid;gap:8px;margin-top:10px;max-width:760px}.sform label{display:grid;gap:3px;font-size:13px;color:var(--ink2)}.sform label.yan1{display:flex;align-items:center;gap:8px}.sform input:not([type=checkbox]),.sform textarea{width:100%;font:inherit;font-size:14px;color:var(--ink);padding:8px 10px;border:1px solid #cad0d9;border-radius:8px;background:#fff}.sform textarea{min-height:76px;resize:vertical}.sform .hata{margin:0;font-size:13px;color:#b42318}
+.sdug{margin:10px 0 0;display:flex;gap:8px;flex-wrap:wrap}.sade.koyu{background:#202123;border-color:#202123;color:#fff}
 .kartlar{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
 .kartlar.bes{grid-template-columns:repeat(5,1fr)}
 .secenek{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.secenek label{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink);border:1px solid var(--cizgi);border-radius:999px;padding:6px 12px 6px 9px;cursor:pointer;user-select:none}.secenek input{margin:0;accent-color:var(--ink)}.secenek i{width:16px;height:3px;border-radius:2px;flex:none}.secenek label:has(input:not(:checked)){color:var(--mut)}.secenek label:has(input:not(:checked)) i{opacity:.3}
@@ -93,7 +95,7 @@ h1{font-size:30px;font-weight:650;letter-spacing:-.03em}
 <body>
 <section id="giris"><h1>ehliyet.digital dashboard</h1><p id="mesaj" role="status">Yükleniyor…</p><button id="girisBtn" hidden>Google ile giriş yap</button></section>
 <div id="pano" hidden>
-<aside class="yan"><div><strong>ehliyet.digital</strong><nav aria-label="Dashboard bölümleri"><a href="#genel" data-git="genel">Genel</a><a href="#funnels" data-git="funnels">Funnels</a><a href="#retention" data-git="retention">Retention</a><a href="#deneme" data-git="deneme">Deneme sınavı analytics</a><a href="#oyun" data-git="oyun">Game analytics</a><a href="#yorum" data-git="yorum">Yorumlar</a></nav></div></aside>
+<aside class="yan"><div><strong>ehliyet.digital</strong><nav aria-label="Dashboard bölümleri"><a href="#genel" data-git="genel">Genel</a><a href="#funnels" data-git="funnels">Funnels</a><a href="#retention" data-git="retention">Retention</a><a href="#deneme" data-git="deneme">Deneme sınavı analytics</a><a href="#oyun" data-git="oyun">Game analytics</a><a href="#yorum" data-git="yorum">Yorumlar</a><a href="#soru" data-git="soru">Sorular</a></nav></div></aside>
 <main>
   <header><h1 id="baslik">Genel</h1>
     <div class="secim" role="group" aria-label="Dönem"><button data-gun="7">7 gün</button><button data-gun="30">30 gün</button><button data-gun="90">90 gün</button></div>
@@ -140,6 +142,15 @@ h1{font-size:30px;font-weight:650;letter-spacing:-.03em}
     <div id="yListe"><div class="bos">Yükleniyor…</div></div></section>
   <section class="kutu grafik"><div class="bas"><h2>Sayfa puanları</h2><p class="not">"Bu yazı ne kadar işine yaradı?" sorusuna verilen yıldızlar. Bugüne kadarki bütün puanlar, çok puanlanandan aza; dönem seçiminden etkilenmez</p></div>
     <div class="kaydir" style="max-height:none"><table><thead><tr><th>Sayfa</th><th>Puan sayısı</th><th>Ortalama</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody id="pTablo"></tbody></table></div></section>
+  </div>
+  <div data-gorunum="soru" hidden>
+  <section class="kutu grafik" style="margin-top:0"><div class="bas"><h2 id="sBaslik">Yeni sorular</h2><p class="not">Sitedeki "Hızlı Soru-Cevap"ta cevabı bulunamayan sorular, en çok sorulandan aza. Aynı anlama gelenler birleşir. Cevabı yayınlayınca sitede görünür ve soru bu listeden çıkar. Kim sorduğu tutulmaz; senin tarayıcın kaydedilmez</p></div>
+    <div id="sListe"><div class="bos">Yükleniyor…</div></div></section>
+  <section class="kutu grafik"><div class="bas"><h2 id="eBaslik">Eklediğin cevaplar</h2><p class="not" id="eNot">Hazır soruların dışında senin eklediklerin. Değişiklik sitede en geç 10 dakikada görünür</p></div>
+    <div id="eListe"></div></section>
+  <section class="kutu grafik"><div class="bas"><h2 id="oyBaslik">Cevap puanları</h2><p class="not">"Bu cevap işine yaradı mı?" oyları, en çok Hayır alandan aza. Son 6 ay. Cevap değişince sayım o cevap için sıfırdan başlar. "Başka şey arıyordu": soru yanlış cevaba gitti. "Eksik ya da yanlış": cevabın kendisi düzeltilmeli</p></div>
+    <div class="kaydir" style="max-height:none"><table><thead><tr><th>Soru</th><th>Evet</th><th>Hayır</th><th>Başka şey arıyordu</th><th>Eksik ya da yanlış</th></tr></thead><tbody id="oyTablo"></tbody></table></div></section>
+  <datalist id="sHazir"></datalist><datalist id="sLink"></datalist>
   </div>
 </main>
 </div>
@@ -505,7 +516,7 @@ async function retYukle(zorla) {
   catch (e) { console.error(e); $('gRet').innerHTML = '<div class="bos">Login kayıtları okunamadı. Yenile\'ye bas.</div>'; }
 }
 // Yan menü: görünüm adresteki # ile tutulur, yenileyince aynı bölüm açılır.
-const GORUNUM = { genel: 'Genel', funnels: 'Funnels', retention: 'Retention', deneme: 'Deneme sınavı analytics', oyun: 'Game analytics', yorum: 'Yorumlar' };
+const GORUNUM = { genel: 'Genel', funnels: 'Funnels', retention: 'Retention', deneme: 'Deneme sınavı analytics', oyun: 'Game analytics', yorum: 'Yorumlar', soru: 'Sorular' };
 // Bölümün verisi bölüm açılınca okunur.
 function bolumYukle(ad = location.hash.slice(1) in GORUNUM ? location.hash.slice(1) : 'genel') {
   if (!auth.currentUser) return;
@@ -513,13 +524,14 @@ function bolumYukle(ad = location.hash.slice(1) in GORUNUM ? location.hash.slice
   if (ad === 'deneme' && !adetler) dagilimYukle();
   if (ad === 'genel' && !feedback) feedbackYukle();
   if (ad === 'yorum' && !yorumlar) yorumYukle();
+  if (ad === 'soru' && !sorular) soruYukle();
 }
 function gorunumSec() {
   const ad = location.hash.slice(1) in GORUNUM ? location.hash.slice(1) : 'genel';
   document.querySelectorAll('[data-gorunum]').forEach((e) => { e.hidden = e.dataset.gorunum !== ad; });
   document.querySelectorAll('[data-git]').forEach((e) => e.dataset.git === ad ? e.setAttribute('aria-current', 'page') : e.removeAttribute('aria-current'));
   $('baslik').textContent = GORUNUM[ad]; scrollTo(0, 0);
-  document.querySelector('.secim').hidden = ad === 'retention' || ad === 'yorum'; // retention bütün haftaları gösterir
+  document.querySelector('.secim').hidden = ['retention', 'yorum', 'soru'].includes(ad); // retention bütün haftaları gösterir
   bolumYukle(ad);
   ciz(); dagilimCiz(); retCiz(); // gizliyken genişlik 0 olduğundan grafikler yeniden çizilir
 }
@@ -560,6 +572,144 @@ $('yListe').addEventListener('click', async (e) => {
     else { await F.updateDoc(belge, { durum: is }); x.durum = is; }
     yorumCiz();
   } catch (h) { console.error(h); dugme.disabled = false; dugme.textContent = 'Olmadı, tekrar dene'; }
+});
+/* ---- Sorular: "Hızlı Soru-Cevap"ın cevapsız kalanları ve eklenen cevaplar ----
+   Eşleştirme sitedekiyle aynıdır (assets/js/soru-bul.js). Eklenen cevaplar tek kayıtta durur (icerik/cevaplar, "liste"
+   alanı JSON): { soru, cevap, link, ad, saglik, yazim, adet, t } ya da hazır soruya bağlanan { bagli, yazim, adet, t }. */
+let sorular = null, eklenen = [], banka = null, sDizin = null, sEs = null;
+const cevapBelge = () => F.doc(F.getFirestore(), 'icerik', 'cevaplar');
+const sListe = (d) => { try { return JSON.parse(d.data()?.liste || '[]'); } catch { return []; } };
+const betik = (yol) => new Promise((ok, hata) => { const s = document.createElement('script'); s.src = yol; s.onload = ok; s.onerror = () => hata(new Error(yol)); document.head.append(s); });
+function sHazirla() {
+  const E = window.ehliyetSoru; sEs = E.birlestir(banka, eklenen); sDizin = E.dizin(sEs);
+  $('sHazir').innerHTML = sEs.map((x) => `<option value="${kacir(x.soru, 200)}">`).join('');
+  $('sLink').innerHTML = [...new Map(sEs.filter((x) => x.link).map((x) => [x.link, x.ad]))].map(([l, a]) => `<option value="${kacir(l, 200)}">${kacir(a || '', 100)}</option>`).join('');
+}
+async function soruYukle() {
+  try {
+    const db = F.getFirestore();
+    if (!window.ehliyetSoru) await betik('/assets/js/soru-bul.js?v=5');
+    const [b, s, c] = await Promise.all([banka || fetch('/assets/data/soru-bankasi.json?v=5').then((y) => y.json()).then((v) => v.sorular),
+      F.getDocs(F.query(F.collection(db, 'sorular'), F.orderBy('t', 'desc'), F.limit(2000))), F.getDoc(cevapBelge())]);
+    banka = b; eklenen = sListe(c); sHazirla();
+    const sinir = Date.now() - SAKLA * GUN, eski = [], g = new Map();
+    s.docs.forEach((d) => {
+      const v = d.data(), t = v.t?.toMillis() || 0; if (t < sinir) { eski.push(d.id); return; }
+      const soru = String(v.soru || ''), anahtar = window.ehliyetSoru.kelimeler(soru).sort().join(' ') || soru;
+      const x = g.get(anahtar) || g.set(anahtar, { id: d.id, soru, t, belge: [], yazim: new Set(), sayfa: new Map(), gonder: 0, yanlis: 0 }).get(anahtar);
+      x.belge.push(d.id); x.yazim.add(soru); x.sayfa.set(v.sayfa, (x.sayfa.get(v.sayfa) || 0) + 1);
+      if (v.tur === 'gonderildi' && !x.gonder++) x.soru = soru; // başlıkta kullanıcının gönderdiği yazım durur
+      if (v.tur === 'yanlis') x.yanlis++;
+    });
+    sorular = [...g.values()].sort((a, z) => z.belge.length - a.belge.length || z.t - a.t); soruCiz();
+    oyYukle();
+    if (eski.length) { const w = F.writeBatch(db); eski.slice(0, 400).forEach((id) => w.delete(F.doc(db, 'sorular', id))); w.commit().catch((e) => console.error('Eski sorular silinemedi:', e)); }
+  } catch (e) { console.error(e); $('sListe').innerHTML = '<div class="bos">Sorular okunamadı. Yenile\'ye bas.</div>'; }
+}
+let oylar = [];
+async function oyYukle() {
+  try {
+    oylar = await bekletilen('cevapoy', () => true, async () => {
+      const db = F.getFirestore(), sinir = Date.now() - SAKLA * GUN, s = await F.getDocs(F.query(F.collection(db, 'cevapoy'), F.orderBy('t', 'desc'), F.limit(5000)));
+      const eski = s.docs.filter((d) => (d.data().t?.toMillis() || 0) < sinir).slice(0, 400);
+      if (eski.length) { const w = F.writeBatch(db); eski.forEach((d) => w.delete(d.ref)); w.commit().catch((e) => console.error('Eski oylar silinemedi:', e)); }
+      return s.docs.map((d) => d.data()).filter((v) => (v.t?.toMillis() || 0) >= sinir).map((v) => [v.soru, v.surum, v.oy, v.neden || '']);
+    });
+    oyCiz();
+  } catch (e) { console.error(e); $('oyTablo').innerHTML = '<tr><td colspan="5">Oylar okunamadı. Yenile\'ye bas.</td></tr>'; }
+}
+function oyCiz() {
+  const surum = new Map(sEs.map((x) => [x.soru, window.ehliyetSoru.surum(x)])), m = new Map();
+  oylar.forEach(([soru, no, oy, neden]) => {
+    if (surum.get(soru) !== no) return; // cevap değişmiş ya da siteden kalkmış
+    const x = m.get(soru) || m.set(soru, { iyi: 0, kotu: 0, baska: 0, eksik: 0 }).get(soru); x[oy]++; if (neden) x[neden]++;
+  });
+  const top = [...m.values()].reduce((a, x) => a + x.iyi + x.kotu, 0);
+  $('oyBaslik').textContent = `Cevap puanları (${sayi(top)} oy)`;
+  $('oyTablo').innerHTML = [...m].sort((a, b) => b[1].kotu - a[1].kotu || b[1].iyi - a[1].iyi).map(([s, x]) => `<tr><td>${kacir(s, 200)}</td><td>${sayi(x.iyi)}</td><td><b>${sayi(x.kotu)}</b></td><td>${sayi(x.baska)}</td><td>${sayi(x.eksik)}</td></tr>`).join('') || '<tr><td colspan="5">Henüz oy yok.</td></tr>';
+}
+const sForm = (x, yeni) => `<form class="sform" data-form="${yeni ? 'yeni' : 'duzenle'}">
+  <label>Soru<input name="soru" maxlength="160" required value="${kacir(x.soru || '', 160)}"></label>
+  <label>Cevap (kısa, iki üç cümle)<textarea name="cevap" maxlength="600" required>${kacir(x.cevap || '', 600)}</textarea></label>
+  <label>Ayrıntılı sayfa (isteğe bağlı)<input name="link" list="sLink" maxlength="200" placeholder="/ehliyet-yenileme/" value="${kacir(x.link || '', 200)}"></label>
+  <label>Sayfanın adı<input name="ad" maxlength="100" value="${kacir(x.ad || '', 100)}"></label>
+  <label class="yan1"><input type="checkbox" name="saglik"${x.saglik ? ' checked' : ''}>İlk yardım sorusu (112 notu gösterilir)</label>
+  <p class="hata" role="alert" hidden></p>
+  <p class="sdug" style="margin:0"><button class="sade koyu">${yeni ? 'Cevabı yayınla' : 'Kaydet'}</button><button class="sade" type="button" data-is="vazgec">Vazgeç</button></p></form>`;
+const bForm = (x) => `<form class="sform" data-form="bagla"><label>Hangi hazır soruyla aynı?<input name="hedef" list="sHazir" required value="${kacir(x.yakin?.soru || '', 200)}"></label>
+  <p class="hata" role="alert" hidden></p><p class="sdug" style="margin:0"><button class="sade koyu">Bağla</button><button class="sade" type="button" data-is="vazgec">Vazgeç</button></p></form>`;
+function soruCiz() {
+  if (!sorular) return;
+  const top = sorular.reduce((a, x) => a + x.belge.length, 0);
+  $('sBaslik').textContent = `Yeni sorular (${sayi(sorular.length)}${top > sorular.length ? ` farklı soru, ${sayi(top)} kez soruldu` : ''})`;
+  $('sListe').innerHTML = sorular.map((x) => {
+    x.yakin = window.ehliyetSoru.ara(sDizin, x.soru)[0]?.s;
+    const diger = [...x.yazim].filter((y) => y !== x.soru), not = [`${sayi(x.belge.length)} kez`, x.gonder && `${sayi(x.gonder)} kez gönderildi`, x.yanlis && `${sayi(x.yanlis)} kez cevap işe yaramadı`, x.t && `son: ${yaz(trGun(x.t))}`].filter(Boolean).join(' · ');
+    return `<div class="yorum" data-id="${kacir(x.id, 40)}"><p style="margin:0 0 4px;font-weight:600;overflow-wrap:anywhere">${kacir(x.soru, 200)}</p>
+    <p class="not" style="margin:0;overflow-wrap:anywhere">${not} · ${[...x.sayfa].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([y]) => `<a href="https://ehliyet.digital${kacir(String(y || ''), 200)}" target="_blank" rel="noopener">${kacir(String(y || ''), 200)}</a>`).join(', ')}${diger.length ? `<br>Diğer yazımlar: ${kacir(diger.slice(0, 12).join(' / '), 2100)}` : ''}${x.yakin ? `<br>Sitede en yakın soru: ${kacir(x.yakin.soru, 200)}` : ''}</p>
+    <p class="sdug"><button class="sade koyu" data-is="cevapla">Cevap yaz</button><button class="sade" data-is="bagla">Hazır soruya bağla</button><button class="sade" data-is="sil">Sil</button></p></div>`;
+  }).join('') || '<div class="bos" style="height:60px">Cevap bekleyen soru yok.</div>';
+  $('eBaslik').textContent = `Eklediğin cevaplar (${sayi(eklenen.length)})`;
+  $('eNot').textContent = `Sitede ${sayi(banka.length)} hazır soru var; bunlar onların dışında senin eklediklerin. Değişiklik sitede en geç 10 dakikada görünür`;
+  $('eListe').innerHTML = [...eklenen].sort((a, b) => b.t - a.t).map((x) => `<div class="yorum" data-t="${Number(x.t)}"><p style="margin:0 0 4px;font-weight:600;overflow-wrap:anywhere">${kacir(x.bagli || x.soru, 200)}</p>
+    ${x.bagli ? `<p class="not" style="margin:0">Hazır soruya bağlandı: ${kacir(x.yazim.join(' / '), 500)}</p>` : `<p style="margin:0;white-space:pre-wrap;overflow-wrap:anywhere">${kacir(x.cevap, 600)}</p>${x.link ? `<p class="not" style="margin:4px 0 0">${kacir(x.link, 200)}</p>` : ''}`}
+    <p class="sdug">${x.bagli ? '' : '<button class="sade" data-is="duzenle">Düzenle</button>'}<button class="sade" data-is="kaldir">${x.bagli ? 'Bağı kaldır' : 'Siteden kaldır'}</button></p></div>`).join('') || '<div class="bos" style="height:60px">Henüz cevap eklemedin.</div>';
+}
+// Listeyi sunucudaki son hâli üzerinden değiştirir; cevaplanan soruların kayıtlarını aynı işlemde siler.
+async function cevapYaz(degistir, belgeler = []) {
+  const db = F.getFirestore(); let yeni;
+  await F.runTransaction(db, async (w) => {
+    yeni = degistir(sListe(await w.get(cevapBelge())));
+    w.set(cevapBelge(), { liste: JSON.stringify(yeni), t: F.serverTimestamp() });
+    belgeler.slice(0, 450).forEach((id) => w.delete(F.doc(db, 'sorular', id)));
+  });
+  eklenen = yeni; sHazirla(); oyCiz();
+}
+// Cevapla birlikte sitede yayımlanan yazımlar: yalnız listede görünenler.
+const gorunen = (x) => [x.soru, ...[...x.yazim].filter((y) => y !== x.soru).slice(0, 12)];
+const sBul = (e) => { const k = e.target.closest('.yorum'); return k && { k, x: k.dataset.id ? sorular.find((y) => y.id === k.dataset.id) : eklenen.find((y) => y.t === +k.dataset.t) }; };
+document.querySelector('[data-gorunum="soru"]').addEventListener('click', async (e) => {
+  const d = e.target.closest('[data-is]'); if (!d) return;
+  const { k, x } = sBul(e), is = d.dataset.is;
+  if (is === 'vazgec') return soruCiz();
+  if (['cevapla', 'bagla', 'duzenle'].includes(is)) {
+    document.querySelectorAll('.sform').forEach((f) => { f.previousElementSibling.hidden = false; f.remove(); });
+    const s = k.querySelector('.sdug'); s.insertAdjacentHTML('afterend', is === 'bagla' ? bForm(x) : sForm(x, is === 'cevapla')); s.hidden = true;
+    k.querySelector(is === 'bagla' ? '[name=hedef]' : '[name=cevap]').focus(); return;
+  }
+  if (d.dataset.emin !== '1') { d.dataset.emin = '1'; d.textContent = 'Emin misin? Tekrar bas'; return; }
+  d.disabled = true;
+  try {
+    if (is === 'kaldir') await cevapYaz((l) => l.filter((y) => y.t !== x.t));
+    else { const db = F.getFirestore(), w = F.writeBatch(db); x.belge.slice(0, 450).forEach((id) => w.delete(F.doc(db, 'sorular', id))); await w.commit(); sorular = sorular.filter((y) => y !== x); }
+    soruCiz();
+  } catch (h) { console.error(h); d.disabled = false; d.textContent = 'Olmadı, tekrar dene'; }
+});
+document.querySelector('[data-gorunum="soru"]').addEventListener('input', (e) => { // sayfa seçilince adı dolar
+  if (e.target.name !== 'link') return; const h = sEs.find((y) => y.link === e.target.value); if (h) e.target.form.elements.ad.value = h.ad || '';
+});
+document.querySelector('[data-gorunum="soru"]').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target, { x } = sBul(e), tur = f.dataset.form, v = Object.fromEntries([...new FormData(f)].map(([a, b]) => [a, b.trim()])), hata = f.querySelector('.hata');
+  const de = (m) => { hata.textContent = m; hata.hidden = false; }; hata.hidden = true;
+  const ayni = (a) => sEs.find((y) => y.soru.toLocaleLowerCase('tr') === a.toLocaleLowerCase('tr'));
+  let yap;
+  if (tur === 'bagla') {
+    const h = ayni(v.hedef); if (!h) return de('Listeden bir soru seç.');
+    const yazim = gorunen(x), adet = x.belge.length;
+    yap = (l) => { const i = l.findIndex((y) => y.soru === h.soru); return i >= 0 ? l.map((y, n) => n === i ? { ...y, yazim: [...y.yazim, ...yazim], adet: (y.adet || 0) + adet } : y) : [...l, { bagli: h.soru, yazim, adet, t: Date.now() }]; };
+  } else {
+    if (!v.soru || !v.cevap) return de('Soru ve cevap boş olamaz.');
+    if (v.link && !/^\/([a-z0-9-]+\/)+$/.test(v.link)) return de('Sayfa adresi /ehliyet-yenileme/ biçiminde olmalı.');
+    if (v.link && !v.ad) return de('Sayfanın adını yaz; bağlantıda görünür.');
+    const e2 = ayni(v.soru); if (e2 && e2.soru !== x.soru || e2 && tur === 'yeni') return de('Bu soru sitede zaten var. "Hazır soruya bağla"yı kullan.');
+    const y = { soru: v.soru, cevap: v.cevap, ...(v.link && { link: v.link, ad: v.ad }), ...(v.saglik && { saglik: 1 }) };
+    yap = tur === 'yeni' ? (l) => [...l, { ...y, yazim: gorunen(x).filter((a) => a !== v.soru), adet: x.belge.length, t: Date.now() }]
+      : (l) => l.map((z) => z.t === x.t ? { ...y, yazim: z.yazim, adet: z.adet, t: z.t } : z);
+  }
+  const b = f.querySelector('.koyu'); b.disabled = true;
+  try { await cevapYaz(yap, x.belge); if (x.belge) sorular = sorular.filter((y) => y !== x); soruCiz(); }
+  catch (h) { console.error(h); b.disabled = false; de('Kaydedilemedi, tekrar dene.'); }
 });
 function dagilimCiz() {
   const kap = $('gDagilim');
@@ -689,7 +839,7 @@ async function yukle(zorla) {
   }
 }
 document.querySelectorAll('[data-gun]').forEach((b) => b.onclick = () => { n = +b.dataset.gun; yukle(); feedbackCiz(); });
-$('yenile').onclick = () => { bekletileniAt(); adetler = denemeler = feedback = ret = yorumlar = null; yukle(true); bolumYukle(); }; $('cikis').onclick = () => { bekletileniAt(); cikisYap(); };
+$('yenile').onclick = () => { bekletileniAt(); adetler = denemeler = feedback = ret = yorumlar = sorular = null; yukle(true); bolumYukle(); }; $('cikis').onclick = () => { bekletileniAt(); cikisYap(); };
 let bekle; addEventListener('resize', () => { clearTimeout(bekle); bekle = setTimeout(() => { ciz(); dagilimCiz(); retCiz(); }, 120); });
 
 /* ---- Giriş: tek hesap. Asıl koruma Firestore kurallarındadır. ---- */

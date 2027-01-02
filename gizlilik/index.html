@@ -192,6 +192,8 @@
 <li><b>Oyun kayıtları</b> ("Oynayarak öğren" oyununu açarsan): oyunu açtığın, round'a başladığın ve bitirdiğin gün ile saat, round'da kaç soru cevapladığın ve o gün oyunu açan tarayıcıları saymak için tarayıcına verilen rastgele numara. Adın, hesabın ya da cevapların eklenmez.</li>
         <li><b>Geri bildirim</b>: formdan gönderdiğin mesaj ve puan; yazdıysan ya da girişliysen e-posta adresin; gönderdiğin sayfanın adresi; girişliysen hesap kimliğin.</li>
         <li><b>Puan ve yorumlar</b> (içerik sayfalarının sonundaki alan): verdiğin yıldız puanı ve sayfanın adresi; yorum ya da soru yazarsan yorumun metni ve adının gizlenmiş hâli (örneğin Ay*** To***). Adın tarayıcında gizlenir; tam adın bize gönderilmez ve kaydedilmez. Yorumuna kimliğini belli eden bilgi yazmamanı öneririz.</li>
+        <li><b>Hızlı Soru-Cevap soruları</b>: yazdığın sorunun cevabı bulunamazsa, aradığın cevap çıkmazsa ya da soruyu gönderirsen sorunun metni, yazdığın sayfanın adresi, gün ve saat. Adın, hesabın ya da rastgele bir numara eklenmez; metindeki e-posta adresleri ve telefon numarası gibi uzun sayılar gönderilmeden silinir. Soruna kimliğini belli eden bilgi ya da sağlık bilgini yazmamanı öneririz.</li>
+        <li><b>Cevap oyları</b> (Hızlı Soru-Cevap'ta "Bu cevap işine yaradı mı?" sorusu): hangi cevaba Evet ya da Hayır dediğin, seçtiysen nedeni, gün ve saat. Adın, hesabın ya da rastgele bir numara eklenmez.</li>
         <li><b>Kullanım istatistikleri</b>: Google Analytics'in topladığı sayfa görüntülemeleri, yaklaşık konum (ülke ve şehir düzeyinde), cihaz ve tarayıcı türü ve siteye nereden geldiğin.</li>
         <li><b>Sunucu kayıtları</b>: site Cloudflare üzerinde barındırılır; her istekte IP adresin ve tarayıcı bilgin barındırma sağlayıcısının teknik kayıtlarında kısa süre tutulur.</li>
       </ul>
@@ -205,6 +207,8 @@
         <li><b>Açık deneme adımları</b>: ziyaretçilerin sınavın hangi adımında ayrıldığını sayı olarak görüp akışı iyileştirmek için. Hukuki sebep: meşru menfaat (KVKK m. 5/2-f).</li>
 <li><b>Oyun kayıtları</b>: oyunun kaç kişi tarafından, ne kadar oynandığını sayı olarak görmek için. Hukuki sebep: meşru menfaat (KVKK m. 5/2-f).</li>
         <li><b>Puan ve yorumlar</b>: hangi yazıların işe yaradığını görmek, sorulara yanıt vermek ve onayladığın yorumu sayfada yayımlamak için. Hukuki sebep: puanlarda meşru menfaat (KVKK m. 5/2-f), yorumun yayımlanmasında açık rızan (KVKK m. 5/1).</li>
+        <li><b>Hızlı Soru-Cevap soruları</b>: hangi soruların cevapsız kaldığını görüp cevabını siteye eklemek için. Hukuki sebep: meşru menfaat (KVKK m. 5/2-f).</li>
+        <li><b>Cevap oyları</b>: hangi cevapların düzeltilmesi gerektiğini görmek için. Hukuki sebep: meşru menfaat (KVKK m. 5/2-f).</li>
         <li><b>Kullanım istatistikleri</b>: hangi sayfaların işe yaradığını görüp içeriği geliştirmek için. Hukuki sebep: meşru menfaat (KVKK m. 5/2-f).</li>
         <li><b>Sunucu kayıtları</b>: siteyi güvenli ve çalışır durumda tutmak için. Hukuki sebep: meşru menfaat (KVKK m. 5/2-f).</li>
       </ul>
@@ -217,6 +221,7 @@
         <li><b>Açık deneme numarası</b> (<code>ehliyet-huni</code>): Sınav 1'in adımlarını eşleştiren rastgele numara; son adımdan 24 saat sonra geçersiz olur, üye olunca silinir.</li>
 <li><b>Oyuncu numarası</b> (<code>ehliyet-oyuncu</code>): oyunu açan tarayıcıyı günde bir kez saymaya yarayan rastgele numara; kimliğinle eşleştirilmez, tarayıcı verilerini silince kaybolur. Oyundaki rekorun da yalnızca tarayıcında tutulur.</li>
         <li><b>Verdiğin puan</b> (<code>ehliyet-puan:…</code>): bir yazıya verdiğin yıldız; aynı yazıya ikinci kez puan verilmesin diye yalnızca tarayıcında tutulur.</li>
+        <li><b>Cevap oyun</b> (<code>ehliyet-cevap-oy</code>): hangi cevapları değerlendirdiğin; aynı cevaba ikinci kez oy verilmesin diye yalnızca tarayıcında tutulur.</li>
         <li><b>Yarım kalan sınav</b>: işaretlediğin cevaplar ve kalan süre, kaldığın yerden devam edebilmen için yalnızca tarayıcında tutulur; 24 saat sonra geçersiz olur, sınavı bitirince silinir.</li>
       </ul>
       <p>Reklam çerezi, piksel ya da reklam ağı kullanılmaz. Google Analytics'i tarayıcının çerez ayarlarından ya da Google'ın <a class="inline" href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Analytics devre dışı bırakma eklentisiyle</a> engelleyebilirsin.</p>
@@ -224,7 +229,7 @@
       <h2>5. Kimlerle paylaşıyoruz?</h2>
       <p>Verilerini satmıyor, reklam amacıyla kimseyle paylaşmıyoruz. Siteyi çalıştırmak için aşağıdaki hizmet sağlayıcıları kullanıyoruz; veriler onların sunucularında işlenir:</p>
       <ul>
-        <li><b>Google — Firebase Authentication ve Cloud Firestore</b>: hesap bilgileri, profil bilgileri, sınav sonuçları, üye kullanım kayıtları, açık deneme adımları, oyun kayıtları, geri bildirimler, puanlar ve yorumlar. Firestore veritabanı Avrupa'da (<code>eur3</code> bölgesi) tutulur; Firebase Authentication verileri Google'ın ABD dahil küresel altyapısında işlenebilir.</li>
+        <li><b>Google — Firebase Authentication ve Cloud Firestore</b>: hesap bilgileri, profil bilgileri, sınav sonuçları, üye kullanım kayıtları, açık deneme adımları, oyun kayıtları, geri bildirimler, puanlar, yorumlar, Hızlı Soru-Cevap soruları ve cevap oyları. Firestore veritabanı Avrupa'da (<code>eur3</code> bölgesi) tutulur; Firebase Authentication verileri Google'ın ABD dahil küresel altyapısında işlenebilir.</li>
         <li><b>Apple</b> (yalnızca Apple ile girersen): giriş isteğin Apple'ın ABD dahil sunucularında işlenir; Apple bu siteye giriş yaptığını bilir.</li>
         <li><b>Google Analytics</b>: kullanım istatistikleri; Google'ın ABD dahil sunucularında işlenir.</li>
         <li><b>Cloudflare</b>: sitenin barındırılması, sunucu kayıtları ve e-posta koduyla giriş (e-posta adresin, kod ve kötüye kullanımı önlemek için IP adresi başına istek sayısı); Cloudflare'in küresel altyapısında işlenir.</li>
@@ -239,6 +244,8 @@
         <li><b>Giriş kodları</b>: kod 10 dakika geçerlidir; istek sayıları yaklaşık 1 saat tutulur.</li>
         <li><b>Geri bildirimler</b>: hesap silmeyle otomatik silinmez; silinmesini istersen e-postayla yazman yeterli.</li>
         <li><b>Puan ve yorumlar</b>: yazı yayında kaldığı sürece. Yorumunun kaldırılmasını istersen e-postayla yazman yeterli; incelemede yayımlanmayan yorumlar silinir.</li>
+        <li><b>Hızlı Soru-Cevap soruları</b>: cevaplanınca silinir; cevaplanmayanlar en çok 6 ay tutulur. Sitede yayımlanan soru ve cevaplar yayında kalır.</li>
+        <li><b>Cevap oyları</b>: 6 ay.</li>
         <li><b>Google Analytics verileri</b>: en fazla 14 ay.</li>
         <li><b>Sunucu kayıtları</b>: barındırma sağlayıcısının kısa süreli teknik saklama süresi kadar.</li>
       </ul>

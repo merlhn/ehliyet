@@ -175,6 +175,47 @@ service cloud.firestore {
       allow update, delete: if sahip();
     }
 
+    // "Hızlı Soru-Cevap"ta cevabı bulunamayan sorular (assets/js/soru-bul.js): kimliksiz. Yalnızca soru metni, tür,
+    // sayfa yolu, gün ve sunucu saati. Yalnızca site sahibi okur; cevaplayınca ya da 180 gün dolunca siler.
+    match /sorular/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['soru', 'tur', 'sayfa', 'gun', 't'])
+        && request.resource.data.t == request.time
+        && request.resource.data.gun == bugunTR()
+        && request.resource.data.tur in ['arandi', 'yanlis', 'gonderildi']
+        && request.resource.data.soru is string
+        && request.resource.data.soru.size() >= 3
+        && request.resource.data.soru.size() <= 160
+        && request.resource.data.sayfa is string
+        && request.resource.data.sayfa.matches('^/([a-z0-9/-]{1,120}/)?$')
+        && id.matches('^[a-f0-9]{24}$');
+      allow read, delete: if sahip();
+      allow update: if false;
+    }
+
+    // "Bu cevap işine yaradı mı?" oyları: kimliksiz. Hangi soru, cevabın özeti, oy, varsa nedeni, gün ve sunucu saati.
+    match /cevapoy/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['soru', 'surum', 'oy', 'neden', 'gun', 't'])
+        && request.resource.data.t == request.time
+        && request.resource.data.gun == bugunTR()
+        && request.resource.data.soru is string
+        && request.resource.data.soru.size() >= 3
+        && request.resource.data.soru.size() <= 160
+        && request.resource.data.surum is string
+        && request.resource.data.surum.matches('^[a-f0-9]{8}$')
+        && ((request.resource.data.oy == 'iyi' && !('neden' in request.resource.data))
+            || (request.resource.data.oy == 'kotu' && request.resource.data.get('neden', 'eksik') in ['baska', 'eksik']))
+        && id.matches('^[a-f0-9]{24}$');
+      allow read, delete: if sahip();
+      allow update: if false;
+    }
+
+    // Dashboard'dan sonradan yazılan cevaplar: tek kayıt (icerik/cevaplar), "liste" alanında JSON. Sitede herkese
+    // gösterilir; yalnızca site sahibi yazar.
+    match /icerik/cevaplar {
+      allow get: if true;
+      allow write: if sahip();
+    }
+
     // Dashboard, üye başına deneme sayısı için bütün sonuçları okur; yalnızca site sahibi.
     match /{ust=**}/denemeler/{denemeId} {
       allow read: if sahip();

@@ -94,3 +94,22 @@ try{if(/(^|; )sahip=1/.test(document.cookie))localStorage.setItem("ehliyet-sahip
     if(location.hash==="#oyun")b.click();   // paylaşılan bağlantı oyunu doğrudan açar
   }catch(e){}
 }();
+
+/* Sağ altta "Hızlı Soru-Cevap" düğmesi: hazır cevaplarda arama penceresini açar (assets/js/soru-bul.js ilk tıklamada
+   yüklenir). Sınav çözülen sayfalarda ve panelde yoktur. */
+!function(){
+  try{
+    if(/^\/(panel|deneme-sinavi)\/|^\/ehliyet-sinav-sorulari\/test-\d+\//.test(location.pathname))return;
+    var s=document.createElement("style");
+    s.textContent=".sb-dugme{position:fixed;right:16px;bottom:calc(16px + var(--alt-pay,env(safe-area-inset-bottom)));z-index:38;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 14px;border:1px solid #cad0d9;border-radius:999px;background:#fff;color:#08090a;font:inherit;font-size:14px;font-weight:600;letter-spacing:-.01em;line-height:1;cursor:pointer;box-shadow:0 4px 16px rgba(8,9,10,.14);transition:bottom .22s ease}.sb-dugme:hover{background:#f4f5f7}.sb-dugme svg{width:18px;height:18px;flex:none}body.alt-cubuk-acik .sb-dugme{bottom:calc(76px + var(--alt-pay,env(safe-area-inset-bottom)))}@media(max-width:640px){.sb-dugme{right:12px}}@media print{.sb-dugme{display:none}}";
+    document.head.appendChild(s);
+    var b=document.createElement("button");b.type="button";b.className="sb-dugme";b.setAttribute("aria-haspopup","dialog");
+    b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Hızlı Soru-Cevap</span>';
+    b.addEventListener("click",function(){
+      if(window.ehliyetSoru)return window.ehliyetSoru.ac();
+      if(b.disabled)return;b.disabled=true;
+      var f=document.createElement("script");f.src="/assets/js/soru-bul.js?v=5";f.onload=function(){b.disabled=false;b.focus();window.ehliyetSoru.ac()};f.onerror=function(){b.disabled=false;f.remove()};document.head.appendChild(f);
+    });
+    document.body.appendChild(b);
+  }catch(e){}
+}();
